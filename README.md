@@ -139,13 +139,17 @@ Each communication module:
 
 The full line list, connector pinout, enumeration protocol and the planned v3
 changes (separable bus board, per-node I²C bridge) are specified in
-**[docs/bus/README.md](docs/bus/README.md)**; the 3×10 soldered stack field that
-links bus board, controller/communication module and submodules inside a node is
-in **[docs/bus/interfaces.md](docs/bus/interfaces.md)**.
+**[docs/bus/README.md](docs/bus/README.md)**; the DF40 stack joint (two 20-pin face
+maps) that links bus board, controller/communication module and submodules inside a
+node is in **[docs/bus/interfaces.md](docs/bus/interfaces.md)**.
 
 ![System diagram](docs/img/diagram.drawio.svg)
 
 ![Bus overview](docs/img/bus_overview.svg)
+
+The v3 setups (standalone node, node + I²C module, flex array of 12 sensing
+modules, bus chain) are in
+**[docs/v3_iteration.md](docs/v3_iteration.md#target-setups-2026-11)**.
 
 ---
 

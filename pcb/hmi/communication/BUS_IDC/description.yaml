@@ -21,7 +21,7 @@ image: /images/BUS_IDC_LDtop.png
 location: CleverHand-hardware/pcb/hmi/communication
 
 # Hardware intent
-description: Passive bus board: one 2x9 1.27 mm IDC header for a continuous 18-conductor ribbon (mid-ribbon tap) plus a 2-pin STOP neighbour link, mapped onto the 2x10 stack field.
+description: Passive bus board: one 2x9 1.27 mm IDC header for a continuous 18-conductor ribbon (mid-ribbon tap) plus a 2-pin STOP neighbour link, mapped onto the DF40 stack joint.
 
 intended_use:
   - Research
@@ -45,7 +45,10 @@ capabilities:
 interfaces:
   stack:
     role: busboard
+    face: B20
     profile: B-full
+    connectors: [DP]          # header on the bottom face only
+    bypass: [JP2, JP3, W1-W6]     # ribbon is continuous, no IN-OUT link
 
 # Compatibility
 compatible_with:

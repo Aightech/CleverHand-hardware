@@ -21,7 +21,7 @@ image: /images/BUS_FPC_LDtop.png
 location: CleverHand-hardware/pcb/hmi/communication
 
 # Hardware intent
-description: Passive bus board: two 18-way 0.5 mm FPC connectors (IN / OUT) in the v2 cable pinout, mapped onto the 2x10 stack field. Sits on top of a COM module or a CTRL node.
+description: Passive bus board: two 18-way 0.5 mm FPC connectors (IN / OUT) in the v2 cable pinout, mapped onto the DF40 stack joint. Sits on top of a COM module or a CTRL node.
 
 intended_use:
   - Research
@@ -45,7 +45,10 @@ capabilities:
 interfaces:
   stack:
     role: busboard
+    face: B20
     profile: B-full
+    connectors: [DP]          # header on the bottom face only
+    bypass: [JP1, JP2, JP3, W1-W6]
 
 # Compatibility
 compatible_with:

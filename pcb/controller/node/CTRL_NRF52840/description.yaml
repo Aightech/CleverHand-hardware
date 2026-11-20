@@ -21,7 +21,7 @@ image: /images/CTRL_NRF52840_LDtop.png
 location: CleverHand-hardware/pcb/controller/node
 
 # Hardware intent
-description: nRF52840 controller in node form factor: BLE 5 / USB, LiPo charger and fuel gauge, master footprint of the 2x10 stack field. Works as a mono node directly on HMI boards or as chain head under a bus board.
+description: nRF52840 controller in node form factor: BLE 5 / USB, LiPo charger and fuel gauge, master footprint of the DF40 stack joint. Works as a mono node directly on HMI boards or as chain head under a bus board.
 
 intended_use:
   - Research
@@ -45,7 +45,10 @@ capabilities:
 interfaces:
   stack:
     role: master
-    profile: H-full / B-full
+    face: B20/H20
+    profile: M-full
+    connectors: [DS, DP]      # DS (B20, top) populated on a chain head only; DP (H20) always
+    aux: {AUX0: ADC, AUX1: ADC, AUX2: ADC, AUX3: ADC, AUX4: GPIO, AUX5: GPIO, AUX6: GPIO, AUX7: GPIO}
 
 # Compatibility
 compatible_with:

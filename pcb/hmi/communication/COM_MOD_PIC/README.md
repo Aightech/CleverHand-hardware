@@ -5,8 +5,8 @@
 
 Master of a chain node. Replaces the HC32L110 + 74HC688 pair of `COM_MOD` with
 one PIC16F13145 whose Configurable Logic Block (CLB) does the 5-bit address
-compare. Carries the 3×10 stack field: bus board above, HMI
-submodules below (see [`docs/bus/interfaces.md`](../../../../docs/bus/interfaces.md)).
+compare. Carries the DF40 stack joint: bus board on its top receptacle (B20), HMI
+submodules under its bottom header (H20) (see [`docs/bus/interfaces.md`](../../../../docs/bus/interfaces.md)).
 
 ## Function
 
@@ -33,13 +33,15 @@ flowchart LR
   address colour). Not on the bus.
 - **Re-enumeration**: I²C general call resets to the initial state (v3 protocol).
 
-## Stack field (3×10, all PTH)
+## Stack joint (DF40, `M-full`)
 
-| Role | Positions |
+| Role | Lines |
 | --- | --- |
-| row B (read) | `A0`…`A4`, `SDA`/`SCL`, `STOP_IN` |
-| driven | `CSB` (A8), `SDA_L`/`SCL_L` (C1/C2), `STOP_OUT` (B9) |
-| AUX | `AUX4`…`AUX7` on GPIO (node-local); `AUX0`…`AUX3` pass through |
+| B20 read (top DS, `CN1`) | `A0`…`A4`, `SDA`/`SCL`, `STOP_IN` |
+| driven | `STOP_OUT` (B20-9); `CSB` (H20-8), `SDA_L`/`SCL_L` (H20-11/12) on the bottom DP (`CN2`) |
+| AUX | `AUX4`…`AUX7` (H20-17…20) on GPIO (node-local); `AUX0`…`AUX3` passed B20 → H20 |
+| pass-through | `3V3`, `GND`, `VIN`, SPI, `AREF` |
+| open | `CLK` (H20-9): no spare GPIO |
 
 ## Key parts
 

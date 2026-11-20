@@ -177,8 +177,10 @@ warehouse (LCSC retail stock can be higher); price = USD per unit at 10 pcs.
 | --- | --- | --: | --: | --- |
 | FPC-05F-18PH20 (XUNPU, 18-way 0.5 mm) | **C2856802** | 13838 | 0.12 | BUS_FPC ×2 |
 | Omron XF2J-1824-12A | C3169378 | 0 | 3.81 | out of stock |
-| PZ127V-12-20-H25 (2×10 1.27 mm THT header) | **C51889474** | 490 | 0.10 | rows A+B of the 3×10 field; add a 1×10 strip for row C, or cut single pins |
-| PZ127V-11-0x-H25 (1×4/5/6 1.27 mm THT strips) | C962328 / C962329 / C2832273 | 4237 / 2310 / 8957 | 0.04 | loose pins |
+| Hirose DF40C(2.0)-20DS-0.4V(51) (2.0 mm receptacle, top face) | **C597932** | to check | 0.35 | one per board except bus boards; symbol/footprint downloaded with `lcsc_kicad` |
+| Hirose DF40C-20DP-0.4V(51) (header, bottom face) | **C424637** | 14980 | 0.40 | one per board except the last of a stack; use the `clvhd_stack:DF40C-20DP-0.4V_MATE` symbol and footprint |
+| ECS-2520MVLC-020-BN-TR (2 MHz oscillator, 2.5×2.0) | **C2599577** | 31 | 2.45 | EMG_DAQ_ADS1292 clock (replaces the HC49 crystal) |
+| PZ127V-11-08 (1×8 1.27 mm THT strip) or loose pins | C962328 family | — | 0.04 | ADPT_V2 v2 row only |
 | BXCONN A127US-WS18P (2×9 1.27 mm shrouded, SMD) | **C41366809** | 27 | 0.25 | BUS_IDC board header |
 | BXCONN A127UP-ZD18P (2×9 1.27 mm shrouded, THT) | C41366773 | 65 | 0.10 | |
 | XUNPU PH1.27-01-18PZD (2×9 1.27 mm shrouded, THT) | C41360853 | 335 | 0.18 | |

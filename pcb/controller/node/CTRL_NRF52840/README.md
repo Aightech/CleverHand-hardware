@@ -3,9 +3,9 @@
 > **Status:** KiCad project created with a generated draft schematic (all parts placed with values and nets attached by labels, no wiring tidy-up, empty PCB). Generator: `scripts/boards.py`. Plots below appear after running the jobset.
 
 
-Controller in node form factor on the 3×10 stack field: HMI
-submodules solder underneath (mono node), a bus board on top makes it the
-head of a chain. nRF52840 candidate of the nRF-versus-ESP32-S3 comparison
+Controller in node form factor on the DF40 stack joint: HMI submodules mate
+under its bottom header (`CN2`, face H20), a bus board on its top receptacle
+(`CN1`, face B20, populated only on a chain head) makes it the head of a chain. nRF52840 candidate of the nRF-versus-ESP32-S3 comparison
 (autonomy, link throughput, SPI performance). See
 [`docs/bus/interfaces.md`](../../../../docs/bus/interfaces.md).
 
@@ -13,8 +13,8 @@ head of a chain. nRF52840 candidate of the nRF-versus-ESP32-S3 comparison
 
 ```mermaid
 flowchart LR
-    M[nRF52840 module] -->|A0…A4, STOP_OUT| B[row B, bus side]
-    M -->|CSB, AUX4…AUX7| H[rows A and C, HMI side]
+    M[nRF52840 module] -->|A0…A4, STOP_OUT| B[B20, bus face - top DS]
+    M -->|CSB, AUX4…AUX7| H[H20, HMI face - bottom DP]
     M <-->|SPI, I²C, AUX0…AUX3| H
     M <-->|SPI, I²C| B
     BAT[LiPo] --> CHG[charger] --> LDO[3V3 LDO] --> M

@@ -16,7 +16,7 @@ What stays as the reference for the v3 design:
 - the **I²C bridge** scheme (`PCA9306`, `EN` driven by the inverted chip-select),
   now specified in [`docs/bus`](../../../../../docs/bus/README.md) §5.2;
 - the move to a multi-row 1.27 mm **stack field** for the intra-node interface,
-  now specified as the 3×10 plated field in `docs/bus/interfaces.md`. The
+  now specified as the DF40 stack joint in `docs/bus/interfaces.md`. The
   header is intentionally unconnected in this draft.
 
 The schematic is kept for reference only. No PCB layout is maintained.

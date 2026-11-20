@@ -338,4 +338,221 @@
 		)
 		(embedded_fonts no)
 	)
+	(symbol "DF40C-20DP-0.4V_MATE"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property
+	      "Reference"
+	      "CN"
+	      (at 0 21.59 0)
+	      (effects (font (size 1.27 1.27) ))
+	    )
+	     (property
+	      "Value"
+	      "DF40C-20DP-0.4V"
+	      (at 0 -21.59 0)
+	      (effects (font (size 1.27 1.27) ))
+	    )
+	     (property
+	      "Footprint"
+	      "clvhd_stack:DF40C-20DP-0.4V_MATE"
+	      (at 0 -24.13 0)
+	      (hide yes)
+	      (effects (font (size 1.27 1.27) ))
+	    )
+	    (property
+	      "Datasheet"
+	      "https://www.lcsc.com/datasheet/C424637.pdf"
+	      (at 0 -26.67 0)
+	      (hide yes)
+	      (effects (font (size 1.27 1.27) ))
+	    )
+	    (property
+	      "Manufacturer"
+	      "HRS(广濑)"
+	      (at 0 -29.21 0)
+	      (hide yes)
+	      (effects (font (size 1.27 1.27) ))
+	    )
+	    (property
+	      "MPN"
+	      "DF40C-20DP-0.4V_MATE(51)"
+	      (at 0 -31.75 0)
+	      (hide yes)
+	      (effects (font (size 1.27 1.27) ))
+	    )
+	    (property
+	      "LCSC Part"
+	      "C424637"
+	      (at 0 -34.29 0)
+	      (hide yes)
+	      (effects (font (size 1.27 1.27) ))
+	    )
+	    (property
+	      "ki_keywords"
+	      "Mezzanine Connectors (Board to Board)"
+	      (at 0 -36.83 0)
+	      (hide yes)
+	      (effects (font (size 1.27 1.27) ))
+	    )
+	    (symbol "DF40C-20DP-0.4V_MATE_0_1"
+	      (rectangle
+	        (start -6.35 13.97)
+	        (end 6.35 -13.97)
+	        (stroke (width 0) (type default))
+	        (fill (type background))
+	      )
+	      (circle
+	        (center -5.08 12.70)
+	        (radius 0.38)
+	        (stroke (width 0) (type default))
+	        (fill (type none))
+	      )
+	      (pin passive line
+	        (at -8.89 11.43 0)
+	        (length 2.54)
+	        (name "1" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at 1.27 16.51 270)
+	        (length 2.54)
+	        (name "24" (effects (font (size 1.27 1.27))))
+	        (number "24" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at -8.89 6.35 0)
+	        (length 2.54)
+	        (name "3" (effects (font (size 1.27 1.27))))
+	        (number "3" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at 1.27 -16.51 90)
+	        (length 2.54)
+	        (name "22" (effects (font (size 1.27 1.27))))
+	        (number "22" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at -8.89 1.27 0)
+	        (length 2.54)
+	        (name "5" (effects (font (size 1.27 1.27))))
+	        (number "5" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at 8.89 11.43 180)
+	        (length 2.54)
+	        (name "20" (effects (font (size 1.27 1.27))))
+	        (number "20" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at -8.89 -3.81 0)
+	        (length 2.54)
+	        (name "7" (effects (font (size 1.27 1.27))))
+	        (number "7" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at 8.89 6.35 180)
+	        (length 2.54)
+	        (name "18" (effects (font (size 1.27 1.27))))
+	        (number "18" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at -8.89 -8.89 0)
+	        (length 2.54)
+	        (name "9" (effects (font (size 1.27 1.27))))
+	        (number "9" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at 8.89 1.27 180)
+	        (length 2.54)
+	        (name "16" (effects (font (size 1.27 1.27))))
+	        (number "16" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at 8.89 -11.43 180)
+	        (length 2.54)
+	        (name "11" (effects (font (size 1.27 1.27))))
+	        (number "11" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at 8.89 -3.81 180)
+	        (length 2.54)
+	        (name "14" (effects (font (size 1.27 1.27))))
+	        (number "14" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at 8.89 -6.35 180)
+	        (length 2.54)
+	        (name "13" (effects (font (size 1.27 1.27))))
+	        (number "13" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at 8.89 -8.89 180)
+	        (length 2.54)
+	        (name "12" (effects (font (size 1.27 1.27))))
+	        (number "12" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at 8.89 -1.27 180)
+	        (length 2.54)
+	        (name "15" (effects (font (size 1.27 1.27))))
+	        (number "15" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at -8.89 -11.43 0)
+	        (length 2.54)
+	        (name "10" (effects (font (size 1.27 1.27))))
+	        (number "10" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at 8.89 3.81 180)
+	        (length 2.54)
+	        (name "17" (effects (font (size 1.27 1.27))))
+	        (number "17" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at -8.89 -6.35 0)
+	        (length 2.54)
+	        (name "8" (effects (font (size 1.27 1.27))))
+	        (number "8" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at 8.89 8.89 180)
+	        (length 2.54)
+	        (name "19" (effects (font (size 1.27 1.27))))
+	        (number "19" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at -8.89 -1.27 0)
+	        (length 2.54)
+	        (name "6" (effects (font (size 1.27 1.27))))
+	        (number "6" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at -1.27 -16.51 90)
+	        (length 2.54)
+	        (name "21" (effects (font (size 1.27 1.27))))
+	        (number "21" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at -8.89 3.81 0)
+	        (length 2.54)
+	        (name "4" (effects (font (size 1.27 1.27))))
+	        (number "4" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at -1.27 16.51 270)
+	        (length 2.54)
+	        (name "23" (effects (font (size 1.27 1.27))))
+	        (number "23" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin passive line
+	        (at -8.89 8.89 0)
+	        (length 2.54)
+	        (name "2" (effects (font (size 1.27 1.27))))
+	        (number "2" (effects (font (size 1.27 1.27))))
+	      )
+	    )
+	  )
 )

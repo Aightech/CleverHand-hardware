@@ -15,194 +15,6 @@
 		(comment 4 "${LINK}")
 	)
 	(lib_symbols
-		(symbol "00_lcsc:BAT54SWFILM"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D"
-				(at 0 7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "BAT54SWFILM"
-				(at 0 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "00_lcsc:SOT-323-3_L2.0-W1.3-P1.30-LS2.1-BR"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_STMicroelectronics-BAT54SWFILM_C472583.html"
-				(at 0 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "LCSC Part" "C472583"
-				(at 0 -15.24 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "BAT54SWFILM_0_1"
-				(polyline
-					(pts
-						(xy -2.03 -1.02) (xy -2.03 -0.76) (xy -1.52 -0.76) (xy -1.52 -4.57) (xy -1.02 -4.57) (xy -1.02 -4.32)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 1.02) (xy 1.27 2.54) (xy -1.27 4.32) (xy -1.27 1.02)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 2.54) (xy 3.81 2.54) (xy 3.81 -2.54) (xy 1.27 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -1.02) (xy -1.27 -2.54) (xy 1.27 -4.32) (xy 1.27 -1.02)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.03 1.02) (xy 2.03 0.76) (xy 1.52 0.76) (xy 1.52 4.57) (xy 1.02 4.57) (xy 1.02 4.32)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 0 180)
-					(length 3.81)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "00_lcsc:PGB1010402KR"
 			(pin_numbers
 				(hide yes)
@@ -1141,7 +953,7 @@
 		)
 		(uuid "a785583d-7b9b-4e2d-98b6-db08bd674c16")
 	)
-	(text_box "2x Lowpass (40dB/dec):\nFc=1/(2piRC)=3400Hz"
+	(text_box "2x Lowpass, caps C0G 2%:\nFc diff 1.6kHz, CM 34kHz"
 		(exclude_from_sim no)
 		(at 193.04 72.39 0)
 		(size -33.02 35.56)
@@ -1160,26 +972,6 @@
 			(justify right top)
 		)
 		(uuid "af901d8f-ecc0-4ba3-b230-37a723c36835")
-	)
-	(text_box "Rail clamps\nprotection"
-		(exclude_from_sim no)
-		(at 149.86 62.23 0)
-		(size -21.59 45.72)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type dot)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right top)
-		)
-		(uuid "de56ee35-a654-49b0-be83-6ad4bc5ec7be")
 	)
 	(junction
 		(at 172.72 82.55)
@@ -1246,18 +1038,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e5df645e-4915-4d0d-be51-5b34c04e2b37")
-	)
-	(junction
-		(at 147.32 82.55)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ecb8c810-1457-4948-891d-c81f4f84ce79")
-	)
-	(junction
-		(at 147.32 97.79)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ff309aae-1936-4b12-a90c-b53e0642a1b5")
 	)
 	(wire
 		(pts
@@ -1490,16 +1270,6 @@
 		(uuid "f9aaf402-25ad-4dd9-ae49-19b72a198fb2")
 	)
 	(label "VDDA"
-		(at 134.62 80.01 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0425f761-fcd3-452a-93b3-b382f06a5ee7")
-	)
-	(label "VDDA"
 		(at 151.13 48.26 0)
 		(effects
 			(font
@@ -1508,16 +1278,6 @@
 			(justify left bottom)
 		)
 		(uuid "0d6f186e-9382-437c-b888-1fb082a3490a")
-	)
-	(label "GNDA"
-		(at 134.62 85.09 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "17e48e91-3ff8-484e-ba94-7d7316606ddc")
 	)
 	(label "GNDA"
 		(at 165.1 119.38 0)
@@ -1539,16 +1299,6 @@
 		)
 		(uuid "880dbaf6-ca17-48f3-88dd-cb629ef7e851")
 	)
-	(label "GNDA"
-		(at 134.62 100.33 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b38edaab-5713-4a54-b17d-4cf7b9616582")
-	)
 	(label "ELEC_N"
 		(at 210.82 82.55 180)
 		(effects
@@ -1568,16 +1318,6 @@
 			(justify right bottom)
 		)
 		(uuid "ebd03c86-abab-452e-850d-46c87db8ac7e")
-	)
-	(label "VDDA"
-		(at 134.62 95.25 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f2b7b7e9-f62f-410b-9dc2-9f96ba7d6233")
 	)
 	(hierarchical_label "IN_N"
 		(shape input)
@@ -1613,7 +1353,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "02add3d7-8859-4d2c-8180-871467053d36")
-		(property "Reference" "C60"
+		(property "Reference" "C14"
 			(at 172.72 84.328 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1624,7 +1364,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7nF"
+		(property "Value" "470pF"
 			(at 170.18 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1635,7 +1375,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 171.7548 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1668,8 +1408,30 @@
 				)
 			)
 		)
-		(property "LCSC" "C161470"
+		(property "LCSC" "C701296"
 			(at 172.72 84.328 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H471GA01D"
+			(at 172.72 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 172.72 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1686,6 +1448,16 @@
 			(uuid "f26e5881-0459-44c7-9b01-cd0d75e0a717")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "C14")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "C19")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "C64")
@@ -1709,7 +1481,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "05296f9c-0435-45c9-a530-777789f3a6ea")
-		(property "Reference" "C61"
+		(property "Reference" "C15"
 			(at 172.72 96.012 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1720,7 +1492,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7nF"
+		(property "Value" "470pF"
 			(at 170.18 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1731,7 +1503,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 171.7548 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1764,8 +1536,30 @@
 				)
 			)
 		)
-		(property "LCSC" "C161470"
+		(property "LCSC" "C701296"
 			(at 172.72 96.012 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H471GA01D"
+			(at 172.72 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 172.72 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1782,6 +1576,16 @@
 			(uuid "f31bdbdb-02b8-4378-8a1b-b312cae0077a")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "C15")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "C20")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "C65")
@@ -1789,116 +1593,6 @@
 				)
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/aa0a6329-3676-4218-bdad-d4bc37e2ca94"
 					(reference "C61")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "00_lcsc:BAT54SWFILM")
-		(at 139.7 82.55 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1d1c905e-e281-43cd-9ade-d5fc0d56fd4b")
-		(property "Reference" "D21"
-			(at 140.59 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BAT54SWFILM"
-			(at 140.59 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "00_lcsc:SOT-323-3_L2.0-W1.3-P1.30-LS2.1-BR"
-			(at 139.7 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_STMicroelectronics-BAT54SWFILM_C472583.html"
-			(at 139.7 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 139.7 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" "C472583"
-			(at 139.7 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C472583"
-			(at 140.59 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "3"
-			(uuid "f85d856d-9e44-47b7-b941-6eecf1b48564")
-		)
-		(pin "2"
-			(uuid "4bd61a87-8d96-4f5f-90a1-8dbacf4a8652")
-		)
-		(pin "1"
-			(uuid "0caeb044-cd61-4f92-9cd2-e4de242eb99e")
-		)
-		(instances
-			(project "v1"
-				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
-					(reference "D23")
-					(unit 1)
-				)
-				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/aa0a6329-3676-4218-bdad-d4bc37e2ca94"
-					(reference "D21")
 					(unit 1)
 				)
 			)
@@ -1915,7 +1609,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3480a00a-6f22-48f7-b093-ead2ec54c66a")
-		(property "Reference" "C58"
+		(property "Reference" "C17"
 			(at 185.166 96.012 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1926,7 +1620,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7nF"
+		(property "Value" "470pF"
 			(at 183.134 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1937,7 +1631,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 184.4548 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1970,8 +1664,30 @@
 				)
 			)
 		)
-		(property "LCSC" "C161470"
+		(property "LCSC" "C701296"
 			(at 185.166 96.012 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H471GA01D"
+			(at 185.42 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 185.42 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1988,6 +1704,16 @@
 			(uuid "895b86af-1907-4a8d-9777-9f642222aeae")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "C17")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "C22")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "C68")
@@ -2012,7 +1738,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4281cb1c-3547-4e86-ac8b-bbe39eaa6e0f")
-		(property "Reference" "#PWR0160"
+		(property "Reference" "#PWR024"
 			(at 162.56 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -2070,6 +1796,16 @@
 			(uuid "83d101f1-b713-4e5c-ba53-a21f860d164d")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "#PWR024")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "#PWR026")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "#PWR0162")
@@ -2077,115 +1813,6 @@
 				)
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/aa0a6329-3676-4218-bdad-d4bc37e2ca94"
 					(reference "#PWR0160")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "00_lcsc:BAT54SWFILM")
-		(at 139.7 97.79 0)
-		(mirror x)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4883b4c1-162d-4eea-9dc5-548160ecc52a")
-		(property "Reference" "D22"
-			(at 143.002 102.616 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BAT54SWFILM"
-			(at 143.002 105.156 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "00_lcsc:SOT-323-3_L2.0-W1.3-P1.30-LS2.1-BR"
-			(at 139.7 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_STMicroelectronics-BAT54SWFILM_C472583.html"
-			(at 139.7 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 139.7 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" "C472583"
-			(at 139.7 82.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C472583"
-			(at 143.002 102.616 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "3"
-			(uuid "b6911828-800b-4ec6-82ae-76a654a04c90")
-		)
-		(pin "2"
-			(uuid "23bbdafd-6964-433f-9f07-b3b4a694182c")
-		)
-		(pin "1"
-			(uuid "0793316b-a379-4e37-8346-f463d51297a1")
-		)
-		(instances
-			(project "v1"
-				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
-					(reference "D24")
-					(unit 1)
-				)
-				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/aa0a6329-3676-4218-bdad-d4bc37e2ca94"
-					(reference "D22")
 					(unit 1)
 				)
 			)
@@ -2224,7 +1851,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Wire:SolderWirePad_1x01_SMD_2x4mm"
+		(property "Footprint" "00_custom-footprints:PinHeader_1x01_P1.27mm_Vertical"
 			(at 215.9 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -2261,6 +1888,16 @@
 			(uuid "27797441-eaec-473a-9b17-3280283c0b77")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "J3")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "J5")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "J4")
@@ -2285,7 +1922,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6b64c931-b293-4c59-a39c-0473c9907ac7")
-		(property "Reference" "R48"
+		(property "Reference" "R17"
 			(at 190.5 80.264 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2356,6 +1993,16 @@
 			(uuid "def6f95d-cdf5-440b-9b2a-b8390399bdfb")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "R17")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "R21")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "R58")
@@ -2380,7 +2027,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8e938aa0-08a2-495f-b977-e2e99d846173")
-		(property "Reference" "R52"
+		(property "Reference" "R15"
 			(at 179.07 80.264 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2451,6 +2098,16 @@
 			(uuid "28ad3faf-da73-49e4-98d1-f9d90c490f74")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "R15")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "R19")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "R56")
@@ -2474,7 +2131,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "924a755f-165e-4c13-9cc7-5c986ceacecd")
-		(property "Reference" "#PWR087"
+		(property "Reference" "#PWR023"
 			(at 151.13 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -2532,6 +2189,16 @@
 			(uuid "29da7f31-e045-4570-8559-e2c2933b7f6a")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "#PWR023")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "#PWR025")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "#PWR088")
@@ -2556,7 +2223,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b4dde869-2222-4a78-91b5-7da982a7f619")
-		(property "Reference" "J5"
+		(property "Reference" "J4"
 			(at 217.17 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2577,7 +2244,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Wire:SolderWirePad_1x01_SMD_2x4mm"
+		(property "Footprint" "00_custom-footprints:PinHeader_1x01_P1.27mm_Vertical"
 			(at 215.9 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -2614,6 +2281,16 @@
 			(uuid "425aaa40-8385-4b0b-a335-64173a09c4fb")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "J4")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "J6")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "J6")
@@ -2637,7 +2314,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c29da75a-7b1d-44a4-b992-8d2c57ad9384")
-		(property "Reference" "R49"
+		(property "Reference" "R18"
 			(at 190.5 100.076 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2708,6 +2385,16 @@
 			(uuid "8efcba02-9f71-411e-a883-186eb81c6d16")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "R18")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "R22")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "R59")
@@ -2731,7 +2418,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c367a517-b060-47b1-8df5-ba91b1675212")
-		(property "Reference" "D19"
+		(property "Reference" "D3"
 			(at 202.438 91.948 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2815,6 +2502,16 @@
 			(uuid "019e943e-7ad7-4542-9962-e9c1095d25ef")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "D3")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "D5")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "D26")
@@ -2838,7 +2535,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d5400a70-ef06-4ee5-8fc7-7ee2685206c4")
-		(property "Reference" "R53"
+		(property "Reference" "R16"
 			(at 179.07 100.076 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2909,6 +2606,16 @@
 			(uuid "1e990c54-9271-4973-95ec-e38fb8ce6fea")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "R16")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "R20")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "R57")
@@ -2932,7 +2639,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d933ce5c-2f56-40b7-8033-575f2c96651e")
-		(property "Reference" "C62"
+		(property "Reference" "C13"
 			(at 156.972 92.456 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2954,7 +2661,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 158.4452 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -2987,8 +2694,30 @@
 				)
 			)
 		)
-		(property "LCSC" "C161470"
+		(property "LCSC" "C6867520"
 			(at 156.972 92.456 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H472GE01D"
+			(at 157.48 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 157.48 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3005,6 +2734,16 @@
 			(uuid "171a46f3-9416-4916-9c88-ea858134e3a1")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "C13")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "C18")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "C63")
@@ -3029,7 +2768,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e99441b1-1166-44cb-99b5-613bfc792568")
-		(property "Reference" "C57"
+		(property "Reference" "C16"
 			(at 185.166 84.328 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3040,7 +2779,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7nF"
+		(property "Value" "470pF"
 			(at 183.134 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3051,7 +2790,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 184.4548 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -3084,8 +2823,30 @@
 				)
 			)
 		)
-		(property "LCSC" "C161470"
+		(property "LCSC" "C701296"
 			(at 185.166 84.328 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1555C1H471GA01D"
+			(at 185.42 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 185.42 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3102,6 +2863,16 @@
 			(uuid "aee7fb3a-85f9-4898-9aa8-4715ea725fee")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "C16")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "C21")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "C67")
@@ -3126,7 +2897,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f98ee04a-9cf4-4163-8bb4-52682145cd89")
-		(property "Reference" "D18"
+		(property "Reference" "D2"
 			(at 202.438 88.392 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3210,6 +2981,16 @@
 			(uuid "b690916d-6efa-4aa5-9a82-b1f37beeb00c")
 		)
 		(instances
+			(project "EMG_DAQ_ADS1292"
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/8f49506f-8579-4ef2-9555-7131879243db"
+					(reference "D2")
+					(unit 1)
+				)
+				(path "/bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2/a0b0c811-2295-4f36-803b-6ead59b7f50a"
+					(reference "D4")
+					(unit 1)
+				)
+			)
 			(project "v1"
 				(path "/df7e1f78-7e0e-4390-aa12-6ec03d20b1ad/68157bac-26ac-44c5-b4d7-7f6f6dbcbb45"
 					(reference "D25")

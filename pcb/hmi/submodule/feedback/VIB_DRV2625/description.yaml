@@ -45,7 +45,11 @@ capabilities:
 interfaces:
   stack:
     role: hmi
+    face: H20
     profile: H-i2c
+    connectors: [DS, DP]
+    pins: [1, 2, 3, 4, 11, 12, 19, 20]
+    aux: {AUX6: NRST, AUX7: TRIG/INTZ}
 
 # Compatibility
 compatible_with:

@@ -275,7 +275,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "1.0"
+      "sch_revision": "0.1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -704,13 +704,13 @@
         "uuid": "c83c4528-97f7-431c-a266-0d1ca2cf363e"
       }
     ],
-    "used_designators": "",
+    "used_designators": "CN1-2",
     "variants": []
   },
   "sheets": [
     [
-      "0b29bed4-73ce-4a5a-b1f1-796963dbdd90",
-      "Root"
+      "c83c4528-97f7-431c-a266-0d1ca2cf363e",
+      "COM_MOD_PAK"
     ]
   ],
   "text_variables": {},

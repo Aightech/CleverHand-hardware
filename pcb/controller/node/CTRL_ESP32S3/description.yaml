@@ -21,7 +21,7 @@ image: /images/CTRL_ESP32S3_LDtop.png
 location: CleverHand-hardware/pcb/controller/node
 
 # Hardware intent
-description: ESP32-S3 controller in node form factor: Wi-Fi / BLE / USB, chip-down ESP32-S3FH4R2 with chip antenna, LiPo charger and fuel gauge, master footprint of the 2x10 stack field. Mono node or chain head.
+description: ESP32-S3 controller in node form factor: Wi-Fi / BLE / USB, chip-down ESP32-S3FH4R2 with chip antenna, LiPo charger and fuel gauge, master footprint of the DF40 stack joint. Mono node or chain head.
 
 intended_use:
   - Research
@@ -45,7 +45,10 @@ capabilities:
 interfaces:
   stack:
     role: master
-    profile: H-full / B-full
+    face: B20/H20
+    profile: M-full
+    connectors: [DS, DP]      # DS (B20, top) populated on a chain head only; DP (H20) always
+    aux: {AUX0: ADC, AUX1: ADC, AUX2: ADC, AUX3: ADC, AUX4: GPIO, AUX5: GPIO, AUX6: GPIO, AUX7: GPIO}
 
 # Compatibility
 compatible_with:

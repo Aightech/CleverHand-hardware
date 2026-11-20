@@ -1,0 +1,69 @@
+#Module identity 
+id: ADPT_V2
+name: Adapter v2 row
+sku: CH-TOOL-ADPT-ADPT_V2
+rev: 0.0
+
+# Classification
+classification:
+  category: Tools
+  family: Adapter
+  model: ADPT_V2
+  subtype: ['tool','adapter','ADPT_V2']
+
+# Maturity
+readiness: DEVELOPMENT
+
+# Image
+image: /images/ADPT_V2_LDtop.png
+
+# Location
+location: CleverHand-hardware/pcb/tool/adapter
+
+# Hardware intent
+description: Passive adapter from the v3 DF40 stack joint (H20 face, receptacle on top) to the v2 single-row 1.27 mm submodule pins on the bottom face, so that existing v2 submodules (H-v2 profile) stack under a v3 master.
+
+intended_use:
+  - Research
+  - Prototype development
+
+non_goals:
+  - Clinical diagnosis
+  - Implantable use
+  - Safety-certified medical applications
+
+# Functional summary
+capabilities:
+  type: adapter
+  channels: 
+  signal_type: 
+  sampling_rate_hz_max: 
+  resolution_bits: 
+  reference_type: 
+
+# Interfaces (see docs/bus/interfaces.md)
+interfaces:
+  stack:
+    role: hmi
+    face: H20
+    profile: H-v2
+    connectors: [DS]          # receptacle on top only: the v2 board is the last board of the stack
+    pins: [1, 2, 3, 5, 6, 7, 8, 9, 10]   # GND, 3V3, GND, SCLK, PICO, POCI, CSB, CLK, AREF
+
+# Compatibility
+compatible_with:
+  - COM_MOD_PIC / COM_MOD_PAK
+  - CTRL_NRF52840 / CTRL_ESP32S3
+  - v2 submodules (EMG_DAQ_ADS1293, EMG_DAQ_ADS1298, EMG_INA331*, IMU_ICM2094, FES_AO4882, VIB_STSPIN240)
+
+# Documentation pointers (relative to module root)
+docs:
+  readme: README.md
+  schematic: "*.kicad_sch"
+  pcb: "*.kicad_pcb"
+
+# Ownership & traceability
+maintainer: "Alexis Devillard (aka aightech)"
+license:
+  hardware: CERN-OHL-S-2.0
+  documentation: CC-BY-4.0

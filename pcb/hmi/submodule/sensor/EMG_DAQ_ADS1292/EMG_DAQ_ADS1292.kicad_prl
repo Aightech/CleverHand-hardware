@@ -2,7 +2,7 @@
   "board": {
     "active_layer": 0,
     "active_layer_preset": "",
-    "auto_track_width": true,
+    "auto_track_width": false,
     "hidden_netclasses": [],
     "hidden_nets": [],
     "high_contrast_mode": 0,
@@ -48,10 +48,11 @@
       "drc_warnings",
       "locked_item_shadows",
       "conflict_shadows",
-      "shapes"
+      "shapes",
+      "board_outline_area"
     ],
-    "visible_layers": "00000000_00000000_00015055_ffffffff",
-    "zone_display_mode": 1
+    "visible_layers": "00000000_00000000_00000008_82000075",
+    "zone_display_mode": 0
   },
   "git": {
     "integration_disabled": false,

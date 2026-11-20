@@ -5,6 +5,40 @@ controller comparison, a smaller communication module with I²C bridge, and a
 bus whose connector is separable from the communication logic (FPC vs IDC).
 Bus-level decisions are tracked in [bus/README.md §8](bus/README.md#8-planned-changes-for-v3-decisions-and-open-points).
 
+## Target setups (2026-11)
+
+Four setups the v3 boards must combine into. Stacks are listed bottom → top: the
+sensing module always sits at the bottom so its electrodes touch the skin, an
+HMI feedback or I²C module goes above it, and the master (MCU or communication
+module) above those.
+
+| Setup | Stack (bottom → top) | Notes |
+| --- | --- | --- |
+| Standalone node | sensing module · MCU module | the MCU module is the master, its top DS unfitted; battery + charger on it, small enclosure; the sensing module runs its own RLD (`R10` fitted, `R23` open) |
+| Node + I²C module | sensing module · I²C module (actuator or IMU) · MCU module | the I²C module on `SDA_L`/`SCL_L` (+ `AUX6`/`AUX7`); actuator current from `VIN` |
+| Flex array | up to 12 sensing modules + one MCU module on a flex carrier | the flex routes the modules directly: one CS per module from two `74LVC138` driven by `AUX0`…`AUX3` (enable = `CSB`), shared SPI, `START` to all, `DRDY` from the first module only, `AREF` = shared RLD, one oscillator on the flex driving every `CLK` |
+| Bus chain | each node: sensing module · communication module · bus board; head: sensing module · MCU module · bus board | one master per stack, so the head has **no** communication module: the MCU module drives `A0`…`A4`, `STOP_OUT` (B20) and its own sensing module's `CSB` (H20); the head's sensing module is the RLD leader and its `DRDY` goes straight to the MCU |
+
+![Standalone node, and node + I²C module](img/setup_stacks.svg)
+
+![Flex array](img/setup_flex.svg)
+
+![Bus chain](img/setup_chain.svg)
+
+Signal-level views: [bus overview](img/bus_overview.svg), [stack faces](img/stack_pinout.svg),
+[ADS reference / RLD / clock options](img/ads_reference_rld.svg). All diagrams are drawn by
+`scripts/bus_diagrams.py` (re-run after any change to the face maps or module options).
+
+**Synchronous sampling.** "Only the first module's `DRDY`" holds only if every
+ADS converts from the same clock: a shared `START` aligns them once, separate
+internal oscillators then drift apart (a slip every few hundred samples). The
+ADS module selects its clock with `R4` (`CLKSEL` high, internal, default) or
+`R24` + `R14` (`CLKSEL` low, external clock from H20 `CLK`). Clock sources: the
+MCU module's timer on `CLK` in the standalone setups, the oscillator on the flex
+in the flex array, and bus `AUX3` in the chain: the head drives it, each
+communication module bridges its `AUX3-CLK` jumper to H20 `CLK`
+([bus/README.md §8.12](bus/README.md#8-planned-changes-for-v3-decisions-and-open-points)).
+
 Every new PCB folder follows the existing layout:
 `NAME.kicad_pro/.kicad_sch/.kicad_pcb`, `description.yaml`, `README.md`,
 `jobs.kicad_jobset` (copy of `scripts/jobs.kicad_jobset`), `plots/` (generated),
@@ -12,42 +46,46 @@ Every new PCB folder follows the existing layout:
 
 ## A. KiCad projects / folders to create
 
-All new boards use the **3×10 stack field** (`docs/bus/interfaces.md`), plated
-holes only, one net per position. Standard folder content: `NAME.kicad_pro/.kicad_sch/.kicad_pcb`,
+All new boards use the **DF40 stack joint** (`docs/bus/interfaces.md`): receptacle
+`DF40C(2.0)-20DS` on the top face, header `DF40C-20DP` on the bottom face, face
+maps B20 (bus side) and H20 (HMI side). Standard folder content: `NAME.kicad_pro/.kicad_sch/.kicad_pcb`,
 `description.yaml`, `README.md`, `jobs.kicad_jobset`, `plots/`, `jlcpcb/`.
 
 | # | Path | Kind | Contents | Blocks |
 | --- | --- | --- | --- | --- |
-| A0 | `pcb/config_file/templates/` + footprints in the custom library | templates & footprints | `CLVHD_STACK_3x10` (all PTH, done), `CLVHD_STACK_1x8_V2` (legacy row); template projects `HMI_15x11` and `MASTER_15x11` with outline, inserts and the field placed off-centre | everything below |
-| A1 | `pcb/hmi/communication/COM_MOD_PIC` | master | PIC16F13145 (CLB 5-bit decode, `CLBSWIN` address), PCA9306 + `SN74LVC1G04`, STOP in/out, WS2812 ×1–2, ICSP pads, master field | A0 |
-| A2 | `pcb/hmi/communication/COM_MOD_PAK` | master | HC32L110 + SLG46826 on a private 2-wire link, PCA9306 + inverter, STOP in/out, WS2812, SWD pads, master field | A0 |
-| A3 | `pcb/hmi/communication/BUS_FPC` | bus board | two `FPC-05F-18PH20` / `XF2J-1824` (IN, OUT mirrored), **v2 cable pinout**, PTH field, `STOP_IN`/`STOP_OUT` to pins 16/18, AUX3/IO2 to test pads | A0 |
-| A4 | `pcb/hmi/communication/BUS_IDC` | bus board | one 2×9 1.27 mm IDC (mid-ribbon), same conductor order, 2-pin `STOP` neighbour link header, PTH field | A0, ribbon pitch choice |
-| A5 | `pcb/controller/node/CTRL_NRF52840` | master (mono + head) | MDBT50Q or Holyiot 18010, LiPo charger + BQ27421 gauge (from XIAO_COM), master field, USB-C, optional MCP4728 AREF DAC, WS2812 | A0 |
-| A6 | `pcb/controller/node/CTRL_ESP32S3` | master (mono + head) | ESP32-S3FH4R2 chip-down + chip antenna (RF/power blocks from MONO_CTRL), same charger/gauge/field as A5 | A0 |
-| A7 | `pcb/hmi/submodule/feedback/VIB_DRV2625` | HMI (`H-i2c`) | DRV2625 on `SDA_L`/`SCL_L`, `EN` → NRST, LRA/ERM output header, PTH field with only the pins it uses | A0 |
+| A0 | `pcb/config_file/clvhd_stack.pretty` + `scripts/` | library & generator | `DF40C-20DP-0.4V_MATE` symbol + footprint (LCSC header renumbered to mate pin n with pin n, `scripts/df40_mate.py`); `B20`/`H20` maps and `stack_*()` helpers in `scripts/boards.py`; `scripts/check_stack.py` (netlist check), `scripts/sch_patch.py` (in-place patch of hand-edited sheets). **Done.** The old `CLVHD_STACK_3x10` stays for reference. | everything below |
+| A1 | `pcb/hmi/communication/COM_MOD_PIC` | master | PIC16F13145 (CLB 5-bit decode, `CLBSWIN` address), PCA9306 + `SN74LVC1G04`, STOP in/out, WS2812 ×1–2, ICSP pads, DF40 master pair (DS = B20 top, DP = H20 bottom), `AUX3-CLK` jumper (open) to H20 `CLK` | A0 |
+| A2 | `pcb/hmi/communication/COM_MOD_PAK` | master | HC32L110 + SLG46826 on a private 2-wire link, PCA9306 + inverter, STOP in/out, WS2812, SWD pads, DF40 master pair, `AUX3-CLK` jumper (open) to H20 `CLK` | A0 |
+| A3 | `pcb/hmi/communication/BUS_FPC` | bus board | two `FPC-05F-18PH20` / `XF2J-1824` (IN, OUT mirrored), **v2 cable pinout**, DF40 header (B20) underneath, power bypass (`JP1`–`JP3`, wire pads `W1`–`W6`); `VIN` strap on stack `AUX2` (cable pin 4) | A0 |
+| A4 | `pcb/hmi/communication/BUS_IDC` | bus board | one 2×9 1.27 mm IDC (mid-ribbon), same conductor order, 2-pin `STOP` neighbour link header, DF40 header (B20) underneath, power bypass (`JP2`, `JP3`, wire pads); `VIN` strap on stack `AUX2` (cable pin 4) | A0, ribbon pitch choice |
+| A5 | `pcb/controller/node/CTRL_NRF52840` | master (mono + head) | MDBT50Q or Holyiot 18010, LiPo charger + BQ27421 gauge (from XIAO_COM), DF40 pair (DS = B20 on top, chain head only; DP = H20 underneath), USB-C, optional MCP4728 AREF DAC, WS2812 | A0 |
+| A6 | `pcb/controller/node/CTRL_ESP32S3` | master (mono + head) | ESP32-S3FH4R2 chip-down + chip antenna (RF/power blocks from MONO_CTRL), same charger/gauge/DF40 pair as A5 | A0 |
+| A7 | `pcb/hmi/submodule/feedback/VIB_DRV2625` | HMI (`H-i2c`) | DRV2625 on `SDA_L`/`SCL_L`, `EN` → NRST, LRA/ERM output header, DF40 H20 pair (DS top, DP bottom, all lines passed through) | A0 |
+| A8 | `pcb/tool/adapter/ADPT_V2` | adapter | H20 receptacle on top, 1×8 1.27 mm v2 row underneath, for the existing v2 submodules (`H-v2`). **Draft schematic generated.** | A0 |
+| A9 | `pcb/tool/carrier/FLEX_ADS12` (name to confirm) | flex carrier | 12 DF40 receptacles for sensing modules + one for the MCU module (stiffeners under every connector), two `74LVC138` (CS from `AUX0`…`AUX3`, enable = `CSB`), oscillator (512 kHz, or 2.048 MHz with `CLK_DIV`) on the shared `CLK`, `START` to all, `DRDY` from module 1 only, `AREF` bus for the shared RLD | A0, B1 |
 
-Status: A1–A7 folders exist with `README.md`, `description.yaml`, `jobs.kicad_jobset`,
+Status: A1–A8 folders exist with `README.md`, `description.yaml`, `jobs.kicad_jobset`,
 a `.kicad_pro`, an empty `.kicad_pcb` and a **generated draft schematic** (parts, values,
-nets by labels; ERC clean apart from pin-type warnings from LCSC symbols). A0 footprint
-`CLVHD_STACK_3x10` (all PTH) and its symbol are in `pcb/config_file/clvhd_stack.*`
-(project-local lib tables point to them). Generator: `scripts/boards.py`. Parts to source:
-[`v3_parts.md`](v3_parts.md).
+nets by labels, DF40 pair; ERC clean apart from pin-type warnings from LCSC symbols).
+`COM_MOD_PAK` is being laid out by hand: its schematic was patched in place
+(`scripts/sch_patch.py COM_MOD_PAK`), the PCB still needs *Update PCB from Schematic*
+(re-link by reference) and `CN1` moved to `B.Cu`. Generator: `scripts/boards.py`.
+Parts to source: [`v3_parts.md`](v3_parts.md).
 
 ## B. Existing projects / files to edit
 
 | # | Path | Change | Blocks |
 | --- | --- | --- | --- |
-| B1 | `pcb/hmi/submodule/sensor/EMG_DAQ_ADS1292` (in progress) | Port the `emgvib` front end (ADS1292R, RLD, TPS7A02, ESD/clamp, `electrodeFilter` sheet, pogo contacts); replace the header by the PTH field with the `H-spi` pins (row A + `DRDY#`, `START`, corners); solder jumper CS_A/CS_B; add `plots/`, `jlcpcb/`; fill `capabilities` in `description.yaml` | A0 |
+| B1 | `pcb/hmi/submodule/sensor/EMG_DAQ_ADS1292` (in progress) | Port the `emgvib` front end (ADS1292R, RLD, TPS7A02, ESD/clamp, `electrodeFilter` sheet, pogo contacts). **Done in the schematic:** DF40 H20 pair (`H-spi`), ADS1293 leftovers removed, internal ADS clock with bus `CLK` on a 0 Ω option, RLD electrode 2 × 200 kΩ in series, C0G filter (470 pF / 4.7 nF), `extRef` → `RLDINV` selector (DNP). **PCB routed (2026-11)**; the H20 order was rearranged around this board (`interfaces.md` §4). Still to do: add `plots/`, `jlcpcb/` | A0 |
 | B2 | `pcb/hmi/submodule/v2/emgvib` | Move to `pcb/.archived/emgvib` once B1 and A7 exist; delete `_autosave-*` | B1, A7 |
-| B3 | `pcb/hmi/communication/XIAO_COM` | Re-run jobset to rename plots from `XIAO_ADAPTER_*`; fix title block. Optional rev 1.1: replace the 1×10 header by the master field so it takes v3 HMI boards and a bus board | — |
-| B4 | `pcb/hmi/communication/MONO_CTRL` | Optional rev: master field instead of single pins; otherwise README note "v2 stack only" | — |
+| B3 | `pcb/hmi/communication/XIAO_COM` | Re-run jobset to rename plots from `XIAO_ADAPTER_*`; fix title block. Optional rev 1.1: replace the 1×10 header by the DF40 master pair so it takes v3 HMI boards and a bus board | — |
+| B4 | `pcb/hmi/communication/MONO_CTRL` | Optional rev: DF40 master pair instead of single pins; otherwise README note "v2 stack only" | — |
 | B5 | `pcb/hmi/communication/MONO_CTRL`, `XIAO_COM` | Optional move to `pcb/controller/node/` next to A5/A6; update `location:` and README links | — |
 | B6 | `pcb/hmi/communication/COM_MOD` | README: bus v2 reference design, cable-compatible with v3 chains; no hardware change | — |
 | B7 | `pcb/controller/shield/S_XIAO`, `S_PICO`, `S_TEENSY4` | README note: usable as head of a v3 chain (same cable pinout) | — |
 | B8 | `pcb/tool/bridge/BUS_CONN` | Add the 2×9 IDC footprint variant next to the two FPC | A4 |
 | B9 | `pcb/tool/flexBracelet` | Confirm pad set = 18-way v2 order; add the STOP break between node positions if the flex is used as the bus | — |
-| B10 | v2 submodules (`EMG_DAQ_ADS1293`, `EMG_DAQ_ADS1298`, `EMG_INA331*`, `IMU_ICM2094`, `FES_AO4882`, `VIB_STSPIN240`) | **No change required** (`H-v2` profile). Optional on next spin: add row B pads for `DRDY#`/`START` | — |
+| B10 | v2 submodules (`EMG_DAQ_ADS1293`, `EMG_DAQ_ADS1298`, `EMG_INA331*`, `IMU_ICM2094`, `FES_AO4882`, `VIB_STSPIN240`) | **No change required**: they stack under a v3 master through `ADPT_V2` (`H-v2` profile). Optional on next spin: DF40 H20 pair (`DRDY` pin 7, `START` pin 1) | — |
 | B11 | `docs/bus/README.md`, `docs/bus/interfaces.md` | Fill measured `t_sel` (§5.1); close connector choice (§8.9) after A3/A4 tests; freeze IDC ribbon pitch | A3, A4 |
 | B12 | `README.md` | Catalog table: add A1, A2, A5, A6, A7, B1 | boards |
 | B13 | `scripts/extractJSON.py` | Still walks `../KiCad/`; point it to `../pcb/` | — |
@@ -61,13 +99,15 @@ nets by labels; ERC clean apart from pin-type warnings from LCSC symbols). A0 fo
 | C1 | `hc32l110_clvhd` | `set_address()` writes the SLG46826 LUTs over the private link (A2); general-call re-enumeration; client address `0x08 + n`; LED chain pass-through |
 | C2 | new PIC16F13145 firmware | Port of the enumeration state machine, CLB bitstream with `CLBSWIN` address, MSSP client, same register map as C1 |
 | C3 | controller firmware (nRF / ESP) | Enumeration driver, select + `t_sel`, PCA9306-aware I²C access, WS2812 streaming, USB/BLE/Wi-Fi transport for the comparison |
-| C4 | shared register map | One document used by C1, C2, C3 |
+| C4 | shared register map | One document used by C1, C2, C3; includes the AUX routing registers of the COM (bus §8.13) |
 
 ## Suggested order
 
-1. **A0** footprints and templates — every board depends on the field position.
-2. **B1 + A7 + A5**: the nRF EMG+VIB mono node, no bus needed.
-3. **A6**: the ESP32-S3 node for the comparison.
-4. **A3 + A1**: FPC bus board and COM_MOD_PIC, 3-node chain test with a v2 shield as head.
-5. **A4 + A2**: IDC bus board and COM_MOD_PAK.
-6. **B11–B15** documentation and catalog as boards land.
+1. **A0** footprints and templates — done.
+2. **B1** (sensing module, `EMG_DAQ_ADS1292`) — routed.
+3. **A5 / A6** (MCU module): standalone node; validates the sensing module on hardware and heads every
+   other setup. Give it a timer output on `CLK` and four GPIO on `AUX0`…`AUX3`.
+4. **A7** (I²C module): node + I²C module.
+5. **A9** (flex carrier): flex array, once the decoder and the oscillator are drawn.
+6. **A1 / A2 + A4** (communication module + bus board): the bus chain, clock on `AUX3`.
+7. **B11–B15** documentation and catalog as boards land.

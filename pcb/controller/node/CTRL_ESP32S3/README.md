@@ -3,7 +3,7 @@
 > **Status:** KiCad project created with a generated draft schematic (all parts placed with values and nets attached by labels, no wiring tidy-up, empty PCB). Generator: `scripts/boards.py`. Plots below appear after running the jobset.
 
 
-Same role and stack field as `CTRL_NRF52840`, with a chip-down ESP32-S3 for the
+Same role and DF40 stack joint as `CTRL_NRF52840`, with a chip-down ESP32-S3 for the
 Wi-Fi / BLE / USB comparison. RF, antenna and power blocks follow `MONO_CTRL`
 (ESP32-C3 chip-down), charger and gauge follow `XIAO_COM`. See
 [`docs/bus/interfaces.md`](../../../../docs/bus/interfaces.md).

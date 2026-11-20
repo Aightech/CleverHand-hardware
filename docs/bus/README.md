@@ -170,11 +170,13 @@ flex bracelet) provide and a single mid-ribbon IDC tap does not (§8.10).
 
 ### 3.6 Stack interface (intra-node)
 
-> The v3 intra-node interface is a single soldered **3×10 1.27 mm field of plated
-> holes** shared by the bus board, the master (COM or CTRL) and the HMI boards:
-> row A is the v2 submodule row, row B the bus side, row C the local I²C and
-> eight AUX lines. It is specified in [interfaces.md](interfaces.md). The rest of
-> this section describes v2.
+> The v3 intra-node interface is a **Hirose DF40 mezzanine pair per joint**
+> (2.0 mm receptacle on the top face, header on the bottom face) with two
+> 20-pin face maps: **B20** between the bus board and the master, **H20**
+> between the master and the HMI boards. It is specified in
+> [interfaces.md](interfaces.md). The rest of this section describes v2.
+>
+> ![Face maps](../img/stack_pinout.svg)
 
 The COM module (or a mono controller) and the submodules connect through
 1.27 mm pins. Signals present in v2:
@@ -190,12 +192,12 @@ The COM module (or a mono controller) and the submodules connect through
 | `GPIO`, `AIN0` | COM MCU spare pins | e.g. button, analog sense |
 | `SWDIO`/`SWCLK` | programming of the COM MCU | |
 
-In v3 the same row survives unchanged as row A of the 3×10 field, so a v2
-submodule solders onto a v3 master with its single pin row. Row B adds the
-bus-side lines (`A0`…`A4`, `SDA`/`SCL`, `STOP_IN`/`STOP_OUT`) and row C the
-local I²C segment (§5.2) plus `AUX0`…`AUX7`; the second `3V3` of row A becomes
-`VIN`, a higher-voltage supply for actuators or a local LDO. A v3 node is a
-stack of `EMG_DAQ_ADS1292` + `VIB_DRV2625` under either a CTRL node or a v3
+In v3 the same lines form the H20 face of the DF40 joint (plus `VIN`, the
+local I²C segment of §5.2, the node-local `DRDY`, `START`, `AUX6`, `AUX7` and the cable's `AUX0`…`AUX3`); a v2 submodule stacks under a v3
+master through the `ADPT_V2` adapter. The B20 face carries the bus-side lines
+(`A0`…`A4`, `SDA`/`SCL`, `STOP_IN`/`STOP_OUT`, SPI, `AREF`, `AUX0`…`AUX3`,
+power) between the bus board and the master. A v3 node is a stack of
+`EMG_DAQ_ADS1292` + `VIB_DRV2625` under either a CTRL node or a v3
 communication module.
 
 ---
@@ -434,14 +436,17 @@ ADS1293 at 1 MHz that is ≈ 80 µs per node.
 | --- | --- | --- |
 | 8.1 | **Separable bus connector.** The COM module carries the logic only and exposes the chain lines on the stack pattern; a passive **bus board** carries the two connectors and the pass-through. The same bus board turns a mono controller into a chain head, and lets the connector type change without touching the COM logic. | decided |
 | 8.2 | **Per-node I²C bridge** `PCA9306`, enabled by `¬CSB` (§5.2). | decided |
-| 8.3 | **Address bus form: parallel `A0`…`A4` kept.** The serial-strobe alternative (5-bit shift on `SCLK`/`PICO` gated by a strobe) was considered and dropped: it broke compatibility with the v2 shields and v2 `COM_MOD`, and the parallel bus fits the 3×10 stack field (see `interfaces.md`). | decided |
-| 8.4 | **AUX conventions.** `AUX0` = wired-OR open-drain data-ready (a COM forwards its node's `DRDY#` through a diode), `AUX1` = sync/start broadcast. Both optional, declared per bus profile. | proposed |
+| 8.3 | **Address bus form: parallel `A0`…`A4` kept.** The serial-strobe alternative (5-bit shift on `SCLK`/`PICO` gated by a strobe) was considered and dropped: it broke compatibility with the v2 shields and v2 `COM_MOD`, and the parallel bus fits the B20 face of the stack joint (see `interfaces.md`). | decided |
+| 8.4 | **AUX conventions.** `AUX0` = wired-OR open-drain data-ready (a COM forwards its node's `DRDY`, H20 pin 7, through a diode), `AUX1` = sync/start broadcast. Both optional, declared per bus profile. | proposed |
 | 8.5 | **Measure `t_sel`** on each controller (address write → first `SCLK` edge) and freeze the ≥ 1 µs rule or tighten it. | to do |
 | 8.6 | **Re-enumeration** by general call (§4.4) in both COM v3 firmwares and in the controllers. | to do |
 | 8.7 | **Client address offset** `0x08` (§5.3). | decided |
-| 8.8 | **NeoPixel on the bus** (§6). Needs one chained conductor on the cable and two stack positions (in/out); the 18-way cable has no free conductor and the 3×10 field is full, so it would ride on two AUX lines by convention. Optional extension, not part of the base bus. | optional |
+| 8.8 | **NeoPixel on the bus** (§6). Needs one chained conductor on the cable and two stack positions (in/out); the 18-way cable has no free conductor and both DF40 faces are full, so it would ride on two AUX lines by convention. Optional extension, not part of the base bus. | optional |
 | 8.9 | **Connector type.** Two candidates to be built and compared: (a) the current two 18-way 0.5 mm FPC per node (IN/OUT, straight FFC between nodes); (b) a **single IDC connector per node crimped mid-ribbon** on one continuous flat cable. See §8.10 for what (b) implies. Final choice also depends on the line count from 8.3/8.8. | open, both to be tried |
 | 8.10 | **Chained lines on a mid-ribbon IDC bus.** A continuous ribbon makes every conductor multidrop, so the two chained lines (`STOP`, `LED`) cannot be regenerated per node. Position-based enumeration needs at least one chained conductor. Options: (i) keep one FPC-style link only for the chain lines (a 2-pin `STOP_OUT`→`STOP_IN` jumper between neighbours, or the bracelet flex); (ii) notch the `STOP` conductor of the ribbon between consecutive IDC connectors (cheap, manual, fragile); (iii) on IDC busses drop position addressing and enumerate by MCU unique ID with an "identify" LED blink to map positions by hand. `LED` on a ribbon bus goes back to I²C-driven local LEDs. Recommendation: build (b) with option (i) first; it keeps the protocol identical on both connectors. | open |
+| 8.11 | **Stack joint = Hirose DF40 pair** (receptacle on top, header underneath, face maps B20 / H20, `interfaces.md`), replacing the soldered 3×10 pin field of the first v3 draft. Bus boards stay passive and carry a **power bypass** (cuttable `3V3` links + wire pads) for long chains; one master per stack (a COM never sits under a CTRL); v2 boards through `ADPT_V2`. | decided (2026-09) |
+| 8.12 | **Common ADC clock along a chain: stack `AUX3`** (cable pin 14, v2 `IO2`). The head CTRL drives its timer output on H20 `CLK` and on `AUX3`; every COM carries an `AUX3-CLK` solder jumper (`JP1`, open by default) to its H20 `CLK`. The bus-board `VIN` strap moved to stack `AUX2` (cable pin 4). To check on the bench: 512 kHz on the ribbon next to the analog lines. | decided (2026-11) |
+| 8.13 | **Register-selectable AUX routing on the COM.** Instead of fixed jumpers, the COM would expose registers (shared register map, C4) choosing what each of `AUX0`…`AUX3` carries on the node side: `DRDY` forward, `START` relay, clock pass-through, GPIO, or nothing. A clock or `DRDY` path must be a hardware route, not a firmware copy: the PIC16F13145 CLB/PPS or the SLG46826 GreenPAK can do it, an MCU GPIO loop cannot (jitter). The `AUX3-CLK` jumper stays as the fallback. | open |
 
 ---
 

@@ -5,21 +5,21 @@
 
 HMI submodule driving one LRA or ERM vibration motor with a DRV2625 (I²C,
 built-in waveform library, closed-loop LRA auto-resonance). Taken from the
-`emgvib` draft. `H-i2c` profile on the 3×10 stack field (all through-holes,
-only the used pins populated). See
+`emgvib` draft. `H-i2c` profile on the DF40 stack joint (receptacle on top,
+header underneath, every H20 line passed through). See
 [`docs/bus/interfaces.md`](../../../../docs/bus/interfaces.md).
 
-## Stack field positions used
+## H20 lines used
 
-| Position | Line | Use |
+| H20 pin | Line | Use |
 | :-: | --- | --- |
-| A1, A3 | `GND` | ground / mechanical |
-| A2, A10 | `3V3`, `VIN` | logic supply; `VIN` reserved for a higher-power variant |
-| C1, C2 | `SDA_L`, `SCL_L` | node-local I²C, fixed address 0x5A |
-| C7 | `AUX6` | → `NRST` (enable convention) |
-| C8 | `AUX7` | → `TRIG/INTZ` (interrupt convention) |
+| 1, 3 | `GND` | ground |
+| 2, 4 | `3V3`, `VIN` | logic supply; `VIN` reserved for a higher-power variant |
+| 11, 12 | `SDA_L`, `SCL_L` | node-local I²C, fixed address 0x5A |
+| 19 | `AUX6` | → `NRST` (enable convention) |
+| 20 | `AUX7` | → `TRIG/INTZ` (interrupt convention) |
 
-The motor draws from `3V3` here; `VIN` (A10) is available for a variant that
+The motor draws from `3V3` here; `VIN` (H20 pin 4) is available for a variant that
 needs more current. Keep the motor current path short and decoupled
 (10 µF) so it does not couple into the ADC of the same node; 
 

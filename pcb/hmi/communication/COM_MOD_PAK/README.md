@@ -6,7 +6,7 @@
 Master of a chain node. Keeps the HC32L110 and its v2 enumeration firmware;
 the 74HC688 comparator is replaced by an SLG46826 GreenPAK whose LUTs are
 written at runtime over a **private** 2-wire link from two of the freed GPIOs.
-Carries the 3×10 stack field (see
+Carries the DF40 stack joint (see
 [`docs/bus/interfaces.md`](../../../../docs/bus/interfaces.md)).
 
 ## Function
@@ -33,9 +33,11 @@ flowchart LR
   bus never sees the PAK and every PAK keeps its factory address.
 - **I²C bridge, STOP, LED, re-enumeration**: as `COM_MOD_PIC`.
 
-## Stack field (3×10, all PTH)
+## Stack joint (DF40, `M-full`)
 
-Same pin usage as `COM_MOD_PIC`; `AUX4`…`AUX7` on HC32L110 GPIOs P03/P15/P14/P32.
+Same line usage as `COM_MOD_PIC` (`CN2` = top receptacle, B20; `CN1` = bottom
+header, H20); `AUX4`…`AUX7` on HC32L110 GPIOs P03/P15/P14/P32; `CLK` (H20-9)
+left open.
 
 ## Key parts
 

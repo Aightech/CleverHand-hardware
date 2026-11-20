@@ -2,3 +2,5 @@
 *-backups/*
 *.lck
 .history/
+__pycache__/
+_autosave-*

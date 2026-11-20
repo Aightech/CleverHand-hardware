@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.762,
-          "height": 1.524,
-          "width": 1.524
+          "drill": 0.0,
+          "height": 0.48,
+          "width": 0.48
         },
         "silk_line_width": 0.1524,
         "silk_text_italic": false,
@@ -60,7 +60,7 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
+          "min_clearance": 0.2,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
           "pad_connection": 1,
@@ -704,7 +704,7 @@
         "uuid": "bd8cf3d8-de72-4df4-8cf2-76ef56ba4fd2"
       }
     ],
-    "used_designators": "U3,U13-14,U23,R4,R10,R50-51,R54-55,R60-63,R66,R103-105,J17-18,D20,C10,C33-36,C59,C66,C69,C127-131,C133,C135,#SYM2,#PWR34,#PWR49,#PWR55,#PWR57,#PWR60,#PWR66,#PWR78-79,#PWR84,#PWR86,#PWR94-95,#PWR108-109,#PWR115-117,#PWR155,#PWR159,#PWR161",
+    "used_designators": "CN1-2,U1-6,U13-14,U23,JP1,R1-24,R50-51,R54-55,R60-63,R66,R103-105,J1-14,J17-18,D1-9,D20,C1-30,C33-36,C59,C66,C69,C127-131,C133,C135,#SYM1-2,#PWR1-44,#PWR49,#PWR55,#PWR57,#PWR60,#PWR66,#PWR78-79,#PWR84,#PWR86,#PWR94-95,#PWR108-109,#PWR115-117,#PWR155,#PWR159,#PWR161",
     "variants": []
   },
   "sheets": [

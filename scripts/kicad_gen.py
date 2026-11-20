@@ -5,7 +5,7 @@ from sexp import parse, find, find1, prop, pins
 LCSC_LIB="/home/adev/KICAD/kicad_libs/easyeda_library/00_lcsc.kicad_sym"
 STD="/usr/share/kicad/symbols/"
 LIBS={"00_lcsc":LCSC_LIB,"Device":STD+"Device.kicad_sym","power":STD+"power.kicad_sym",
-      "Connector_Generic":STD+"Connector_Generic.kicad_sym","Connector":STD+"Connector.kicad_sym"}
+      "Connector_Generic":STD+"Connector_Generic.kicad_sym","Connector":STD+"Connector.kicad_sym","Jumper":STD+"Jumper.kicad_sym"}
 _libtext={}; _libparsed={}
 def libtext(lib):
     if lib not in _libtext: _libtext[lib]=open(LIBS[lib]).read()
@@ -39,18 +39,18 @@ def sym_pins(lib,name): return pins(libparsed(lib)[name])
 def sym_prop(lib,name,p): return prop(libparsed(lib)[name],p)
 def U(): return str(uuid.uuid4())
 def f(v): return ("%.4f"%v).rstrip("0").rstrip(".") if isinstance(v,float) else str(v)
-def esc(s): return s.replace('\\','\\\\').replace('"','\\"')
+def esc(s): return s.replace('\\','\\\\').replace('"','\\"').replace('\n','\\n')
 
 class Sheet:
-    def __init__(s,project,title,paper="A3"):
-        s.project=project; s.title=title; s.paper=paper; s.uuid=U()
+    def __init__(s,project,title,paper="A3",uuid=None):
+        s.project=project; s.title=title; s.paper=paper; s.uuid=uuid or U()
         s.libsyms={}; s.items=[]; s.refcount={}
     def nextref(s,prefix):
         s.refcount[prefix]=s.refcount.get(prefix,0)+1; return f"{prefix}{s.refcount[prefix]}"
-    def _prop(s,name,val,x,y,hide=False,justify=None):
+    def _prop(s,name,val,x,y,hide=False,justify=None,angle=0):
         j=f"\n\t\t\t\t(justify {justify})" if justify else ""
         h="\n\t\t\t(hide yes)" if hide else ""
-        return f'\t\t(property "{esc(name)}" "{esc(val)}"\n\t\t\t(at {f(x)} {f(y)} 0){h}\n\t\t\t(show_name no)\n\t\t\t(do_not_autoplace no)\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t){j}\n\t\t\t)\n\t\t)\n'
+        return f'\t\t(property "{esc(name)}" "{esc(val)}"\n\t\t\t(at {f(x)} {f(y)} {angle}){h}\n\t\t\t(show_name no)\n\t\t\t(do_not_autoplace no)\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t){j}\n\t\t\t)\n\t\t)\n'
     def wire(s,x1,y1,x2,y2):
         s.items.append(f'\t(wire\n\t\t(pts\n\t\t\t(xy {f(x1)} {f(y1)}) (xy {f(x2)} {f(y2)})\n\t\t)\n\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type default)\n\t\t)\n\t\t(uuid "{U()}")\n\t)\n')
     def label(s,name,x,y,rot=0,glob=False,shape="passive"):
@@ -59,21 +59,24 @@ class Sheet:
             s.items.append(f'\t(global_label "{esc(name)}"\n\t\t(shape {shape})\n\t\t(at {f(x)} {f(y)} {rot})\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1.27 1.27)\n\t\t\t)\n\t\t\t(justify {just.split()[0]})\n\t\t)\n\t\t(uuid "{U()}")\n\t\t(property "Intersheetrefs" "${{INTERSHEET_REFS}}"\n\t\t\t(at {f(x)} {f(y)} 0)\n\t\t\t(hide yes)\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t)\n\t\t\t\t(justify left)\n\t\t\t)\n\t\t)\n\t)\n')
         else:
             s.items.append(f'\t(label "{esc(name)}"\n\t\t(at {f(x)} {f(y)} {rot})\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1.27 1.27)\n\t\t\t)\n\t\t\t(justify {just})\n\t\t)\n\t\t(uuid "{U()}")\n\t)\n')
+    def text_box(s,txt,x,y,w,h,size=1.27):
+        """framed region of interest: box at (x,y) of size (w,h), text at its top-left (wrapped by KiCad)"""
+        s.items.append(f'\t(text_box "{esc(txt)}"\n\t\t(exclude_from_sim no)\n\t\t(at {f(x)} {f(y)} 0)\n\t\t(size {f(w)} {f(h)})\n\t\t(margins 0.9525 0.9525 0.9525 0.9525)\n\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type default)\n\t\t)\n\t\t(fill\n\t\t\t(type none)\n\t\t)\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size {size} {size})\n\t\t\t)\n\t\t\t(justify left top)\n\t\t)\n\t\t(uuid "{U()}")\n\t)\n')
     def noconnect(s,x,y):
         s.items.append(f'\t(no_connect\n\t\t(at {f(x)} {f(y)})\n\t\t(uuid "{U()}")\n\t)\n')
     def text(s,txt,x,y,size=1.5):
         s.items.append(f'\t(text "{esc(txt)}"\n\t\t(exclude_from_sim no)\n\t\t(at {f(x)} {f(y)} 0)\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size {size} {size})\n\t\t\t)\n\t\t\t(justify left bottom)\n\t\t)\n\t\t(uuid "{U()}")\n\t)\n')
-    def power(s,net,x,y,rot=0):
+    def power(s,net,x,y,rot=0,vpos=None):
         x=round(x/1.27)*1.27; y=round(y/1.27)*1.27
         lib,name="power",net
         key=f"{lib}:{name}"
         if key not in s.libsyms: s.libsyms[key]=symbol_text(lib,name)
         ref=s.nextref("#PWR0")
         body=f'\t(symbol\n\t\t(lib_id "{key}")\n\t\t(at {f(x)} {f(y)} {rot})\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp no)\n\t\t(uuid "{U()}")\n'
-        body+=s._prop("Reference",ref,x,y+6.35,hide=True)+s._prop("Value",net,x,y+3.81 if rot==0 and net=="GND" else y-3.81)+s._prop("Footprint","",x,y,True)+s._prop("Datasheet","",x,y,True)+s._prop("Description","",x,y,True)
+        body+=s._prop("Reference",ref,x,y+6.35,hide=True)+s._prop("Value",net,*(vpos or (x,y+3.81 if rot==0 and net=="GND" else y-3.81)),angle=90 if rot in (90,270) else 0)+s._prop("Footprint","",x,y,True)+s._prop("Datasheet","",x,y,True)+s._prop("Description","",x,y,True)
         body+=f'\t\t(pin "1"\n\t\t\t(uuid "{U()}")\n\t\t)\n\t\t(instances\n\t\t\t(project "{s.project}"\n\t\t\t\t(path "/{s.uuid}"\n\t\t\t\t\t(reference "{ref}")\n\t\t\t\t\t(unit 1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)\n'
         s.items.append(body)
-    def part(s,prefix,lib,name,x,y,nets,value=None,footprint=None,lcsc=None,rot=0,stub=2.54,ref=None,glob_nets=(),desc=None,labelall=True):
+    def part(s,prefix,lib,name,x,y,nets,value=None,footprint=None,lcsc=None,rot=0,stub=2.54,ref=None,glob_nets=(),desc=None,labelall=True,dnp=False):
         """nets: {pin_number: net}; net = 'NAME' | 'G:NAME' (global) | 'P:+3.3V' (power symbol) | 'NC' ; pins not listed are left open"""
         key=f"{lib}:{name}"
         if key not in s.libsyms: s.libsyms[key]=symbol_text(lib,name)
@@ -86,7 +89,7 @@ class Sheet:
         ps=sym_pins(lib,name)
         xs=[p['x'] for p in ps]; ys=[p['y'] for p in ps]
         w=(max(xs)-min(xs)) if ps else 10; h=(max(ys)-min(ys)) if ps else 5
-        body=f'\t(symbol\n\t\t(lib_id "{key}")\n\t\t(at {f(x)} {f(y)} 0)\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp no)\n\t\t(uuid "{U()}")\n'
+        body=f'\t(symbol\n\t\t(lib_id "{key}")\n\t\t(at {f(x)} {f(y)} 0)\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp {"yes" if dnp else "no"})\n\t\t(uuid "{U()}")\n'
         if lib=="Device" and name in ("R","C","L"):
             body+=s._prop("Reference",ref,x+1.6,y-1.4,justify="left")+s._prop("Value",value,x+1.6,y+1.4,justify="left")
         elif prefix in ("TP","#PWR0"):
@@ -100,6 +103,7 @@ class Sheet:
         s.items.append(body)
         # nets
         seen=set()
+        used=[(x+q['x'],y-q['y'],int(q['rot'])%360) for q in ps if nets.get(q['num']) not in (None,"NC")]
         for p in ps:
             if p['num'] in seen: continue
             seen.add(p['num'])
@@ -115,7 +119,12 @@ class Sheet:
             s.wire(px,py,ex,ey)
             if net.startswith("P:"):
                 pw=net[2:]
-                s.power(pw,ex,ey,0)
+                crowded=dy==0 and any(abs(ux-px)<0.01 and 0<abs(uy-py)<=2.55 and ur==r for ux,uy,ur in used)
+                if crowded:   # neighbour rows carry labels: turn the symbol away from the part (rule 9 exception)
+                    down=pw.upper().startswith("GND")
+                    rr={(-1,False):90,(-1,True):270,(1,False):270,(1,True):90}[(dx,down)]
+                    s.power(pw,ex,ey,rr,vpos=(ex+dx*6.35,ey))
+                else: s.power(pw,ex,ey,0)
             else:
                 g=net.startswith("G:"); nm=net[2:] if g else net
                 lrot={(-1,0):180,(1,0):0,(0,1):270,(0,-1):90}[(dx,dy)]
