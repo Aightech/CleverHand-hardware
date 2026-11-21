@@ -45,8 +45,8 @@
 <text x="210.0" y="360.0" font-size="10" fill="#2f74c0" text-anchor="middle">client 0x08 + n</text>
 <polygon points="810,114 816,120 810,126 804,120" fill="#16927f"/>
 <line x1="816.0" y1="120.0" x2="870.0" y2="120.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
-<rect x="644.8" y="115.0" width="155.2" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
-<text x="798.0" y="124.0" font-size="10" fill="#16927f" text-anchor="end">GPIO (CTRL) · open on a COM</text>
+<rect x="611.2" y="115.0" width="188.8" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
+<text x="798.0" y="124.0" font-size="10" fill="#16927f" text-anchor="end">GPIO, raised on general call 0x0A</text>
 <polygon points="810,142 816,148 810,154 804,148" fill="#d07a00"/>
 <line x1="816.0" y1="148.0" x2="870.0" y2="148.0" stroke="#d07a00" stroke-width="2.4" stroke-linecap="butt"/>
 <rect x="616.8" y="143.0" width="183.2" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
@@ -57,12 +57,12 @@
 <text x="798.0" y="292.0" font-size="10" fill="#16927f" text-anchor="end">read by the master (opt. → AUX0)</text>
 <polygon points="810,618 816,624 810,630 804,624" fill="#5a6f8f"/>
 <line x1="816.0" y1="624.0" x2="870.0" y2="624.0" stroke="#5a6f8f" stroke-width="2.4" stroke-linecap="butt"/>
-<rect x="734.4" y="619.0" width="65.6" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
-<text x="798.0" y="628.0" font-size="10" fill="#5a6f8f" text-anchor="end">GPIO (CTRL)</text>
+<rect x="773.6" y="619.0" width="26.4" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
+<text x="798.0" y="628.0" font-size="10" fill="#5a6f8f" text-anchor="end">GPIO</text>
 <polygon points="810,646 816,652 810,658 804,652" fill="#5a6f8f"/>
 <line x1="816.0" y1="652.0" x2="870.0" y2="652.0" stroke="#5a6f8f" stroke-width="2.4" stroke-linecap="butt"/>
-<rect x="734.4" y="647.0" width="65.6" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
-<text x="798.0" y="656.0" font-size="10" fill="#5a6f8f" text-anchor="end">GPIO (CTRL)</text>
+<rect x="773.6" y="647.0" width="26.4" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
+<text x="798.0" y="656.0" font-size="10" fill="#5a6f8f" text-anchor="end">GPIO</text>
 <path d="M170.0,624.0 C487.0,624.0 487.0,148.0 804.0,148.0" fill="none" stroke="#d07a00" stroke-width="1.6" stroke-dasharray="4 3"/>
 <rect x="40.0" y="109.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
 <text x="48.0" y="124.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">GND</text>
@@ -185,5 +185,5 @@
 <text x="878.0" y="656.0" font-size="10" fill="#666" text-anchor="start">20</text>
 <text x="992.0" y="656.0" font-size="11.5" fill="#5a6f8f" text-anchor="end" font-weight="bold">AUX7</text>
 <text x="24.0" y="702.0" font-size="11" fill="#666" text-anchor="start">Plain curves: copper pass-through (GND reaches two H20 pins). Boxes: logic on the master. Diamonds: lines that start on the master. Dashed: COM jumper AUX3 → CLK (open by default).</text>
-<text x="24.0" y="720.0" font-size="11" fill="#666" text-anchor="start">On a CTRL: A0…A4 and STOP_OUT are outputs (STOP_IN unused), SDA_L/SCL_L are strapped to SDA/SCL, and CSB, CLK, START, AUX6, AUX7 come from its GPIO / timer.</text>
+<text x="24.0" y="720.0" font-size="11" fill="#666" text-anchor="start">On a CTRL: A0…A4 and STOP_OUT are outputs (STOP_IN unused), SDA_L/SCL_L are strapped to SDA/SCL, and CSB, CLK come from its GPIO / timer.</text>
 </svg>

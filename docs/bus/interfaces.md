@@ -148,7 +148,7 @@ fans out to the joint with straight, via-free traces. `SCLK` (5) faces `GND`
   never reach the cable: node-local lines between the master and its HMI boards.
 - **`DRDY`** (pin 7) and **`START`** (pin 1) are dedicated node-local lines
   (they replace the former `AUX4`/`AUX5`). `START` may be shared by every ADC of
-  a setup (synchronous conversion). `DRDY` is push-pull on TI ADCs and is never
+  a setup (synchronous conversion); in a bus chain each master drives its own node's `START` on the I²C general-call command `0x0A` (README §5.5). `DRDY` is push-pull on TI ADCs and is never
   shared: a node holds one ADC board (one `CSB`), and where several modules are
   combined, the carrier PCB or the bus/bridge board decides which module's
   `DRDY` is connected (typically only the first one). A COM may forward its
@@ -161,8 +161,8 @@ fans out to the joint with straight, via-free traces. `SCLK` (5) faces `GND`
   = sync broadcast (bus).
 - **`CLK`** (H20 pin 2) is the shared conversion clock of the node's ADCs (and
   the v2 submodule clock line). Exactly one source drives it: a CTRL timer, or
-  an oscillator on a carrier board (flex array). The COM modules have no spare
-  GPIO; in a bus chain it is fed from bus `AUX3` through the COM's `AUX3-CLK`
+  an oscillator on a carrier board (flex array). A COM does not generate a
+  clock; in a bus chain `CLK` is fed from bus `AUX3` through the COM's `AUX3-CLK`
   jumper (README §8.12). An ADS module uses it with `R24` + `R14` fitted and `R4` removed;
   otherwise it runs on its internal oscillator (keep `CLK_EN` = 0 whenever
   something else drives `CLK`). In a chain the head CTRL drives the same timer

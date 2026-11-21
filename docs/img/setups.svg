@@ -202,9 +202,11 @@
 <text x="836.0" y="788.0" font-size="11.5" fill="#222" text-anchor="start">CTRL timer on AUX3 → COM jumper → CLK</text>
 <text x="744.0" y="808.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">RLD</text>
 <text x="836.0" y="808.0" font-size="11.5" fill="#222" text-anchor="start">per node (R10 fitted, R23 open)</text>
-<text x="744.0" y="828.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">START</text>
-<text x="836.0" y="828.0" font-size="11.5" fill="#222" text-anchor="start">open point (review #5)</text>
-<text x="744.0" y="848.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">power</text>
-<text x="836.0" y="848.0" font-size="11.5" fill="#222" text-anchor="start">from the head; bypass wires on long chains</text>
+<text x="744.0" y="828.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">start</text>
+<text x="836.0" y="828.0" font-size="11.5" fill="#222" text-anchor="start">I²C general call 0x0A → every START</text>
+<text x="744.0" y="848.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">data ready</text>
+<text x="836.0" y="848.0" font-size="11.5" fill="#222" text-anchor="start">head DRDY + guard time, then read all</text>
+<text x="744.0" y="868.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">power</text>
+<text x="836.0" y="868.0" font-size="11.5" fill="#222" text-anchor="start">from the head; bypass wires on long chains</text>
 <text x="40.0" y="908.0" font-size="11" fill="#666" text-anchor="start">Bus board: two FPC (IN/OUT) or one IDC tap; with IDC, STOP takes a 2-pin link between neighbours.</text>
 </svg>

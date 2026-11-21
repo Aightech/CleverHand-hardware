@@ -427,6 +427,16 @@ several nodes, or demultiplex `CSB` locally (not covered by this spec).
 A typical acquisition round for *N* nodes is *N* × (select + read); with the
 ADS1293 at 1 MHz that is ≈ 80 µs per node.
 
+### 5.5 Synchronous acquisition along a chain **[v3]**
+
+All nodes convert from one clock (the head's timer on `AUX3`, copied to each node's H20 `CLK` by the COM's `AUX3-CLK` jumper, §8.12), so their samples stay in step once they have started together. Starting together and knowing when the data is ready work as follows:
+
+- **Start.** Every master holds its H20 `START` low from reset. The controller sends an I²C **general call** (`0x00`) with command byte **`0x0A` (START conversions)**; every COM raises its node's `START` when it receives the byte, and the head CTRL raises its own `START` at the end of the same transfer. All nodes receive the byte at the same moment, so they start within a few µs of each other (interrupt latency); with the shared clock that offset then stays fixed, far below one sample period. Command byte **`0x0C`** lowers `START` again (stop conversions). Both codes are unused by the I²C specification, so other devices on the bus ignore them.
+- **Data ready.** The controller watches only the head's `DRDY`. When it falls, the controller waits a guard time **`t_guard`** (longer than the worst start offset between nodes) and then reads every node in turn (§5.1, §5.4). `t_guard` is to be measured with `t_enum` (§8.14); 20 µs is the provisional value.
+- **Re-sync.** After a re-enumeration (§4.4) or a lost node, the controller sends `0x0C`, then `0x0A` again.
+
+Both COM firmwares implement `0x0A`/`0x0C` identically, next to the `0x06` reset (§4.4).
+
 ---
 
 ## 6. NeoPixel chain **[v3]**
@@ -465,7 +475,7 @@ ADS1293 at 1 MHz that is ≈ 80 µs per node.
 | 8.1 | **Separable bus connector.** The COM module carries the logic only and exposes the chain lines on the stack pattern; a passive **bus board** carries the two connectors and the pass-through. The same bus board turns a mono controller into a chain head, and lets the connector type change without touching the COM logic. | decided |
 | 8.2 | **Per-node I²C bridge** `PCA9306`, enabled by `¬CSB` (§5.2). | decided |
 | 8.3 | **Address bus form: parallel `A0`…`A4` kept.** The serial-strobe alternative (5-bit shift on `SCLK`/`PICO` gated by a strobe) was considered and dropped: it broke compatibility with the v2 shields and v2 `COM_MOD`, and the parallel bus fits the B20 face of the stack joint (see `interfaces.md`). | decided |
-| 8.4 | **AUX conventions.** `AUX0` = wired-OR open-drain data-ready (a COM forwards its node's `DRDY`, H20 pin 7, through a diode), `AUX1` = sync/start broadcast. Both optional, declared per bus profile. | proposed |
+| 8.4 | **AUX conventions.** `AUX0` = wired-OR open-drain data-ready (a COM forwards its node's `DRDY`, H20 pin 7, through a diode), `AUX1` = sync broadcast. Both optional, declared per bus profile. Starting conversions does not use `AUX1`: it is an I²C general-call command (§5.5). | proposed |
 | 8.5 | **Measure `t_sel`** on each controller (address write → first `SCLK` edge) and freeze the ≥ 1 µs rule or tighten it. | to do |
 | 8.6 | **Re-enumeration** by general call (§4.4) in both COM v3 firmwares and in the controllers. | to do |
 | 8.7 | **Client address offset** `0x08` (§5.3). | decided |
@@ -476,6 +486,7 @@ ADS1293 at 1 MHz that is ≈ 80 µs per node.
 | 8.12 | **Common ADC clock along a chain: stack `AUX3`** (cable pin 14, v2 `IO2`). The head CTRL drives its timer output on H20 `CLK` and on `AUX3`; every COM carries an `AUX3-CLK` solder jumper (`JP1`, open by default) to its H20 `CLK`. To check on the bench: 512 kHz on the ribbon next to the analog lines. | decided (2026-11) |
 | 8.13 | **Register-selectable AUX routing on the COM.** Instead of fixed jumpers, the COM would expose registers (shared register map, C4) choosing what each of `AUX0`…`AUX3` carries on the node side: `DRDY` forward, `START` relay, clock pass-through, GPIO, or nothing. A clock or `DRDY` path must be a hardware route, not a firmware copy: the PIC16F13145 CLB/PPS or the SLG46826 GreenPAK can do it, an MCU GPIO loop cannot (jitter). The `AUX3-CLK` jumper stays as the fallback. | open |
 | 8.14 | **Enumeration edge rule and `t_enum`.** Nodes read `STOP_IN` on `SCL` ↑ and pass the token on (`STOP_OUT`, `SDA`) on `SCL` ↓ (§4.2), which removes the neighbour race of the v2 firmware. Measure the worst-case edge-to-action delay on each COM variant (HC32 software, PIC CLB, GreenPAK) and freeze `t_enum` (provisional 10 µs, with no LED refresh during enumeration). | decided (2026-11), `t_enum` to measure |
+| 8.15 | **Synchronous start.** I²C general-call command `0x0A` raises every master's `START`, `0x0C` lowers it; the controller reads all nodes `t_guard` after the head's `DRDY` (§5.5). Measure the start offset between nodes and freeze `t_guard` (provisional 20 µs). | decided (2026-11), `t_guard` to measure |
 
 ---
 
@@ -487,6 +498,7 @@ ADS1293 at 1 MHz that is ≈ 80 µs per node.
 - 5 GPIO for `A0…A4` written as one port write (v2), or one SPI byte + strobe GPIO (8.3).
 - Enumeration: `SCL` high and low phases ≥ `t_enum`, `STOP` changed only while `SCL` is low, one commit pulse after `SDA` rises (§4.2).
 - Never change the address while `SCLK` or the I²C bus is busy; respect `t_sel`.
+- Synchronous start by general call `0x0A` (raise its own `START` at the end of the transfer), stop by `0x0C`; read all nodes `t_guard` after the head's `DRDY` (§5.5).
 - I²C master with pull-ups; must accept client addresses ≥ `0x08` and send general call.
 - `LED` output capable of WS2812 timing (PWM/SPI/I2S DMA) **[v3]**.
 - `AUX0`…`AUX3` outputs through series resistors (330 Ω, 100 Ω on `AUX3`).
@@ -503,6 +515,7 @@ ADS1293 at 1 MHz that is ≈ 80 µs per node.
 - Runtime-programmable I²C client address.
 - `LED_IN`/`LED_OUT` regeneration **[v3]**.
 - General-call reset to the §4.1 state **[v3]**.
+- `START` (H20 pin 1) held low from reset, raised on general call `0x0A`, lowered on `0x0C` (§5.5) **[v3]**.
 - Common register map shared by all COM variants (to be written in the firmware repository).
 
 ### Submodule

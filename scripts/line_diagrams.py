@@ -115,9 +115,9 @@ ROWS = [
                                   ("pass", "strapped to SDA/SCL"), ("use", "local I²C devices")]),
         ("CLK", K_LOCAL, [("none", ""), ("none", ""), ("create", "from AUX3 (jumper)"), ("create", "timer"),
                           ("use", "ADC clock")]),
-        ("START · DRDY", K_LOCAL, [("none", ""), ("none", ""), ("none", "no spare GPIO"), ("create", "START out, DRDY in"),
+        ("START · DRDY", K_LOCAL, [("none", ""), ("none", ""), ("create", "START on general call"), ("create", "START out, DRDY in"),
                                    ("use", "ADS: START in, DRDY out")]),
-        ("AUX6 · AUX7", K_LOCAL, [("none", ""), ("none", ""), ("none", "no spare GPIO"), ("create", "GPIO"),
+        ("AUX6 · AUX7", K_LOCAL, [("none", ""), ("none", ""), ("create", "GPIO"), ("create", "GPIO"),
                                   ("use", "as declared")]),
         ("VIN", K_LOCAL, [("none", "not on v2 cable"), ("create", "wire pads W5/W6"), ("pass", "through"),
                           ("drive", "battery"), ("use", "actuators, LDOs")]),
@@ -410,7 +410,8 @@ def setups():
                                 ("I²C", "each COM switches its local segment"),
                                 ("ADC clock", "CTRL timer on AUX3 → COM jumper → CLK"),
                                 ("RLD", "per node (R10 fitted, R23 open)"),
-                                ("START", "open point (review #5)"),
+                                ("start", "I²C general call 0x0A → every START"),
+                                ("data ready", "head DRDY + guard time, then read all"),
                                 ("power", "from the head; bypass wires on long chains")])
     s.text(x + 16, y + 274, "Bus board: two FPC (IN/OUT) or one IDC tap; with IDC, STOP takes a 2-pin link between neighbours.", 11, DIM)
     s.save("setups.svg")
@@ -585,12 +586,12 @@ def setups_lines():
             lane(s, bx + 118, t2, b2, L_SYNC, "START", "down", ly=t2 + 34)
             lane(s, bx + 178, t2, b2, L_SYNC, "DRDY", "up", ly=t2 + 64)
         else:
-            lane(s, bx + 118, t2, b2, L_SYNC, "START ?", "down", ly=t2 + 34, dash="3 3")
+            lane(s, bx + 118, t2, b2, L_SYNC, "START", "down", ly=t2 + 34)
         # power
         lane(s, bx + 298, t1, b2, L_PWR, "3V3", "up" if head else "down", ly=t1 + 94, thru=[ym + 10])
     s.text(x + 16, y + 512, "STOP is the only line that does not run straight along the cable: each bus board splits it into IN (down to the master) and OUT (back up), "
                             "so the cable carries one segment per hop.", 11, DIM)
-    s.text(x + 16, y + 530, "START on a COM node is an open point (review #5): the COM has no spare GPIO to drive it. "
+    s.text(x + 16, y + 530, "START: every master raises its node's START on the I²C general call 0x0A, so all nodes start together; the head reads all nodes a guard time after its DRDY. "
                             "Bus board: two FPC (IN/OUT) or one IDC tap; with IDC, STOP takes a 2-pin link between neighbours.", 11, DIM)
     s.text(x + 16, y + 548, "The head's I²C goes up to the shared bus as the I²C master; every COM answers as a client (0x08 + n) and switches its node's local segment.", 11, DIM)
     s.save("setups_lines.svg")
@@ -676,8 +677,8 @@ def face_map():
     s.circle(bx - 30, Y(10), 4.5, "#fff", L_I2C, 2); s.circle(bx - 30, Y(11), 4.5, "#fff", L_I2C, 2)
     s.text(bx - 30, Y(10) - 12, "client 0x08 + n", 10, L_I2C, "middle")
     # H20-only lines start at the master
-    src = {"START": "GPIO (CTRL) · open on a COM", "CLK": "AUX3 jumper (COM) · timer (CTRL)",
-           "DRDY": "read by the master (opt. → AUX0)", "AUX6": "GPIO (CTRL)", "AUX7": "GPIO (CTRL)"}
+    src = {"START": "GPIO, raised on general call 0x0A", "CLK": "AUX3 jumper (COM) · timer (CTRL)",
+           "DRDY": "read by the master (opt. → AUX0)", "AUX6": "GPIO", "AUX7": "GPIO"}
     for n, txt in src.items():
         j = hpos[n][0]; c = net_col(n)
         if n == "DRDY":
@@ -694,7 +695,7 @@ def face_map():
     s.text(24, yy, "Plain curves: copper pass-through (GND reaches two H20 pins). Boxes: logic on the master. Diamonds: lines that start on the master. "
                    "Dashed: COM jumper AUX3 → CLK (open by default).", 11, DIM)
     s.text(24, yy + 18, "On a CTRL: A0…A4 and STOP_OUT are outputs (STOP_IN unused), SDA_L/SCL_L are strapped to SDA/SCL, "
-                        "and CSB, CLK, START, AUX6, AUX7 come from its GPIO / timer.", 11, DIM)
+                        "and CSB, CLK come from its GPIO / timer.", 11, DIM)
     s.save("face_map.svg")
 
 

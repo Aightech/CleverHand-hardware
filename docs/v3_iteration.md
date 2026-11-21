@@ -17,7 +17,7 @@ module) above those.
 | Standalone node | sensing module · MCU module | the MCU module is the master, its top DS unfitted; battery + charger on it, small enclosure; the sensing module runs its own RLD (`R10` fitted, `R23` open) |
 | Node + I²C module | sensing module · I²C module (actuator or IMU) · MCU module | the I²C module on `SDA_L`/`SCL_L` (+ `AUX6`/`AUX7`); actuator current from `VIN` |
 | Flex array | up to 12 sensing modules + one MCU module on a flex carrier | the flex routes the modules directly: one CS per module from two `74LVC138` driven by `AUX0`…`AUX3` (enable = `CSB`), shared SPI, `START` to all, `DRDY` from the first module only, `AREF` = shared RLD, one oscillator on the flex driving every `CLK` |
-| Bus chain | each node: sensing module · communication module · bus board; head: sensing module · MCU module · bus board | one master per stack, so the head has **no** communication module: the MCU module drives `A0`…`A4`, `STOP_OUT` (B20) and its own sensing module's `CSB` (H20); every node runs its own RLD (`R10` fitted, `R23` open; no RLD over the cable) and the cable's `AREF` is a DAC reference or unused; the head's `DRDY` goes straight to the MCU |
+| Bus chain | each node: sensing module · communication module · bus board; head: sensing module · MCU module · bus board | one master per stack, so the head has **no** communication module: the MCU module drives `A0`…`A4`, `STOP_OUT` (B20) and its own sensing module's `CSB` (H20); every node runs its own RLD (`R10` fitted, `R23` open; no RLD over the cable) and the cable's `AREF` is a DAC reference or unused; conversions start on an I²C general call (`0x0A`) that raises every master's `START`, and the MCU reads all nodes a guard time after the head's `DRDY` (bus §5.5) |
 
 ![The four target setups](img/setups.svg)
 
@@ -90,7 +90,7 @@ Parts to source: [`v3_parts.md`](v3_parts.md).
 | B8 | `pcb/tool/bridge/BUS_CONN` | Add the 2×9 IDC footprint variant next to the two FPC | A4 |
 | B9 | `pcb/tool/flexBracelet` | Confirm pad set = 18-way v2 order; add the STOP break between node positions if the flex is used as the bus | — |
 | B10 | v2 submodules (`EMG_DAQ_ADS1293`, `EMG_DAQ_ADS1298`, `EMG_INA331*`, `IMU_ICM2094`, `FES_AO4882`, `VIB_STSPIN240`) | **No change required**: they stack under a v3 master through `ADPT_V2` (`H-v2` profile). Optional on next spin: DF40 H20 pair (`DRDY` pin 7, `START` pin 1) | — |
-| B11 | `docs/bus/README.md`, `docs/bus/interfaces.md` | Fill measured `t_sel` (§5.1) and `t_enum` (§8.14); close connector choice (§8.9) after A3/A4 tests; freeze IDC ribbon pitch | A3, A4 |
+| B11 | `docs/bus/README.md`, `docs/bus/interfaces.md` | Fill measured `t_sel` (§5.1), `t_enum` (§8.14) and `t_guard` (§8.15); close connector choice (§8.9) after A3/A4 tests; freeze IDC ribbon pitch | A3, A4 |
 | B12 | `README.md` | Catalog table: add A1, A2, A5, A6, A7, B1 | boards |
 | B13 | `scripts/extractJSON.py` | Still walks `../KiCad/`; point it to `../pcb/` | — |
 | B14 | `scripts/bundles.json` | Bundles: "EMG+VIB mono node" (B1 + A7 + A5 or A6), "v3 chain node" (A1 or A2 + A3 or A4 + B1) | — |
@@ -100,9 +100,9 @@ Parts to source: [`v3_parts.md`](v3_parts.md).
 
 | # | Repo | Change |
 | --- | --- | --- |
-| C1 | `hc32l110_clvhd` | `set_address()` writes the SLG46826 LUTs over the private link (A2); enumeration per bus §4.2: `STOP_OUT`/`SDA` on `SCL` ↓, counter saturating at 32, no LED refresh until addressed (also reflash v2 `COM_MOD`); general-call re-enumeration; client address `0x08 + n`; LED chain pass-through |
-| C2 | new PIC16F13145 firmware | Port of the enumeration state machine, CLB bitstream with `CLBSWIN` address, MSSP client, same register map as C1 |
-| C3 | controller firmware (nRF / ESP) | Enumeration driver (`t_enum` phases, commit pulse, `EDGE_MAX`), select + `t_sel`, PCA9306-aware I²C access, WS2812 streaming, USB/BLE/Wi-Fi transport for the comparison |
+| C1 | `hc32l110_clvhd` | `set_address()` writes the SLG46826 LUTs over the private link (A2); enumeration per bus §4.2: `STOP_OUT`/`SDA` on `SCL` ↓, counter saturating at 32, no LED refresh until addressed (also reflash v2 `COM_MOD`); general-call re-enumeration (`0x06`) and synchronous start/stop (`0x0A`/`0x0C` drive H20 `START`, bus §5.5); client address `0x08 + n`; LED chain pass-through |
+| C2 | new PIC16F13145 firmware | Port of the enumeration state machine, CLB bitstream with `CLBSWIN` address, MSSP client, general-call `0x06`/`0x0A`/`0x0C` as C1, same register map as C1 |
+| C3 | controller firmware (nRF / ESP) | Enumeration driver (`t_enum` phases, commit pulse, `EDGE_MAX`), synchronous start (`0x0A`) and read `t_guard` after the head's `DRDY`, select + `t_sel`, PCA9306-aware I²C access, WS2812 streaming, USB/BLE/Wi-Fi transport for the comparison |
 | C4 | shared register map | One document used by C1, C2, C3; includes the AUX routing registers of the COM (bus §8.13) |
 
 ## Suggested order

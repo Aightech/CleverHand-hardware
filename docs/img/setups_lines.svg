@@ -395,9 +395,9 @@
 <line x1="662.0" y1="1142.0" x2="662.0" y2="1282.0" stroke="#d07a00" stroke-width="2.4" stroke-linecap="butt"/>
 <polygon points="662.0,1282.0 658.4,1276.0 665.6,1276.0" fill="#d07a00"/>
 <text x="667.0" y="1206.0" font-size="10.5" fill="#d07a00" text-anchor="start" font-weight="bold">CLK (JP1)</text>
-<line x1="542.0" y1="1142.0" x2="542.0" y2="1282.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="3 3"/>
+<line x1="542.0" y1="1142.0" x2="542.0" y2="1282.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
 <polygon points="542.0,1282.0 538.4,1276.0 545.6,1276.0" fill="#16927f"/>
-<text x="547.0" y="1176.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">START ?</text>
+<text x="547.0" y="1176.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">START</text>
 <line x1="722.0" y1="1002.0" x2="722.0" y2="1282.0" stroke="#777777" stroke-width="2.4" stroke-linecap="butt"/>
 <polygon points="722.0,1282.0 718.4,1276.0 725.6,1276.0" fill="#777777"/>
 <circle cx="722.0" cy="1132.0" r="3.2" fill="#fff" stroke="#777777" stroke-width="1.8"/>
@@ -454,14 +454,14 @@
 <line x1="1042.0" y1="1142.0" x2="1042.0" y2="1282.0" stroke="#d07a00" stroke-width="2.4" stroke-linecap="butt"/>
 <polygon points="1042.0,1282.0 1038.4,1276.0 1045.6,1276.0" fill="#d07a00"/>
 <text x="1047.0" y="1206.0" font-size="10.5" fill="#d07a00" text-anchor="start" font-weight="bold">CLK (JP1)</text>
-<line x1="922.0" y1="1142.0" x2="922.0" y2="1282.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="3 3"/>
+<line x1="922.0" y1="1142.0" x2="922.0" y2="1282.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
 <polygon points="922.0,1282.0 918.4,1276.0 925.6,1276.0" fill="#16927f"/>
-<text x="927.0" y="1176.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">START ?</text>
+<text x="927.0" y="1176.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">START</text>
 <line x1="1102.0" y1="1002.0" x2="1102.0" y2="1282.0" stroke="#777777" stroke-width="2.4" stroke-linecap="butt"/>
 <polygon points="1102.0,1282.0 1098.4,1276.0 1105.6,1276.0" fill="#777777"/>
 <circle cx="1102.0" cy="1132.0" r="3.2" fill="#fff" stroke="#777777" stroke-width="1.8"/>
 <text x="1107.0" y="1096.0" font-size="10.5" fill="#777777" text-anchor="start" font-weight="bold">3V3</text>
 <text x="40.0" y="1376.0" font-size="11" fill="#666" text-anchor="start">STOP is the only line that does not run straight along the cable: each bus board splits it into IN (down to the master) and OUT (back up), so the cable carries one segment per hop.</text>
-<text x="40.0" y="1394.0" font-size="11" fill="#666" text-anchor="start">START on a COM node is an open point (review #5): the COM has no spare GPIO to drive it. Bus board: two FPC (IN/OUT) or one IDC tap; with IDC, STOP takes a 2-pin link between neighbours.</text>
+<text x="40.0" y="1394.0" font-size="11" fill="#666" text-anchor="start">START: every master raises its node's START on the I²C general call 0x0A, so all nodes start together; the head reads all nodes a guard time after its DRDY. Bus board: two FPC (IN/OUT) or one IDC tap; with IDC, STOP takes a 2-pin link between neighbours.</text>
 <text x="40.0" y="1412.0" font-size="11" fill="#666" text-anchor="start">The head's I²C goes up to the shared bus as the I²C master; every COM answers as a client (0x08 + n) and switches its node's local segment.</text>
 </svg>
