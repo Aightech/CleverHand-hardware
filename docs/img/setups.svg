@@ -80,58 +80,60 @@
 <text x="154.0" y="432.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">CTRL</text>
 <rect x="142.0" y="444.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
 <text x="170.0" y="454.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
-<rect x="64.0" y="462.0" width="620.0" height="22.0" rx="4" fill="#ece3f6" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.6"/>
-<text x="374.0" y="477.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">flex carrier  ·  2 × 74LVC138  ·  oscillator</text>
-<rect x="101.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
-<rect x="72.0" y="506.0" width="82.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
-<text x="113.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 1</text>
-<circle cx="91.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<circle cx="113.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<circle cx="135.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<rect x="74.0" y="544.0" width="78.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
-<rect x="205.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
-<rect x="176.0" y="506.0" width="82.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
-<text x="217.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 2</text>
-<circle cx="195.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<circle cx="217.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<circle cx="239.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<rect x="178.0" y="544.0" width="78.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
-<rect x="309.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
-<rect x="280.0" y="506.0" width="82.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
-<text x="321.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 3</text>
-<circle cx="299.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<circle cx="321.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<circle cx="343.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<rect x="282.0" y="544.0" width="78.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
-<rect x="413.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
-<rect x="384.0" y="506.0" width="82.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
-<text x="425.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 4</text>
-<circle cx="403.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<circle cx="425.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="64.0" y="462.0" width="660.0" height="22.0" rx="4" fill="#ece3f6" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.6"/>
+<text x="394.0" y="477.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">flex carrier  ·  2 × 74LVC138  ·  oscillator</text>
+<rect x="275.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="254.0" y="506.0" width="66.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="287.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 1</text>
+<circle cx="270.3" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="287.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="303.7" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="256.0" y="544.0" width="62.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<rect x="355.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="334.0" y="506.0" width="66.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="367.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 2</text>
+<circle cx="350.3" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="367.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="383.7" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="336.0" y="544.0" width="62.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<rect x="435.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="414.0" y="506.0" width="66.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="447.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 3</text>
+<circle cx="430.3" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
 <circle cx="447.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<rect x="386.0" y="544.0" width="78.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
-<text x="529.0" y="524.0" font-size="18" fill="#666" text-anchor="middle" font-weight="bold">…</text>
-<rect x="621.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
-<rect x="592.0" y="506.0" width="82.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
-<text x="633.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 12</text>
-<circle cx="611.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<circle cx="633.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<circle cx="655.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
-<rect x="594.0" y="544.0" width="78.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
-<text x="113.0" y="574.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">RLD leader</text>
-<text x="269.0" y="574.0" font-size="10.5" fill="#666" text-anchor="middle">followers</text>
-<text x="744.0" y="422.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">master</text>
-<text x="836.0" y="422.0" font-size="11.5" fill="#222" text-anchor="start">CTRL, plugged on top of the carrier</text>
-<text x="744.0" y="442.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">chip select</text>
-<text x="836.0" y="442.0" font-size="11.5" fill="#222" text-anchor="start">AUX0…3 + CSB → 74LVC138 → CS1…CS12</text>
-<text x="744.0" y="462.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">ADC clock</text>
-<text x="836.0" y="462.0" font-size="11.5" fill="#222" text-anchor="start">one oscillator on the carrier → every CLK</text>
-<text x="744.0" y="482.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">sync</text>
-<text x="836.0" y="482.0" font-size="11.5" fill="#222" text-anchor="start">START to all, DRDY from module 1 only</text>
-<text x="744.0" y="502.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">RLD</text>
-<text x="836.0" y="502.0" font-size="11.5" fill="#222" text-anchor="start">shared on AREF: 1 leader, others followers</text>
-<text x="744.0" y="522.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">joints</text>
-<text x="836.0" y="522.0" font-size="11.5" fill="#222" text-anchor="start">DP headers under the carrier, DS on top</text>
+<circle cx="463.7" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="416.0" y="544.0" width="62.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<rect x="515.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="494.0" y="506.0" width="66.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="527.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 4</text>
+<circle cx="510.3" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="527.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="543.7" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="496.0" y="544.0" width="62.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="607.0" y="524.0" font-size="18" fill="#666" text-anchor="middle" font-weight="bold">…</text>
+<rect x="675.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="654.0" y="506.0" width="66.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="687.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 12</text>
+<circle cx="670.3" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="687.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="703.7" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="656.0" y="544.0" width="62.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="287.0" y="574.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">RLD leader</text>
+<text x="407.0" y="574.0" font-size="10.5" fill="#666" text-anchor="middle">followers</text>
+<text x="769.0" y="422.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">master</text>
+<text x="861.0" y="422.0" font-size="11.5" fill="#222" text-anchor="start">CTRL at one end of the carrier</text>
+<text x="769.0" y="442.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">chip select</text>
+<text x="861.0" y="442.0" font-size="11.5" fill="#222" text-anchor="start">AUX0…3 + CSB → 74LVC138 → CS1…CS12</text>
+<text x="769.0" y="462.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">ADC clock</text>
+<text x="861.0" y="462.0" font-size="11.5" fill="#222" text-anchor="start">one oscillator on the carrier → every CLK</text>
+<text x="769.0" y="482.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">sync</text>
+<text x="861.0" y="482.0" font-size="11.5" fill="#222" text-anchor="start">START to all, DRDY from module 1 only</text>
+<text x="769.0" y="502.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">RLD</text>
+<text x="861.0" y="502.0" font-size="11.5" fill="#222" text-anchor="start">shared on AREF: 1 leader, others followers</text>
+<text x="769.0" y="522.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">joints</text>
+<text x="861.0" y="522.0" font-size="11.5" fill="#222" text-anchor="start">DP under the carrier per module, DS for the CTRL</text>
+<text x="769.0" y="542.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">build</text>
+<text x="861.0" y="542.0" font-size="11.5" fill="#222" text-anchor="start">2-layer flex, stiffener under every DF40</text>
 <text x="40.0" y="602.0" font-size="11" fill="#666" text-anchor="start">The carrier replaces the bus: it routes every module directly, so no addressing protocol is involved.</text>
 <rect x="24.0" y="634.0" width="1152.0" height="290.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
 <text x="40.0" y="660.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">4 · Bus chain</text>

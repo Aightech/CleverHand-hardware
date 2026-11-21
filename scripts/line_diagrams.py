@@ -363,28 +363,30 @@ def setups():
     # ---- 3 flex array
     x, y = 24, 348
     panel(s, x, y, 1152, 270, "3 · Flex array", "up to 12 sensing modules and one MCU module on a flex carrier, no bus board, no COM")
-    fx, fw = x + 40, 620
+    fx, fw = x + 40, 660
     brd(s, fx + 10, y + 70, 160, "CTRL", "ctrl")
     joint(s, fx + 90, y + 96, "H20")
     brd(s, fx, y + 114, fw, "flex carrier  ·  2 × 74LVC138  ·  oscillator", "flex", h=22)
     mods = [0, 1, 2, 3, None, 5]
-    mw, gap = 82, 22
+    mw, gap = 66, 14
+    x0 = fx + 190
     for i, m in enumerate(mods):
-        mx = fx + 8 + i * (mw + gap)
+        mx = x0 + i * (mw + gap)
         if m is None:
             s.text(mx + mw / 2, y + 176, "…", 18, DIM, "middle", True); continue
         lab = "ADS 12" if i == 5 else f"ADS {m + 1}"
         joint(s, mx + mw / 2, y + 140)
         brd(s, mx, y + 158, mw, lab, "sense")
         skin(s, mx + 8, y + 196, mw - 16, 3)
-    s.text(fx + 8 + mw / 2, y + 226, "RLD leader", 10.5, K_SHARED, "middle", True)
-    s.text(fx + 8 + 1.5 * (mw + gap) + mw / 2, y + 226, "followers", 10.5, DIM, "middle")
-    facts(s, x + 720, y + 74, [("master", "CTRL, plugged on top of the carrier"),
+    s.text(x0 + mw / 2, y + 226, "RLD leader", 10.5, K_SHARED, "middle", True)
+    s.text(x0 + 1.5 * (mw + gap) + mw / 2, y + 226, "followers", 10.5, DIM, "middle")
+    facts(s, x + 745, y + 74, [("master", "CTRL at one end of the carrier"),
                                 ("chip select", "AUX0…3 + CSB → 74LVC138 → CS1…CS12"),
                                 ("ADC clock", "one oscillator on the carrier → every CLK"),
                                 ("sync", "START to all, DRDY from module 1 only"),
                                 ("RLD", "shared on AREF: 1 leader, others followers"),
-                                ("joints", "DP headers under the carrier, DS on top")])
+                                ("joints", "DP under the carrier per module, DS for the CTRL"),
+                                ("build", "2-layer flex, stiffener under every DF40")])
     s.text(x + 16, y + 254, "The carrier replaces the bus: it routes every module directly, so no addressing protocol is involved.", 11, DIM)
 
     # ---- 4 bus chain
@@ -509,8 +511,8 @@ def setups_lines():
     s.text(fx + fw - 10, yf + 16, "flex carrier", 11, st, "end", True)
     s.rect(fx + 10, yf + 26, 110, 22, "#fff", L_CS, 3, sw=1.6); s.text(fx + 65, yf + 41, "2 × 74LVC138", 10.5, L_CS, "middle", True)
     s.rect(fx + 10, yf + 58, 110, 22, "#fff", L_CLK, 3, sw=1.6); s.text(fx + 65, yf + 73, "oscillator", 10.5, L_CLK, "middle", True)
-    mw, gap = 120, 22
-    x0 = fx + 170
+    mw, gap = 92, 14
+    x0 = fx + 380
     xb = fx + 140
     xe = x0 + 6 * (mw + gap) - gap
     buses = [(yf + 30, L_SPI, "SPI"), (yf + 44, L_SYNC, "START"), (yf + 58, L_CLK, "CLK"),
@@ -534,13 +536,14 @@ def setups_lines():
         joint(s, mx + mw - 12, ym - 14)
         brd(s, mx, ym, mw, f"ADS {m}", "sense")
         for k, (by, c, _) in enumerate(buses):
-            drop(s, mx + 12 + k * 18, by, ym, c)
+            drop(s, mx + 10 + k * 14, by, ym, c)
         if m == 1:
-            lane(s, mx + 106, t, ym, L_SYNC, "DRDY (module 1)", "up", ly=t + 72, thru=[yf + 30, yf + 44, yf + 58, yf + 72, yf + 86])
+            s.poly([(mx + 80, ym), (mx + 80, yf + 94), (fx + 300, yf + 94)], L_SYNC, 2.4)
+            lane(s, fx + 300, t, yf + 94, L_SYNC, "DRDY (module 1)", "up", ly=t + 72, thru=[yf + 30, yf + 44, yf + 58, yf + 72, yf + 86])
         skin(s, mx + 10, ym + 52, mw - 20, 3)
     rld(s, x0 + 20, ym + 20, ym + 52, "leader drives the RLD electrode (R10); followers R10 off, R23 on all")
-    s.text(fx, y + 392, "The carrier replaces the bus: it routes every module directly, so no addressing protocol is involved. "
-                        "Joints: DP headers under the carrier, one DS on top for the CTRL.", 11, DIM)
+    s.text(fx, y + 380, "The carrier replaces the bus: it routes every module directly, so no addressing protocol is involved.", 11, DIM)
+    s.text(fx, y + 396, "Joints: a DP header under the carrier for each module, one DS on top for the CTRL at the end; 2-layer flex with a stiffener under every DF40.", 11, DIM)
 
     # ---- 4 bus chain
     x, y = 24, 864
@@ -589,11 +592,10 @@ def setups_lines():
             lane(s, bx + 118, t2, b2, L_SYNC, "START", "down", ly=t2 + 34)
         # power
         lane(s, bx + 298, t1, b2, L_PWR, "3V3", "up" if head else "down", ly=t1 + 94, thru=[ym + 10])
-    s.text(x + 16, y + 512, "STOP is the only line that does not run straight along the cable: each bus board splits it into IN (down to the master) and OUT (back up), "
-                            "so the cable carries one segment per hop.", 11, DIM)
-    s.text(x + 16, y + 530, "START: every master raises its node's START on the I²C general call 0x0A, so all nodes start together; the head reads all nodes a guard time after its DRDY. "
-                            "Bus board: two FPC (IN/OUT) or one IDC tap; with IDC, STOP takes a 2-pin link between neighbours.", 11, DIM)
-    s.text(x + 16, y + 548, "The head's I²C goes up to the shared bus as the I²C master; every COM answers as a client (0x08 + n) and switches its node's local segment.", 11, DIM)
+    s.text(x + 16, y + 504, "STOP is the only line that does not run straight along the cable: each bus board splits it into IN (down to the master) and OUT (back up).", 11, DIM)
+    s.text(x + 16, y + 520, "START: every master raises its node's START on the I²C general call 0x0A, so all nodes start together; the head reads all nodes a guard time after its DRDY.", 11, DIM)
+    s.text(x + 16, y + 536, "The head's I²C goes up to the shared bus as the I²C master; every COM answers as a client (0x08 + n) and switches its node's local segment.", 11, DIM)
+    s.text(x + 16, y + 552, "Bus board: two FPC (IN/OUT) or one IDC tap; with IDC, STOP takes a 2-pin link between neighbours.", 11, DIM)
     s.save("setups_lines.svg")
 
 
