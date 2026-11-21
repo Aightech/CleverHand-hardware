@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1126" height="762" viewBox="0 0 1126 762" font-family="Helvetica, Arial, sans-serif">
+<rect width="1126" height="762" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">What each board does with each bus line</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">Board roles, not specific boards: any COM, CTRL or HMI module follows its column. Lines are grouped by kind: shared, chained, node-local.</text>
+<rect x="194.0" y="84.0" width="178.0" height="40.0" rx="5" fill="#f2f2f2" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="204.0" y="101.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">Bus cable</text>
+<text x="204.0" y="116.0" font-size="10.5" fill="#666" text-anchor="start">between nodes</text>
+<rect x="376.0" y="84.0" width="178.0" height="40.0" rx="5" fill="#f2f2f2" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="386.0" y="101.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">Bus board</text>
+<text x="386.0" y="116.0" font-size="10.5" fill="#666" text-anchor="start">passive, B20 below it</text>
+<rect x="558.0" y="84.0" width="178.0" height="40.0" rx="5" fill="#f2f2f2" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="568.0" y="101.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">COM</text>
+<text x="568.0" y="116.0" font-size="10.5" fill="#666" text-anchor="start">chain-node master</text>
+<rect x="740.0" y="84.0" width="178.0" height="40.0" rx="5" fill="#f2f2f2" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="750.0" y="101.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">CTRL</text>
+<text x="750.0" y="116.0" font-size="10.5" fill="#666" text-anchor="start">mono node or chain head</text>
+<rect x="922.0" y="84.0" width="178.0" height="40.0" rx="5" fill="#f2f2f2" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="932.0" y="101.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">HMI board</text>
+<text x="932.0" y="116.0" font-size="10.5" fill="#666" text-anchor="start">H20 on both faces</text>
+<rect x="24.0" y="136.0" width="1078.0" height="24.0" rx="4" fill="#3f8f4f" fill-opacity="0.12" stroke="none" stroke-width="1.2"/>
+<rect x="24.0" y="136.0" width="5.0" height="24.0" rx="1" fill="#3f8f4f" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="154.0" font-size="12.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">Shared bus lines — one copper net along the whole chain</text>
+<line x1="24.0" y1="196.0" x2="1102.0" y2="196.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="164.0" width="5.0" height="30.0" rx="1" fill="#3f8f4f" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="183.5" font-size="13" fill="#222" text-anchor="start" font-weight="bold">3V3 · GND</text>
+<line x1="202.0" y1="179.0" x2="220.0" y2="179.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="228.0" y="183.0" font-size="11.5" fill="#222" text-anchor="start">shared</text>
+<line x1="384.0" y1="179.0" x2="402.0" y2="179.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="410.0" y="183.0" font-size="11.5" fill="#222" text-anchor="start">IN→OUT + tap (JP1/JP2)</text>
+<line x1="566.0" y1="179.0" x2="584.0" y2="179.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="592.0" y="183.0" font-size="11.5" fill="#222" text-anchor="start">through</text>
+<circle cx="754.0" cy="179.0" r="5" fill="#444" stroke="none" stroke-width="1.6"/>
+<line x1="759.0" y1="179.0" x2="766.0" y2="179.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="766.0,179.0 762.0,181.4 762.0,176.6" fill="#444"/>
+<text x="774.0" y="183.0" font-size="11.5" fill="#222" text-anchor="start">regulator (head)</text>
+<line x1="930.0" y1="179.0" x2="937.0" y2="179.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="938.0,179.0 934.0,181.4 934.0,176.6" fill="#444"/>
+<circle cx="943.0" cy="179.0" r="5" fill="#fff" stroke="#444" stroke-width="1.6"/>
+<text x="956.0" y="183.0" font-size="11.5" fill="#222" text-anchor="start">powers itself, passes</text>
+<line x1="24.0" y1="230.0" x2="1102.0" y2="230.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="198.0" width="5.0" height="30.0" rx="1" fill="#3f8f4f" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="217.5" font-size="13" fill="#222" text-anchor="start" font-weight="bold">SCLK · PICO · POCI</text>
+<line x1="202.0" y1="213.0" x2="220.0" y2="213.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="228.0" y="217.0" font-size="11.5" fill="#222" text-anchor="start">shared</text>
+<line x1="384.0" y1="213.0" x2="402.0" y2="213.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="410.0" y="217.0" font-size="11.5" fill="#222" text-anchor="start">through</text>
+<line x1="566.0" y1="213.0" x2="584.0" y2="213.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="592.0" y="217.0" font-size="11.5" fill="#222" text-anchor="start">through</text>
+<circle cx="754.0" cy="213.0" r="5" fill="#444" stroke="none" stroke-width="1.6"/>
+<line x1="759.0" y1="213.0" x2="766.0" y2="213.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="766.0,213.0 762.0,215.4 762.0,210.6" fill="#444"/>
+<text x="774.0" y="217.0" font-size="11.5" fill="#222" text-anchor="start">SPI master</text>
+<line x1="930.0" y1="213.0" x2="937.0" y2="213.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="938.0,213.0 934.0,215.4 934.0,210.6" fill="#444"/>
+<circle cx="943.0" cy="213.0" r="5" fill="#fff" stroke="#444" stroke-width="1.6"/>
+<text x="956.0" y="217.0" font-size="11.5" fill="#222" text-anchor="start">selected board drives POCI</text>
+<line x1="24.0" y1="264.0" x2="1102.0" y2="264.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="232.0" width="5.0" height="30.0" rx="1" fill="#3f8f4f" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="251.5" font-size="13" fill="#7a4fb0" text-anchor="start" font-weight="bold">A0 … A4</text>
+<line x1="202.0" y1="247.0" x2="220.0" y2="247.0" stroke="#7a4fb0" stroke-width="3" stroke-linecap="butt"/>
+<text x="228.0" y="251.0" font-size="11.5" fill="#222" text-anchor="start">shared</text>
+<line x1="384.0" y1="247.0" x2="402.0" y2="247.0" stroke="#7a4fb0" stroke-width="3" stroke-linecap="butt"/>
+<text x="410.0" y="251.0" font-size="11.5" fill="#222" text-anchor="start">through</text>
+<line x1="566.0" y1="247.0" x2="573.0" y2="247.0" stroke="#7a4fb0" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="574.0,247.0 570.0,249.4 570.0,244.6" fill="#7a4fb0"/>
+<circle cx="579.0" cy="247.0" r="5" fill="#fff" stroke="#7a4fb0" stroke-width="1.6"/>
+<text x="592.0" y="251.0" font-size="11.5" fill="#222" text-anchor="start">decoded → CSB, stops here</text>
+<circle cx="754.0" cy="247.0" r="5" fill="#7a4fb0" stroke="none" stroke-width="1.6"/>
+<line x1="759.0" y1="247.0" x2="766.0" y2="247.0" stroke="#7a4fb0" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="766.0,247.0 762.0,249.4 762.0,244.6" fill="#7a4fb0"/>
+<text x="774.0" y="251.0" font-size="11.5" fill="#222" text-anchor="start">address (head)</text>
+<line x1="934.0" y1="247.0" x2="944.0" y2="247.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="956.0" y="251.0" font-size="11.5" fill="#666" text-anchor="start">not on H20</text>
+<line x1="24.0" y1="298.0" x2="1102.0" y2="298.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="266.0" width="5.0" height="30.0" rx="1" fill="#3f8f4f" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="285.5" font-size="13" fill="#2f74c0" text-anchor="start" font-weight="bold">SDA · SCL</text>
+<line x1="202.0" y1="281.0" x2="220.0" y2="281.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<text x="228.0" y="285.0" font-size="11.5" fill="#222" text-anchor="start">shared</text>
+<line x1="384.0" y1="281.0" x2="402.0" y2="281.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<text x="410.0" y="285.0" font-size="11.5" fill="#222" text-anchor="start">through</text>
+<line x1="566.0" y1="281.0" x2="573.0" y2="281.0" stroke="#2f74c0" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="574.0,281.0 570.0,283.4 570.0,278.6" fill="#2f74c0"/>
+<circle cx="579.0" cy="281.0" r="5" fill="#fff" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="592.0" y="285.0" font-size="11.5" fill="#222" text-anchor="start">I²C client 0x08 + n</text>
+<circle cx="754.0" cy="281.0" r="5" fill="#2f74c0" stroke="none" stroke-width="1.6"/>
+<line x1="759.0" y1="281.0" x2="766.0" y2="281.0" stroke="#2f74c0" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="766.0,281.0 762.0,283.4 762.0,278.6" fill="#2f74c0"/>
+<text x="774.0" y="285.0" font-size="11.5" fill="#222" text-anchor="start">I²C master + pull-ups</text>
+<line x1="934.0" y1="281.0" x2="944.0" y2="281.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="956.0" y="285.0" font-size="11.5" fill="#666" text-anchor="start">not on H20</text>
+<line x1="24.0" y1="332.0" x2="1102.0" y2="332.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="300.0" width="5.0" height="30.0" rx="1" fill="#3f8f4f" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="319.5" font-size="13" fill="#222" text-anchor="start" font-weight="bold">AREF</text>
+<line x1="202.0" y1="315.0" x2="220.0" y2="315.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="228.0" y="319.0" font-size="11.5" fill="#222" text-anchor="start">shared</text>
+<line x1="384.0" y1="315.0" x2="402.0" y2="315.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="410.0" y="319.0" font-size="11.5" fill="#222" text-anchor="start">through</text>
+<line x1="566.0" y1="315.0" x2="584.0" y2="315.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="592.0" y="319.0" font-size="11.5" fill="#222" text-anchor="start">through</text>
+<circle cx="754.0" cy="315.0" r="5" fill="#444" stroke="none" stroke-width="1.6"/>
+<line x1="759.0" y1="315.0" x2="766.0" y2="315.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="766.0,315.0 762.0,317.4 762.0,312.6" fill="#444"/>
+<text x="774.0" y="319.0" font-size="11.5" fill="#222" text-anchor="start">DAC, DNP link</text>
+<line x1="930.0" y1="315.0" x2="937.0" y2="315.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="938.0,315.0 934.0,317.4 934.0,312.6" fill="#444"/>
+<circle cx="943.0" cy="315.0" r="5" fill="#fff" stroke="#444" stroke-width="1.6"/>
+<text x="956.0" y="319.0" font-size="11.5" fill="#222" text-anchor="start">one owner per setup</text>
+<line x1="24.0" y1="366.0" x2="1102.0" y2="366.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="334.0" width="5.0" height="30.0" rx="1" fill="#3f8f4f" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="353.5" font-size="13" fill="#222" text-anchor="start" font-weight="bold">AUX0 … AUX3</text>
+<line x1="202.0" y1="349.0" x2="220.0" y2="349.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="228.0" y="353.0" font-size="11.5" fill="#222" text-anchor="start">shared</text>
+<line x1="384.0" y1="349.0" x2="402.0" y2="349.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="410.0" y="353.0" font-size="11.5" fill="#222" text-anchor="start">through (+ VIN strap)</text>
+<line x1="566.0" y1="349.0" x2="584.0" y2="349.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="592.0" y="353.0" font-size="11.5" fill="#222" text-anchor="start">through</text>
+<circle cx="754.0" cy="349.0" r="5" fill="#444" stroke="none" stroke-width="1.6"/>
+<line x1="759.0" y1="349.0" x2="766.0" y2="349.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="766.0,349.0 762.0,351.4 762.0,346.6" fill="#444"/>
+<text x="774.0" y="353.0" font-size="11.5" fill="#222" text-anchor="start">GPIO / timer (AUX3)</text>
+<line x1="930.0" y1="349.0" x2="937.0" y2="349.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="938.0,349.0 934.0,351.4 934.0,346.6" fill="#444"/>
+<circle cx="943.0" cy="349.0" r="5" fill="#fff" stroke="#444" stroke-width="1.6"/>
+<text x="956.0" y="353.0" font-size="11.5" fill="#222" text-anchor="start">as declared</text>
+<rect x="24.0" y="370.0" width="1078.0" height="24.0" rx="4" fill="#c0392b" fill-opacity="0.12" stroke="none" stroke-width="1.2"/>
+<rect x="24.0" y="370.0" width="5.0" height="24.0" rx="1" fill="#c0392b" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="388.0" font-size="12.5" fill="#c0392b" text-anchor="start" font-weight="bold">Chained line — cut and rebuilt at every node</text>
+<line x1="24.0" y1="430.0" x2="1102.0" y2="430.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="398.0" width="5.0" height="30.0" rx="1" fill="#c0392b" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="417.5" font-size="13" fill="#c0392b" text-anchor="start" font-weight="bold">STOP</text>
+<line x1="202.0" y1="413.0" x2="207.0" y2="413.0" stroke="#c0392b" stroke-width="2" stroke-linecap="butt"/>
+<rect x="207.0" y="408.0" width="8.0" height="10.0" rx="1" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<line x1="215.0" y1="413.0" x2="220.0" y2="413.0" stroke="#c0392b" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="220.0,413.0 216.0,415.4 216.0,410.6" fill="#c0392b"/>
+<text x="228.0" y="417.0" font-size="11.5" fill="#222" text-anchor="start">one segment per hop</text>
+<line x1="384.0" y1="413.0" x2="389.0" y2="413.0" stroke="#c0392b" stroke-width="2" stroke-linecap="butt"/>
+<rect x="389.0" y="408.0" width="8.0" height="10.0" rx="1" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<line x1="397.0" y1="413.0" x2="402.0" y2="413.0" stroke="#c0392b" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="402.0,413.0 398.0,415.4 398.0,410.6" fill="#c0392b"/>
+<text x="410.0" y="417.0" font-size="11.5" fill="#222" text-anchor="start">IN → B20-8, B20-9 → OUT</text>
+<line x1="566.0" y1="413.0" x2="571.0" y2="413.0" stroke="#c0392b" stroke-width="2" stroke-linecap="butt"/>
+<rect x="571.0" y="408.0" width="8.0" height="10.0" rx="1" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<line x1="579.0" y1="413.0" x2="584.0" y2="413.0" stroke="#c0392b" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="584.0,413.0 580.0,415.4 580.0,410.6" fill="#c0392b"/>
+<text x="592.0" y="417.0" font-size="11.5" fill="#222" text-anchor="start">count, latch n, rebuild</text>
+<circle cx="754.0" cy="413.0" r="5" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<line x1="759.0" y1="413.0" x2="766.0" y2="413.0" stroke="#c0392b" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="766.0,413.0 762.0,415.4 762.0,410.6" fill="#c0392b"/>
+<text x="774.0" y="417.0" font-size="11.5" fill="#222" text-anchor="start">STOP_OUT (head)</text>
+<line x1="934.0" y1="413.0" x2="944.0" y2="413.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="956.0" y="417.0" font-size="11.5" fill="#666" text-anchor="start">not on H20</text>
+<rect x="24.0" y="434.0" width="1078.0" height="24.0" rx="4" fill="#d07a00" fill-opacity="0.12" stroke="none" stroke-width="1.2"/>
+<rect x="24.0" y="434.0" width="5.0" height="24.0" rx="1" fill="#d07a00" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="452.0" font-size="12.5" fill="#d07a00" text-anchor="start" font-weight="bold">Node-local lines — stay inside the stack, never on the cable</text>
+<line x1="24.0" y1="494.0" x2="1102.0" y2="494.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="462.0" width="5.0" height="30.0" rx="1" fill="#d07a00" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="481.5" font-size="13" fill="#7a4fb0" text-anchor="start" font-weight="bold">CSB</text>
+<line x1="206.0" y1="477.0" x2="216.0" y2="477.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="228.0" y="481.0" font-size="11.5" fill="#666" text-anchor="start"></text>
+<line x1="388.0" y1="477.0" x2="398.0" y2="477.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="410.0" y="481.0" font-size="11.5" fill="#666" text-anchor="start"></text>
+<polygon points="575,470.0 582,477.0 575,484.0 568,477.0" fill="#7a4fb0"/>
+<text x="592.0" y="481.0" font-size="11.5" fill="#222" text-anchor="start">from A0…A4</text>
+<polygon points="757,470.0 764,477.0 757,484.0 750,477.0" fill="#7a4fb0"/>
+<text x="774.0" y="481.0" font-size="11.5" fill="#222" text-anchor="start">GPIO</text>
+<line x1="930.0" y1="477.0" x2="937.0" y2="477.0" stroke="#7a4fb0" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="938.0,477.0 934.0,479.4 934.0,474.6" fill="#7a4fb0"/>
+<circle cx="943.0" cy="477.0" r="5" fill="#fff" stroke="#7a4fb0" stroke-width="1.6"/>
+<text x="956.0" y="481.0" font-size="11.5" fill="#222" text-anchor="start">SPI chip select</text>
+<line x1="24.0" y1="528.0" x2="1102.0" y2="528.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="496.0" width="5.0" height="30.0" rx="1" fill="#d07a00" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="515.5" font-size="13" fill="#2f74c0" text-anchor="start" font-weight="bold">SDA_L · SCL_L</text>
+<line x1="206.0" y1="511.0" x2="216.0" y2="511.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="228.0" y="515.0" font-size="11.5" fill="#666" text-anchor="start"></text>
+<line x1="388.0" y1="511.0" x2="398.0" y2="511.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="410.0" y="515.0" font-size="11.5" fill="#666" text-anchor="start"></text>
+<line x1="566.0" y1="511.0" x2="572.0" y2="511.0" stroke="#2f74c0" stroke-width="2" stroke-linecap="butt"/>
+<line x1="572.0" y1="511.0" x2="579.0" y2="505.0" stroke="#2f74c0" stroke-width="2" stroke-linecap="butt"/>
+<line x1="579.0" y1="511.0" x2="584.0" y2="511.0" stroke="#2f74c0" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="572.0" cy="511.0" r="1.8" fill="#2f74c0" stroke="none" stroke-width="1.6"/>
+<circle cx="579.0" cy="511.0" r="1.8" fill="#2f74c0" stroke="none" stroke-width="1.6"/>
+<text x="592.0" y="515.0" font-size="11.5" fill="#222" text-anchor="start">PCA9306, on while CSB low</text>
+<line x1="748.0" y1="511.0" x2="766.0" y2="511.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<text x="774.0" y="515.0" font-size="11.5" fill="#222" text-anchor="start">strapped to SDA/SCL</text>
+<line x1="930.0" y1="511.0" x2="937.0" y2="511.0" stroke="#2f74c0" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="938.0,511.0 934.0,513.4 934.0,508.6" fill="#2f74c0"/>
+<circle cx="943.0" cy="511.0" r="5" fill="#fff" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="956.0" y="515.0" font-size="11.5" fill="#222" text-anchor="start">local I²C devices</text>
+<line x1="24.0" y1="562.0" x2="1102.0" y2="562.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="530.0" width="5.0" height="30.0" rx="1" fill="#d07a00" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="549.5" font-size="13" fill="#d07a00" text-anchor="start" font-weight="bold">CLK</text>
+<line x1="206.0" y1="545.0" x2="216.0" y2="545.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="228.0" y="549.0" font-size="11.5" fill="#666" text-anchor="start"></text>
+<line x1="388.0" y1="545.0" x2="398.0" y2="545.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="410.0" y="549.0" font-size="11.5" fill="#666" text-anchor="start"></text>
+<polygon points="575,538.0 582,545.0 575,552.0 568,545.0" fill="#d07a00"/>
+<text x="592.0" y="549.0" font-size="11.5" fill="#222" text-anchor="start">from AUX3 (jumper)</text>
+<polygon points="757,538.0 764,545.0 757,552.0 750,545.0" fill="#d07a00"/>
+<text x="774.0" y="549.0" font-size="11.5" fill="#222" text-anchor="start">timer</text>
+<line x1="930.0" y1="545.0" x2="937.0" y2="545.0" stroke="#d07a00" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="938.0,545.0 934.0,547.4 934.0,542.6" fill="#d07a00"/>
+<circle cx="943.0" cy="545.0" r="5" fill="#fff" stroke="#d07a00" stroke-width="1.6"/>
+<text x="956.0" y="549.0" font-size="11.5" fill="#222" text-anchor="start">ADC clock</text>
+<line x1="24.0" y1="596.0" x2="1102.0" y2="596.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="564.0" width="5.0" height="30.0" rx="1" fill="#d07a00" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="583.5" font-size="13" fill="#d07a00" text-anchor="start" font-weight="bold">START · DRDY</text>
+<line x1="206.0" y1="579.0" x2="216.0" y2="579.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="228.0" y="583.0" font-size="11.5" fill="#666" text-anchor="start"></text>
+<line x1="388.0" y1="579.0" x2="398.0" y2="579.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="410.0" y="583.0" font-size="11.5" fill="#666" text-anchor="start"></text>
+<line x1="570.0" y1="579.0" x2="580.0" y2="579.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="592.0" y="583.0" font-size="11.5" fill="#666" text-anchor="start">no spare GPIO</text>
+<polygon points="757,572.0 764,579.0 757,586.0 750,579.0" fill="#d07a00"/>
+<text x="774.0" y="583.0" font-size="11.5" fill="#222" text-anchor="start">START out, DRDY in</text>
+<line x1="930.0" y1="579.0" x2="937.0" y2="579.0" stroke="#d07a00" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="938.0,579.0 934.0,581.4 934.0,576.6" fill="#d07a00"/>
+<circle cx="943.0" cy="579.0" r="5" fill="#fff" stroke="#d07a00" stroke-width="1.6"/>
+<text x="956.0" y="583.0" font-size="11.5" fill="#222" text-anchor="start">ADS: START in, DRDY out</text>
+<line x1="24.0" y1="630.0" x2="1102.0" y2="630.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="598.0" width="5.0" height="30.0" rx="1" fill="#d07a00" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="617.5" font-size="13" fill="#d07a00" text-anchor="start" font-weight="bold">AUX6 · AUX7</text>
+<line x1="206.0" y1="613.0" x2="216.0" y2="613.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="228.0" y="617.0" font-size="11.5" fill="#666" text-anchor="start"></text>
+<line x1="388.0" y1="613.0" x2="398.0" y2="613.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="410.0" y="617.0" font-size="11.5" fill="#666" text-anchor="start"></text>
+<line x1="570.0" y1="613.0" x2="580.0" y2="613.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="592.0" y="617.0" font-size="11.5" fill="#666" text-anchor="start">no spare GPIO</text>
+<polygon points="757,606.0 764,613.0 757,620.0 750,613.0" fill="#d07a00"/>
+<text x="774.0" y="617.0" font-size="11.5" fill="#222" text-anchor="start">GPIO</text>
+<line x1="930.0" y1="613.0" x2="937.0" y2="613.0" stroke="#d07a00" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="938.0,613.0 934.0,615.4 934.0,610.6" fill="#d07a00"/>
+<circle cx="943.0" cy="613.0" r="5" fill="#fff" stroke="#d07a00" stroke-width="1.6"/>
+<text x="956.0" y="617.0" font-size="11.5" fill="#222" text-anchor="start">as declared</text>
+<line x1="24.0" y1="664.0" x2="1102.0" y2="664.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24.0" y="632.0" width="5.0" height="30.0" rx="1" fill="#d07a00" fill-opacity="0.5" stroke="none" stroke-width="1.2"/>
+<text x="38.0" y="651.5" font-size="13" fill="#d07a00" text-anchor="start" font-weight="bold">VIN</text>
+<line x1="206.0" y1="647.0" x2="216.0" y2="647.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="228.0" y="651.0" font-size="11.5" fill="#666" text-anchor="start">not on v2 cable</text>
+<polygon points="393,640.0 400,647.0 393,654.0 386,647.0" fill="#d07a00"/>
+<text x="410.0" y="651.0" font-size="11.5" fill="#222" text-anchor="start">wire pads / JP3 → AUX2</text>
+<line x1="566.0" y1="647.0" x2="584.0" y2="647.0" stroke="#d07a00" stroke-width="3" stroke-linecap="butt"/>
+<text x="592.0" y="651.0" font-size="11.5" fill="#222" text-anchor="start">through</text>
+<circle cx="754.0" cy="647.0" r="5" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<line x1="759.0" y1="647.0" x2="766.0" y2="647.0" stroke="#d07a00" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="766.0,647.0 762.0,649.4 762.0,644.6" fill="#d07a00"/>
+<text x="774.0" y="651.0" font-size="11.5" fill="#222" text-anchor="start">battery</text>
+<line x1="930.0" y1="647.0" x2="937.0" y2="647.0" stroke="#d07a00" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="938.0,647.0 934.0,649.4 934.0,644.6" fill="#d07a00"/>
+<circle cx="943.0" cy="647.0" r="5" fill="#fff" stroke="#d07a00" stroke-width="1.6"/>
+<text x="956.0" y="651.0" font-size="11.5" fill="#222" text-anchor="start">actuators, LDOs</text>
+<text x="24.0" y="686.0" font-size="12" fill="#222" text-anchor="start" font-weight="bold">Legend</text>
+<line x1="94.0" y1="682.0" x2="112.0" y2="682.0" stroke="#444" stroke-width="3" stroke-linecap="butt"/>
+<text x="120.0" y="686.0" font-size="11.5" fill="#222" text-anchor="start">passes straight through</text>
+<line x1="334.0" y1="682.0" x2="339.0" y2="682.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<rect x="339.0" y="677.0" width="8.0" height="10.0" rx="1" fill="#fff" fill-opacity="1.0" stroke="#444" stroke-width="1.6"/>
+<line x1="347.0" y1="682.0" x2="352.0" y2="682.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="352.0,682.0 348.0,684.4 348.0,679.6" fill="#444"/>
+<text x="360.0" y="686.0" font-size="11.5" fill="#222" text-anchor="start">regenerated (in ≠ out)</text>
+<polygon points="583,675 590,682 583,689 576,682" fill="#444"/>
+<text x="600.0" y="686.0" font-size="11.5" fill="#222" text-anchor="start">line starts on this board</text>
+<line x1="814.0" y1="682.0" x2="820.0" y2="682.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<line x1="820.0" y1="682.0" x2="827.0" y2="676.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<line x1="827.0" y1="682.0" x2="832.0" y2="682.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="820.0" cy="682.0" r="1.8" fill="#444" stroke="none" stroke-width="1.6"/>
+<circle cx="827.0" cy="682.0" r="1.8" fill="#444" stroke="none" stroke-width="1.6"/>
+<text x="840.0" y="686.0" font-size="11.5" fill="#222" text-anchor="start">switched on and off</text>
+<circle cx="100.0" cy="706.0" r="5" fill="#444" stroke="none" stroke-width="1.6"/>
+<line x1="105.0" y1="706.0" x2="112.0" y2="706.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="112.0,706.0 108.0,708.4 108.0,703.6" fill="#444"/>
+<text x="120.0" y="710.0" font-size="11.5" fill="#222" text-anchor="start">drives / sources it</text>
+<line x1="334.0" y1="706.0" x2="341.0" y2="706.0" stroke="#444" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="342.0,706.0 338.0,708.4 338.0,703.6" fill="#444"/>
+<circle cx="347.0" cy="706.0" r="5" fill="#fff" stroke="#444" stroke-width="1.6"/>
+<text x="360.0" y="710.0" font-size="11.5" fill="#222" text-anchor="start">reads / consumes it</text>
+<line x1="578.0" y1="706.0" x2="588.0" y2="706.0" stroke="#aaa" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="600.0" y="710.0" font-size="11.5" fill="#222" text-anchor="start">absent</text>
+<text x="24.0" y="744.0" font-size="11.5" fill="#666" text-anchor="start">A chain node is bus board + COM + HMI boards; the head is bus board + CTRL + HMI boards; a mono node is CTRL + HMI boards (no bus board).</text>
+</svg>

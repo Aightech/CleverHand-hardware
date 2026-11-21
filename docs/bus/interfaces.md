@@ -30,41 +30,9 @@ The HMI side is the v2 submodule row (`3V3`, `GND`, `CLK`, `POCI`, `PICO`,
 `DRDY` and `START`, the cable's `AUX0`…`AUX3` and the node-local `AUX6`,
 `AUX7`.
 
-![Bus overview](../img/bus_overview.svg)
+![What each board does with each line](../img/line_matrix.svg)
 
-```mermaid
-flowchart TB
-    subgraph BUS[bus face B20 — top receptacle of the master]
-        direction LR
-        b1[A0…A4]:::adr
-        b2[SDA · SCL]:::i2c
-        b3[STOP_IN · STOP_OUT]:::stp
-        b4[3V3 GND VIN · SCLK PICO POCI · AREF · AUX0…AUX3]:::sh
-    end
-    subgraph M[master: COM module or CTRL]
-        direction LR
-        d[address decoder<br/>A0…A4 == n]
-        br[PCA9306 bridge<br/>EN = ¬CSB]
-        rg[STOP regeneration<br/>count · latch n]
-        pt[copper pass-through]
-    end
-    subgraph HMI[HMI face H20 — bottom header of the master]
-        direction LR
-        h1[CSB · CLK · DRDY · START]:::ctl
-        h2[SDA_L · SCL_L]:::i2c
-        h4[3V3 GND VIN · SCLK PICO POCI · AREF · AUX0…AUX3]:::sh
-        h5[AUX6 · AUX7<br/>node-local, master GPIO ↔ HMI]:::ctl
-    end
-    b1 --> d --> h1
-    b2 --> br --> h2
-    b3 --> rg
-    b4 --> pt --> h4
-    classDef adr fill:#e1d5e7,stroke:#9673a6,color:#000
-    classDef i2c fill:#cce5ff,stroke:#1ba1e2,color:#000
-    classDef stp fill:#eeeeee,stroke:#888,color:#000
-    classDef sh fill:#d5e8d4,stroke:#82b366,color:#000
-    classDef ctl fill:#ffe6cc,stroke:#d79b00,color:#000
-```
+![Where each kind of line goes in a node](../img/line_paths.svg)
 
 Only the **master** (COM or CTRL) reads the bus. Between its two faces it:
 
@@ -78,8 +46,9 @@ Only the **master** (COM or CTRL) reads the bus. Between its two faces it:
 
 ![Node stacking](../img/node_stacking.svg)
 
-The four target setups (standalone node, node + I²C module, flex array, bus
-chain) are drawn in [v3_iteration.md](../v3_iteration.md#target-setups-2026-11).
+The four target setups (standalone node, node + I²C module, flex array, bus chain), detailed in [v3_iteration.md](../v3_iteration.md#target-setups-2026-11):
+
+![The four target setups](../img/setups.svg)
 
 ```
    ┌──────────────────┐
@@ -142,6 +111,8 @@ footprint on a v3 board. Pin *k* faces pin
 
 ![Face maps](../img/stack_pinout.svg)
 
+![What the master does between its two faces](../img/face_map.svg)
+
 Pin numbers are the connector's (row 1 = 1…10, row 2 = 11…20). Both maps are
 defined in `scripts/boards.py` (`B20`, `H20`) and checked by
 `scripts/check_stack.py`.
@@ -181,11 +152,7 @@ fans out to the joint with straight, via-free traces. `SCLK` (5) faces `GND`
   combined, the carrier PCB or the bus/bridge board decides which module's
   `DRDY` is connected (typically only the first one). A COM may forward its
   node's `DRDY` to the bus `AUX0` (wired-OR, `README.md` §8.4).
-- **`AREF`** is a shared reference line, free in use. On ADS boards it can join
-  the right-leg-drive summing nodes (`RLDINV`) of several boards through a
-  selector resistor (DNP by default), so one RLD serves the whole setup; it is
-  not a patient connection itself. Boards that use it for something else leave
-  the selector open.
+- **`AREF`** is a shared analog line with **one owner per setup**: either a DC reference set by the controller DAC (the v2 `extRef` use) or the RLD bus joining the right-leg-drive summing nodes (`RLDINV`) of several ADS boards, never both (README §3.5). Every board reaches it through a link that is open by default: the CTRL's DAC (0 Ω, DNP), the ADS module's `R23` (DNP), the v2 boards' own `extRef` jumpers. `ADPT_V2` is the exception: its `AREF` jumper is bridged to keep v2 behaviour and must be cut when the setup uses `AREF` as the RLD bus. The RLD bus is limited to one stack or one flex carrier; in a bus chain every node runs its own RLD and the cable's `AREF` is a DC reference or unused. Each board declares its use in `description.yaml` (`aref:`, §9).
 - AUX lines have **no fixed function**. Each module declares in its README and
   `description.yaml` which AUX it uses and for what. Suggested conventions so
   boards interoperate by default: `AUX6` = enable / reset release, `AUX7` =
@@ -225,7 +192,9 @@ fans out to the joint with straight, via-free traces. `SCLK` (5) faces `GND`
   rated 0.3 A: a board drawing more than ≈ 250 mA needs its own power path.
 - **v2 boards on a v3 master.** Through the `ADPT_V2` adapter
   (`pcb/tool/adapter/ADPT_V2`: H20 receptacle on top, 1×8 1.27 mm row
-  underneath). No local I²C, no AUX; the master polls them.
+  underneath). No local I²C, no AUX; the master polls them. Its `AREF`
+  solder jumper is bridged by default (v2 behaviour); cut it when the setup
+  uses `AREF` as the RLD bus.
 
 **Profiles** (declared in `description.yaml`):
 
@@ -242,17 +211,22 @@ fans out to the joint with straight, via-free traces. `SCLK` (5) faces `GND`
 
 ![ADS1292 reference and RLD options](../img/ads_reference_rld.svg)
 
+![AREF: one owner per setup](../img/aref_owner.svg)
+
 An `EMG_DAQ_ADS1292` module selects with 0 Ω resistors between two independent
 channels (default, `R1`/`R7`) and one common reference pad (`R2`/`R5`). Several
 modules share one RLD through `AREF`: `R23` joins each module's `RLDINV` to the
 line; the first module keeps `R10` and drives the RLD electrode, the others
-remove `R10` and switch their RLD amplifier off. Details in the module
+remove `R10` and switch their RLD amplifier off. This sharing stays within
+one stack or one flex carrier: in a bus chain each node keeps `R10` and leaves
+`R23` open. Details in the module
 [README](../../pcb/hmi/submodule/sensor/EMG_DAQ_ADS1292/README.md).
 
-The diagrams in this file are drawn by `scripts/bus_diagrams.py` from the face
-maps in `scripts/boards.py`; re-run it after any change.
+The diagrams in this file are generated; the list of scripts is in [v3_iteration.md](../v3_iteration.md#target-setups-2026-11). Re-run them after any change to the face maps or the cable order.
 
 ## 6. Bus cable
+
+![Bus board: cable conductors to the B20 face](../img/cable_map.svg)
 
 The bus board maps B20 to the cable. `STOP_IN`/`STOP_OUT` collapse to
 one conductor, regenerated by the master. The cable keeps the **v2 18-way
@@ -294,7 +268,7 @@ At an ordinary node the DF40 pair only carries that node's own draw: the
 cable IN → OUT pass-through is copper on the bus board. At the **head**, if
 the CTRL is the power source, the whole chain's `3V3` and `GND` current crosses
 one contact each on the CTRL's top DS (0.3 A) and then the first FFC
-conductor (≈ 0.5 A). A chain of thirty-two nodes draws about 0.3 A idle and
+conductor (≈ 0.5 A). A full chain of thirty-one nodes draws about 0.3 A idle and
 several amps with the actuators on, so beyond a handful of nodes the head
 must be bypassed.
 
@@ -327,6 +301,7 @@ interfaces:
     connectors: [DS, DP] # DS = receptacle on top, DP = header underneath
     pins: [1,2,3,4,5,6,7,8,9,10,16]  # H20 pins the board actually uses
     aux: {}                          # what this board puts on each AUX it uses (e.g. {AUX6: EN})
+    aref: none           # none | ref-source | ref-user | rld (what the board can connect to AREF; one owner per setup)
     cs_select: jumper    # SPI devices: jumper | A | B
 ```
 

@@ -1,0 +1,776 @@
+"""General (board-independent) views of the CleverHand bus lines.
+
+usage: python3 scripts/line_diagrams.py   (writes docs/img/line_matrix.svg, line_paths.svg and setups.svg)
+
+line_matrix.svg : what each board role does with each line group (pass, regenerate, create, switch, drive, use)
+line_paths.svg  : one small stack per line kind, tracing where the line goes
+setups.svg      : the four target setups (standalone, node + I²C module, flex array, bus chain)
+"""
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from boards import B20, H20
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "img")
+INK, DIM, FAINT, GRID = "#222", "#666", "#aaa", "#e4e4e4"
+# line-kind colours (shared with line_paths)
+K_SHARED, K_CHAIN, K_LOCAL = "#3f8f4f", "#c0392b", "#d07a00"
+C_ADDR, C_I2C = "#7a4fb0", "#2f74c0"
+
+
+class Svg:
+    def __init__(s, w, h):
+        s.w, s.h, s.items = w, h, []
+
+    def add(s, x): s.items.append(x)
+
+    def text(s, x, y, t, size=12, fill=INK, anchor="start", bold=False):
+        t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        w = ' font-weight="bold"' if bold else ""
+        s.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{anchor}"{w}>{t}</text>')
+
+    def rect(s, x, y, w, h, fill, stroke="none", rx=4, op=1.0, sw=1.2, dash=None):
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        s.add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="{fill}" '
+              f'fill-opacity="{op}" stroke="{stroke}" stroke-width="{sw}"{d}/>')
+
+    def line(s, x1, y1, x2, y2, c=INK, w=2, dash=None, cap="butt"):
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        s.add(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{c}" stroke-width="{w}" stroke-linecap="{cap}"{d}/>')
+
+    def poly(s, pts, c, w=2.5, dash=None, fill="none"):
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        p = " ".join(f"{a:.1f},{b:.1f}" for a, b in pts)
+        s.add(f'<polyline points="{p}" fill="{fill}" stroke="{c}" stroke-width="{w}" stroke-linejoin="round"{d}/>')
+
+    def circle(s, x, y, r, fill, stroke="none", sw=1.6):
+        s.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
+
+    def arrow(s, x, y, dx, dy, c, size=6):
+        """arrow head at (x, y) pointing along (dx, dy) (unit-ish)"""
+        import math
+        n = math.hypot(dx, dy); ux, uy = dx / n, dy / n
+        px, py = -uy, ux
+        a = (x - ux * size + px * size * 0.6, y - uy * size + py * size * 0.6)
+        b = (x - ux * size - px * size * 0.6, y - uy * size - py * size * 0.6)
+        s.add(f'<polygon points="{x:.1f},{y:.1f} {a[0]:.1f},{a[1]:.1f} {b[0]:.1f},{b[1]:.1f}" fill="{c}"/>')
+
+    def save(s, name):
+        body = "\n".join(s.items)
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{s.w}" height="{s.h}" viewBox="0 0 {s.w} {s.h}" '
+               f'font-family="Helvetica, Arial, sans-serif">\n<rect width="{s.w}" height="{s.h}" fill="#ffffff"/>\n{body}\n</svg>\n')
+        open(os.path.join(OUT, name), "w").write(svg)
+        print("wrote", name)
+
+
+# ---------------------------------------------------------------------------------------------- icons
+def icon(s, kind, x, y, c):
+    """18 px icon centred vertically on y, starting at x"""
+    if kind == "pass":          # straight copper
+        s.line(x, y, x + 18, y, c, 3)
+    elif kind == "regen":       # in -> box -> out
+        s.line(x, y, x + 5, y, c, 2); s.rect(x + 5, y - 5, 8, 10, "#fff", c, 1, sw=1.6); s.line(x + 13, y, x + 18, y, c, 2)
+        s.arrow(x + 18, y, 1, 0, c, 4)
+    elif kind == "create":      # diamond: a new line starts here
+        s.add(f'<polygon points="{x+9},{y-7} {x+16},{y} {x+9},{y+7} {x+2},{y}" fill="{c}"/>')
+    elif kind == "switch":      # bus switch: open contact
+        s.line(x, y, x + 6, y, c, 2); s.line(x + 6, y, x + 13, y - 6, c, 2); s.line(x + 13, y, x + 18, y, c, 2)
+        s.circle(x + 6, y, 1.8, c); s.circle(x + 13, y, 1.8, c)
+    elif kind == "drive":       # source: filled dot with outgoing stub
+        s.circle(x + 6, y, 5, c); s.line(x + 11, y, x + 18, y, c, 2); s.arrow(x + 18, y, 1, 0, c, 4)
+    elif kind == "use":         # consumer: hollow dot
+        s.line(x, y, x + 7, y, c, 2); s.arrow(x + 8, y, 1, 0, c, 4); s.circle(x + 13, y, 5, "#fff", c)
+    elif kind == "none":
+        s.line(x + 4, y, x + 14, y, FAINT, 1.5)
+
+
+# ---------------------------------------------------------------------------------------------- matrix
+COLS = [("Bus cable", "between nodes"), ("Bus board", "passive, B20 below it"),
+        ("COM", "chain-node master"), ("CTRL", "mono node or chain head"), ("HMI board", "H20 on both faces")]
+
+# (line, colour, kind-band, [(icon, text) per column])
+ROWS = [
+    ("Shared bus lines — one copper net along the whole chain", K_SHARED, [
+        ("3V3 · GND", INK, [("pass", "shared"), ("pass", "IN→OUT + tap (JP1/JP2)"), ("pass", "through"),
+                            ("drive", "regulator (head)"), ("use", "powers itself, passes")]),
+        ("SCLK · PICO · POCI", INK, [("pass", "shared"), ("pass", "through"), ("pass", "through"),
+                                     ("drive", "SPI master"), ("use", "selected board drives POCI")]),
+        ("A0 … A4", C_ADDR, [("pass", "shared"), ("pass", "through"), ("use", "decoded → CSB, stops here"),
+                             ("drive", "address (head)"), ("none", "not on H20")]),
+        ("SDA · SCL", C_I2C, [("pass", "shared"), ("pass", "through"), ("use", "I²C client 0x08 + n"),
+                              ("drive", "I²C master + pull-ups"), ("none", "not on H20")]),
+        ("AREF", INK, [("pass", "shared"), ("pass", "through"), ("pass", "through"),
+                       ("drive", "DAC, DNP link"), ("use", "one owner per setup")]),
+        ("AUX0 … AUX3", INK, [("pass", "shared"), ("pass", "through (+ VIN strap)"), ("pass", "through"),
+                              ("drive", "GPIO / timer (AUX3)"), ("use", "as declared")]),
+    ]),
+    ("Chained line — cut and rebuilt at every node", K_CHAIN, [
+        ("STOP", K_CHAIN, [("regen", "one segment per hop"), ("regen", "IN → B20-8, B20-9 → OUT"),
+                           ("regen", "count, latch n, rebuild"), ("drive", "STOP_OUT (head)"), ("none", "not on H20")]),
+    ]),
+    ("Node-local lines — stay inside the stack, never on the cable", K_LOCAL, [
+        ("CSB", C_ADDR, [("none", ""), ("none", ""), ("create", "from A0…A4"), ("create", "GPIO"),
+                         ("use", "SPI chip select")]),
+        ("SDA_L · SCL_L", C_I2C, [("none", ""), ("none", ""), ("switch", "PCA9306, on while CSB low"),
+                                  ("pass", "strapped to SDA/SCL"), ("use", "local I²C devices")]),
+        ("CLK", K_LOCAL, [("none", ""), ("none", ""), ("create", "from AUX3 (jumper)"), ("create", "timer"),
+                          ("use", "ADC clock")]),
+        ("START · DRDY", K_LOCAL, [("none", ""), ("none", ""), ("none", "no spare GPIO"), ("create", "START out, DRDY in"),
+                                   ("use", "ADS: START in, DRDY out")]),
+        ("AUX6 · AUX7", K_LOCAL, [("none", ""), ("none", ""), ("none", "no spare GPIO"), ("create", "GPIO"),
+                                  ("use", "as declared")]),
+        ("VIN", K_LOCAL, [("none", "not on v2 cable"), ("create", "wire pads / JP3 → AUX2"), ("pass", "through"),
+                          ("drive", "battery"), ("use", "actuators, LDOs")]),
+    ]),
+]
+
+LEGEND = [("pass", "passes straight through"), ("regen", "regenerated (in ≠ out)"),
+          ("create", "line starts on this board"), ("switch", "switched on and off"),
+          ("drive", "drives / sources it"), ("use", "reads / consumes it"), ("none", "absent")]
+
+
+def line_matrix():
+    x0, lw, cw = 24, 168, 182
+    rh, gh = 34, 30
+    n_rows = sum(len(r) for _, _, r in ROWS)
+    H = 120 + n_rows * rh + len(ROWS) * gh + 110
+    W = x0 * 2 + lw + cw * len(COLS)
+    s = Svg(W, H)
+    s.text(x0, 34, "What each board does with each bus line", 19, bold=True)
+    s.text(x0, 54, "Board roles, not specific boards: any COM, CTRL or HMI module follows its column. "
+                   "Lines are grouped by kind: shared, chained, node-local.", 12, DIM)
+    y = 84
+    for i, (t, sub) in enumerate(COLS):
+        cx = x0 + lw + i * cw
+        s.rect(cx + 2, y, cw - 4, 40, "#f2f2f2", rx=5)
+        s.text(cx + 12, y + 17, t, 13, bold=True); s.text(cx + 12, y + 32, sub, 10.5, DIM)
+    y += 48
+    for title, kc, rows in ROWS:
+        s.rect(x0, y + 4, W - 2 * x0, gh - 6, kc, rx=4, op=0.12)
+        s.rect(x0, y + 4, 5, gh - 6, kc, rx=1)
+        s.text(x0 + 14, y + 22, title, 12.5, kc, bold=True)
+        y += gh
+        for name, nc, cells in rows:
+            s.line(x0, y + rh, W - x0, y + rh, GRID, 1)
+            s.rect(x0, y + 2, 5, rh - 4, kc, rx=1, op=0.5)
+            s.text(x0 + 14, y + rh / 2 + 4.5, name, 13, nc, bold=True)
+            for i, (ic, txt) in enumerate(cells):
+                cx = x0 + lw + i * cw + 10
+                icon(s, ic, cx, y + rh / 2, nc if nc != INK else "#444")
+                s.text(cx + 26, y + rh / 2 + 4, txt, 11.5, INK if ic != "none" else DIM)
+            y += rh
+    y += 22
+    s.text(x0, y, "Legend", 12, bold=True)
+    for i, (ic, txt) in enumerate(LEGEND):
+        cx = x0 + 70 + (i % 4) * 240; cy = y - 4 + (i // 4) * 24
+        icon(s, ic, cx, cy, "#444"); s.text(cx + 26, cy + 4, txt, 11.5)
+    s.text(x0, y + 58, "A chain node is bus board + COM + HMI boards; the head is bus board + CTRL + HMI boards; "
+                       "a mono node is CTRL + HMI boards (no bus board).", 11.5, DIM)
+    s.save("line_matrix.svg")
+
+
+# ---------------------------------------------------------------------------------------------- paths
+def mini_stack(s, x, y, title, sub, kc, draw):
+    """one panel: bus board, master, two HMI boards; draw(s, geo) traces the line"""
+    W, H = 300, 300
+    s.rect(x, y, W, H, "#fafafa", "#dddddd", rx=8)
+    s.rect(x, y, W, 4, kc, rx=2)
+    s.text(x + 14, y + 26, title, 14, kc, bold=True)
+    s.text(x + 14, y + 43, sub, 11, DIM)
+    bx, bw = x + 70, 160
+    geo = {"x": x, "bx": bx, "bw": bw, "cx": bx + bw / 2,
+           "bus": y + 92, "mst": y + 152, "h1": y + 208, "h2": y + 256, "right": x + W - 12, "left": x + 12}
+    labels = [("bus", "bus board"), ("mst", "master"), ("h1", "HMI"), ("h2", "HMI")]
+    for k, lab in labels:
+        s.rect(bx, geo[k] - 7, bw, 14, "#e9e9e9", "#bbbbbb", rx=3)
+        s.text(bx + bw + 8, geo[k] + 4, lab, 10.5, DIM) if k != "bus" else None
+    s.text(bx + bw / 2, geo["bus"] - 13, "bus board", 10.5, DIM, "middle")
+    # cable stubs (grey, drawn under the line)
+    s.line(geo["left"], geo["bus"], bx, geo["bus"], "#cccccc", 6, cap="round")
+    s.line(bx + bw, geo["bus"], geo["right"], geo["bus"], "#cccccc", 6, cap="round")
+    s.text(geo["left"], geo["bus"] + 22, "cable IN", 10, DIM); s.text(geo["right"], geo["bus"] + 22, "cable OUT", 10, DIM, "end")
+    draw(s, geo)
+
+
+def tap(s, x, y, c):
+    s.circle(x, y, 4.5, "#fff", c, 2)
+
+
+def p_shared(s, g):
+    c = K_SHARED
+    s.line(g["left"], g["bus"], g["right"], g["bus"], c, 3)
+    s.line(g["cx"], g["bus"], g["cx"], g["h2"], c, 3)
+    for k in ("mst", "h1", "h2"): tap(s, g["cx"] + 0, g[k], c)
+    s.text(g["cx"] + 10, g["h2"] + 26, "every board may tap it", 10.5, c, "middle")
+
+
+def p_address(s, g):
+    a, l = C_ADDR, K_LOCAL
+    s.line(g["left"], g["bus"], g["right"], g["bus"], a, 3)
+    s.line(g["cx"] - 18, g["bus"], g["cx"] - 18, g["mst"] - 9, a, 3)
+    s.add(f'<polygon points="{g["cx"]-18},{g["mst"]-11} {g["cx"]-6},{g["mst"]} {g["cx"]-18},{g["mst"]+11} {g["cx"]-30},{g["mst"]}" fill="{a}"/>')
+    s.text(g["cx"] - 40, g["mst"] - 14, "A0…A4 == n ?", 10.5, a, "end")
+    s.line(g["cx"] - 6, g["mst"], g["cx"] + 18, g["mst"], l, 3)
+    s.line(g["cx"] + 18, g["mst"], g["cx"] + 18, g["h2"], l, 3)
+    for k in ("h1", "h2"): tap(s, g["cx"] + 18, g[k], l)
+    s.text(g["cx"] + 26, g["mst"] + 22, "CSB", 11, l, bold=True)
+
+
+def p_i2c(s, g):
+    b, l = C_I2C, K_LOCAL
+    s.line(g["left"], g["bus"], g["right"], g["bus"], b, 3)
+    s.line(g["cx"], g["bus"], g["cx"], g["mst"], b, 3)
+    tap(s, g["cx"] - 22, g["mst"], b); s.line(g["cx"] - 17, g["mst"], g["cx"], g["mst"], b, 2)
+    s.text(g["cx"] - 30, g["mst"] - 10, "client 0x08+n", 10, b, "end")
+    # switch
+    y = g["mst"] + 16
+    s.line(g["cx"], g["mst"], g["cx"], y, b, 3); s.circle(g["cx"], y, 2.5, b)
+    s.line(g["cx"], y, g["cx"] + 11, y + 13, b, 2.5); s.circle(g["cx"], y + 18, 2.5, l)
+    s.text(g["cx"] + 14, y + 8, "on while CSB low", 10, b)
+    s.line(g["cx"], y + 18, g["cx"], g["h2"], l, 3)
+    for k in ("h1", "h2"): tap(s, g["cx"], g[k], l)
+    s.text(g["cx"] - 10, g["h1"] - 12, "SDA_L/SCL_L", 10.5, l, "end", True)
+
+
+def p_stop(s, g):
+    c = K_CHAIN
+    s.line(g["left"], g["bus"], g["cx"] - 20, g["bus"], c, 3)
+    s.line(g["cx"] - 20, g["bus"], g["cx"] - 20, g["mst"] - 9, c, 3); s.arrow(g["cx"] - 20, g["mst"] - 9, 0, 1, c)
+    s.rect(g["cx"] - 30, g["mst"] - 9, 60, 18, "#fff", c, 3, sw=2)
+    s.text(g["cx"], g["mst"] + 4, "count", 10.5, c, "middle", True)
+    s.line(g["cx"] + 20, g["mst"] - 9, g["cx"] + 20, g["bus"], c, 3)
+    s.line(g["cx"] + 20, g["bus"], g["right"], g["bus"], c, 3); s.arrow(g["right"], g["bus"], 1, 0, c)
+    # the break on the bus board
+    s.line(g["cx"] - 8, g["bus"] - 9, g["cx"] + 8, g["bus"] + 9, c, 2)
+    s.text(g["cx"], g["h1"] + 4, "never reaches the HMI boards", 10.5, DIM, "middle")
+
+
+def p_local(s, g):
+    l = K_LOCAL
+    s.circle(g["cx"], g["mst"], 6, l)
+    s.line(g["cx"], g["mst"], g["cx"], g["h2"], l, 3)
+    for k in ("h1", "h2"): tap(s, g["cx"], g[k], l)
+    s.text(g["cx"], g["bus"] + 40, "CSB, CLK, START, DRDY, AUX6/7: H20 only", 10.5, DIM, "middle")
+
+
+def p_vin(s, g):
+    l = K_LOCAL
+    s.line(g["cx"], g["mst"], g["cx"], g["h2"], l, 3)
+    for k in ("h1", "h2"): tap(s, g["cx"], g[k], l)
+    s.circle(g["cx"], g["mst"], 6, l); s.text(g["cx"] + 12, g["mst"] + 22, "CTRL: battery", 10.5, l)
+    s.line(g["cx"] - 40, g["bus"], g["cx"] - 40, g["mst"], l, 2, "4 3")
+    s.rect(g["cx"] - 48, g["bus"] - 7, 16, 14, "#fff", l, 2, sw=1.6)
+    s.text(g["cx"] - 32, g["bus"] + 36, "chain node: wire pads", 10, l)
+    s.text(g["cx"] - 32, g["bus"] + 48, "or JP3 strap on AUX2", 10, l)
+
+
+def line_paths():
+    W, H = 3 * 300 + 4 * 20, 2 * 300 + 3 * 20 + 90
+    s = Svg(W, H)
+    s.text(20, 34, "Where each kind of line goes in a node", 19, bold=True)
+    s.text(20, 54, "Same node every time: bus board on top (cable in and out), the master (COM, or CTRL as head), "
+                   "two HMI boards. One line kind per panel.", 12, DIM)
+    panels = [
+        ("Shared: power, SPI, AREF, AUX0…3", "one net from cable to the last HMI board", K_SHARED, p_shared),
+        ("Address → chip select", "A0…A4 stop at the master; CSB starts there", C_ADDR, p_address),
+        ("I²C → local segment", "shared bus above, switched local copy below", C_I2C, p_i2c),
+        ("Chained: STOP", "cut on the bus board, rebuilt by the master", K_CHAIN, p_stop),
+        ("Node-local: CLK, START, DRDY, AUX6/7", "start at the master, stay in the stack", K_LOCAL, p_local),
+        ("VIN", "battery on a CTRL; on a chain node only if strapped", K_LOCAL, p_vin),
+    ]
+    for i, (t, sub, kc, fn) in enumerate(panels):
+        mini_stack(s, 20 + (i % 3) * 320, 76 + (i // 3) * 320, t, sub, kc, fn)
+    s.save("line_paths.svg")
+
+
+# ---------------------------------------------------------------------------------------------- setups
+ROLE = {"ctrl": ("#c0392b", "#f6dcd9"), "com": ("#2f74c0", "#dbe8f7"), "bus": ("#b8860b", "#f7ebc6"),
+        "sense": ("#3f8f4f", "#dcefdf"), "i2c": ("#6a9e3f", "#e8f3dc"), "flex": ("#7a4fb0", "#ece3f6")}
+
+
+def brd(s, x, y, w, label, role, h=20, right=False):
+    st, fi = ROLE[role]
+    s.rect(x, y, w, h, fi, st, rx=4, sw=1.6)
+    if right: s.text(x + w - 10, y + h / 2 + 4, label, 11, INK, "end", True)
+    else: s.text(x + w / 2, y + h / 2 + 4, label, 11, INK, "middle", True)
+
+
+def joint(s, x, y, label=None, dnp=False):
+    """DF40 pair between two boards; y = top of the gap"""
+    s.rect(x - 12, y, 24, 12, "#555" if not dnp else "#fff", "#555", rx=2, sw=1.2, dash="3 2" if dnp else None)
+    if label: s.text(x + 16, y + 10, label, 9.5, DIM)
+
+
+def skin(s, x, y, w, n=4):
+    for i in range(n): s.circle(x + (i + 0.5) * w / n, y - 4, 3.5, "#c9a227")
+    s.rect(x - 6, y, w + 12, 5, "#e2c4a8", rx=2)
+
+
+def facts(s, x, y, rows, w=300):
+    for i, (k, v) in enumerate(rows):
+        s.text(x, y + i * 20, k, 11.5, INK, bold=True)
+        s.text(x + 92, y + i * 20, v, 11.5, INK)
+
+
+def panel(s, x, y, w, h, title, sub):
+    s.rect(x, y, w, h, "#fafafa", "#dddddd", rx=8)
+    s.text(x + 16, y + 26, title, 15, INK, bold=True)
+    s.text(x + 16, y + 44, sub, 11, DIM)
+
+
+def setups():
+    W, H = 1200, 944
+    s = Svg(W, H)
+    s.text(24, 34, "The four target setups", 19, bold=True)
+    s.text(24, 54, "Side views, sensing module at the bottom (electrodes on the skin), master on top. "
+                   "One master per stack: a CTRL, or a COM in a chain node.", 12, DIM)
+    # legend of roles
+    lx = 24
+    for role, lab in (("ctrl", "CTRL (MCU module)"), ("com", "COM (communication module)"), ("bus", "bus board"),
+                      ("sense", "sensing module"), ("i2c", "I²C module"), ("flex", "flex carrier")):
+        st, fi = ROLE[role]
+        s.rect(lx, 66, 14, 12, fi, st, rx=2, sw=1.4); s.text(lx + 20, 76, lab, 11); lx += 30 + 7 * len(lab)
+    s.rect(lx, 66, 14, 12, "#555", rx=2); s.text(lx + 20, 76, "DF40 joint", 11)
+
+    # ---- 1 standalone
+    x, y = 24, 92
+    panel(s, x, y, 568, 240, "1 · Standalone node", "MCU module directly on the sensing module, battery-powered")
+    bx = x + 40
+    joint(s, bx + 100, y + 78, "top DS unfitted", dnp=True)
+    brd(s, bx, y + 90, 200, "CTRL  ·  LiPo  ·  USB-C", "ctrl")
+    joint(s, bx + 100, y + 116, "H20")
+    brd(s, bx, y + 134, 200, "sensing module (ADS1292)", "sense")
+    skin(s, bx, y + 172, 200)
+    facts(s, x + 290, y + 86, [("master", "CTRL"), ("chip select", "CTRL GPIO on CSB"),
+                               ("ADC clock", "internal, or CTRL timer on CLK"), ("RLD", "own (R10 fitted, R23 open)"),
+                               ("power", "LiPo + charger on the CTRL")])
+    s.text(x + 16, y + 224, "The smallest node: two boards, one joint, small enclosure.", 11, DIM)
+
+    # ---- 2 node + I2C
+    x = 608
+    panel(s, x, y, 568, 240, "2 · Node + I²C module", "an actuator or IMU between the master and the sensing module")
+    bx = x + 40
+    joint(s, bx + 100, y + 78, "top DS unfitted", dnp=True)
+    brd(s, bx, y + 90, 200, "CTRL  ·  LiPo", "ctrl")
+    joint(s, bx + 100, y + 116, "H20")
+    brd(s, bx, y + 134, 200, "I²C module (DRV2625 / IMU)", "i2c")
+    joint(s, bx + 100, y + 160, "H20 (passed through)")
+    brd(s, bx, y + 178, 200, "sensing module (ADS1292)", "sense")
+    skin(s, bx, y + 216, 200)
+    facts(s, x + 280, y + 86, [("master", "CTRL"), ("I²C module", "SDA_L/SCL_L, EN/INT on AUX6/7"),
+                               ("actuator", "current from VIN (battery)"), ("sensing", "as in setup 1"),
+                               ("check", "2.0 mm gap vs tallest part")])
+
+    # ---- 3 flex array
+    x, y = 24, 348
+    panel(s, x, y, 1152, 270, "3 · Flex array", "up to 12 sensing modules and one MCU module on a flex carrier, no bus board, no COM")
+    fx, fw = x + 40, 620
+    brd(s, fx + 10, y + 70, 160, "CTRL", "ctrl")
+    joint(s, fx + 90, y + 96, "H20")
+    brd(s, fx, y + 114, fw, "flex carrier  ·  2 × 74LVC138  ·  oscillator", "flex", h=22)
+    mods = [0, 1, 2, 3, None, 5]
+    mw, gap = 82, 22
+    for i, m in enumerate(mods):
+        mx = fx + 8 + i * (mw + gap)
+        if m is None:
+            s.text(mx + mw / 2, y + 176, "…", 18, DIM, "middle", True); continue
+        lab = "ADS 12" if i == 5 else f"ADS {m + 1}"
+        joint(s, mx + mw / 2, y + 140)
+        brd(s, mx, y + 158, mw, lab, "sense")
+        skin(s, mx + 8, y + 196, mw - 16, 3)
+    s.text(fx + 8 + mw / 2, y + 226, "RLD leader", 10.5, K_SHARED, "middle", True)
+    s.text(fx + 8 + 1.5 * (mw + gap) + mw / 2, y + 226, "followers", 10.5, DIM, "middle")
+    facts(s, x + 720, y + 74, [("master", "CTRL, plugged on top of the carrier"),
+                                ("chip select", "AUX0…3 + CSB → 74LVC138 → CS1…CS12"),
+                                ("ADC clock", "one oscillator on the carrier → every CLK"),
+                                ("sync", "START to all, DRDY from module 1 only"),
+                                ("RLD", "shared on AREF: 1 leader, others followers"),
+                                ("joints", "DP headers under the carrier, DS on top")])
+    s.text(x + 16, y + 254, "The carrier replaces the bus: it routes every module directly, so no addressing protocol is involved.", 11, DIM)
+
+    # ---- 4 bus chain
+    x, y = 24, 634
+    panel(s, x, y, 1152, 290, "4 · Bus chain", "one sensing module per node along the cable; the CTRL heads the chain")
+    sx = [x + 40, x + 250, x + 520]
+    names = ["head", "node 1", "node n"]
+    cy = y + 82
+    s.line(x + 30, cy, x + 690, cy, "#bbbbbb", 6, cap="round")
+    for i, (bx, nm) in enumerate(zip(sx, names)):
+        s.text(bx + 85, y + 72, nm, 12, INK, "middle", True)
+        brd(s, bx, cy + 4, 170, "bus board", "bus")
+        joint(s, bx + 85, cy + 30, "B20")
+        brd(s, bx, cy + 48, 170, "CTRL  ·  LiPo" if i == 0 else "COM", "ctrl" if i == 0 else "com")
+        joint(s, bx + 85, cy + 74, "H20")
+        brd(s, bx, cy + 92, 170, "sensing module", "sense")
+        skin(s, bx, cy + 130, 170)
+        s.text(bx + 85, cy + 158, "own RLD", 10.5, K_SHARED, "middle", True)
+    s.text(x + 455, cy + 70, "…", 22, DIM, "middle", True); s.text(x + 455, cy - 8, "bus cable (18-way)", 10.5, DIM, "middle")
+    facts(s, x + 720, y + 74, [("masters", "CTRL at the head, a COM in every other node"),
+                                ("address", "A0…A4 = n selects node n (COM → CSB)"),
+                                ("enumeration", "STOP regenerated by each master (n ≤ 31)"),
+                                ("I²C", "each COM switches its local segment"),
+                                ("ADC clock", "CTRL timer on AUX3 → COM jumper → CLK"),
+                                ("RLD", "per node (R10 fitted, R23 open)"),
+                                ("START", "open point (review #5)"),
+                                ("power", "from the head; bypass wires on long chains")])
+    s.text(x + 16, y + 274, "Bus board: two FPC (IN/OUT) or one IDC tap; with IDC, STOP takes a 2-pin link between neighbours.", 11, DIM)
+    s.save("setups.svg")
+
+
+# ---------------------------------------------------------------------------------------------- setups with line paths
+L_SPI, L_CS, L_I2C, L_CLK, L_SYNC, L_STOP, L_RLD, L_PWR = (
+    "#3f8f4f", "#7a4fb0", "#2f74c0", "#d07a00", "#16927f", "#c0392b", "#b03a7a", "#777777")
+
+
+def lane(s, x, y1, y2, c, label=None, arrow="down", ly=None, dash=None, thru=(), lx=5):
+    """vertical line x from y1 to y2 (y1 < y2); arrow 'down' | 'up' | 'both' | None; thru = y of boards crossed"""
+    s.line(x, y1, x, y2, c, 2.4, dash)
+    if arrow in ("down", "both"): s.arrow(x, y2, 0, 1, c, 6)
+    if arrow in ("up", "both"): s.arrow(x, y1, 0, -1, c, 6)
+    for ty in thru: s.circle(x, ty, 3.2, "#fff", c, 1.8)
+    if label:
+        s.text(x + lx, (ly if ly is not None else (y1 + y2) / 2 + 4), label, 10.5, c, "start" if lx > 0 else "end", True)
+
+
+def hbus(s, x1, x2, y, c, label=None, dash=None):
+    s.line(x1, y, x2, y, c, 2.2, dash)
+    if label: s.text(x1 - 6, y + 4, label, 10, c, "end", True)
+
+
+def drop(s, x, y1, y2, c):
+    s.circle(x, y1, 2.6, c); s.line(x, y1, x, y2, c, 1.8); s.arrow(x, y2, 0, 1, c, 4.5)
+
+
+def rld(s, x, y_board_bottom, y_skin, label="own RLD (R10)"):
+    s.line(x, y_board_bottom, x, y_skin - 8, L_RLD, 2, "4 2"); s.arrow(x, y_skin - 8, 0, 1, L_RLD, 5)
+    s.text(x + 6, y_skin - 10, label, 10, L_RLD, bold=True)
+
+
+def setups_lines():
+    W, H = 1200, 1450
+    s = Svg(W, H)
+    s.text(24, 34, "The four target setups — where the lines go", 19, bold=True)
+    s.text(24, 54, "Side views, sensing module at the bottom (electrodes on the skin), master on top. "
+                   "Arrows show who drives; a hollow dot is a board the line passes through.", 12, DIM)
+    lx = 24
+    for c, lab in ((L_SPI, "SPI"), (L_CS, "address / chip select"), (L_I2C, "I²C"), (L_CLK, "ADC clock"),
+                   (L_SYNC, "START / DRDY"), (L_STOP, "STOP"), (L_RLD, "RLD / AREF"), (L_PWR, "power")):
+        s.line(lx, 72, lx + 18, 72, c, 3); s.text(lx + 24, 76, lab, 11); lx += 44 + 6.6 * len(lab)
+
+    # ---- 1 standalone
+    x, y = 24, 92
+    panel(s, x, y, 568, 330, "1 · Standalone node", "MCU module directly on the sensing module, battery-powered")
+    bx, bw = x + 30, 500
+    yc, ys = y + 76, y + 214
+    joint(s, bx + bw - 40, yc - 12, "top DS unfitted", dnp=True)
+    brd(s, bx, yc, bw, "CTRL  ·  LiPo  ·  USB-C", "ctrl")
+    joint(s, bx + bw - 40, yc + 62, "H20")
+    brd(s, bx, ys, bw, "sensing module (ADS1292)", "sense")
+    t, b = yc + 20, ys
+    lanes = [(L_SPI, "SPI", "both", None), (L_CS, "CSB", "down", None), (L_SYNC, "START", "down", None),
+             (L_SYNC, "DRDY", "up", None), (L_CLK, "CLK (opt.)", "down", "5 3"), (L_PWR, "3V3", "down", None)]
+    for i, (c, lab, ar, da) in enumerate(lanes):
+        lane(s, bx + 30 + i * 66, t, b, c, lab, ar, ly=t + 44 + (i % 2) * 18, dash=da)
+    skin(s, bx + 20, ys + 62, bw - 40, 6)
+    rld(s, bx + 60, ys + 20, ys + 62)
+
+    # ---- 2 node + I2C
+    x = 608
+    panel(s, x, y, 568, 330, "2 · Node + I²C module", "an actuator or IMU between the master and the sensing module")
+    bx, bw = x + 30, 500
+    yc, yi, ys = y + 76, y + 156, y + 236
+    joint(s, bx + bw - 40, yc - 12, "top DS unfitted", dnp=True)
+    brd(s, bx, yc, bw, "CTRL  ·  LiPo", "ctrl")
+    joint(s, bx + bw - 15, yc + 40, "H20")
+    brd(s, bx, yi, bw, "I²C module (DRV2625 / IMU)", "i2c", right=True)
+    joint(s, bx + bw - 15, yi + 40, "H20")
+    brd(s, bx, ys, bw, "sensing module (ADS1292)", "sense")
+    t = yc + 20
+    thr = [(L_SPI, "SPI", "both"), (L_CS, "CSB", "down"), (L_SYNC, "START", "down"), (L_SYNC, "DRDY", "up"),
+           (L_CLK, "CLK", "down")]
+    for i, (c, lab, ar) in enumerate(thr):
+        lane(s, bx + 26 + i * 50, t, ys, c, lab, ar, ly=t + 34, thru=[yi + 10])
+    loc = [(L_I2C, "SDA_L·SCL_L", "both"), (L_SYNC, "EN (AUX6)", "down"), (L_PWR, "VIN", "down")]
+    for i, (c, lab, ar) in enumerate(loc):
+        lane(s, bx + 280 + i * 80, t, yi, c, lab, ar, ly=t + 22 + (i % 2) * 18)
+    skin(s, bx + 20, ys + 62, bw - 40, 6)
+    rld(s, bx + 60, ys + 20, ys + 62)
+
+    # ---- 3 flex array
+    x, y = 24, 438
+    panel(s, x, y, 1152, 410, "3 · Flex array", "up to 12 sensing modules and one MCU module on a flex carrier, no bus board, no COM")
+    fx, fw = x + 30, 1090
+    yc, yf, ym = y + 70, y + 170, y + 300
+    bx, bw = fx + 10, 330
+    brd(s, bx, yc, bw, "CTRL", "ctrl")
+    joint(s, bx + bw - 15, yc + 40, "H20")
+    st, fi = ROLE["flex"]
+    s.rect(fx, yf, fw, 98, fi, st, rx=6, sw=1.6)
+    s.text(fx + fw - 10, yf + 16, "flex carrier", 11, st, "end", True)
+    s.rect(fx + 10, yf + 26, 110, 22, "#fff", L_CS, 3, sw=1.6); s.text(fx + 65, yf + 41, "2 × 74LVC138", 10.5, L_CS, "middle", True)
+    s.rect(fx + 10, yf + 58, 110, 22, "#fff", L_CLK, 3, sw=1.6); s.text(fx + 65, yf + 73, "oscillator", 10.5, L_CLK, "middle", True)
+    mw, gap = 120, 22
+    x0 = fx + 170
+    xb = fx + 140
+    xe = x0 + 6 * (mw + gap) - gap
+    buses = [(yf + 30, L_SPI, "SPI"), (yf + 44, L_SYNC, "START"), (yf + 58, L_CLK, "CLK"),
+             (yf + 72, L_RLD, "AREF (RLD)"), (yf + 86, L_CS, "CS1…CS12")]
+    for by, c, lab in buses:
+        hbus(s, xb, xe, by, c, None, "5 3" if c == L_CS else None)
+        s.text(xe + 8, by + 4, lab, 10, c, bold=True)
+    s.poly([(fx + 120, yf + 37), (fx + 132, yf + 37), (fx + 132, yf + 86), (xb, yf + 86)], L_CS, 2)
+    s.poly([(fx + 120, yf + 69), (fx + 128, yf + 69), (fx + 128, yf + 58), (xb, yf + 58)], L_CLK, 2)
+    t = yc + 20
+    lane(s, fx + 40, t, yf + 26, L_CS, "CSB + AUX0…3", "down", ly=t + 34)
+    lane(s, fx + 150, t, yf + 30, L_SPI, "SPI", "both", ly=t + 34)
+    lane(s, fx + 192, t, yf + 44, L_SYNC, "START", "down", ly=t + 58, thru=[yf + 30])
+    lane(s, fx + 236, t, yf, L_PWR, "3V3", "down", ly=t + 34)
+    for k, (by, c, _) in enumerate(buses[:2]): s.circle([fx + 150, fx + 192][k], by, 3, c)
+    mods = [1, 2, 3, 4, None, 12]
+    for i, m in enumerate(mods):
+        mx = x0 + i * (mw + gap)
+        if m is None:
+            s.text(mx + mw / 2, ym + 14, "…", 20, DIM, "middle", True); continue
+        joint(s, mx + mw - 12, ym - 14)
+        brd(s, mx, ym, mw, f"ADS {m}", "sense")
+        for k, (by, c, _) in enumerate(buses):
+            drop(s, mx + 12 + k * 18, by, ym, c)
+        if m == 1:
+            lane(s, mx + 106, t, ym, L_SYNC, "DRDY (module 1)", "up", ly=t + 72, thru=[yf + 30, yf + 44, yf + 58, yf + 72, yf + 86])
+        skin(s, mx + 10, ym + 52, mw - 20, 3)
+    rld(s, x0 + 20, ym + 20, ym + 52, "leader drives the RLD electrode (R10); followers R10 off, R23 on all")
+    s.text(fx, y + 392, "The carrier replaces the bus: it routes every module directly, so no addressing protocol is involved. "
+                        "Joints: DP headers under the carrier, one DS on top for the CTRL.", 11, DIM)
+
+    # ---- 4 bus chain
+    x, y = 24, 864
+    panel(s, x, y, 1152, 570, "4 · Bus chain", "one sensing module per node along the cable; the CTRL heads the chain")
+    cy = y + 88
+    s.rect(x + 20, cy - 6, 1112, 12, "#dddddd", rx=6)
+    s.text(x + 1126, cy - 12, "bus cable (18-way)", 10.5, DIM, "end")
+    stacks = [(x + 20, "head", "ctrl"), (x + 400, "node 1", "com"), (x + 780, "node n", "com")]
+    s.text(x + 755, cy + 240, "…", 24, DIM, "middle", True)
+    for bx, nm, role in stacks:
+        bw = 330
+        yb, ym, ys = cy + 30, cy + 170, cy + 330
+        s.text(bx + bw / 2, cy - 12, nm, 12.5, INK, "middle", True)
+        brd(s, bx, yb, bw, "bus board", "bus")
+        joint(s, bx + bw - 6, yb + 40, "B20")
+        brd(s, bx, ym, bw, "CTRL  ·  LiPo" if role == "ctrl" else "COM", role)
+        joint(s, bx + bw - 6, ym + 40, "H20")
+        brd(s, bx, ys, bw, "sensing module (ADS1292)", "sense")
+        skin(s, bx + 20, ys + 62, bw - 40, 5)
+        rld(s, bx + 40, ys + 20, ys + 62)
+        # cable → bus board taps
+        for k in (18, 68, 118, 178, 238, 298): s.line(bx + k, cy + 6, bx + k, yb, "#cfcfcf", 1.4)
+        t1, b1, t2, b2 = yb + 20, ym, ym + 20, ys
+        head = role == "ctrl"
+        # address / CSB
+        lane(s, bx + 18, t1, b1, L_CS, "A0…A4", "up" if head else "down", ly=t1 + 34)
+        lane(s, bx + 18, t2, b2, L_CS, "CSB", "down", ly=t2 + 34)
+        # SPI through
+        lane(s, bx + 68, t1, b2, L_SPI, "SPI", "both", ly=t1 + 64, thru=[ym + 10])
+        # I2C
+        lane(s, bx + 118, t1, b1, L_I2C, "SDA·SCL", "up" if head else "both", ly=t1 + 34)
+        # STOP
+        if head:
+            lane(s, bx + 178, t1, b1, L_STOP, "STOP", "up", ly=t1 + 64)
+        else:
+            lane(s, bx + 172, t1, b1, L_STOP, None, "down")
+            lane(s, bx + 184, t1, b1, L_STOP, "STOP", "up", ly=t1 + 64)
+        # clock
+        lane(s, bx + 238, t1, b1, L_CLK, "AUX3", "up" if head else "down", ly=t1 + 34)
+        lane(s, bx + 238, t2, b2, L_CLK, "CLK" if head else "CLK (JP1)", "down", ly=t2 + 64)
+        # DRDY / START
+        if head:
+            lane(s, bx + 118, t2, b2, L_SYNC, "START", "down", ly=t2 + 34)
+            lane(s, bx + 178, t2, b2, L_SYNC, "DRDY", "up", ly=t2 + 64)
+        else:
+            lane(s, bx + 118, t2, b2, L_SYNC, "START ?", "down", ly=t2 + 34, dash="3 3")
+        # power
+        lane(s, bx + 298, t1, b2, L_PWR, "3V3", "up" if head else "down", ly=t1 + 94, thru=[ym + 10])
+    s.text(x + 16, y + 512, "STOP is the only line that does not run straight along the cable: each bus board splits it into IN (down to the master) and OUT (back up), "
+                            "so the cable carries one segment per hop.", 11, DIM)
+    s.text(x + 16, y + 530, "START on a COM node is an open point (review #5): the COM has no spare GPIO to drive it. "
+                            "Bus board: two FPC (IN/OUT) or one IDC tap; with IDC, STOP takes a 2-pin link between neighbours.", 11, DIM)
+    s.text(x + 16, y + 548, "The head's I²C goes up to the shared bus as the I²C master; every COM answers as a client (0x08 + n) and switches its node's local segment.", 11, DIM)
+    s.save("setups_lines.svg")
+
+
+# ---------------------------------------------------------------------------------------------- B20 -> H20 through the master
+L_AUX = "#5a6f8f"
+
+
+def net_col(n):
+    if n in ("GND", "3V3", "VIN"): return L_PWR
+    if n in ("SCLK", "PICO", "POCI"): return L_SPI
+    if n[0] == "A" and n[1:].isdigit() or n == "CSB": return L_CS
+    if n in ("SDA", "SCL", "SDA_L", "SCL_L"): return L_I2C
+    if n.startswith("STOP"): return L_STOP
+    if n == "AREF": return L_RLD
+    if n == "CLK": return L_CLK
+    if n in ("START", "DRDY"): return L_SYNC
+    return L_AUX
+
+
+def tbg(s, x, y, t, size, c, anchor="start"):
+    """text on a white background (labels drawn over curves)"""
+    w = 0.56 * size * len(t)
+    x0 = x if anchor == "start" else x - w
+    s.rect(x0 - 2, y - size + 1, w + 4, size + 3, "#ffffff", rx=2, op=0.9)
+    s.text(x, y, t, size, c, anchor)
+
+
+def pin_cell(s, x, y, pin, name, w=130, right=False):
+    c = net_col(name)
+    s.rect(x, y - 11, w, 22, "#fff", c, 3, sw=1.8)
+    if right:
+        s.text(x + 8, y + 4, str(pin), 10, DIM); s.text(x + w - 8, y + 4, name, 11.5, c, "end", True)
+    else:
+        s.text(x + 8, y + 4, name, 11.5, c, bold=True); s.text(x + w - 8, y + 4, str(pin), 10, DIM, "end")
+
+
+def curve(s, x1, y1, x2, y2, c, w=2, dash=None):
+    mx = (x1 + x2) / 2
+    d = f' stroke-dasharray="{dash}"' if dash else ""
+    s.add(f'<path d="M{x1:.1f},{y1:.1f} C{mx:.1f},{y1:.1f} {mx:.1f},{y2:.1f} {x2:.1f},{y2:.1f}" fill="none" stroke="{c}" stroke-width="{w}"{d}/>')
+
+
+def face_map():
+    W, H = 1040, 770
+    s = Svg(W, H)
+    s.text(24, 34, "What the master does between its two faces", 19, bold=True)
+    s.text(24, 54, "B20 (top receptacle, from the bus board) on the left, H20 (bottom header, to the HMI boards) on the right. "
+                   "Shown for a COM; the CTRL differences are listed below.", 12, DIM)
+    y0, st = 120, 28
+    xl, xr, cw = 40, 870, 130
+    Y = lambda i: y0 + (i - 1) * st
+    s.text(xl, y0 - 26, "B20 — bus face", 13, bold=True); s.text(xr + cw, y0 - 26, "H20 — HMI face", 13, INK, "end", True)
+    s.rect(xl + cw + 20, y0 - 40, xr - xl - cw - 40, 20 * st + 50, "#f6f6f6", "#dddddd", rx=10)
+    s.text((xl + xr + cw) / 2, y0 - 26, "master (COM)", 12, DIM, "middle", True)
+    hpos = {}
+    for i, n in enumerate(H20, 1): hpos.setdefault(n, []).append(i)
+    xa, xb = xl + cw, xr
+    # copper pass-through
+    for i, n in enumerate(B20, 1):
+        for j in hpos.get(n, []):
+            curve(s, xa, Y(i), xb, Y(j), net_col(n), 2)
+    # blocks
+    bx, bw = xa + 70, 150
+    def block(yt, yb, title, c):
+        s.rect(bx, yt, bw, yb - yt, "#fff", c, 6, sw=2)
+        s.text(bx + bw / 2, (yt + yb) / 2 + 4, title, 11.5, c, "middle", True)
+    # address decoder: B20 3..7 -> H20 3 (CSB)
+    block(Y(3) - 6, Y(7) + 6, "address decoder", L_CS)
+    for i in range(3, 8): s.line(xa, Y(i), bx, Y(i), L_CS, 2)
+    curve(s, bx + bw, Y(5), xb, Y(hpos["CSB"][0]), L_CS, 2.4)
+    tbg(s, bx + bw + 8, Y(5) - 14, "CSB = (A == n)", 10, L_CS)
+    # STOP
+    block(Y(8) - 8, Y(9) + 8, "STOP: count, latch n", L_STOP)
+    s.line(xa, Y(8), bx, Y(8), L_STOP, 2); s.arrow(bx, Y(8), 1, 0, L_STOP, 5)
+    s.line(bx, Y(9), xa, Y(9), L_STOP, 2); s.arrow(xa, Y(9), -1, 0, L_STOP, 5)
+    # I2C bridge
+    block(Y(10) - 8, Y(11) + 8, "PCA9306, EN = ¬CSB", L_I2C)
+    for i in (10, 11): s.line(xa, Y(i), bx, Y(i), L_I2C, 2)
+    curve(s, bx + bw, Y(10), xb, Y(hpos["SDA_L"][0]), L_I2C, 2)
+    curve(s, bx + bw, Y(11), xb, Y(hpos["SCL_L"][0]), L_I2C, 2)
+    s.circle(bx - 30, Y(10), 4.5, "#fff", L_I2C, 2); s.circle(bx - 30, Y(11), 4.5, "#fff", L_I2C, 2)
+    s.text(bx - 30, Y(10) - 12, "client 0x08 + n", 10, L_I2C, "middle")
+    # H20-only lines start at the master
+    src = {"START": "GPIO (CTRL) · open on a COM", "CLK": "AUX3 jumper (COM) · timer (CTRL)",
+           "DRDY": "read by the master (opt. → AUX0)", "AUX6": "GPIO (CTRL)", "AUX7": "GPIO (CTRL)"}
+    for n, txt in src.items():
+        j = hpos[n][0]; c = net_col(n)
+        if n == "DRDY":
+            s.line(xb - 60, Y(j), xb, Y(j), c, 2.4); s.arrow(xb - 60, Y(j), -1, 0, c, 5)
+        else:
+            s.add(f'<polygon points="{xb-60},{Y(j)-6} {xb-54},{Y(j)} {xb-60},{Y(j)+6} {xb-66},{Y(j)}" fill="{c}"/>')
+            s.line(xb - 54, Y(j), xb, Y(j), c, 2.4)
+        tbg(s, xb - 72, Y(j) + 4, txt, 10, c, "end")
+    # AUX3 -> CLK jumper (dashed)
+    curve(s, xa, Y(19), xb - 66, Y(hpos["CLK"][0]), L_CLK, 1.6, "4 3")
+    for i, n in enumerate(B20, 1): pin_cell(s, xl, Y(i), i, n, cw)
+    for j, n in enumerate(H20, 1): pin_cell(s, xr, Y(j), j, n, cw, right=True)
+    yy = Y(20) + 50
+    s.text(24, yy, "Plain curves: copper pass-through (GND reaches two H20 pins). Boxes: logic on the master. Diamonds: lines that start on the master. "
+                   "Dashed: COM jumper AUX3 → CLK (open by default).", 11, DIM)
+    s.text(24, yy + 18, "On a CTRL: A0…A4 and STOP_OUT are outputs (STOP_IN unused), SDA_L/SCL_L are strapped to SDA/SCL, "
+                        "and CSB, CLK, START, AUX6, AUX7 come from its GPIO / timer.", 11, DIM)
+    s.save("face_map.svg")
+
+
+# ---------------------------------------------------------------------------------------------- cable -> bus board -> B20
+# (cable pin, v2 name, stack line, B20 pin or None)
+CABLE_ROWS = [(1, "AUX1", "AUX0", 16), (2, "3V3", "3V3", 2), (3, "GND", "GND", 1), (4, "AUX3", "AUX2", 18),
+              (5, "A0", "A0", 3), (6, "A1", "A1", 4), (7, "A2", "A2", 5), (8, "A3", "A3", 6), (9, "A4", "A4", 7),
+              (10, "POCI", "POCI", 14), (11, "PICO", "PICO", 13), (12, "SCLK", "SCLK", 12), (13, "STOP", "STOP", None),
+              (14, "IO2", "AUX3", 19), (15, "SDA", "SDA", 10), (16, "SCL", "SCL", 11), (17, "AUX2", "AUX1", 17),
+              (18, "extRef", "AREF", 15)]
+
+
+def cable_map():
+    W, H = 1100, 840
+    s = Svg(W, H)
+    s.text(24, 34, "Bus board: cable conductors to the B20 face", 19, bold=True)
+    s.text(24, 54, "FPC bus board, one row per conductor. The cable keeps the v2 18-way order; the stack renames the four AUX lines. "
+                   "The OUT connector is pin-reversed so a plain FFC links OUT to the next IN.", 12, DIM)
+    y0, st = 128, 32
+    Y = lambda i: y0 + (i - 1) * st
+    xin, xout, cw = 40, 900, 150
+    xb = 480
+    s.rect(xin + cw + 30, y0 - 46, xout - xin - cw - 60, 18 * st + 58, "#f7ebc6", "#b8860b", rx=10, op=0.35)
+    s.text(xin + cw + 44, y0 - 28, "bus board", 12, "#8a6d00", "start", True)
+    s.text(xin, y0 - 28, "cable IN", 13, bold=True); s.text(xout + cw, y0 - 28, "cable OUT", 13, INK, "end", True)
+    s.text(xb + 75, y0 - 28, "B20 (to the master)", 12, INK, "middle", True)
+    for pin, v2, st_name, b in CABLE_ROWS:
+        y = Y(pin); c = net_col(st_name)
+        # IN cell: pin, v2 name
+        s.rect(xin, y - 12, cw, 24, "#fff", c, 3, sw=1.8)
+        s.text(xin + 8, y + 4, str(pin), 10, DIM); s.text(xin + 30, y + 4, v2, 11.5, c, bold=True)
+        s.rect(xout, y - 12, cw, 24, "#fff", c, 3, sw=1.8)
+        s.text(xout + cw - 8, y + 4, str(19 - pin), 10, DIM, "end"); s.text(xout + 8, y + 4, v2, 11.5, c, bold=True)
+        if b is None:   # STOP: split
+            s.line(xin + cw, y, xb, y, c, 2.4); s.arrow(xb, y, 1, 0, c, 5)
+            s.line(xb + 150, y, xout, y, c, 2.4); s.arrow(xout, y, 1, 0, c, 5)
+            s.rect(xb, y - 12, 150, 24, "#fff", c, 3, sw=1.8)
+            s.text(xb + 75, y + 4, "B20-8 IN · B20-9 OUT", 10.5, c, "middle", True)
+            continue
+        if st_name == "3V3":
+            jx = xb - 44
+            s.poly([(xin + cw, y), (jx, y), (jx, y - 17), (xb + 190, y - 17), (xb + 190, y), (xout - 70, y)], c, 2.4)
+            s.line(xout - 40, y, xout, y, c, 2.4); s.circle(jx, y, 3.5, c)
+            s.rect(xout - 70, y - 7, 30, 14, "#fff", c, 2, sw=1.6); s.text(xout - 55, y + 4, "JP1", 9, c, "middle", True)
+            s.line(jx, y, xb, y, c, 2.4)
+            s.rect(xb - 36, y - 7, 30, 14, "#fff", c, 2, sw=1.6); s.text(xb - 21, y + 4, "JP2", 9, c, "middle", True)
+        else:
+            s.line(xin + cw, y, xout, y, c, 2.4)
+        s.rect(xb, y - 12, 150, 24, "#fff", c, 3, sw=1.8)
+        s.text(xb + 8, y + 4, f"B20-{b}", 10, DIM); s.text(xb + 142, y + 4, st_name, 11.5, c, "end", True)
+        if v2 != st_name: s.text(xb - 8, y - 5, f"{v2} → {st_name}", 9.5, L_AUX, "end")
+    # VIN: no conductor; pads + JP3 strap to stack AUX2 (cable pin 4)
+    yv = Y(18) + 52
+    c = L_PWR
+    s.rect(xb, yv - 12, 150, 24, "#fff", c, 3, sw=1.8)
+    s.text(xb + 8, yv + 4, "B20-20", 10, DIM); s.text(xb + 142, yv + 4, "VIN", 11.5, c, "end", True)
+    s.line(xb + 150, yv, xb + 210, yv, c, 2); s.circle(xb + 216, yv, 6, "#fff", c, 2); s.circle(xb + 236, yv, 6, "#fff", c, 2)
+    s.text(xb + 250, yv + 4, "W5/W6 wire pads", 10.5, c)
+    s.line(xb - 20, yv, xb, yv, c, 2, "4 3")
+    s.poly([(xb - 20, yv), (xb - 20, Y(4) + 14)], c, 1.8, "4 3")
+    s.rect(xb - 36, Y(4) + 10, 32, 14, "#fff", c, 2, sw=1.6, dash="3 2"); s.text(xb - 20, Y(4) + 21, "JP3", 9, c, "middle", True)
+    s.line(xb - 20, Y(4) + 10, xb - 20, Y(4), c, 1.8, "4 3"); s.circle(xb - 20, Y(4), 3, c)
+    s.text(xb - 44, yv + 4, "VIN has no cable conductor: wire pads, or JP3 (open) onto stack AUX2", 10.5, c, "end")
+    s.text(24, yv + 44, "STOP has no copper IN → OUT: the master rebuilds it (B20-8 in, B20-9 out). GND also on the shield tabs 19, 20.", 11, DIM)
+    s.text(24, yv + 62, "3V3: JP1 links IN → OUT (cut it to take the cable out of the power path), JP2 taps the cable to the stack; "
+                        "W1/W2 3V3 and W3/W4 GND wire pads for the bypass.", 11, DIM)
+    s.text(24, yv + 80, "IDC bus board: one 2×9 connector crimped mid-ribbon, same conductor order, no OUT connector and no JP1; "
+                        "STOP leaves the ribbon and uses a 2-pin link to the neighbour.", 11, DIM)
+    s.save("cable_map.svg")
+
+
+if __name__ == "__main__":
+    line_matrix()
+    line_paths()
+    setups()
+    setups_lines()
+    face_map()
+    cable_map()

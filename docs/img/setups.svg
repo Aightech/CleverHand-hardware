@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="944" viewBox="0 0 1200 944" font-family="Helvetica, Arial, sans-serif">
+<rect width="1200" height="944" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">The four target setups</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">Side views, sensing module at the bottom (electrodes on the skin), master on top. One master per stack: a CTRL, or a COM in a chain node.</text>
+<rect x="24.0" y="66.0" width="14.0" height="12.0" rx="2" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.4"/>
+<text x="44.0" y="76.0" font-size="11" fill="#222" text-anchor="start">CTRL (MCU module)</text>
+<rect x="173.0" y="66.0" width="14.0" height="12.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.4"/>
+<text x="193.0" y="76.0" font-size="11" fill="#222" text-anchor="start">COM (communication module)</text>
+<rect x="385.0" y="66.0" width="14.0" height="12.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.4"/>
+<text x="405.0" y="76.0" font-size="11" fill="#222" text-anchor="start">bus board</text>
+<rect x="478.0" y="66.0" width="14.0" height="12.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.4"/>
+<text x="498.0" y="76.0" font-size="11" fill="#222" text-anchor="start">sensing module</text>
+<rect x="606.0" y="66.0" width="14.0" height="12.0" rx="2" fill="#e8f3dc" fill-opacity="1.0" stroke="#6a9e3f" stroke-width="1.4"/>
+<text x="626.0" y="76.0" font-size="11" fill="#222" text-anchor="start">I²C module</text>
+<rect x="706.0" y="66.0" width="14.0" height="12.0" rx="2" fill="#ece3f6" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.4"/>
+<text x="726.0" y="76.0" font-size="11" fill="#222" text-anchor="start">flex carrier</text>
+<rect x="820.0" y="66.0" width="14.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="840.0" y="76.0" font-size="11" fill="#222" text-anchor="start">DF40 joint</text>
+<rect x="24.0" y="92.0" width="568.0" height="240.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="40.0" y="118.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">1 · Standalone node</text>
+<text x="40.0" y="136.0" font-size="11" fill="#666" text-anchor="start">MCU module directly on the sensing module, battery-powered</text>
+<rect x="152.0" y="170.0" width="24.0" height="12.0" rx="2" fill="#fff" fill-opacity="1.0" stroke="#555" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="180.0" y="180.0" font-size="9.5" fill="#666" text-anchor="start">top DS unfitted</text>
+<rect x="64.0" y="182.0" width="200.0" height="20.0" rx="4" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="164.0" y="196.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">CTRL  ·  LiPo  ·  USB-C</text>
+<rect x="152.0" y="208.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="180.0" y="218.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="64.0" y="226.0" width="200.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="164.0" y="240.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">sensing module (ADS1292)</text>
+<circle cx="89.0" cy="260.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="139.0" cy="260.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="189.0" cy="260.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="239.0" cy="260.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="58.0" y="264.0" width="212.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="314.0" y="178.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">master</text>
+<text x="406.0" y="178.0" font-size="11.5" fill="#222" text-anchor="start">CTRL</text>
+<text x="314.0" y="198.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">chip select</text>
+<text x="406.0" y="198.0" font-size="11.5" fill="#222" text-anchor="start">CTRL GPIO on CSB</text>
+<text x="314.0" y="218.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">ADC clock</text>
+<text x="406.0" y="218.0" font-size="11.5" fill="#222" text-anchor="start">internal, or CTRL timer on CLK</text>
+<text x="314.0" y="238.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">RLD</text>
+<text x="406.0" y="238.0" font-size="11.5" fill="#222" text-anchor="start">own (R10 fitted, R23 open)</text>
+<text x="314.0" y="258.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">power</text>
+<text x="406.0" y="258.0" font-size="11.5" fill="#222" text-anchor="start">LiPo + charger on the CTRL</text>
+<text x="40.0" y="316.0" font-size="11" fill="#666" text-anchor="start">The smallest node: two boards, one joint, small enclosure.</text>
+<rect x="608.0" y="92.0" width="568.0" height="240.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="624.0" y="118.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">2 · Node + I²C module</text>
+<text x="624.0" y="136.0" font-size="11" fill="#666" text-anchor="start">an actuator or IMU between the master and the sensing module</text>
+<rect x="736.0" y="170.0" width="24.0" height="12.0" rx="2" fill="#fff" fill-opacity="1.0" stroke="#555" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="764.0" y="180.0" font-size="9.5" fill="#666" text-anchor="start">top DS unfitted</text>
+<rect x="648.0" y="182.0" width="200.0" height="20.0" rx="4" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="748.0" y="196.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">CTRL  ·  LiPo</text>
+<rect x="736.0" y="208.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="764.0" y="218.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="648.0" y="226.0" width="200.0" height="20.0" rx="4" fill="#e8f3dc" fill-opacity="1.0" stroke="#6a9e3f" stroke-width="1.6"/>
+<text x="748.0" y="240.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">I²C module (DRV2625 / IMU)</text>
+<rect x="736.0" y="252.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="764.0" y="262.0" font-size="9.5" fill="#666" text-anchor="start">H20 (passed through)</text>
+<rect x="648.0" y="270.0" width="200.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="748.0" y="284.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">sensing module (ADS1292)</text>
+<circle cx="673.0" cy="304.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="723.0" cy="304.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="773.0" cy="304.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="823.0" cy="304.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="642.0" y="308.0" width="212.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="888.0" y="178.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">master</text>
+<text x="980.0" y="178.0" font-size="11.5" fill="#222" text-anchor="start">CTRL</text>
+<text x="888.0" y="198.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">I²C module</text>
+<text x="980.0" y="198.0" font-size="11.5" fill="#222" text-anchor="start">SDA_L/SCL_L, EN/INT on AUX6/7</text>
+<text x="888.0" y="218.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">actuator</text>
+<text x="980.0" y="218.0" font-size="11.5" fill="#222" text-anchor="start">current from VIN (battery)</text>
+<text x="888.0" y="238.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">sensing</text>
+<text x="980.0" y="238.0" font-size="11.5" fill="#222" text-anchor="start">as in setup 1</text>
+<text x="888.0" y="258.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">check</text>
+<text x="980.0" y="258.0" font-size="11.5" fill="#222" text-anchor="start">2.0 mm gap vs tallest part</text>
+<rect x="24.0" y="348.0" width="1152.0" height="270.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="40.0" y="374.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">3 · Flex array</text>
+<text x="40.0" y="392.0" font-size="11" fill="#666" text-anchor="start">up to 12 sensing modules and one MCU module on a flex carrier, no bus board, no COM</text>
+<rect x="74.0" y="418.0" width="160.0" height="20.0" rx="4" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="154.0" y="432.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">CTRL</text>
+<rect x="142.0" y="444.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="170.0" y="454.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="64.0" y="462.0" width="620.0" height="22.0" rx="4" fill="#ece3f6" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.6"/>
+<text x="374.0" y="477.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">flex carrier  ·  2 × 74LVC138  ·  oscillator</text>
+<rect x="101.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="72.0" y="506.0" width="82.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="113.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 1</text>
+<circle cx="91.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="113.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="135.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="74.0" y="544.0" width="78.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<rect x="205.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="176.0" y="506.0" width="82.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="217.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 2</text>
+<circle cx="195.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="217.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="239.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="178.0" y="544.0" width="78.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<rect x="309.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="280.0" y="506.0" width="82.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="321.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 3</text>
+<circle cx="299.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="321.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="343.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="282.0" y="544.0" width="78.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<rect x="413.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="384.0" y="506.0" width="82.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="425.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 4</text>
+<circle cx="403.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="425.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="447.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="386.0" y="544.0" width="78.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="529.0" y="524.0" font-size="18" fill="#666" text-anchor="middle" font-weight="bold">…</text>
+<rect x="621.0" y="488.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="592.0" y="506.0" width="82.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="633.0" y="520.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 12</text>
+<circle cx="611.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="633.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="655.0" cy="540.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="594.0" y="544.0" width="78.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="113.0" y="574.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">RLD leader</text>
+<text x="269.0" y="574.0" font-size="10.5" fill="#666" text-anchor="middle">followers</text>
+<text x="744.0" y="422.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">master</text>
+<text x="836.0" y="422.0" font-size="11.5" fill="#222" text-anchor="start">CTRL, plugged on top of the carrier</text>
+<text x="744.0" y="442.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">chip select</text>
+<text x="836.0" y="442.0" font-size="11.5" fill="#222" text-anchor="start">AUX0…3 + CSB → 74LVC138 → CS1…CS12</text>
+<text x="744.0" y="462.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">ADC clock</text>
+<text x="836.0" y="462.0" font-size="11.5" fill="#222" text-anchor="start">one oscillator on the carrier → every CLK</text>
+<text x="744.0" y="482.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">sync</text>
+<text x="836.0" y="482.0" font-size="11.5" fill="#222" text-anchor="start">START to all, DRDY from module 1 only</text>
+<text x="744.0" y="502.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">RLD</text>
+<text x="836.0" y="502.0" font-size="11.5" fill="#222" text-anchor="start">shared on AREF: 1 leader, others followers</text>
+<text x="744.0" y="522.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">joints</text>
+<text x="836.0" y="522.0" font-size="11.5" fill="#222" text-anchor="start">DP headers under the carrier, DS on top</text>
+<text x="40.0" y="602.0" font-size="11" fill="#666" text-anchor="start">The carrier replaces the bus: it routes every module directly, so no addressing protocol is involved.</text>
+<rect x="24.0" y="634.0" width="1152.0" height="290.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="40.0" y="660.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">4 · Bus chain</text>
+<text x="40.0" y="678.0" font-size="11" fill="#666" text-anchor="start">one sensing module per node along the cable; the CTRL heads the chain</text>
+<line x1="54.0" y1="716.0" x2="714.0" y2="716.0" stroke="#bbbbbb" stroke-width="6" stroke-linecap="round"/>
+<text x="149.0" y="706.0" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">head</text>
+<rect x="64.0" y="720.0" width="170.0" height="20.0" rx="4" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.6"/>
+<text x="149.0" y="734.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">bus board</text>
+<rect x="137.0" y="746.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="165.0" y="756.0" font-size="9.5" fill="#666" text-anchor="start">B20</text>
+<rect x="64.0" y="764.0" width="170.0" height="20.0" rx="4" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="149.0" y="778.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">CTRL  ·  LiPo</text>
+<rect x="137.0" y="790.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="165.0" y="800.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="64.0" y="808.0" width="170.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="149.0" y="822.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">sensing module</text>
+<circle cx="85.2" cy="842.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="127.8" cy="842.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="170.2" cy="842.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="212.8" cy="842.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="58.0" y="846.0" width="182.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="149.0" y="874.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">own RLD</text>
+<text x="359.0" y="706.0" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">node 1</text>
+<rect x="274.0" y="720.0" width="170.0" height="20.0" rx="4" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.6"/>
+<text x="359.0" y="734.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">bus board</text>
+<rect x="347.0" y="746.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="375.0" y="756.0" font-size="9.5" fill="#666" text-anchor="start">B20</text>
+<rect x="274.0" y="764.0" width="170.0" height="20.0" rx="4" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="359.0" y="778.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">COM</text>
+<rect x="347.0" y="790.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="375.0" y="800.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="274.0" y="808.0" width="170.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="359.0" y="822.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">sensing module</text>
+<circle cx="295.2" cy="842.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="337.8" cy="842.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="380.2" cy="842.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="422.8" cy="842.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="268.0" y="846.0" width="182.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="359.0" y="874.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">own RLD</text>
+<text x="629.0" y="706.0" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">node n</text>
+<rect x="544.0" y="720.0" width="170.0" height="20.0" rx="4" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.6"/>
+<text x="629.0" y="734.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">bus board</text>
+<rect x="617.0" y="746.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="645.0" y="756.0" font-size="9.5" fill="#666" text-anchor="start">B20</text>
+<rect x="544.0" y="764.0" width="170.0" height="20.0" rx="4" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="629.0" y="778.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">COM</text>
+<rect x="617.0" y="790.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="645.0" y="800.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="544.0" y="808.0" width="170.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="629.0" y="822.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">sensing module</text>
+<circle cx="565.2" cy="842.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="607.8" cy="842.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="650.2" cy="842.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="692.8" cy="842.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="538.0" y="846.0" width="182.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="629.0" y="874.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">own RLD</text>
+<text x="479.0" y="786.0" font-size="22" fill="#666" text-anchor="middle" font-weight="bold">…</text>
+<text x="479.0" y="708.0" font-size="10.5" fill="#666" text-anchor="middle">bus cable (18-way)</text>
+<text x="744.0" y="708.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">masters</text>
+<text x="836.0" y="708.0" font-size="11.5" fill="#222" text-anchor="start">CTRL at the head, a COM in every other node</text>
+<text x="744.0" y="728.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">address</text>
+<text x="836.0" y="728.0" font-size="11.5" fill="#222" text-anchor="start">A0…A4 = n selects node n (COM → CSB)</text>
+<text x="744.0" y="748.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">enumeration</text>
+<text x="836.0" y="748.0" font-size="11.5" fill="#222" text-anchor="start">STOP regenerated by each master (n ≤ 31)</text>
+<text x="744.0" y="768.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">I²C</text>
+<text x="836.0" y="768.0" font-size="11.5" fill="#222" text-anchor="start">each COM switches its local segment</text>
+<text x="744.0" y="788.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">ADC clock</text>
+<text x="836.0" y="788.0" font-size="11.5" fill="#222" text-anchor="start">CTRL timer on AUX3 → COM jumper → CLK</text>
+<text x="744.0" y="808.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">RLD</text>
+<text x="836.0" y="808.0" font-size="11.5" fill="#222" text-anchor="start">per node (R10 fitted, R23 open)</text>
+<text x="744.0" y="828.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">START</text>
+<text x="836.0" y="828.0" font-size="11.5" fill="#222" text-anchor="start">open point (review #5)</text>
+<text x="744.0" y="848.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">power</text>
+<text x="836.0" y="848.0" font-size="11.5" fill="#222" text-anchor="start">from the head; bypass wires on long chains</text>
+<text x="40.0" y="908.0" font-size="11" fill="#666" text-anchor="start">Bus board: two FPC (IN/OUT) or one IDC tap; with IDC, STOP takes a 2-pin link between neighbours.</text>
+</svg>

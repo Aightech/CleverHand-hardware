@@ -1,0 +1,467 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1450" viewBox="0 0 1200 1450" font-family="Helvetica, Arial, sans-serif">
+<rect width="1200" height="1450" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">The four target setups — where the lines go</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">Side views, sensing module at the bottom (electrodes on the skin), master on top. Arrows show who drives; a hollow dot is a board the line passes through.</text>
+<line x1="24.0" y1="72.0" x2="42.0" y2="72.0" stroke="#3f8f4f" stroke-width="3" stroke-linecap="butt"/>
+<text x="48.0" y="76.0" font-size="11" fill="#222" text-anchor="start">SPI</text>
+<line x1="87.8" y1="72.0" x2="105.8" y2="72.0" stroke="#7a4fb0" stroke-width="3" stroke-linecap="butt"/>
+<text x="111.8" y="76.0" font-size="11" fill="#222" text-anchor="start">address / chip select</text>
+<line x1="270.4" y1="72.0" x2="288.4" y2="72.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<text x="294.4" y="76.0" font-size="11" fill="#222" text-anchor="start">I²C</text>
+<line x1="334.2" y1="72.0" x2="352.2" y2="72.0" stroke="#d07a00" stroke-width="3" stroke-linecap="butt"/>
+<text x="358.2" y="76.0" font-size="11" fill="#222" text-anchor="start">ADC clock</text>
+<line x1="437.6" y1="72.0" x2="455.6" y2="72.0" stroke="#16927f" stroke-width="3" stroke-linecap="butt"/>
+<text x="461.6" y="76.0" font-size="11" fill="#222" text-anchor="start">START / DRDY</text>
+<line x1="560.8" y1="72.0" x2="578.8" y2="72.0" stroke="#c0392b" stroke-width="3" stroke-linecap="butt"/>
+<text x="584.8" y="76.0" font-size="11" fill="#222" text-anchor="start">STOP</text>
+<line x1="631.2" y1="72.0" x2="649.2" y2="72.0" stroke="#b03a7a" stroke-width="3" stroke-linecap="butt"/>
+<text x="655.2" y="76.0" font-size="11" fill="#222" text-anchor="start">RLD / AREF</text>
+<line x1="741.2" y1="72.0" x2="759.2" y2="72.0" stroke="#777777" stroke-width="3" stroke-linecap="butt"/>
+<text x="765.2" y="76.0" font-size="11" fill="#222" text-anchor="start">power</text>
+<rect x="24.0" y="92.0" width="568.0" height="330.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="40.0" y="118.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">1 · Standalone node</text>
+<text x="40.0" y="136.0" font-size="11" fill="#666" text-anchor="start">MCU module directly on the sensing module, battery-powered</text>
+<rect x="502.0" y="156.0" width="24.0" height="12.0" rx="2" fill="#fff" fill-opacity="1.0" stroke="#555" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="530.0" y="166.0" font-size="9.5" fill="#666" text-anchor="start">top DS unfitted</text>
+<rect x="54.0" y="168.0" width="500.0" height="20.0" rx="4" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="304.0" y="182.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">CTRL  ·  LiPo  ·  USB-C</text>
+<rect x="502.0" y="230.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="530.0" y="240.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="54.0" y="306.0" width="500.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="304.0" y="320.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">sensing module (ADS1292)</text>
+<line x1="84.0" y1="188.0" x2="84.0" y2="306.0" stroke="#3f8f4f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="84.0,306.0 80.4,300.0 87.6,300.0" fill="#3f8f4f"/>
+<polygon points="84.0,188.0 87.6,194.0 80.4,194.0" fill="#3f8f4f"/>
+<text x="89.0" y="232.0" font-size="10.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">SPI</text>
+<line x1="150.0" y1="188.0" x2="150.0" y2="306.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="150.0,306.0 146.4,300.0 153.6,300.0" fill="#7a4fb0"/>
+<text x="155.0" y="250.0" font-size="10.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">CSB</text>
+<line x1="216.0" y1="188.0" x2="216.0" y2="306.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="216.0,306.0 212.4,300.0 219.6,300.0" fill="#16927f"/>
+<text x="221.0" y="232.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">START</text>
+<line x1="282.0" y1="188.0" x2="282.0" y2="306.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="282.0,188.0 285.6,194.0 278.4,194.0" fill="#16927f"/>
+<text x="287.0" y="250.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">DRDY</text>
+<line x1="348.0" y1="188.0" x2="348.0" y2="306.0" stroke="#d07a00" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="5 3"/>
+<polygon points="348.0,306.0 344.4,300.0 351.6,300.0" fill="#d07a00"/>
+<text x="353.0" y="232.0" font-size="10.5" fill="#d07a00" text-anchor="start" font-weight="bold">CLK (opt.)</text>
+<line x1="414.0" y1="188.0" x2="414.0" y2="306.0" stroke="#777777" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="414.0,306.0 410.4,300.0 417.6,300.0" fill="#777777"/>
+<text x="419.0" y="250.0" font-size="10.5" fill="#777777" text-anchor="start" font-weight="bold">3V3</text>
+<circle cx="112.3" cy="364.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="189.0" cy="364.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="265.7" cy="364.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="342.3" cy="364.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="419.0" cy="364.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="495.7" cy="364.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="68.0" y="368.0" width="472.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<line x1="114.0" y1="326.0" x2="114.0" y2="360.0" stroke="#b03a7a" stroke-width="2" stroke-linecap="butt" stroke-dasharray="4 2"/>
+<polygon points="114.0,360.0 111.0,355.0 117.0,355.0" fill="#b03a7a"/>
+<text x="120.0" y="358.0" font-size="10" fill="#b03a7a" text-anchor="start" font-weight="bold">own RLD (R10)</text>
+<rect x="608.0" y="92.0" width="568.0" height="330.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="624.0" y="118.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">2 · Node + I²C module</text>
+<text x="624.0" y="136.0" font-size="11" fill="#666" text-anchor="start">an actuator or IMU between the master and the sensing module</text>
+<rect x="1086.0" y="156.0" width="24.0" height="12.0" rx="2" fill="#fff" fill-opacity="1.0" stroke="#555" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="1114.0" y="166.0" font-size="9.5" fill="#666" text-anchor="start">top DS unfitted</text>
+<rect x="638.0" y="168.0" width="500.0" height="20.0" rx="4" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="888.0" y="182.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">CTRL  ·  LiPo</text>
+<rect x="1111.0" y="208.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="1139.0" y="218.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="638.0" y="248.0" width="500.0" height="20.0" rx="4" fill="#e8f3dc" fill-opacity="1.0" stroke="#6a9e3f" stroke-width="1.6"/>
+<text x="1128.0" y="262.0" font-size="11" fill="#222" text-anchor="end" font-weight="bold">I²C module (DRV2625 / IMU)</text>
+<rect x="1111.0" y="288.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="1139.0" y="298.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="638.0" y="328.0" width="500.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="888.0" y="342.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">sensing module (ADS1292)</text>
+<line x1="664.0" y1="188.0" x2="664.0" y2="328.0" stroke="#3f8f4f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="664.0,328.0 660.4,322.0 667.6,322.0" fill="#3f8f4f"/>
+<polygon points="664.0,188.0 667.6,194.0 660.4,194.0" fill="#3f8f4f"/>
+<circle cx="664.0" cy="258.0" r="3.2" fill="#fff" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="669.0" y="222.0" font-size="10.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">SPI</text>
+<line x1="714.0" y1="188.0" x2="714.0" y2="328.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="714.0,328.0 710.4,322.0 717.6,322.0" fill="#7a4fb0"/>
+<circle cx="714.0" cy="258.0" r="3.2" fill="#fff" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="719.0" y="222.0" font-size="10.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">CSB</text>
+<line x1="764.0" y1="188.0" x2="764.0" y2="328.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="764.0,328.0 760.4,322.0 767.6,322.0" fill="#16927f"/>
+<circle cx="764.0" cy="258.0" r="3.2" fill="#fff" stroke="#16927f" stroke-width="1.8"/>
+<text x="769.0" y="222.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">START</text>
+<line x1="814.0" y1="188.0" x2="814.0" y2="328.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="814.0,188.0 817.6,194.0 810.4,194.0" fill="#16927f"/>
+<circle cx="814.0" cy="258.0" r="3.2" fill="#fff" stroke="#16927f" stroke-width="1.8"/>
+<text x="819.0" y="222.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">DRDY</text>
+<line x1="864.0" y1="188.0" x2="864.0" y2="328.0" stroke="#d07a00" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="864.0,328.0 860.4,322.0 867.6,322.0" fill="#d07a00"/>
+<circle cx="864.0" cy="258.0" r="3.2" fill="#fff" stroke="#d07a00" stroke-width="1.8"/>
+<text x="869.0" y="222.0" font-size="10.5" fill="#d07a00" text-anchor="start" font-weight="bold">CLK</text>
+<line x1="918.0" y1="188.0" x2="918.0" y2="248.0" stroke="#2f74c0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="918.0,248.0 914.4,242.0 921.6,242.0" fill="#2f74c0"/>
+<polygon points="918.0,188.0 921.6,194.0 914.4,194.0" fill="#2f74c0"/>
+<text x="923.0" y="210.0" font-size="10.5" fill="#2f74c0" text-anchor="start" font-weight="bold">SDA_L·SCL_L</text>
+<line x1="998.0" y1="188.0" x2="998.0" y2="248.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="998.0,248.0 994.4,242.0 1001.6,242.0" fill="#16927f"/>
+<text x="1003.0" y="228.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">EN (AUX6)</text>
+<line x1="1078.0" y1="188.0" x2="1078.0" y2="248.0" stroke="#777777" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="1078.0,248.0 1074.4,242.0 1081.6,242.0" fill="#777777"/>
+<text x="1083.0" y="210.0" font-size="10.5" fill="#777777" text-anchor="start" font-weight="bold">VIN</text>
+<circle cx="696.3" cy="386.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="773.0" cy="386.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="849.7" cy="386.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="926.3" cy="386.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="1003.0" cy="386.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="1079.7" cy="386.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="652.0" y="390.0" width="472.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<line x1="698.0" y1="348.0" x2="698.0" y2="382.0" stroke="#b03a7a" stroke-width="2" stroke-linecap="butt" stroke-dasharray="4 2"/>
+<polygon points="698.0,382.0 695.0,377.0 701.0,377.0" fill="#b03a7a"/>
+<text x="704.0" y="380.0" font-size="10" fill="#b03a7a" text-anchor="start" font-weight="bold">own RLD (R10)</text>
+<rect x="24.0" y="438.0" width="1152.0" height="410.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="40.0" y="464.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">3 · Flex array</text>
+<text x="40.0" y="482.0" font-size="11" fill="#666" text-anchor="start">up to 12 sensing modules and one MCU module on a flex carrier, no bus board, no COM</text>
+<rect x="64.0" y="508.0" width="330.0" height="20.0" rx="4" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="229.0" y="522.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">CTRL</text>
+<rect x="367.0" y="548.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="395.0" y="558.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="54.0" y="608.0" width="1090.0" height="98.0" rx="6" fill="#ece3f6" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.6"/>
+<text x="1134.0" y="624.0" font-size="11" fill="#7a4fb0" text-anchor="end" font-weight="bold">flex carrier</text>
+<rect x="64.0" y="634.0" width="110.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.6"/>
+<text x="119.0" y="649.0" font-size="10.5" fill="#7a4fb0" text-anchor="middle" font-weight="bold">2 × 74LVC138</text>
+<rect x="64.0" y="666.0" width="110.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#d07a00" stroke-width="1.6"/>
+<text x="119.0" y="681.0" font-size="10.5" fill="#d07a00" text-anchor="middle" font-weight="bold">oscillator</text>
+<line x1="194.0" y1="638.0" x2="1054.0" y2="638.0" stroke="#3f8f4f" stroke-width="2.2" stroke-linecap="butt"/>
+<text x="1062.0" y="642.0" font-size="10" fill="#3f8f4f" text-anchor="start" font-weight="bold">SPI</text>
+<line x1="194.0" y1="652.0" x2="1054.0" y2="652.0" stroke="#16927f" stroke-width="2.2" stroke-linecap="butt"/>
+<text x="1062.0" y="656.0" font-size="10" fill="#16927f" text-anchor="start" font-weight="bold">START</text>
+<line x1="194.0" y1="666.0" x2="1054.0" y2="666.0" stroke="#d07a00" stroke-width="2.2" stroke-linecap="butt"/>
+<text x="1062.0" y="670.0" font-size="10" fill="#d07a00" text-anchor="start" font-weight="bold">CLK</text>
+<line x1="194.0" y1="680.0" x2="1054.0" y2="680.0" stroke="#b03a7a" stroke-width="2.2" stroke-linecap="butt"/>
+<text x="1062.0" y="684.0" font-size="10" fill="#b03a7a" text-anchor="start" font-weight="bold">AREF (RLD)</text>
+<line x1="194.0" y1="694.0" x2="1054.0" y2="694.0" stroke="#7a4fb0" stroke-width="2.2" stroke-linecap="butt" stroke-dasharray="5 3"/>
+<text x="1062.0" y="698.0" font-size="10" fill="#7a4fb0" text-anchor="start" font-weight="bold">CS1…CS12</text>
+<polyline points="174.0,645.0 186.0,645.0 186.0,694.0 194.0,694.0" fill="none" stroke="#7a4fb0" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="174.0,677.0 182.0,677.0 182.0,666.0 194.0,666.0" fill="none" stroke="#d07a00" stroke-width="2" stroke-linejoin="round"/>
+<line x1="94.0" y1="528.0" x2="94.0" y2="634.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="94.0,634.0 90.4,628.0 97.6,628.0" fill="#7a4fb0"/>
+<text x="99.0" y="562.0" font-size="10.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">CSB + AUX0…3</text>
+<line x1="204.0" y1="528.0" x2="204.0" y2="638.0" stroke="#3f8f4f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="204.0,638.0 200.4,632.0 207.6,632.0" fill="#3f8f4f"/>
+<polygon points="204.0,528.0 207.6,534.0 200.4,534.0" fill="#3f8f4f"/>
+<text x="209.0" y="562.0" font-size="10.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">SPI</text>
+<line x1="246.0" y1="528.0" x2="246.0" y2="652.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="246.0,652.0 242.4,646.0 249.6,646.0" fill="#16927f"/>
+<circle cx="246.0" cy="638.0" r="3.2" fill="#fff" stroke="#16927f" stroke-width="1.8"/>
+<text x="251.0" y="586.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">START</text>
+<line x1="290.0" y1="528.0" x2="290.0" y2="608.0" stroke="#777777" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="290.0,608.0 286.4,602.0 293.6,602.0" fill="#777777"/>
+<text x="295.0" y="562.0" font-size="10.5" fill="#777777" text-anchor="start" font-weight="bold">3V3</text>
+<circle cx="204.0" cy="638.0" r="3" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<circle cx="246.0" cy="652.0" r="3" fill="#16927f" stroke="none" stroke-width="1.6"/>
+<rect x="320.0" y="724.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="224.0" y="738.0" width="120.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="284.0" y="752.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 1</text>
+<circle cx="236.0" cy="638.0" r="2.6" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<line x1="236.0" y1="638.0" x2="236.0" y2="738.0" stroke="#3f8f4f" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="236.0,738.0 233.3,733.5 238.7,733.5" fill="#3f8f4f"/>
+<circle cx="254.0" cy="652.0" r="2.6" fill="#16927f" stroke="none" stroke-width="1.6"/>
+<line x1="254.0" y1="652.0" x2="254.0" y2="738.0" stroke="#16927f" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="254.0,738.0 251.3,733.5 256.7,733.5" fill="#16927f"/>
+<circle cx="272.0" cy="666.0" r="2.6" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<line x1="272.0" y1="666.0" x2="272.0" y2="738.0" stroke="#d07a00" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="272.0,738.0 269.3,733.5 274.7,733.5" fill="#d07a00"/>
+<circle cx="290.0" cy="680.0" r="2.6" fill="#b03a7a" stroke="none" stroke-width="1.6"/>
+<line x1="290.0" y1="680.0" x2="290.0" y2="738.0" stroke="#b03a7a" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="290.0,738.0 287.3,733.5 292.7,733.5" fill="#b03a7a"/>
+<circle cx="308.0" cy="694.0" r="2.6" fill="#7a4fb0" stroke="none" stroke-width="1.6"/>
+<line x1="308.0" y1="694.0" x2="308.0" y2="738.0" stroke="#7a4fb0" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="308.0,738.0 305.3,733.5 310.7,733.5" fill="#7a4fb0"/>
+<line x1="330.0" y1="528.0" x2="330.0" y2="738.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="330.0,528.0 333.6,534.0 326.4,534.0" fill="#16927f"/>
+<circle cx="330.0" cy="638.0" r="3.2" fill="#fff" stroke="#16927f" stroke-width="1.8"/>
+<circle cx="330.0" cy="652.0" r="3.2" fill="#fff" stroke="#16927f" stroke-width="1.8"/>
+<circle cx="330.0" cy="666.0" r="3.2" fill="#fff" stroke="#16927f" stroke-width="1.8"/>
+<circle cx="330.0" cy="680.0" r="3.2" fill="#fff" stroke="#16927f" stroke-width="1.8"/>
+<circle cx="330.0" cy="694.0" r="3.2" fill="#fff" stroke="#16927f" stroke-width="1.8"/>
+<text x="335.0" y="600.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">DRDY (module 1)</text>
+<circle cx="250.7" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="284.0" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="317.3" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="228.0" y="790.0" width="112.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<rect x="462.0" y="724.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="366.0" y="738.0" width="120.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="426.0" y="752.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 2</text>
+<circle cx="378.0" cy="638.0" r="2.6" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<line x1="378.0" y1="638.0" x2="378.0" y2="738.0" stroke="#3f8f4f" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="378.0,738.0 375.3,733.5 380.7,733.5" fill="#3f8f4f"/>
+<circle cx="396.0" cy="652.0" r="2.6" fill="#16927f" stroke="none" stroke-width="1.6"/>
+<line x1="396.0" y1="652.0" x2="396.0" y2="738.0" stroke="#16927f" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="396.0,738.0 393.3,733.5 398.7,733.5" fill="#16927f"/>
+<circle cx="414.0" cy="666.0" r="2.6" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<line x1="414.0" y1="666.0" x2="414.0" y2="738.0" stroke="#d07a00" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="414.0,738.0 411.3,733.5 416.7,733.5" fill="#d07a00"/>
+<circle cx="432.0" cy="680.0" r="2.6" fill="#b03a7a" stroke="none" stroke-width="1.6"/>
+<line x1="432.0" y1="680.0" x2="432.0" y2="738.0" stroke="#b03a7a" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="432.0,738.0 429.3,733.5 434.7,733.5" fill="#b03a7a"/>
+<circle cx="450.0" cy="694.0" r="2.6" fill="#7a4fb0" stroke="none" stroke-width="1.6"/>
+<line x1="450.0" y1="694.0" x2="450.0" y2="738.0" stroke="#7a4fb0" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="450.0,738.0 447.3,733.5 452.7,733.5" fill="#7a4fb0"/>
+<circle cx="392.7" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="426.0" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="459.3" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="370.0" y="790.0" width="112.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<rect x="604.0" y="724.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="508.0" y="738.0" width="120.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="568.0" y="752.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 3</text>
+<circle cx="520.0" cy="638.0" r="2.6" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<line x1="520.0" y1="638.0" x2="520.0" y2="738.0" stroke="#3f8f4f" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="520.0,738.0 517.3,733.5 522.7,733.5" fill="#3f8f4f"/>
+<circle cx="538.0" cy="652.0" r="2.6" fill="#16927f" stroke="none" stroke-width="1.6"/>
+<line x1="538.0" y1="652.0" x2="538.0" y2="738.0" stroke="#16927f" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="538.0,738.0 535.3,733.5 540.7,733.5" fill="#16927f"/>
+<circle cx="556.0" cy="666.0" r="2.6" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<line x1="556.0" y1="666.0" x2="556.0" y2="738.0" stroke="#d07a00" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="556.0,738.0 553.3,733.5 558.7,733.5" fill="#d07a00"/>
+<circle cx="574.0" cy="680.0" r="2.6" fill="#b03a7a" stroke="none" stroke-width="1.6"/>
+<line x1="574.0" y1="680.0" x2="574.0" y2="738.0" stroke="#b03a7a" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="574.0,738.0 571.3,733.5 576.7,733.5" fill="#b03a7a"/>
+<circle cx="592.0" cy="694.0" r="2.6" fill="#7a4fb0" stroke="none" stroke-width="1.6"/>
+<line x1="592.0" y1="694.0" x2="592.0" y2="738.0" stroke="#7a4fb0" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="592.0,738.0 589.3,733.5 594.7,733.5" fill="#7a4fb0"/>
+<circle cx="534.7" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="568.0" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="601.3" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="512.0" y="790.0" width="112.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<rect x="746.0" y="724.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="650.0" y="738.0" width="120.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="710.0" y="752.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 4</text>
+<circle cx="662.0" cy="638.0" r="2.6" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<line x1="662.0" y1="638.0" x2="662.0" y2="738.0" stroke="#3f8f4f" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="662.0,738.0 659.3,733.5 664.7,733.5" fill="#3f8f4f"/>
+<circle cx="680.0" cy="652.0" r="2.6" fill="#16927f" stroke="none" stroke-width="1.6"/>
+<line x1="680.0" y1="652.0" x2="680.0" y2="738.0" stroke="#16927f" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="680.0,738.0 677.3,733.5 682.7,733.5" fill="#16927f"/>
+<circle cx="698.0" cy="666.0" r="2.6" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<line x1="698.0" y1="666.0" x2="698.0" y2="738.0" stroke="#d07a00" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="698.0,738.0 695.3,733.5 700.7,733.5" fill="#d07a00"/>
+<circle cx="716.0" cy="680.0" r="2.6" fill="#b03a7a" stroke="none" stroke-width="1.6"/>
+<line x1="716.0" y1="680.0" x2="716.0" y2="738.0" stroke="#b03a7a" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="716.0,738.0 713.3,733.5 718.7,733.5" fill="#b03a7a"/>
+<circle cx="734.0" cy="694.0" r="2.6" fill="#7a4fb0" stroke="none" stroke-width="1.6"/>
+<line x1="734.0" y1="694.0" x2="734.0" y2="738.0" stroke="#7a4fb0" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="734.0,738.0 731.3,733.5 736.7,733.5" fill="#7a4fb0"/>
+<circle cx="676.7" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="710.0" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="743.3" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="654.0" y="790.0" width="112.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="852.0" y="752.0" font-size="20" fill="#666" text-anchor="middle" font-weight="bold">…</text>
+<rect x="1030.0" y="724.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<rect x="934.0" y="738.0" width="120.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="994.0" y="752.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">ADS 12</text>
+<circle cx="946.0" cy="638.0" r="2.6" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<line x1="946.0" y1="638.0" x2="946.0" y2="738.0" stroke="#3f8f4f" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="946.0,738.0 943.3,733.5 948.7,733.5" fill="#3f8f4f"/>
+<circle cx="964.0" cy="652.0" r="2.6" fill="#16927f" stroke="none" stroke-width="1.6"/>
+<line x1="964.0" y1="652.0" x2="964.0" y2="738.0" stroke="#16927f" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="964.0,738.0 961.3,733.5 966.7,733.5" fill="#16927f"/>
+<circle cx="982.0" cy="666.0" r="2.6" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<line x1="982.0" y1="666.0" x2="982.0" y2="738.0" stroke="#d07a00" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="982.0,738.0 979.3,733.5 984.7,733.5" fill="#d07a00"/>
+<circle cx="1000.0" cy="680.0" r="2.6" fill="#b03a7a" stroke="none" stroke-width="1.6"/>
+<line x1="1000.0" y1="680.0" x2="1000.0" y2="738.0" stroke="#b03a7a" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="1000.0,738.0 997.3,733.5 1002.7,733.5" fill="#b03a7a"/>
+<circle cx="1018.0" cy="694.0" r="2.6" fill="#7a4fb0" stroke="none" stroke-width="1.6"/>
+<line x1="1018.0" y1="694.0" x2="1018.0" y2="738.0" stroke="#7a4fb0" stroke-width="1.8" stroke-linecap="butt"/>
+<polygon points="1018.0,738.0 1015.3,733.5 1020.7,733.5" fill="#7a4fb0"/>
+<circle cx="960.7" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="994.0" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="1027.3" cy="786.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="938.0" y="790.0" width="112.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<line x1="244.0" y1="758.0" x2="244.0" y2="782.0" stroke="#b03a7a" stroke-width="2" stroke-linecap="butt" stroke-dasharray="4 2"/>
+<polygon points="244.0,782.0 241.0,777.0 247.0,777.0" fill="#b03a7a"/>
+<text x="250.0" y="780.0" font-size="10" fill="#b03a7a" text-anchor="start" font-weight="bold">leader drives the RLD electrode (R10); followers R10 off, R23 on all</text>
+<text x="54.0" y="830.0" font-size="11" fill="#666" text-anchor="start">The carrier replaces the bus: it routes every module directly, so no addressing protocol is involved. Joints: DP headers under the carrier, one DS on top for the CTRL.</text>
+<rect x="24.0" y="864.0" width="1152.0" height="570.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="40.0" y="890.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">4 · Bus chain</text>
+<text x="40.0" y="908.0" font-size="11" fill="#666" text-anchor="start">one sensing module per node along the cable; the CTRL heads the chain</text>
+<rect x="44.0" y="946.0" width="1112.0" height="12.0" rx="6" fill="#dddddd" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="1150.0" y="940.0" font-size="10.5" fill="#666" text-anchor="end">bus cable (18-way)</text>
+<text x="779.0" y="1192.0" font-size="24" fill="#666" text-anchor="middle" font-weight="bold">…</text>
+<text x="209.0" y="940.0" font-size="12.5" fill="#222" text-anchor="middle" font-weight="bold">head</text>
+<rect x="44.0" y="982.0" width="330.0" height="20.0" rx="4" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.6"/>
+<text x="209.0" y="996.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">bus board</text>
+<rect x="356.0" y="1022.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="384.0" y="1032.0" font-size="9.5" fill="#666" text-anchor="start">B20</text>
+<rect x="44.0" y="1122.0" width="330.0" height="20.0" rx="4" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="209.0" y="1136.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">CTRL  ·  LiPo</text>
+<rect x="356.0" y="1162.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="384.0" y="1172.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="44.0" y="1282.0" width="330.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="209.0" y="1296.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">sensing module (ADS1292)</text>
+<circle cx="93.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="151.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="209.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="267.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="325.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="58.0" y="1344.0" width="302.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<line x1="84.0" y1="1302.0" x2="84.0" y2="1336.0" stroke="#b03a7a" stroke-width="2" stroke-linecap="butt" stroke-dasharray="4 2"/>
+<polygon points="84.0,1336.0 81.0,1331.0 87.0,1331.0" fill="#b03a7a"/>
+<text x="90.0" y="1334.0" font-size="10" fill="#b03a7a" text-anchor="start" font-weight="bold">own RLD (R10)</text>
+<line x1="62.0" y1="958.0" x2="62.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="112.0" y1="958.0" x2="112.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="162.0" y1="958.0" x2="162.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="222.0" y1="958.0" x2="222.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="282.0" y1="958.0" x2="282.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="342.0" y1="958.0" x2="342.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="62.0" y1="1002.0" x2="62.0" y2="1122.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="62.0,1002.0 65.6,1008.0 58.4,1008.0" fill="#7a4fb0"/>
+<text x="67.0" y="1036.0" font-size="10.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A0…A4</text>
+<line x1="62.0" y1="1142.0" x2="62.0" y2="1282.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="62.0,1282.0 58.4,1276.0 65.6,1276.0" fill="#7a4fb0"/>
+<text x="67.0" y="1176.0" font-size="10.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">CSB</text>
+<line x1="112.0" y1="1002.0" x2="112.0" y2="1282.0" stroke="#3f8f4f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="112.0,1282.0 108.4,1276.0 115.6,1276.0" fill="#3f8f4f"/>
+<polygon points="112.0,1002.0 115.6,1008.0 108.4,1008.0" fill="#3f8f4f"/>
+<circle cx="112.0" cy="1132.0" r="3.2" fill="#fff" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="117.0" y="1066.0" font-size="10.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">SPI</text>
+<line x1="162.0" y1="1002.0" x2="162.0" y2="1122.0" stroke="#2f74c0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="162.0,1002.0 165.6,1008.0 158.4,1008.0" fill="#2f74c0"/>
+<text x="167.0" y="1036.0" font-size="10.5" fill="#2f74c0" text-anchor="start" font-weight="bold">SDA·SCL</text>
+<line x1="222.0" y1="1002.0" x2="222.0" y2="1122.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="222.0,1002.0 225.6,1008.0 218.4,1008.0" fill="#c0392b"/>
+<text x="227.0" y="1066.0" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="bold">STOP</text>
+<line x1="282.0" y1="1002.0" x2="282.0" y2="1122.0" stroke="#d07a00" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="282.0,1002.0 285.6,1008.0 278.4,1008.0" fill="#d07a00"/>
+<text x="287.0" y="1036.0" font-size="10.5" fill="#d07a00" text-anchor="start" font-weight="bold">AUX3</text>
+<line x1="282.0" y1="1142.0" x2="282.0" y2="1282.0" stroke="#d07a00" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="282.0,1282.0 278.4,1276.0 285.6,1276.0" fill="#d07a00"/>
+<text x="287.0" y="1206.0" font-size="10.5" fill="#d07a00" text-anchor="start" font-weight="bold">CLK</text>
+<line x1="162.0" y1="1142.0" x2="162.0" y2="1282.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="162.0,1282.0 158.4,1276.0 165.6,1276.0" fill="#16927f"/>
+<text x="167.0" y="1176.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">START</text>
+<line x1="222.0" y1="1142.0" x2="222.0" y2="1282.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="222.0,1142.0 225.6,1148.0 218.4,1148.0" fill="#16927f"/>
+<text x="227.0" y="1206.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">DRDY</text>
+<line x1="342.0" y1="1002.0" x2="342.0" y2="1282.0" stroke="#777777" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="342.0,1002.0 345.6,1008.0 338.4,1008.0" fill="#777777"/>
+<circle cx="342.0" cy="1132.0" r="3.2" fill="#fff" stroke="#777777" stroke-width="1.8"/>
+<text x="347.0" y="1096.0" font-size="10.5" fill="#777777" text-anchor="start" font-weight="bold">3V3</text>
+<text x="589.0" y="940.0" font-size="12.5" fill="#222" text-anchor="middle" font-weight="bold">node 1</text>
+<rect x="424.0" y="982.0" width="330.0" height="20.0" rx="4" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.6"/>
+<text x="589.0" y="996.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">bus board</text>
+<rect x="736.0" y="1022.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="764.0" y="1032.0" font-size="9.5" fill="#666" text-anchor="start">B20</text>
+<rect x="424.0" y="1122.0" width="330.0" height="20.0" rx="4" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="589.0" y="1136.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">COM</text>
+<rect x="736.0" y="1162.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="764.0" y="1172.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="424.0" y="1282.0" width="330.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="589.0" y="1296.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">sensing module (ADS1292)</text>
+<circle cx="473.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="531.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="589.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="647.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="705.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="438.0" y="1344.0" width="302.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<line x1="464.0" y1="1302.0" x2="464.0" y2="1336.0" stroke="#b03a7a" stroke-width="2" stroke-linecap="butt" stroke-dasharray="4 2"/>
+<polygon points="464.0,1336.0 461.0,1331.0 467.0,1331.0" fill="#b03a7a"/>
+<text x="470.0" y="1334.0" font-size="10" fill="#b03a7a" text-anchor="start" font-weight="bold">own RLD (R10)</text>
+<line x1="442.0" y1="958.0" x2="442.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="492.0" y1="958.0" x2="492.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="542.0" y1="958.0" x2="542.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="602.0" y1="958.0" x2="602.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="662.0" y1="958.0" x2="662.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="722.0" y1="958.0" x2="722.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="442.0" y1="1002.0" x2="442.0" y2="1122.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="442.0,1122.0 438.4,1116.0 445.6,1116.0" fill="#7a4fb0"/>
+<text x="447.0" y="1036.0" font-size="10.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A0…A4</text>
+<line x1="442.0" y1="1142.0" x2="442.0" y2="1282.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="442.0,1282.0 438.4,1276.0 445.6,1276.0" fill="#7a4fb0"/>
+<text x="447.0" y="1176.0" font-size="10.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">CSB</text>
+<line x1="492.0" y1="1002.0" x2="492.0" y2="1282.0" stroke="#3f8f4f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="492.0,1282.0 488.4,1276.0 495.6,1276.0" fill="#3f8f4f"/>
+<polygon points="492.0,1002.0 495.6,1008.0 488.4,1008.0" fill="#3f8f4f"/>
+<circle cx="492.0" cy="1132.0" r="3.2" fill="#fff" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="497.0" y="1066.0" font-size="10.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">SPI</text>
+<line x1="542.0" y1="1002.0" x2="542.0" y2="1122.0" stroke="#2f74c0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="542.0,1122.0 538.4,1116.0 545.6,1116.0" fill="#2f74c0"/>
+<polygon points="542.0,1002.0 545.6,1008.0 538.4,1008.0" fill="#2f74c0"/>
+<text x="547.0" y="1036.0" font-size="10.5" fill="#2f74c0" text-anchor="start" font-weight="bold">SDA·SCL</text>
+<line x1="596.0" y1="1002.0" x2="596.0" y2="1122.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="596.0,1122.0 592.4,1116.0 599.6,1116.0" fill="#c0392b"/>
+<line x1="608.0" y1="1002.0" x2="608.0" y2="1122.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="608.0,1002.0 611.6,1008.0 604.4,1008.0" fill="#c0392b"/>
+<text x="613.0" y="1066.0" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="bold">STOP</text>
+<line x1="662.0" y1="1002.0" x2="662.0" y2="1122.0" stroke="#d07a00" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="662.0,1122.0 658.4,1116.0 665.6,1116.0" fill="#d07a00"/>
+<text x="667.0" y="1036.0" font-size="10.5" fill="#d07a00" text-anchor="start" font-weight="bold">AUX3</text>
+<line x1="662.0" y1="1142.0" x2="662.0" y2="1282.0" stroke="#d07a00" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="662.0,1282.0 658.4,1276.0 665.6,1276.0" fill="#d07a00"/>
+<text x="667.0" y="1206.0" font-size="10.5" fill="#d07a00" text-anchor="start" font-weight="bold">CLK (JP1)</text>
+<line x1="542.0" y1="1142.0" x2="542.0" y2="1282.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="3 3"/>
+<polygon points="542.0,1282.0 538.4,1276.0 545.6,1276.0" fill="#16927f"/>
+<text x="547.0" y="1176.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">START ?</text>
+<line x1="722.0" y1="1002.0" x2="722.0" y2="1282.0" stroke="#777777" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="722.0,1282.0 718.4,1276.0 725.6,1276.0" fill="#777777"/>
+<circle cx="722.0" cy="1132.0" r="3.2" fill="#fff" stroke="#777777" stroke-width="1.8"/>
+<text x="727.0" y="1096.0" font-size="10.5" fill="#777777" text-anchor="start" font-weight="bold">3V3</text>
+<text x="969.0" y="940.0" font-size="12.5" fill="#222" text-anchor="middle" font-weight="bold">node n</text>
+<rect x="804.0" y="982.0" width="330.0" height="20.0" rx="4" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.6"/>
+<text x="969.0" y="996.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">bus board</text>
+<rect x="1116.0" y="1022.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="1144.0" y="1032.0" font-size="9.5" fill="#666" text-anchor="start">B20</text>
+<rect x="804.0" y="1122.0" width="330.0" height="20.0" rx="4" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="969.0" y="1136.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">COM</text>
+<rect x="1116.0" y="1162.0" width="24.0" height="12.0" rx="2" fill="#555" fill-opacity="1.0" stroke="#555" stroke-width="1.2"/>
+<text x="1144.0" y="1172.0" font-size="9.5" fill="#666" text-anchor="start">H20</text>
+<rect x="804.0" y="1282.0" width="330.0" height="20.0" rx="4" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="969.0" y="1296.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">sensing module (ADS1292)</text>
+<circle cx="853.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="911.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="969.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="1027.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<circle cx="1085.0" cy="1340.0" r="3.5" fill="#c9a227" stroke="none" stroke-width="1.6"/>
+<rect x="818.0" y="1344.0" width="302.0" height="5.0" rx="2" fill="#e2c4a8" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<line x1="844.0" y1="1302.0" x2="844.0" y2="1336.0" stroke="#b03a7a" stroke-width="2" stroke-linecap="butt" stroke-dasharray="4 2"/>
+<polygon points="844.0,1336.0 841.0,1331.0 847.0,1331.0" fill="#b03a7a"/>
+<text x="850.0" y="1334.0" font-size="10" fill="#b03a7a" text-anchor="start" font-weight="bold">own RLD (R10)</text>
+<line x1="822.0" y1="958.0" x2="822.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="872.0" y1="958.0" x2="872.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="922.0" y1="958.0" x2="922.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="982.0" y1="958.0" x2="982.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="1042.0" y1="958.0" x2="1042.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="1102.0" y1="958.0" x2="1102.0" y2="982.0" stroke="#cfcfcf" stroke-width="1.4" stroke-linecap="butt"/>
+<line x1="822.0" y1="1002.0" x2="822.0" y2="1122.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="822.0,1122.0 818.4,1116.0 825.6,1116.0" fill="#7a4fb0"/>
+<text x="827.0" y="1036.0" font-size="10.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A0…A4</text>
+<line x1="822.0" y1="1142.0" x2="822.0" y2="1282.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="822.0,1282.0 818.4,1276.0 825.6,1276.0" fill="#7a4fb0"/>
+<text x="827.0" y="1176.0" font-size="10.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">CSB</text>
+<line x1="872.0" y1="1002.0" x2="872.0" y2="1282.0" stroke="#3f8f4f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="872.0,1282.0 868.4,1276.0 875.6,1276.0" fill="#3f8f4f"/>
+<polygon points="872.0,1002.0 875.6,1008.0 868.4,1008.0" fill="#3f8f4f"/>
+<circle cx="872.0" cy="1132.0" r="3.2" fill="#fff" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="877.0" y="1066.0" font-size="10.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">SPI</text>
+<line x1="922.0" y1="1002.0" x2="922.0" y2="1122.0" stroke="#2f74c0" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="922.0,1122.0 918.4,1116.0 925.6,1116.0" fill="#2f74c0"/>
+<polygon points="922.0,1002.0 925.6,1008.0 918.4,1008.0" fill="#2f74c0"/>
+<text x="927.0" y="1036.0" font-size="10.5" fill="#2f74c0" text-anchor="start" font-weight="bold">SDA·SCL</text>
+<line x1="976.0" y1="1002.0" x2="976.0" y2="1122.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="976.0,1122.0 972.4,1116.0 979.6,1116.0" fill="#c0392b"/>
+<line x1="988.0" y1="1002.0" x2="988.0" y2="1122.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="988.0,1002.0 991.6,1008.0 984.4,1008.0" fill="#c0392b"/>
+<text x="993.0" y="1066.0" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="bold">STOP</text>
+<line x1="1042.0" y1="1002.0" x2="1042.0" y2="1122.0" stroke="#d07a00" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="1042.0,1122.0 1038.4,1116.0 1045.6,1116.0" fill="#d07a00"/>
+<text x="1047.0" y="1036.0" font-size="10.5" fill="#d07a00" text-anchor="start" font-weight="bold">AUX3</text>
+<line x1="1042.0" y1="1142.0" x2="1042.0" y2="1282.0" stroke="#d07a00" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="1042.0,1282.0 1038.4,1276.0 1045.6,1276.0" fill="#d07a00"/>
+<text x="1047.0" y="1206.0" font-size="10.5" fill="#d07a00" text-anchor="start" font-weight="bold">CLK (JP1)</text>
+<line x1="922.0" y1="1142.0" x2="922.0" y2="1282.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="3 3"/>
+<polygon points="922.0,1282.0 918.4,1276.0 925.6,1276.0" fill="#16927f"/>
+<text x="927.0" y="1176.0" font-size="10.5" fill="#16927f" text-anchor="start" font-weight="bold">START ?</text>
+<line x1="1102.0" y1="1002.0" x2="1102.0" y2="1282.0" stroke="#777777" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="1102.0,1282.0 1098.4,1276.0 1105.6,1276.0" fill="#777777"/>
+<circle cx="1102.0" cy="1132.0" r="3.2" fill="#fff" stroke="#777777" stroke-width="1.8"/>
+<text x="1107.0" y="1096.0" font-size="10.5" fill="#777777" text-anchor="start" font-weight="bold">3V3</text>
+<text x="40.0" y="1376.0" font-size="11" fill="#666" text-anchor="start">STOP is the only line that does not run straight along the cable: each bus board splits it into IN (down to the master) and OUT (back up), so the cable carries one segment per hop.</text>
+<text x="40.0" y="1394.0" font-size="11" fill="#666" text-anchor="start">START on a COM node is an open point (review #5): the COM has no spare GPIO to drive it. Bus board: two FPC (IN/OUT) or one IDC tap; with IDC, STOP takes a 2-pin link between neighbours.</text>
+<text x="40.0" y="1412.0" font-size="11" fill="#666" text-anchor="start">The head's I²C goes up to the shared bus as the I²C master; every COM answers as a client (0x08 + n) and switches its node's local segment.</text>
+</svg>

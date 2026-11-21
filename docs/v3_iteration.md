@@ -17,17 +17,21 @@ module) above those.
 | Standalone node | sensing module · MCU module | the MCU module is the master, its top DS unfitted; battery + charger on it, small enclosure; the sensing module runs its own RLD (`R10` fitted, `R23` open) |
 | Node + I²C module | sensing module · I²C module (actuator or IMU) · MCU module | the I²C module on `SDA_L`/`SCL_L` (+ `AUX6`/`AUX7`); actuator current from `VIN` |
 | Flex array | up to 12 sensing modules + one MCU module on a flex carrier | the flex routes the modules directly: one CS per module from two `74LVC138` driven by `AUX0`…`AUX3` (enable = `CSB`), shared SPI, `START` to all, `DRDY` from the first module only, `AREF` = shared RLD, one oscillator on the flex driving every `CLK` |
-| Bus chain | each node: sensing module · communication module · bus board; head: sensing module · MCU module · bus board | one master per stack, so the head has **no** communication module: the MCU module drives `A0`…`A4`, `STOP_OUT` (B20) and its own sensing module's `CSB` (H20); the head's sensing module is the RLD leader and its `DRDY` goes straight to the MCU |
+| Bus chain | each node: sensing module · communication module · bus board; head: sensing module · MCU module · bus board | one master per stack, so the head has **no** communication module: the MCU module drives `A0`…`A4`, `STOP_OUT` (B20) and its own sensing module's `CSB` (H20); every node runs its own RLD (`R10` fitted, `R23` open; no RLD over the cable) and the cable's `AREF` is a DAC reference or unused; the head's `DRDY` goes straight to the MCU |
 
-![Standalone node, and node + I²C module](img/setup_stacks.svg)
+![The four target setups](img/setups.svg)
 
-![Flex array](img/setup_flex.svg)
+The same setups with every line drawn:
 
-![Bus chain](img/setup_chain.svg)
+![The four target setups, line by line](img/setups_lines.svg)
 
-Signal-level views: [bus overview](img/bus_overview.svg), [stack faces](img/stack_pinout.svg),
-[ADS reference / RLD / clock options](img/ads_reference_rld.svg). All diagrams are drawn by
-`scripts/bus_diagrams.py` (re-run after any change to the face maps or module options).
+Signal-level views: [line matrix](img/line_matrix.svg), [line paths](img/line_paths.svg), [face maps](img/stack_pinout.svg), [B20 → H20 through the master](img/face_map.svg), [cable → B20](img/cable_map.svg), [ADS reference / RLD / clock options](img/ads_reference_rld.svg).
+
+All diagrams are generated; re-run the scripts after any change to the face maps, the cable order or the module options:
+
+- `scripts/bus_diagrams.py`: `stack_pinout`, `node_stacking`, `ads_reference_rld` (reads `B20`/`H20` from `scripts/boards.py`)
+- `scripts/line_diagrams.py`: `line_matrix`, `line_paths`, `setups`, `setups_lines`, `face_map` (reads `B20`/`H20`), `cable_map`
+- `scripts/enum_race_diagram.py docs/img/enum_race.svg`, `scripts/aref_diagram.py docs/img/aref_owner.svg`
 
 **Synchronous sampling.** "Only the first module's `DRDY`" holds only if every
 ADS converts from the same clock: a shared `START` aligns them once, separate
@@ -58,10 +62,10 @@ maps B20 (bus side) and H20 (HMI side). Standard folder content: `NAME.kicad_pro
 | A2 | `pcb/hmi/communication/COM_MOD_PAK` | master | HC32L110 + SLG46826 on a private 2-wire link, PCA9306 + inverter, STOP in/out, WS2812, SWD pads, DF40 master pair, `AUX3-CLK` jumper (open) to H20 `CLK` | A0 |
 | A3 | `pcb/hmi/communication/BUS_FPC` | bus board | two `FPC-05F-18PH20` / `XF2J-1824` (IN, OUT mirrored), **v2 cable pinout**, DF40 header (B20) underneath, power bypass (`JP1`–`JP3`, wire pads `W1`–`W6`); `VIN` strap on stack `AUX2` (cable pin 4) | A0 |
 | A4 | `pcb/hmi/communication/BUS_IDC` | bus board | one 2×9 1.27 mm IDC (mid-ribbon), same conductor order, 2-pin `STOP` neighbour link header, DF40 header (B20) underneath, power bypass (`JP2`, `JP3`, wire pads); `VIN` strap on stack `AUX2` (cable pin 4) | A0, ribbon pitch choice |
-| A5 | `pcb/controller/node/CTRL_NRF52840` | master (mono + head) | MDBT50Q or Holyiot 18010, LiPo charger + BQ27421 gauge (from XIAO_COM), DF40 pair (DS = B20 on top, chain head only; DP = H20 underneath), USB-C, optional MCP4728 AREF DAC, WS2812 | A0 |
+| A5 | `pcb/controller/node/CTRL_NRF52840` | master (mono + head) | MDBT50Q or Holyiot 18010, LiPo charger + BQ27421 gauge (from XIAO_COM), DF40 pair (DS = B20 on top, chain head only; DP = H20 underneath), USB-C, MCP4728 DAC with its `AREF` output through a 0 Ω not fitted by default (fit only when the setup uses `AREF` as a DC reference, bus §3.5), WS2812 | A0 |
 | A6 | `pcb/controller/node/CTRL_ESP32S3` | master (mono + head) | ESP32-S3FH4R2 chip-down + chip antenna (RF/power blocks from MONO_CTRL), same charger/gauge/DF40 pair as A5 | A0 |
 | A7 | `pcb/hmi/submodule/feedback/VIB_DRV2625` | HMI (`H-i2c`) | DRV2625 on `SDA_L`/`SCL_L`, `EN` → NRST, LRA/ERM output header, DF40 H20 pair (DS top, DP bottom, all lines passed through) | A0 |
-| A8 | `pcb/tool/adapter/ADPT_V2` | adapter | H20 receptacle on top, 1×8 1.27 mm v2 row underneath, for the existing v2 submodules (`H-v2`). **Draft schematic generated.** | A0 |
+| A8 | `pcb/tool/adapter/ADPT_V2` | adapter | H20 receptacle on top, 1×8 1.27 mm v2 row underneath, for the existing v2 submodules (`H-v2`); `AREF` solder jumper, bridged (cut when the setup uses `AREF` as the RLD bus). **Draft schematic generated.** | A0 |
 | A9 | `pcb/tool/carrier/FLEX_ADS12` (name to confirm) | flex carrier | 12 DF40 receptacles for sensing modules + one for the MCU module (stiffeners under every connector), two `74LVC138` (CS from `AUX0`…`AUX3`, enable = `CSB`), oscillator (512 kHz, or 2.048 MHz with `CLK_DIV`) on the shared `CLK`, `START` to all, `DRDY` from module 1 only, `AREF` bus for the shared RLD | A0, B1 |
 
 Status: A1–A8 folders exist with `README.md`, `description.yaml`, `jobs.kicad_jobset`,
@@ -86,7 +90,7 @@ Parts to source: [`v3_parts.md`](v3_parts.md).
 | B8 | `pcb/tool/bridge/BUS_CONN` | Add the 2×9 IDC footprint variant next to the two FPC | A4 |
 | B9 | `pcb/tool/flexBracelet` | Confirm pad set = 18-way v2 order; add the STOP break between node positions if the flex is used as the bus | — |
 | B10 | v2 submodules (`EMG_DAQ_ADS1293`, `EMG_DAQ_ADS1298`, `EMG_INA331*`, `IMU_ICM2094`, `FES_AO4882`, `VIB_STSPIN240`) | **No change required**: they stack under a v3 master through `ADPT_V2` (`H-v2` profile). Optional on next spin: DF40 H20 pair (`DRDY` pin 7, `START` pin 1) | — |
-| B11 | `docs/bus/README.md`, `docs/bus/interfaces.md` | Fill measured `t_sel` (§5.1); close connector choice (§8.9) after A3/A4 tests; freeze IDC ribbon pitch | A3, A4 |
+| B11 | `docs/bus/README.md`, `docs/bus/interfaces.md` | Fill measured `t_sel` (§5.1) and `t_enum` (§8.14); close connector choice (§8.9) after A3/A4 tests; freeze IDC ribbon pitch | A3, A4 |
 | B12 | `README.md` | Catalog table: add A1, A2, A5, A6, A7, B1 | boards |
 | B13 | `scripts/extractJSON.py` | Still walks `../KiCad/`; point it to `../pcb/` | — |
 | B14 | `scripts/bundles.json` | Bundles: "EMG+VIB mono node" (B1 + A7 + A5 or A6), "v3 chain node" (A1 or A2 + A3 or A4 + B1) | — |
@@ -96,9 +100,9 @@ Parts to source: [`v3_parts.md`](v3_parts.md).
 
 | # | Repo | Change |
 | --- | --- | --- |
-| C1 | `hc32l110_clvhd` | `set_address()` writes the SLG46826 LUTs over the private link (A2); general-call re-enumeration; client address `0x08 + n`; LED chain pass-through |
+| C1 | `hc32l110_clvhd` | `set_address()` writes the SLG46826 LUTs over the private link (A2); enumeration per bus §4.2: `STOP_OUT`/`SDA` on `SCL` ↓, counter saturating at 32, no LED refresh until addressed (also reflash v2 `COM_MOD`); general-call re-enumeration; client address `0x08 + n`; LED chain pass-through |
 | C2 | new PIC16F13145 firmware | Port of the enumeration state machine, CLB bitstream with `CLBSWIN` address, MSSP client, same register map as C1 |
-| C3 | controller firmware (nRF / ESP) | Enumeration driver, select + `t_sel`, PCA9306-aware I²C access, WS2812 streaming, USB/BLE/Wi-Fi transport for the comparison |
+| C3 | controller firmware (nRF / ESP) | Enumeration driver (`t_enum` phases, commit pulse, `EDGE_MAX`), select + `t_sel`, PCA9306-aware I²C access, WS2812 streaming, USB/BLE/Wi-Fi transport for the comparison |
 | C4 | shared register map | One document used by C1, C2, C3; includes the AUX routing registers of the COM (bus §8.13) |
 
 ## Suggested order

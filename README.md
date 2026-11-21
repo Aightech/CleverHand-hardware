@@ -145,7 +145,7 @@ node is in **[docs/bus/interfaces.md](docs/bus/interfaces.md)**.
 
 ![System diagram](docs/img/diagram.drawio.svg)
 
-![Bus overview](docs/img/bus_overview.svg)
+![Where each kind of line goes in a node](docs/img/line_paths.svg)
 
 The v3 setups (standalone node, node + I²C module, flex array of 12 sensing
 modules, bus chain) are in

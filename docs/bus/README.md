@@ -26,8 +26,7 @@ Where v3 differs from v2 it is marked **[v3]**. Everything unmarked applies to b
    identical. A node learns its address from its **position in the chain** during
    enumeration (§4). Swapping two nodes swaps their addresses; nothing has to be
    reprogrammed.
-3. **Address = position, 1-based.** The node closest to the controller is
-   address 1. Address 0 means *no node selected* and must never match a node.
+3. **Address = position, 1-based, at most 31 nodes.** The node closest to the controller is address 1. Address 0 means *no node selected* and must never match a node, so the 5-bit address bus serves addresses 1…31. A node beyond position 31 stays inert (§4.2).
 4. **One selected node at a time.** The controller drives the address; only the
    matching node asserts its chip-select and connects its local I²C segment
    **[v3]**. All other nodes are electrically passive on SPI and local I²C.
@@ -67,7 +66,7 @@ flowchart LR
     BUS -.- N3
 ```
 
-![Bus overview](../img/bus_overview.svg)
+![Where each kind of line goes in a node](../img/line_paths.svg)
 
 Roles:
 
@@ -101,7 +100,7 @@ tell the difference.
 | Address | `A0`…`A4` (v2) | shared | 5-bit parallel, driven by the controller. Form under review for v3 (§8.3) |
 | Chain | `STOP` | chained | Enumeration stop token: `STOP_IN` from the previous node, `STOP_OUT` to the next |
 | NeoPixel **[v3]** | `LED` | chained | WS2812 data: `LED_IN` → node LEDs → `LED_OUT` |
-| Analog AUX | `AREF`, `AUX1`…`AUX3`, `IO2` | shared | External ADC reference from the controller DAC; the four spare lines reach the v3 stack as `AUX0`…`AUX3` |
+| Analog AUX | `AREF`, `AUX1`…`AUX3`, `IO2` | shared | `AREF`: shared analog line with one owner per setup (DAC reference or RLD bus, §3.5); the four spare lines reach the v3 stack as `AUX0`…`AUX3` |
 
 ### 3.2 v2 connector pinout (18-way 0.5 mm FPC, `FPC-05F-18PH20` / `XF2J-1824`)
 
@@ -134,7 +133,7 @@ Connector shield tabs (19, 20) are `GND`.
 | `A0`…`A4` | push-pull from the controller, idle `00000` |
 | `STOP` | push-pull from the previous stage, idle **high** (= "keep counting") |
 | `POCI` | tri-state; a submodule must release it when its CSB is high (ADS129x DOUT does) |
-| `AREF` | buffered analog, 0…3.3 V, from the controller DAC (`MCP4728` on the shields) |
+| `AREF` | analog, 0…3.3 V, one use per setup (§3.5): a DC reference from the controller DAC (`MCP4728` on the shields, DNP link on v3 CTRLs) **or** the RLD bus of one stack, never both |
 | SPI mode | set by the submodule: ADS1293 mode 0, ADS1292/1298 mode 1 (SCLK idles low in both) |
 
 ### 3.4 Chained lines
@@ -159,10 +158,13 @@ flex bracelet) provide and a single mid-ribbon IDC tap does not (§8.10).
 
 ### 3.5 Analog AUX
 
-- **`AREF`** is the shared external reference for the acquisition submodules.
-  Route it away from `SCLK`/`PICO` and decouple it on each submodule (series
-  10 Ω + 1 µF is enough). Its use is submodule-specific: `EMG_DAQ_ADS1293` selects
-  it with solder jumpers.
+- **`AREF`** is a shared analog line with **exactly one owner per setup**, declared in each board's `description.yaml` (`interfaces.md` §4, §9). Every board that can touch it does so through a link that is open by default, except `ADPT_V2`, whose jumper is bridged to keep v2 behaviour. It has two possible uses:
+  - **DC reference** (the v2 use): the controller DAC sets a voltage that v2 boards pick up through their `extRef` jumpers (`EMG_INA331*` `REF`, `EMG_DAQ_ADS1293` `RLDREF`, `VIB_STSPIN240` `Vref`). Decouple it on each consumer (series 10 Ω + 1 µF is enough).
+  - **RLD bus** (v3, `EMG_DAQ_ADS1292` `R23`): the right-leg-drive summing nodes of several ADS modules joined so that one RLD amplifier serves them all. Allowed within one stack or on a flex carrier only, never along the chain cable: in a bus chain every node runs its own RLD. No decoupling capacitor on this use; it would sit on the RLD amplifier's summing node.
+
+  Never both in one setup: a DAC driving the RLD summing node fights the RLD loop. Route `AREF` away from `SCLK`/`PICO` in either case.
+
+  ![AREF: one owner per setup](../img/aref_owner.svg)
 - **`AUX1`…`AUX3`, `IO2`** are uncommitted lines that reach the stack interface.
   Nothing on the v2 chain drives them by default. Proposed v3 assignment: one of
   them becomes a shared open-drain **`DRDY#`/`IRQ#`** so the controller can wait
@@ -215,8 +217,8 @@ Every node:
 - `CSB` high, address decoder disabled (address register = 0),
 - `STOP_OUT` high,
 - **drives `SDA` low** (open-drain, all nodes together),
-- `SCL` configured as a GPIO input with a rising-edge interrupt,
-- position counter = 0.
+- `SCL` configured as a GPIO input with rising- and falling-edge interrupts,
+- position counter = 1.
 
 The controller:
 
@@ -225,77 +227,102 @@ The controller:
 
 ### 4.2 Sequence
 
+The controller lowers its `STOP` output (node 1's `STOP_IN`) and then clocks `SCL`. On every rising edge each node still counting reads its `STOP_IN`: high means "the token has not reached me yet, count this edge", low means "the token is here, my position is my counter". A node that latched on a rising edge passes the token on (`STOP_OUT` low) and releases `SDA` only on the **following falling edge**, so its neighbour reads a stable `STOP_IN` during the whole high phase. Once `SDA` rises the controller gives one more **commit** pulse, on which every addressed node switches `SCL`/`SDA` to its I²C peripheral.
+
 ```mermaid
 sequenceDiagram
     participant C as Controller
     participant N1 as Node 1
     participant N2 as Node 2
     participant N3 as Node 3
-    Note over N1,N3: SDA held low by all nodes, STOP_OUT high
-    C->>N1: STOP = high
+    Note over N1,N3: SDA held low by all nodes, STOP_OUT high, count = 1
+    C->>N1: STOP = low (SCL low)
     C->>N1: SCL ↑ (edge 1)
-    Note over N1,N3: STOP_IN high → count = 1 (all nodes)
-    C->>N1: STOP = low
-    C->>N1: SCL ↑ (edge 2)
-    Note over N1: STOP_IN low → latch addr 1, STOP_OUT ← low, release SDA
+    Note over N1: STOP_IN low → latch addr 1
     Note over N2,N3: STOP_IN high → count = 2
-    C->>N1: SCL ↑ (edge 3)
-    Note over N2: STOP_IN low → latch addr 2, STOP_OUT ← low, release SDA
+    C->>N1: SCL ↓
+    Note over N1: STOP_OUT ← low, release SDA
+    C->>N1: SCL ↑ (edge 2)
+    Note over N2: STOP_IN low → latch addr 2
     Note over N3: STOP_IN high → count = 3
-    C->>N1: SCL ↑ (edge 4)
-    Note over N3: STOP_IN low → latch addr 3, STOP_OUT ← low, release SDA
-    Note over C: SDA reads high → all nodes addressed, N = edges − 1 = 3
-    C->>N1: SCL/SDA → I²C peripheral
+    C->>N1: SCL ↓
+    Note over N2: STOP_OUT ← low, release SDA
+    C->>N1: SCL ↑ (edge 3)
+    Note over N3: STOP_IN low → latch addr 3
+    C->>N1: SCL ↓
+    Note over N3: STOP_OUT ← low, release SDA
+    Note over C: SDA reads high → N = edges = 3
+    C->>N1: SCL ↑↓ (commit pulse)
+    Note over N1,N3: SDA high on ↑ → SCL/SDA → I²C client (0x08 + n)
 ```
 
-Rule executed by every node on each rising edge of `SCL`:
+![The STOP race and the falling-edge rule](../img/enum_race.svg)
+
+**Why the falling edge.** If a node passed the token on in the same rising-edge interrupt that latched it (as `hc32l110_clvhd` v2 does), its neighbour's read of `STOP_IN` would race that write: a neighbour whose interrupt is delayed (for instance by a WS2812 refresh with interrupts off) reads the token too early and latches the same address. Reading on ↑ and writing on ↓ turns that relative race into an absolute bound the controller controls: every node must read within the high phase and write within the low phase, i.e. within `t_enum` (below).
+
+Rule executed by every node while enumerating:
 
 ```
-if STOP_IN is high:  counter += 1
-else:                address = counter        # first node latches 1
-                     enable decoder(address)
-                     STOP_OUT = low
-                     release SDA
-                     disable SCL interrupt; hand SDA/SCL to the I²C peripheral
-                     I²C client address = f(address)   # see §5.3
+on SCL ↑, state COUNTING:
+    if STOP_IN is high:  counter = min(counter + 1, 32)   # saturates, never wraps to 0
+    else:                state = LATCHED                  # outputs unchanged on this edge
+
+on SCL ↓, state LATCHED:
+    STOP_OUT = low; release SDA
+    if counter <= 31:  address = counter; enable decoder(address)     # first node latches 1
+    else:              address = 0; decoder off; CSB high; bridge open  # overflow, inert
+    state = WAIT_COMMIT
+
+on SCL ↑, state WAIT_COMMIT:
+    if SDA is high:    disable SCL interrupts; hand SDA/SCL to the I²C peripheral
+                       if counter <= 31:  I²C client address = f(address)   # see §5.3
+                       else:              answer the general call only (§4.4)
+                       state = ADDRESSED
 ```
+
+**Overflow.** A node at position 32 or beyond cannot be given a 5-bit address without colliding with address 0. It still passes the token on (`STOP_OUT` low) and releases `SDA`, so enumeration completes and the controller can count it, but it stays inert: decoder off, `CSB` high, local I²C isolated, no I²C client address. It leaves this state only on a general-call reset (§4.4). The controller reports such a chain as "N nodes, only 31 usable".
 
 Controller procedure:
 
 ```
-STOP = high;  pulse SCL            # every node counts to 1
-STOP = low
-edges = 1
-while SDA is low and edges < 33:   # 32 nodes max on a 5-bit address
-    pulse SCL; edges += 1
-N = edges - 1                      # number of nodes (0 if SDA was high at once)
+STOP = low                               # while SCL is low
+edges = 0
+while SDA is low and edges < EDGE_MAX:   # EDGE_MAX = 63: counts up to 63 nodes
+    SCL high for t_enum; SCL low for t_enum; edges += 1
+if SDA is low:  error "broken chain"     # some node never received the token
+N = edges                                # number of nodes (0 if SDA was high at once)
+if N > 31:      warn "N nodes, only 1…31 usable"   # nodes 32…N are inert
+SCL high for t_enum; SCL low             # commit pulse: nodes see SDA high and switch to I²C
 hand SDA/SCL to the I²C peripheral
 ```
 
-Timing: `SCL` pulses are controller-paced; the firmware only needs the high and
-low phases to exceed its interrupt latency (≥ 10 µs is safe for the HC32L110 at
-32 MHz, any slower is fine). `STOP` must change while `SCL` is low.
+`EDGE_MAX` only has to exceed 31 so that an over-long chain is told apart from a broken one; 63 is a suggested value, not a protocol constant.
+
+**Timing.** `SCL` is controller-paced. Each high and each low phase lasts at least **`t_enum`**, which must exceed the worst-case delay between an `SCL` edge and the end of the matching node action (interrupt latency, including any section that runs with interrupts disabled, plus the handler itself). `t_enum` is to be measured (§8.14); 10 µs is the provisional value and holds only if no node disables interrupts for longer during enumeration. The v2 LED driver does (≈ 30 µs per `RGB_SetColor`), so a node must not refresh its LEDs while enumerating, or `t_enum` must exceed 40 µs. `STOP` must change while `SCL` is low. A 31-node chain enumerates in 32 pulses (31 + commit) × 2 × `t_enum` ≈ 0.64 ms at 10 µs.
+
+**Mixed chains.** A v2 `COM_MOD` running the original `hc32l110_clvhd` (token passed on the rising edge) follows the same sequence and counter start, so it enumerates in a v3 chain, but its downstream neighbour remains exposed to the race above until it is reflashed with the falling-edge rule (C1).
 
 Node-side lifecycle:
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Init : power-up / general-call reset
-    Init : CSB high · decoder off · STOP_OUT high · SDA driven low · SCL = edge IRQ · count = 0
-    Init --> Counting : first SCL ↑
-    Counting : on SCL ↑ and STOP_IN high → count++
-    Counting --> Addressed : SCL ↑ with STOP_IN low
-    Addressed : address = count · decoder on · STOP_OUT low · SDA released · SCL/SDA → I²C client (0x08 + n)
-    Addressed --> Init : I²C general call 0x00 / 0x06
+    [*] --> Counting : power-up / general-call reset
+    Counting : CSB high · decoder off · STOP_OUT high · SDA driven low · SCL ↑↓ IRQ · count = 1
+    Counting --> Counting : SCL ↑ with STOP_IN high → count = min(count + 1, 32)
+    Counting --> Latched : SCL ↑ with STOP_IN low
+    Latched : outputs unchanged until the falling edge
+    Latched --> WaitCommit : SCL ↓ · STOP_OUT low · SDA released · decoder on if count ≤ 31
+    WaitCommit --> Addressed : SCL ↑ with SDA high, count ≤ 31
+    WaitCommit --> Overflow : SCL ↑ with SDA high, count = 32
+    Addressed : address = count · decoder on · SCL/SDA → I²C client (0x08 + n)
+    Overflow : address 0 · decoder off · CSB high · bridge open · general call only
+    Addressed --> Counting : I²C general call 0x00 / 0x06
+    Overflow --> Counting : I²C general call 0x00 / 0x06
 ```
 
 ### 4.3 The "all nodes ready" signal
 
-`SDA` is an open-drain wired-AND. Every un-addressed node holds it low; the line
-rises only when the last node has latched its address. The controller therefore
-gets the END condition for free and can also detect an empty bus (`SDA` high
-before the first pulse) or a broken chain (`SDA` still low after 33 pulses:
-a node upstream of the break never sees `STOP` fall).
+`SDA` is an open-drain wired-AND. Every node that has not yet passed the token on holds it low; the line rises on the falling edge on which the last node passes it on (addressed or inert, §4.2). The controller therefore gets the END condition for free and can also detect an empty bus (`SDA` high before the first pulse), an over-long chain (`SDA` rises after more than 31 pulses, i.e. N > 31) or a broken chain (`SDA` still low after `EDGE_MAX` pulses: a node downstream of the break never sees `STOP` fall).
 
 ### 4.4 Re-enumeration **[v3, not yet in firmware]**
 
@@ -317,7 +344,7 @@ this identically so the controller cannot tell them apart.
 
 ```
 precondition: SPI idle (SCLK low, no transfer), I²C idle
-A[4:0] = n                  # 1 ≤ n ≤ 32 ; 0 = deselect all
+A[4:0] = n                  # 1 ≤ n ≤ 31 ; 0 = deselect all
 wait t_sel                  # decode propagation, see below
 … SPI and/or local-I²C transactions with node n …
 A[4:0] = 0  (or next n)     # only when SCLK is idle again
@@ -382,7 +409,7 @@ controller must therefore never change the address during a transfer.
 | Revision | Client address of node *n* |
 | --- | --- |
 | v2 (current firmware) | `n` (1…31) |
-| v3 | `0x08 + n` (0x09…0x28) |
+| v3 | `0x08 + n` (0x09…0x27) |
 
 v2 puts nodes 1…7 in the I²C reserved range (`0x01`…`0x07`), which some host
 drivers refuse to address. v3 adds a fixed offset; the general call `0x00` is
@@ -447,6 +474,7 @@ ADS1293 at 1 MHz that is ≈ 80 µs per node.
 | 8.11 | **Stack joint = Hirose DF40 pair** (receptacle on top, header underneath, face maps B20 / H20, `interfaces.md`), replacing the soldered 3×10 pin field of the first v3 draft. Bus boards stay passive and carry a **power bypass** (cuttable `3V3` links + wire pads) for long chains; one master per stack (a COM never sits under a CTRL); v2 boards through `ADPT_V2`. | decided (2026-09) |
 | 8.12 | **Common ADC clock along a chain: stack `AUX3`** (cable pin 14, v2 `IO2`). The head CTRL drives its timer output on H20 `CLK` and on `AUX3`; every COM carries an `AUX3-CLK` solder jumper (`JP1`, open by default) to its H20 `CLK`. The bus-board `VIN` strap moved to stack `AUX2` (cable pin 4). To check on the bench: 512 kHz on the ribbon next to the analog lines. | decided (2026-11) |
 | 8.13 | **Register-selectable AUX routing on the COM.** Instead of fixed jumpers, the COM would expose registers (shared register map, C4) choosing what each of `AUX0`…`AUX3` carries on the node side: `DRDY` forward, `START` relay, clock pass-through, GPIO, or nothing. A clock or `DRDY` path must be a hardware route, not a firmware copy: the PIC16F13145 CLB/PPS or the SLG46826 GreenPAK can do it, an MCU GPIO loop cannot (jitter). The `AUX3-CLK` jumper stays as the fallback. | open |
+| 8.14 | **Enumeration edge rule and `t_enum`.** Nodes read `STOP_IN` on `SCL` ↑ and pass the token on (`STOP_OUT`, `SDA`) on `SCL` ↓ (§4.2), which removes the neighbour race of the v2 firmware. Measure the worst-case edge-to-action delay on each COM variant (HC32 software, PIC CLB, GreenPAK) and freeze `t_enum` (provisional 10 µs, with no LED refresh during enumeration). | decided (2026-11), `t_enum` to measure |
 
 ---
 
@@ -456,17 +484,20 @@ ADS1293 at 1 MHz that is ≈ 80 µs per node.
 
 - `SCL` and `STOP` usable as GPIO during enumeration, then `SCL` handed to the I²C peripheral (nRF52840: any pin via `PSEL`; ESP32-S3: GPIO matrix; RP2040/Teensy: fixed pins, plan the shield accordingly).
 - 5 GPIO for `A0…A4` written as one port write (v2), or one SPI byte + strobe GPIO (8.3).
+- Enumeration: `SCL` high and low phases ≥ `t_enum`, `STOP` changed only while `SCL` is low, one commit pulse after `SDA` rises (§4.2).
 - Never change the address while `SCLK` or the I²C bus is busy; respect `t_sel`.
 - I²C master with pull-ups; must accept client addresses ≥ `0x08` and send general call.
 - `LED` output capable of WS2812 timing (PWM/SPI/I2S DMA) **[v3]**.
-- Optional `AREF` DAC; optional `DRDY#` input with interrupt.
+- Optional `AREF` DAC behind a link that is not fitted by default (fit it only when the setup uses `AREF` as a DC reference, §3.5); optional `DRDY#` input with interrupt.
 - Mono variant: stack interface on the underside, drives `CSB` directly, no bus lines.
 
 ### Communication module
 
-- Position counter and `STOP` regeneration exactly as §4.2.
+- Position counter and `STOP` regeneration exactly as §4.2: read `STOP_IN` on `SCL` ↑, change `STOP_OUT` and `SDA` only on `SCL` ↓, switch to I²C on the commit edge.
+- No interrupt-disabled section longer than `t_enum` minus the handler time while enumerating (no WS2812 refresh until addressed).
 - Decoder that **never** matches address 0 and is inert before configuration (`CSB` pull-up, bridge `EN` low).
-- `SDA` driven low from reset until addressed; `SCL` edge interrupt until addressed.
+- Position counter that saturates at 32 (never wraps); a node at position > 31 goes inert as in §4.2.
+- `SDA` driven low from reset until the token is passed on; `SCL` ↑ and ↓ interrupts until the commit edge.
 - Runtime-programmable I²C client address.
 - `LED_IN`/`LED_OUT` regeneration **[v3]**.
 - General-call reset to the §4.1 state **[v3]**.

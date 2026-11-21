@@ -1,5 +1,6 @@
 """Draws the v3 bus diagrams in docs/img from the face maps in boards.py.
-Usage: python3 scripts/bus_diagrams.py   (writes stack_pinout.svg, node_stacking.svg, bus_overview.svg, ads_reference_rld.svg)
+Usage: python3 scripts/bus_diagrams.py   (writes stack_pinout.svg, node_stacking.svg, ads_reference_rld.svg)
+The other bus diagrams come from scripts/line_diagrams.py, scripts/enum_race_diagram.py and scripts/aref_diagram.py.
 Plain SVG, no dependency; re-run after any change to B20/H20 or to the ADS1292 option resistors."""
 import os, sys
 from html import escape
@@ -8,13 +9,13 @@ from boards import B20, H20
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "img")
 
 # ---- palette (same as the earlier hand-made diagrams)
-PANEL = "#262626"; CELL = "#3a3a3a"; TXT = "#e8e8e8"; DIM = "#a8a8a8"; INK = "#111111"
+PANEL = "#fafafa"; CELL = "#ffffff"; TXT = "#222222"; DIM = "#666666"; INK = "#111111"
 COL = {"pwr": "#82b366", "vin": "#e3c800", "spi": "#d79b00", "adr": "#9673a6", "i2c": "#1ba1e2",
-       "stp": "#bbbbbb", "ref": "#e51400", "aux": "#6c8ebf", "ctl": "#d16fb0", "adc": "#00b3a4", "nc": "#666666"}
+       "stp": "#888888", "ref": "#e51400", "aux": "#6c8ebf", "ctl": "#d16fb0", "adc": "#00b3a4", "nc": "#666666"}
 LEGEND = [("pwr", "Power 3V3 / GND"), ("vin", "VIN (battery / 5 V, actuators)"), ("spi", "SPI SCLK PICO POCI"),
           ("adr", "Address A0…A4 (bus side only)"), ("i2c", "I²C: shared SDA/SCL, node-local SDA_L/SCL_L"),
-          ("stp", "STOP in / out (chained)"), ("ref", "AREF: shared reference / RLD link"),
-          ("aux", "AUX: AUX0…3 on the cable (AUX3 = chain CLK), AUX6/7 node-local"), ("ctl", "CSB, CLK (node-local)"),
+          ("stp", "STOP in / out (chained)"), ("ref", "AREF: DC reference or RLD bus"),
+          ("aux", "AUX0…3 on the cable, AUX6/7 node-local"), ("ctl", "CSB, CLK (node-local)"),
           ("adc", "DRDY, START (node-local, ADC)")]
 def group(n):
     if n in ("GND", "3V3"): return "pwr"
@@ -52,7 +53,7 @@ class Svg:
         m = f' marker-end="url(#m{col[1:]})"' if arrow else ""
         s.add(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{sw}"{da}{m}/>')
     def panel(s, x, y, w, h, title, head="#dae8fc", stroke="#6c8ebf"):
-        s.rect(x, y, w, h, PANEL, "#555", 1, 2)
+        s.rect(x, y, w, h, PANEL, "#dddddd", 1, 6)
         s.rect(x, y, w, 30, head, stroke, 1.5, 2)
         s.text(x + w / 2, y + 20, title, 14, INK, "middle")
     def box(s, x, y, w, h, t1, t2=None, fill=CELL, stroke="#777", col=TXT, size=13):
@@ -77,6 +78,14 @@ class Svg:
         open(os.path.join(OUT, name), "w").write(svg); print("wrote", name)
 
 # ======================================================================== stack_pinout
+def swatches(s, x, y, cols=2, colw=330, size=12):
+    """legend for the face grids: a cell with the group's border colour"""
+    per = -(-len(LEGEND) // cols)
+    for i, (k, t) in enumerate(LEGEND):
+        xx, yy = x + (i // per) * colw, y + (i % per) * 20
+        s.rect(xx, yy - 12, 22, 14, CELL, COL[k], 2.2, 2)
+        s.text(xx + 32, yy, t, size, INK)
+
 def face_grid(s, x, y, names, title, sub, cw=50, ch=46):
     """2 x 10 grid as seen from the top: row 1 = pins 1..10, row 2 = pins 20..11, so pin k sits above pin 21-k"""
     s.text(x, y - 12, title, 14, TXT, bold=True); s.text(x + 10 * (cw + 4) - 4, y - 12, sub, 11, DIM, "end")
@@ -103,20 +112,20 @@ def stack_pinout():
         cx = 650 + i * 54 + 25
         s.line(cx, 279, cx, 306, COL[group(H20[i])], 2, None, False)
         s.text(cx, 320, f"{p} {n}", 10, DIM, "middle")
-    s.rect(650, 328, 7 * 54 - 4, 22, "#4a4a4a", "#888", 1)
+    s.rect(650, 328, 7 * 54 - 4, 22, "#eeeeee", "#888", 1)
     s.text(650 + (7 * 54 - 4) / 2, 343, "ADS1292R QFN-32, pins 16 … 22 (straight traces, no via)", 11, TXT, "middle")
     s.lines(650, 372, ["SCLK (5) faces GND (16); DRDY (7) sits next to GND (8);",
-                       "VIN (17) sits next to its return GND (16), away from the SPI row."], 12, DIM)
+                       "VIN (17) sits next to its return GND (16) and faces PICO (4)."], 12, DIM)
     s.lines(60, 330, ["Same X-Y on every board, pin-1 corners aligned in top view.",
                       "Header DP uses the renumbered clvhd_stack:DF40C-20DP-0.4V_MATE",
                       "footprint, so pin n mates pin n. Both connectors are not polarized:",
                       "keying comes from the off-centre position on the 15 × 11 mm outline."], 12, DIM)
-    s.legend(40, 455, cols=2, colw=330)
+    swatches(s, 40, 455, cols=2, colw=330)
     s.lines(720, 451, ["AUX0…AUX3 run on the bus cable; AUX6, AUX7 never leave the node.",
                        "DRDY and START are node-local and dedicated to the ADC board: START may be",
                        "shared by every ADC of a setup, DRDY is push-pull and never shared — a carrier",
-                       "board or the bus/bridge board decides which module's DRDY is connected.",
-                       "AREF is a shared reference line; ADS modules can tie their RLD through it.",
+                       "board decides which module's DRDY is connected.",
+                       "AREF: one owner per setup, a DC reference or the RLD bus (README §3.5).",
                        "CLK: a CTRL timer, a carrier oscillator, or bus AUX3 via the COM jumper."], 12, INK, 19)
     s.save("stack_pinout.svg")
 
@@ -198,89 +207,23 @@ def node_stacking():
                        "regenerated by every master. A ribbon cannot break STOP, hence the 2-pin link."], 11, DIM)
     s.save("node_stacking.svg")
 
-# ======================================================================== bus_overview
-def vtext(s, x, y, t, size=10, fill=DIM):
-    s.add(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="middle" transform="rotate(-90 {x} {y})">{escape(t)}</text>')
-
-def bus_overview():
-    s = Svg(1240, 860, "CleverHand bus v3 — lines, controller, nodes, and what each board does with them")
-    LINES = [("3V3 / GND / VIN", "pwr", 120), ("SCLK / PICO / POCI", "spi", 160), ("A0 … A4", "adr", 200),
-             ("SDA / SCL", "i2c", 240), ("STOP", "stp", 280), ("AREF  (shared ref / RLD)", "ref", 320), ("AUX0 … AUX3", "aux", 360)]
-    s.panel(30, 60, 190, 360, "Controller (head)", "#f8cecc", "#b85450")
-    s.box(45, 100, 160, 52, "MCU", "nRF52840 / ESP32-S3 / Teensy")
-    s.lines(48, 175, ["drives A0…A4, SPI, STOP;", "I²C master (SCL = enum clock);", "reads AUX0 (data-ready)"], 11, DIM, 15)
-    s.box(45, 235, 160, 40, "AREF DAC (optional)", size=12)
-    s.box(45, 285, 160, 40, "3V3 / battery", size=12)
-    s.lines(48, 350, ["chain head = CTRL + bus board,", "or a v2 shield on the cable;", "STOP_IN unused"], 11, DIM, 15)
-    s.panel(235, 60, 150, 360, "Bus cable (18-way)", "#f0a30a", "#d79b00")
-    NX = [400, 820]
-    for (t, g, y) in LINES:
-        s.text(310, y - 6, t, 11, COL[g], "middle")
-        if g == "stp":   # STOP is cut by every master: one segment per hop
-            for x1, x2 in ((205, NX[0]), (NX[0] + 395, NX[1]), (NX[1] + 395, 1215)):
-                s.line(x1, y, x2, y, COL[g], 2, "7 4", True)
-        else: s.line(205, y, 1215, y, COL[g], 2, "7 4", True)
-    for k, x in enumerate(NX):
-        s.panel(x, 60, 395, 770, f"Node {k + 1}")
-        s.rect(x + 12, 96, 371, 24, "#dae8fc", "#6c8ebf", 1, 2); s.text(x + 197, 113, "bus board (passive) → B20 → master (COM, or CTRL as head)", 11, INK, "middle")
-        # pass-through bundle on the left
-        for i, (g, y) in enumerate((("pwr", 120), ("spi", 160), ("ref", 320), ("aux", 360))):
-            xx = x + 22 + i * 11
-            s.line(xx, y, xx, 558, COL[g], 1.6, "4 3", True)
-        vtext(s, x + 66, 470, "pass-through: power, SPI, AREF, AUX0…3", 9.5)
-        # master blocks
-        s.box(x + 85, 420, 135, 46, "address decoder", "A0…A4 == n → CSB")
-        s.box(x + 85, 480, 115, 46, "STOP regen.", "count, latch n", size=12)
-        s.box(x + 248, 420, 135, 46, "I²C bridge PCA9306", "EN = ¬CSB")
-        s.box(x + 275, 480, 108, 46, "MCU / logic", "I²C 0x08 + n, LED", size=12)
-        s.line(x + 152, 200, x + 152, 418, COL["adr"], 2, None, True)
-        s.line(x + 330, 240, x + 330, 418, COL["i2c"], 2, None, True)
-        s.path(f"M{x},280 H{x + 78} V503 H{x + 83}", COL["stp"], 2, "5 3", True); s.text(x + 80, 274, "STOP_IN", 9.5, DIM)
-        s.path(f"M{x + 200},503 H{x + 226} V280 H{x + 395}", COL["stp"], 2, "5 3"); s.text(x + 300, 274, "STOP_OUT", 9.5, DIM)
-        # H20 strip and the node-local lines that start on the master (each in its own channel)
-        s.rect(x + 12, 560, 371, 26, "#d5e8d4", "#82b366", 1, 2)
-        s.text(x + 197, 578, "H20 → HMI boards (master's bottom header)", 12, INK, "middle")
-        s.line(x + 212, 466, x + 212, 558, COL["ctl"], 2.2, None, True); s.text(x + 207, 550, "CSB", 10, COL["ctl"], "end")
-        s.line(x + 262, 466, x + 262, 558, COL["i2c"], 2, "4 3", True); s.text(x + 266, 550, "SDA_L/SCL_L", 10, COL["i2c"])
-        s.line(x + 360, 526, x + 360, 558, COL["adc"], 2, None, True); s.text(x + 364, 545, "START", 10, COL["adc"])
-        # HMI boards
-        s.box(x + 20, 610, 220, 62, "ADS1292R module (H-spi)", "CSB · SPI · START · DRDY · AREF → RLD", stroke=COL["adc"])
-        s.box(x + 252, 610, 130, 62, "DRV2625 (H-i2c)", "SDA_L/SCL_L · AUX6/7")
-        for i, g in enumerate(("ctl", "spi", "adc", "ref")):
-            s.line(x + 70 + i * 34, 588, x + 70 + i * 34, 608, COL[g], 2, None, True)
-        s.line(x + 317, 588, x + 317, 608, COL["i2c"], 2, "4 3", True)
-        if k == 0:
-            s.path(f"M{x + 12},573 H{x + 7} V362", COL["adc"], 2, None, True)
-            s.text(x + 22, 700, "DRDY → master → AUX0 (COM diode, first node only)", 10.5, COL["adc"])
-        else:
-            s.text(x + 22, 700, "DRDY stays in the node (only the first node forwards it)", 10.5, DIM)
-        s.box(x + 20, 720, 362, 34, "electrodes · CH1 · CH2 · REF · RLD (pads on the module)", size=11)
-        s.text(x + 197, 790, "RLD leader: R10 + R23 fitted, drives the RLD electrode" if k == 0 else
-               "RLD follower: R23 fitted, R10 removed, RLD amp off", 11, COL["ref"], "middle")
-        s.text(x + 197, 808, "CLK: the head drives AUX3; JP1 (AUX3-CLK) on each COM feeds H20 CLK", 10.5, COL["ctl"], "middle")
-    s.legend(40, 470, size=11)
-    s.lines(40, 690, ["Selection: set A0…A4 = n with SPI and I²C idle,", "wait ≥ 1 µs, then talk to node n;",
-                      "A0…A4 = 0 selects nobody.", "", "Enumeration: STOP is passed node to node;",
-                      "each master latches its position n and", "answers on I²C at 0x08 + n."], 11, INK, 16)
-    s.save("bus_overview.svg")
-
 # ======================================================================== ads_reference_rld
 def res(s, x, y, name, fitted, vertical=False, label_side="top"):
-    c = "#e8e8e8" if fitted else "#8a8a8a"; dash = None if fitted else "3 2"
+    c = "#444444" if fitted else "#999999"; dash = None if fitted else "3 2"
     if vertical:
         s.rect(x - 7, y, 14, 26, "#333", c, 1.5, 1, dash); s.text(x + 12, y + 17, name, 10.5, c)
     else:
         s.rect(x, y - 7, 30, 14, "#333", c, 1.5, 1, dash)
         s.text(x + 15, y - 11 if label_side == "top" else y + 20, name, 10.5, c, "middle")
-def dot(s, x, y, c="#e8e8e8"): s.add(f'<circle cx="{x}" cy="{y}" r="3" fill="{c}"/>')
+def dot(s, x, y, c="#444444"): s.add(f'<circle cx="{x}" cy="{y}" r="3" fill="{c}"/>')
 
 def ads_reference_rld():
     s = Svg(1240, 960, "EMG_DAQ_ADS1292 — reference and right-leg-drive options, and several modules sharing one RLD")
-    W = "#bbbbbb"
+    W = "#999999"
     # ---------------- panel 1: inside one module
     s.panel(30, 60, 590, 560, "Inside one module: 0 Ω selectors (solid = fitted by default, dashed = DNP)")
     AX, AY, AW, AH = 330, 110, 110, 360
-    s.rect(AX, AY, AW, AH, "#4a4a4a", "#aaa", 1.5); s.text(AX + AW / 2, AY + 22, "ADS1292R", 13, TXT, "middle", bold=True)
+    s.rect(AX, AY, AW, AH, "#eeeeee", "#888", 1.5); s.text(AX + AW / 2, AY + 22, "ADS1292R", 13, TXT, "middle", bold=True)
     L = {"IN1P": 150, "IN1N": 190, "IN2P": 270, "IN2N": 310}
     for n, y in L.items(): s.text(AX + 6, y + 4, n, 10.5, TXT)
     for n, y in (("RLDINV", 380), ("RLDOUT", 440)): s.text(AX + AW - 6, y + 4, n, 10.5, TXT, "end")
@@ -329,8 +272,8 @@ def ads_reference_rld():
     xs = [655, 905, 975, 1050]
     for i, r in enumerate(rows):
         y = 112 + i * 44
-        if i: s.rect(650, y - 26, 550, 40, "#303030" if i % 2 else PANEL, "none")
-        for j, tx in enumerate(r): s.text(xs[j], y, tx, 12, TXT if i else "#ffd966", bold=(i == 0))
+        if i: s.rect(650, y - 26, 550, 40, "#f0f0f0" if i % 2 else PANEL, "none")
+        for j, tx in enumerate(r): s.text(xs[j], y, tx, 12, TXT if i else "#8a6d00", bold=(i == 0))
     s.lines(655, 460, ["Followers: R10 removed, so their own RLDOUT no longer drives",
                        "their RLDINV; their channels' common mode is summed on the shared",
                        "RLDINV node (AREF) and only the leader's amplifier drives the body.",
@@ -340,14 +283,14 @@ def ads_reference_rld():
                        "that uses the line for something else (e.g. a CTRL's AREF DAC).",
                        "Modules read on one DRDY must share one clock (R24 + R14)."], 12, DIM, 19)
     # ---------------- panel 3: several modules
-    s.panel(30, 640, 1180, 300, "Several modules — on a carrier PCB, or one per node along the bus", "#d5e8d4", "#82b366")
+    s.panel(30, 640, 1180, 300, "Several modules sharing one RLD — within one stack or on a carrier PCB (not along the bus cable)", "#d5e8d4", "#82b366")
     MX = [130, 450, 770]
     s.line(110, 690, 1020, 690, COL["ref"], 2.5); s.text(1030, 694, "AREF = shared RLDINV", 11.5, COL["ref"])
     s.line(110, 710, 1020, 710, COL["adc"], 2); s.text(1030, 714, "START, shared by all", 11.5, COL["adc"])
     s.line(110, 730, 1020, 730, COL["ctl"], 2); s.text(1030, 734, "CLK, one source", 11.5, COL["ctl"])
     for i, x in enumerate(MX):
         lead = i == 0
-        s.rect(x, 750, 260, 76, "#3a3a3a", COL["ref"] if lead else "#888", 2)
+        s.rect(x, 750, 260, 76, "#ffffff", COL["ref"] if lead else "#888", 2)
         s.text(x + 130, 772, "ADS1292 module " + ("1 — leader" if lead else f"{i + 1} — follower"), 13, TXT, "middle", bold=True)
         s.text(x + 130, 792, "R10 + R23 fitted · RLD on · J2 on skin" if lead else "R23 fitted · R10 removed · RLD off", 11, DIM, "middle")
         s.text(x + 130, 812, "DRDY connected · own CS · R24 + R14" if lead else "DRDY not connected · own CS · R24 + R14", 11, DIM, "middle")
@@ -357,132 +300,8 @@ def ads_reference_rld():
     s.path(f"M{MX[0]},788 H62", COL["adc"], 2, None, True); s.text(64, 780, "DRDY", 11, COL["adc"])
     s.line(MX[0] + 60, 826, MX[0] + 60, 852, "#e3c800", 2.5, None, True); s.text(MX[0] + 68, 848, "RLD electrode", 10.5, "#e3c800")
     s.lines(60, 885, ["Flex carrier: one CS per module from two 74LVC138 on AUX0…AUX3, START and CLK (oscillator on the flex) to all, DRDY from module 1 only.",
-                      "Bus chain: one module per node; AREF runs on the cable (shared RLD); the head's own module is the leader; CLK rides on bus AUX3 (COM jumper AUX3-CLK)."], 12, TXT, 20)
+                      "Bus chain: one module per node, each with its own RLD (R10 fitted, R23 open; no RLD on the cable); CLK rides on bus AUX3 (COM jumper AUX3-CLK)."], 12, TXT, 20)
     s.save("ads_reference_rld.svg")
 
-# ======================================================================== modules and setups
-ROLE = {"hmi": ("#d5e8d4", "#82b366"), "master": ("#dae8fc", "#6c8ebf"), "ctrl": ("#f8cecc", "#b85450"),
-        "bus": ("#ffcc80", "#d79b00"), "carrier": ("#e1d5e7", "#9673a6")}
-
-def chips(s, x, y, names, w_max, size=10):
-    """coloured line chips, wrapped to w_max; returns the y below the last row"""
-    cx, cy = x, y
-    for n in names:
-        w = 9 + len(n) * 6.2
-        if cx + w > x + w_max: cx, cy = x, cy + 20
-        g = n.split("…")[0].rstrip("0123456789") or n
-        c = COL[group(n if not n.startswith("A0") else "A0")] if group(n) != "nc" else (COL[group(g + "0")] if group(g + "0") != "nc" else COL["nc"])
-        s.rect(cx, cy, w, 16, CELL, c, 1.5, 2); s.text(cx + w / 2, cy + 12, n, size, TXT, "middle")
-        cx += w + 5
-    return cy + 38
-
-def mini_board(s, x, y, w, label, role, top=None, bot=None, h=14, dnp_top=False):
-    f, st = ROLE[role]
-    s.rect(x, y, w, h, f, st, 1.5, 2); s.text(x + w / 2, y + h - 3, label, 10.5, INK, "middle")
-    cx = x + w / 2 - 20
-    if top:
-        c = COL["spi"] if top == "B20" else COL["pwr"]
-        s.rect(cx, y - 8, 40, 8, "#555", c, 1.4, 1, "3 2" if dnp_top else None)
-        s.text(cx + 46, y - 1, top + (" (unfitted)" if dnp_top else ""), 9.5, DIM)
-    if bot:
-        c = COL["spi"] if bot == "B20" else COL["pwr"]
-        s.rect(cx + 4, y + h, 32, 8, "#777", c, 1.4, 1); s.text(cx + 46, y + h + 8, bot, 9.5, DIM)
-
-def stack_side(s, x, y, w, layers, gap=46):
-    """layers top -> bottom: (label, role, top_face, bottom_face, dnp_top); returns y of the bottom board"""
-    for i, (lab, role, tf, bf, dt) in enumerate(layers):
-        yy = y + i * gap
-        mini_board(s, x, yy, w, lab, role, tf, bf, 16, dt)
-        if i: s.text(x - 8, yy - 12, "H20" if tf == "H20" else tf or "", 9.5, DIM, "end")
-    return y + (len(layers) - 1) * gap
-
-def skin(s, x, y, w):
-    for i in range(int(w // 40)): s.add(f'<circle cx="{x + 20 + i * 40}" cy="{y}" r="4" fill="#e3c800"/>')
-    s.line(x - 10, y + 12, x + w + 10, y + 12, "#c9a27e", 6); s.text(x + w + 16, y + 16, "skin", 10, DIM)
-
-def setup_stacks():
-    s = Svg(1240, 570, "Standalone node, and node + I²C module (side view, sensing module at the bottom)")
-    MCU = ("MCU module (CTRL)", "ctrl", "B20", "H20", True); SEN = ("sensing module (ADS1292)", "hmi", "H20", "H20", False)
-    for k, (title, layers, notes) in enumerate((
-        ("Standalone node", [MCU, SEN],
-         ["MCU module is the master: CSB, SPI, START, CLK on H20, reads DRDY", "battery + charger on the MCU module, USB-C for charge / data",
-          "sensing module runs its own RLD: R10 fitted, R23 open", "clock: internal (R4), or the MCU module's timer (R24 + R14)",
-          "top DS of the MCU module unfitted; small enclosure"]),
-        ("Node + I²C module (actuator or IMU)", [MCU, ("I²C module (DRV2625 / IMU)", "hmi", "H20", "H20", False), SEN],
-         ["I²C module on SDA_L / SCL_L (the MCU module's I²C), EN / INT on AUX6 / AUX7", "actuator current from VIN (battery)",
-          "sensing module at the bottom: its electrodes touch the skin", "the I²C module passes every H20 line through",
-          "check the 2.0 mm gap for the I²C module's tallest part"]))):
-        x = 30 + k * 600
-        s.panel(x, 60, 580, 490, title, "#dae8fc", "#6c8ebf")
-        s.rect(x + 60, 110, 380, 70 + len(layers) * 46, "none", "#aaa", 1.2, 14, "6 4"); s.text(x + 450, 124, "enclosure", 10, DIM)
-        s.rect(x + 330, 130, 90, 26, "#555", "#999", 1, 3); s.text(x + 375, 147, "LiPo", 11, TXT, "middle")
-        yb = stack_side(s, x + 100, 160, 220, layers)
-        skin(s, x + 100, yb + 50, 220)
-        joints = ["CSB SPI START DRDY CLK"] if len(layers) == 2 else ["all H20 lines", "CSB SPI START DRDY CLK"]
-        for j, jt in enumerate(joints): s.text(x + 452, 160 + j * 46 + 30, jt, 10, COL["ctl"])
-        s.lines(x + 30, 430, notes, 12, TXT, 21)
-    s.save("setup_stacks.svg")
-
-def setup_flex():
-    s = Svg(1240, 560, "Flex array — 12 sensing modules and one MCU module on a flex carrier (top view)")
-    s.panel(30, 60, 1180, 480, "The flex routes every module directly: no communication module, no bus board", *ROLE["carrier"])
-    s.rect(50, 130, 1140, 210, "#3b3242", "#9673a6", 2, 18)
-    s.rect(70, 160, 120, 150, "#f8cecc", "#b85450", 2, 3); s.text(130, 192, "MCU module", 13, INK, "middle", bold=True)
-    s.lines(80, 222, ["CSB, SPI, START,", "AUX0…3, DRDY"], 10.5, INK, 15)
-    s.rect(80, 262, 100, 20, "#ddd", "#888", 1, 2); s.text(130, 276, "2 × 74LVC138", 10, INK, "middle")
-    s.rect(80, 286, 100, 18, "#ddd", "#888", 1, 2); s.text(130, 299, "oscillator", 10, INK, "middle")
-    AX = [215 + i * 76 for i in range(12)]
-    rows = [("spi", 236, "SPI"), ("adc", 252, "START"), ("ctl", 268, "CLK"), ("ref", 284, "AREF")]
-    for g, yy, lab in rows:
-        s.line(190, yy, AX[-1] + 66, yy, COL[g], 2.2); s.text(AX[-1] + 72, yy + 4, lab, 10, COL[g])
-    for i, x in enumerate(AX):
-        lead = i == 0
-        s.rect(x, 160, 64, 56, "#d5e8d4", COL["ref"] if lead else "#82b366", 2 if lead else 1.4, 3)
-        s.text(x + 32, 182, f"ADS {i + 1}", 11.5, INK, "middle", bold=True)
-        s.text(x + 32, 198, "leader" if lead else "follower", 9, INK, "middle")
-        for j, (g, yy, _) in enumerate(rows): s.line(x + 10 + j * 14, 216, x + 10 + j * 14, yy, COL[g], 1.2); dot(s, x + 10 + j * 14, yy, COL[g])
-        s.line(x + 60, 216, x + 60, 322, COL["ctl"], 1.2, "2 2")
-    s.line(130, 304, 130, 322, COL["ctl"], 1.5); s.line(130, 322, AX[-1] + 60, 322, COL["ctl"], 1.5, "2 2")
-    s.text(640, 334, "CS1 … CS12: one decoder output per module", 10, COL["ctl"], "middle")
-    s.path(f"M{AX[0]},190 H192", COL["adc"], 2, None, True); s.text(196, 152, "DRDY: module 1 only → MCU", 10.5, COL["adc"])
-    s.lines(60, 380, ["• CS: AUX0…AUX2 drive the address inputs of both 74LVC138; AUX3 picks the decoder (G2B of the first, G1 of the second);",
-                      "  CSB (active low) enables both → up to 16 chip-selects, 12 used. AUX3 is free here: the flex is not part of a bus chain.",
-                      "• START from the MCU module to every sensing module; DRDY read from module 1 only: valid because all take the same CLK (R24 + R14, R4 out).",
-                      "• The oscillator on the flex drives CLK: 512 kHz (CLK_DIV = 0) or 2.048 MHz (CLK_DIV = 1).",
-                      "• AREF joins RLDINV of every module (R23 fitted on all): module 1 keeps R10 and drives its RLD electrode; the others remove R10, RLD off.",
-                      "• Stiffener under each DF40 receptacle; the MCU module plugs with its bottom DP; 3V3 and GND from it (12 modules ≈ tens of mA)."], 12, TXT, 22)
-    s.save("setup_flex.svg")
-
-def setup_chain():
-    s = Svg(1240, 690, "Bus chain — one sensing module per node, the MCU module heads the chain")
-    s.panel(30, 60, 1180, 610, "Head: bus board · MCU module · sensing module — no communication module (one master per stack)", "#fff2cc", "#d6b656")
-    NX = [70, 360, 650, 940]
-    s.line(50, 128, 1190, 128, "#888", 6); s.text(1190, 118, "ribbon (18 conductors)", 10, DIM, "end")
-    for i, x in enumerate(NX):
-        head = i == 0
-        s.text(x + 110, 105, "head" if head else f"node {i}" if i < 3 else "node n", 13, TXT, "middle", bold=True)
-        s.line(x + 110, 128, x + 110, 140, "#bbb", 4)
-        layers = [("bus board (ribbon)", "bus", None, "B20", False),
-                  ("MCU module", "ctrl", "B20", "H20", False) if head else ("communication module", "master", "B20", "H20", False),
-                  ("sensing module, RLD " + ("leader" if head else "follower"), "hmi", "H20", "H20", False)]
-        yb = stack_side(s, x, 150, 220, layers)
-        skin(s, x, yb + 46, 220)
-        if i < 3:
-            s.path(f"M{x + 200},150 C{x + 240},96 {NX[i + 1] - 20},96 {NX[i + 1] + 20},148", COL["stp"], 2, "5 3", True)
-    rows = [("adr", "A0…A4", "the MCU sets n to select node n; A0…A4 = 0 plus its own CSB reaches the head's sensing module"),
-            ("spi", "SPI", "shared on the ribbon; only the selected node's sensing module drives POCI"),
-            ("ctl", "AUX3 → CLK", "the MCU drives its timer on H20 CLK and on AUX3; each communication module bridges JP1 (AUX3-CLK)"),
-            ("adc", "START", "the MCU drives its node; each communication module drives its own (sync over AUX1 broadcast, bus §8.4)"),
-            ("adc", "DRDY", "the head's sensing module goes straight to the MCU; remote nodes do not forward DRDY (all on one clock)"),
-            ("ref", "AREF", "shared RLD on the ribbon: head's sensing module = leader (R10 + R23), the others = followers (R23, no R10)"),
-            ("i2c", "SDA / SCL", "shared; each communication module bridges to its node (PCA9306) and answers at 0x08 + n"),
-            ("stp", "STOP", "regenerated by every master; on the IDC bus it leaves the ribbon: 2-pin neighbour link (dashed arcs)"),
-            ("pwr", "3V3 / GND", "from the MCU module's battery; long chains: bus-board bypass (wire pads), VIN strap on AUX2")]
-    for k, (g, name, txt) in enumerate(rows):
-        yy = 410 + k * 28
-        s.line(60, yy - 4, 90, yy - 4, COL[g], 3); s.text(100, yy, name, 12, COL[g], bold=True); s.text(230, yy, txt, 12, TXT)
-    s.save("setup_chain.svg")
-
 if __name__ == "__main__":
-    stack_pinout(); node_stacking(); bus_overview(); ads_reference_rld()
-    setup_stacks(); setup_flex(); setup_chain()
+    stack_pinout(); node_stacking(); ads_reference_rld()
