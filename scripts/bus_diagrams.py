@@ -119,7 +119,7 @@ def stack_pinout():
     s.lines(60, 330, ["Same X-Y on every board, pin-1 corners aligned in top view.",
                       "Header DP uses the renumbered clvhd_stack:DF40C-20DP-0.4V_MATE",
                       "footprint, so pin n mates pin n. Both connectors are not polarized:",
-                      "keying comes from the off-centre position on the 15 × 11 mm outline."], 12, DIM)
+                      "keying: a silkscreen arrow at every DF40; outlines are free."], 12, DIM)
     swatches(s, 40, 455, cols=2, colw=330)
     s.lines(720, 451, ["AUX0…AUX3 run on the bus cable; AUX6, AUX7 never leave the node.",
                        "DRDY and START are node-local and dedicated to the ADC board: START may be",

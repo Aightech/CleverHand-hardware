@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="960" viewBox="0 0 1160 960" font-family="Helvetica, Arial, sans-serif">
+<rect width="1160" height="960" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">Keying the DF40 joint: silkscreen arrows</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">The DF40 is not polarized. A board turned 180° still plugs in, and every pin then lands on another line.</text>
+<rect x="14.0" y="76.0" width="1132.0" height="240.0" rx="8" fill="#fbeeee" fill-opacity="1.0" stroke="#e3b5b0" stroke-width="1.2"/>
+<text x="28.0" y="100.0" font-size="15" fill="#c0392b" text-anchor="start" font-weight="bold">A — a board turned 180° plugs in: pin k lands on pin k + 10</text>
+<text x="28.0" y="118.0" font-size="11.5" fill="#666" text-anchor="start">Rows of the connector seen from the top: turning it half a turn swaps the two rows end for end.</text>
+<text x="40.0" y="142.0" font-size="12" fill="#222" text-anchor="start" font-weight="bold">B20 (bus face)</text>
+<rect x="40.0" y="150.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.6"/>
+<text x="63.0" y="162.0" font-size="10.5" fill="#777777" text-anchor="middle" font-weight="bold">GND</text>
+<text x="63.0" y="173.0" font-size="8.5" fill="#666" text-anchor="middle">1</text>
+<rect x="40.0" y="179.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.6"/>
+<text x="63.0" y="191.0" font-size="10.5" fill="#777777" text-anchor="middle" font-weight="bold">VIN</text>
+<text x="63.0" y="202.0" font-size="8.5" fill="#666" text-anchor="middle">20</text>
+<rect x="89.0" y="150.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.6"/>
+<text x="112.0" y="162.0" font-size="10.5" fill="#777777" text-anchor="middle" font-weight="bold">3V3</text>
+<text x="112.0" y="173.0" font-size="8.5" fill="#666" text-anchor="middle">2</text>
+<rect x="89.0" y="179.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.6"/>
+<text x="112.0" y="191.0" font-size="10.5" fill="#5a6f8f" text-anchor="middle" font-weight="bold">AUX3</text>
+<text x="112.0" y="202.0" font-size="8.5" fill="#666" text-anchor="middle">19</text>
+<rect x="138.0" y="150.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.6"/>
+<text x="161.0" y="162.0" font-size="10.5" fill="#7a4fb0" text-anchor="middle" font-weight="bold">A0</text>
+<text x="161.0" y="173.0" font-size="8.5" fill="#666" text-anchor="middle">3</text>
+<rect x="138.0" y="179.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.6"/>
+<text x="161.0" y="191.0" font-size="10.5" fill="#5a6f8f" text-anchor="middle" font-weight="bold">AUX2</text>
+<text x="161.0" y="202.0" font-size="8.5" fill="#666" text-anchor="middle">18</text>
+<rect x="187.0" y="150.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.6"/>
+<text x="210.0" y="162.0" font-size="10.5" fill="#7a4fb0" text-anchor="middle" font-weight="bold">A1</text>
+<text x="210.0" y="173.0" font-size="8.5" fill="#666" text-anchor="middle">4</text>
+<rect x="187.0" y="179.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.6"/>
+<text x="210.0" y="191.0" font-size="10.5" fill="#5a6f8f" text-anchor="middle" font-weight="bold">AUX1</text>
+<text x="210.0" y="202.0" font-size="8.5" fill="#666" text-anchor="middle">17</text>
+<rect x="236.0" y="150.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.6"/>
+<text x="259.0" y="162.0" font-size="10.5" fill="#7a4fb0" text-anchor="middle" font-weight="bold">A2</text>
+<text x="259.0" y="173.0" font-size="8.5" fill="#666" text-anchor="middle">5</text>
+<rect x="236.0" y="179.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.6"/>
+<text x="259.0" y="191.0" font-size="10.5" fill="#5a6f8f" text-anchor="middle" font-weight="bold">AUX0</text>
+<text x="259.0" y="202.0" font-size="8.5" fill="#666" text-anchor="middle">16</text>
+<rect x="285.0" y="150.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.6"/>
+<text x="308.0" y="162.0" font-size="10.5" fill="#7a4fb0" text-anchor="middle" font-weight="bold">A3</text>
+<text x="308.0" y="173.0" font-size="8.5" fill="#666" text-anchor="middle">6</text>
+<rect x="285.0" y="179.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#b03a7a" stroke-width="1.6"/>
+<text x="308.0" y="191.0" font-size="10.5" fill="#b03a7a" text-anchor="middle" font-weight="bold">AREF</text>
+<text x="308.0" y="202.0" font-size="8.5" fill="#666" text-anchor="middle">15</text>
+<rect x="334.0" y="150.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.6"/>
+<text x="357.0" y="162.0" font-size="10.5" fill="#7a4fb0" text-anchor="middle" font-weight="bold">A4</text>
+<text x="357.0" y="173.0" font-size="8.5" fill="#666" text-anchor="middle">7</text>
+<rect x="334.0" y="179.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="357.0" y="191.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">POCI</text>
+<text x="357.0" y="202.0" font-size="8.5" fill="#666" text-anchor="middle">14</text>
+<rect x="383.0" y="150.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="406.0" y="162.0" font-size="9.5" fill="#c0392b" text-anchor="middle" font-weight="bold">STOP_IN</text>
+<text x="406.0" y="173.0" font-size="8.5" fill="#666" text-anchor="middle">8</text>
+<rect x="383.0" y="179.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="406.0" y="191.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">PICO</text>
+<text x="406.0" y="202.0" font-size="8.5" fill="#666" text-anchor="middle">13</text>
+<rect x="432.0" y="150.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="455.0" y="162.0" font-size="9.5" fill="#c0392b" text-anchor="middle" font-weight="bold">STOP_OUT</text>
+<text x="455.0" y="173.0" font-size="8.5" fill="#666" text-anchor="middle">9</text>
+<rect x="432.0" y="179.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="455.0" y="191.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">SCLK</text>
+<text x="455.0" y="202.0" font-size="8.5" fill="#666" text-anchor="middle">12</text>
+<rect x="481.0" y="150.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="504.0" y="162.0" font-size="10.5" fill="#2f74c0" text-anchor="middle" font-weight="bold">SDA</text>
+<text x="504.0" y="173.0" font-size="8.5" fill="#666" text-anchor="middle">10</text>
+<rect x="481.0" y="179.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="504.0" y="191.0" font-size="10.5" fill="#2f74c0" text-anchor="middle" font-weight="bold">SCL</text>
+<text x="504.0" y="202.0" font-size="8.5" fill="#666" text-anchor="middle">11</text>
+<text x="40.0" y="240.0" font-size="12" fill="#222" text-anchor="start" font-weight="bold">H20 (HMI face)</text>
+<rect x="40.0" y="248.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#16927f" stroke-width="1.6"/>
+<text x="63.0" y="260.0" font-size="10.5" fill="#16927f" text-anchor="middle" font-weight="bold">START</text>
+<text x="63.0" y="271.0" font-size="8.5" fill="#666" text-anchor="middle">1</text>
+<rect x="40.0" y="277.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.6"/>
+<text x="63.0" y="289.0" font-size="10.5" fill="#5a6f8f" text-anchor="middle" font-weight="bold">AUX7</text>
+<text x="63.0" y="300.0" font-size="8.5" fill="#666" text-anchor="middle">20</text>
+<rect x="89.0" y="248.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#d07a00" stroke-width="1.6"/>
+<text x="112.0" y="260.0" font-size="10.5" fill="#d07a00" text-anchor="middle" font-weight="bold">CLK</text>
+<text x="112.0" y="271.0" font-size="8.5" fill="#666" text-anchor="middle">2</text>
+<rect x="89.0" y="277.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.6"/>
+<text x="112.0" y="289.0" font-size="10.5" fill="#5a6f8f" text-anchor="middle" font-weight="bold">AUX6</text>
+<text x="112.0" y="300.0" font-size="8.5" fill="#666" text-anchor="middle">19</text>
+<rect x="138.0" y="248.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.6"/>
+<text x="161.0" y="260.0" font-size="10.5" fill="#7a4fb0" text-anchor="middle" font-weight="bold">CSB</text>
+<text x="161.0" y="271.0" font-size="8.5" fill="#666" text-anchor="middle">3</text>
+<rect x="138.0" y="277.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.6"/>
+<text x="161.0" y="289.0" font-size="10.5" fill="#5a6f8f" text-anchor="middle" font-weight="bold">AUX3</text>
+<text x="161.0" y="300.0" font-size="8.5" fill="#666" text-anchor="middle">18</text>
+<rect x="187.0" y="248.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="210.0" y="260.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">PICO</text>
+<text x="210.0" y="271.0" font-size="8.5" fill="#666" text-anchor="middle">4</text>
+<rect x="187.0" y="277.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.6"/>
+<text x="210.0" y="289.0" font-size="10.5" fill="#777777" text-anchor="middle" font-weight="bold">VIN</text>
+<text x="210.0" y="300.0" font-size="8.5" fill="#666" text-anchor="middle">17</text>
+<rect x="236.0" y="248.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="259.0" y="260.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">SCLK</text>
+<text x="259.0" y="271.0" font-size="8.5" fill="#666" text-anchor="middle">5</text>
+<rect x="236.0" y="277.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.6"/>
+<text x="259.0" y="289.0" font-size="10.5" fill="#777777" text-anchor="middle" font-weight="bold">GND</text>
+<text x="259.0" y="300.0" font-size="8.5" fill="#666" text-anchor="middle">16</text>
+<rect x="285.0" y="248.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="308.0" y="260.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">POCI</text>
+<text x="308.0" y="271.0" font-size="8.5" fill="#666" text-anchor="middle">6</text>
+<rect x="285.0" y="277.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.6"/>
+<text x="308.0" y="289.0" font-size="10.5" fill="#5a6f8f" text-anchor="middle" font-weight="bold">AUX2</text>
+<text x="308.0" y="300.0" font-size="8.5" fill="#666" text-anchor="middle">15</text>
+<rect x="334.0" y="248.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#16927f" stroke-width="1.6"/>
+<text x="357.0" y="260.0" font-size="10.5" fill="#16927f" text-anchor="middle" font-weight="bold">DRDY</text>
+<text x="357.0" y="271.0" font-size="8.5" fill="#666" text-anchor="middle">7</text>
+<rect x="334.0" y="277.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.6"/>
+<text x="357.0" y="289.0" font-size="10.5" fill="#5a6f8f" text-anchor="middle" font-weight="bold">AUX1</text>
+<text x="357.0" y="300.0" font-size="8.5" fill="#666" text-anchor="middle">14</text>
+<rect x="383.0" y="248.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.6"/>
+<text x="406.0" y="260.0" font-size="10.5" fill="#777777" text-anchor="middle" font-weight="bold">GND</text>
+<text x="406.0" y="271.0" font-size="8.5" fill="#666" text-anchor="middle">8</text>
+<rect x="383.0" y="277.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.6"/>
+<text x="406.0" y="289.0" font-size="10.5" fill="#5a6f8f" text-anchor="middle" font-weight="bold">AUX0</text>
+<text x="406.0" y="300.0" font-size="8.5" fill="#666" text-anchor="middle">13</text>
+<rect x="432.0" y="248.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.6"/>
+<text x="455.0" y="260.0" font-size="10.5" fill="#777777" text-anchor="middle" font-weight="bold">3V3</text>
+<text x="455.0" y="271.0" font-size="8.5" fill="#666" text-anchor="middle">9</text>
+<rect x="432.0" y="277.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="455.0" y="289.0" font-size="10.5" fill="#2f74c0" text-anchor="middle" font-weight="bold">SCL_L</text>
+<text x="455.0" y="300.0" font-size="8.5" fill="#666" text-anchor="middle">12</text>
+<rect x="481.0" y="248.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#b03a7a" stroke-width="1.6"/>
+<text x="504.0" y="260.0" font-size="10.5" fill="#b03a7a" text-anchor="middle" font-weight="bold">AREF</text>
+<text x="504.0" y="271.0" font-size="8.5" fill="#666" text-anchor="middle">10</text>
+<rect x="481.0" y="277.0" width="46.0" height="26.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="504.0" y="289.0" font-size="10.5" fill="#2f74c0" text-anchor="middle" font-weight="bold">SDA_L</text>
+<text x="504.0" y="300.0" font-size="8.5" fill="#666" text-anchor="middle">11</text>
+<text x="560.0" y="146.0" font-size="12" fill="#222" text-anchor="start" font-weight="bold">Turned 180°, these pins meet (power on the wrong line):</text>
+<text x="560.0" y="168.0" font-size="11" fill="#666" text-anchor="start" font-weight="bold">B20</text>
+<text x="600.0" y="168.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">GND (1)</text>
+<text x="700.0" y="168.0" font-size="11.5" fill="#222" text-anchor="start">↔</text>
+<text x="725.0" y="168.0" font-size="11.5" fill="#2f74c0" text-anchor="start" font-weight="bold">SCL (11)</text>
+<text x="830.0" y="168.0" font-size="11" fill="#666" text-anchor="start">a signal shorted to ground</text>
+<text x="560.0" y="187.0" font-size="11" fill="#666" text-anchor="start" font-weight="bold">B20</text>
+<text x="600.0" y="187.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">3V3 (2)</text>
+<text x="700.0" y="187.0" font-size="11.5" fill="#222" text-anchor="start">↔</text>
+<text x="725.0" y="187.0" font-size="11.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">SCLK (12)</text>
+<text x="830.0" y="187.0" font-size="11" fill="#666" text-anchor="start">3.3 V forced onto a signal</text>
+<text x="560.0" y="206.0" font-size="11" fill="#666" text-anchor="start" font-weight="bold">B20</text>
+<text x="600.0" y="206.0" font-size="11.5" fill="#2f74c0" text-anchor="start" font-weight="bold">SDA (10)</text>
+<text x="700.0" y="206.0" font-size="11.5" fill="#222" text-anchor="start">↔</text>
+<text x="725.0" y="206.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">VIN (20)</text>
+<text x="830.0" y="206.0" font-size="11" fill="#666" text-anchor="start">battery voltage on a 3.3 V pin</text>
+<text x="560.0" y="225.0" font-size="11" fill="#666" text-anchor="start" font-weight="bold">H20</text>
+<text x="600.0" y="225.0" font-size="11.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">POCI (6)</text>
+<text x="700.0" y="225.0" font-size="11.5" fill="#222" text-anchor="start">↔</text>
+<text x="725.0" y="225.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">GND (16)</text>
+<text x="830.0" y="225.0" font-size="11" fill="#666" text-anchor="start">a signal shorted to ground</text>
+<text x="560.0" y="244.0" font-size="11" fill="#666" text-anchor="start" font-weight="bold">H20</text>
+<text x="600.0" y="244.0" font-size="11.5" fill="#16927f" text-anchor="start" font-weight="bold">DRDY (7)</text>
+<text x="700.0" y="244.0" font-size="11.5" fill="#222" text-anchor="start">↔</text>
+<text x="725.0" y="244.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">VIN (17)</text>
+<text x="830.0" y="244.0" font-size="11" fill="#666" text-anchor="start">battery voltage on a 3.3 V pin</text>
+<text x="560.0" y="263.0" font-size="11" fill="#666" text-anchor="start" font-weight="bold">H20</text>
+<text x="600.0" y="263.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">GND (8)</text>
+<text x="700.0" y="263.0" font-size="11.5" fill="#222" text-anchor="start">↔</text>
+<text x="725.0" y="263.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">AUX3 (18)</text>
+<text x="830.0" y="263.0" font-size="11" fill="#666" text-anchor="start">a signal shorted to ground</text>
+<text x="560.0" y="282.0" font-size="11" fill="#666" text-anchor="start" font-weight="bold">H20</text>
+<text x="600.0" y="282.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">3V3 (9)</text>
+<text x="700.0" y="282.0" font-size="11.5" fill="#222" text-anchor="start">↔</text>
+<text x="725.0" y="282.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">AUX6 (19)</text>
+<text x="830.0" y="282.0" font-size="11" fill="#666" text-anchor="start">3.3 V forced onto a signal</text>
+<rect x="14.0" y="332.0" width="1132.0" height="290.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="28.0" y="356.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">B — an off-centre connector alone does not key: it only works if something holds the outlines in line</text>
+<text x="28.0" y="374.0" font-size="11.5" fill="#666" text-anchor="start">Top view. Lower board outline in grey, upper board in colour, connector as a dark bar.</text>
+<rect x="60.0" y="394.0" width="180.0" height="120.0" rx="6" fill="#999999" fill-opacity="0.08" stroke="#999999" stroke-width="1.8"/>
+<rect x="173.0" y="479.0" width="34.0" height="10.0" rx="2" fill="#555" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<rect x="60.0" y="394.0" width="180.0" height="120.0" rx="6" fill="#3f8f4f" fill-opacity="0.1" stroke="#3f8f4f" stroke-width="1.8"/>
+<rect x="173.0" y="479.0" width="34.0" height="10.0" rx="2" fill="#555" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="150.0" y="584.0" font-size="11" fill="#222" text-anchor="middle">correct: outlines and connectors coincide</text>
+<rect x="420.0" y="394.0" width="180.0" height="120.0" rx="6" fill="#999999" fill-opacity="0.08" stroke="#999999" stroke-width="1.8"/>
+<rect x="533.0" y="479.0" width="34.0" height="10.0" rx="2" fill="#555" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<rect x="420.0" y="394.0" width="180.0" height="120.0" rx="6" fill="#3f8f4f" fill-opacity="0.1" stroke="#3f8f4f" stroke-width="1.8" stroke-dasharray="6 3"/>
+<rect x="453.0" y="419.0" width="34.0" height="10.0" rx="2" fill="#555" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="510.0" y="584.0" font-size="11" fill="#222" text-anchor="middle">turned 180°, outlines held by the housing:</text>
+<text x="510.0" y="600.0" font-size="11" fill="#3f8f4f" text-anchor="middle" font-weight="bold">the connectors no longer meet, it cannot plug in  ✓</text>
+<rect x="780.0" y="394.0" width="180.0" height="120.0" rx="6" fill="#999999" fill-opacity="0.08" stroke="#999999" stroke-width="1.8"/>
+<rect x="893.0" y="479.0" width="34.0" height="10.0" rx="2" fill="#555" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<rect x="860.0" y="454.0" width="180.0" height="120.0" rx="6" fill="#c0392b" fill-opacity="0.1" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="6 3"/>
+<rect x="893.0" y="479.0" width="34.0" height="10.0" rx="2" fill="#555" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="910.0" y="584.0" font-size="11" fill="#222" text-anchor="middle">turned 180° with nothing holding it:</text>
+<text x="910.0" y="600.0" font-size="11" fill="#c0392b" text-anchor="middle" font-weight="bold">it pivots on the connector and plugs in  ✗</text>
+<rect x="14.0" y="638.0" width="1132.0" height="300.0" rx="8" fill="#eef6ec" fill-opacity="1.0" stroke="#b5d6ad" stroke-width="1.2"/>
+<text x="28.0" y="662.0" font-size="15" fill="#3f8f4f" text-anchor="start" font-weight="bold">C — the rule: outlines stay free, every DF40 carries a pin-1 dot and an arrow</text>
+<text x="28.0" y="680.0" font-size="11.5" fill="#666" text-anchor="start">Board size and shape depend on the project, so nothing mechanical keys the joint. The silkscreen does: when the stack is right, every arrow points the same way in top view.</text>
+<rect x="40.0" y="712.0" width="200.0" height="170.0" rx="8" fill="#3f8f4f" fill-opacity="0.08" stroke="#3f8f4f" stroke-width="1.6"/>
+<rect x="173.0" y="827.0" width="34.0" height="10.0" rx="2" fill="#555" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<circle cx="169.0" cy="823.0" r="3" fill="#222" stroke="none" stroke-width="1.6"/>
+<line x1="172.0" y1="850.0" x2="208.0" y2="850.0" stroke="#222" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="208.0,850.0 201.0,854.2 201.0,845.8" fill="#222"/>
+<text x="140.0" y="898.0" font-size="11" fill="#222" text-anchor="middle">sensing module (43 × 40 mm)</text>
+<rect x="270.0" y="702.0" width="250.0" height="190.0" rx="8" fill="#c0392b" fill-opacity="0.08" stroke="#c0392b" stroke-width="1.6"/>
+<rect x="373.0" y="767.0" width="34.0" height="10.0" rx="2" fill="#555" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<circle cx="369.0" cy="763.0" r="3" fill="#222" stroke="none" stroke-width="1.6"/>
+<line x1="372.0" y1="790.0" x2="408.0" y2="790.0" stroke="#222" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="408.0,790.0 401.0,794.2 401.0,785.8" fill="#222"/>
+<text x="395.0" y="908.0" font-size="11" fill="#222" text-anchor="middle">CTRL (radio, USB-C, battery)</text>
+<rect x="550.0" y="758.0" width="220.0" height="90.0" rx="8" fill="#b8860b" fill-opacity="0.08" stroke="#b8860b" stroke-width="1.6"/>
+<rect x="683.0" y="783.0" width="34.0" height="10.0" rx="2" fill="#555" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<circle cx="679.0" cy="779.0" r="3" fill="#222" stroke="none" stroke-width="1.6"/>
+<line x1="682.0" y1="806.0" x2="718.0" y2="806.0" stroke="#222" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="718.0,806.0 711.0,810.2 711.0,801.8" fill="#222"/>
+<text x="660.0" y="864.0" font-size="11" fill="#222" text-anchor="middle">bus board (connector strip)</text>
+<text x="820.0" y="722.0" font-size="12" fill="#222" text-anchor="start" font-weight="bold">check before plugging</text>
+<rect x="820.0" y="738.0" width="190.0" height="60.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#cccccc" stroke-width="1.2"/>
+<line x1="850.0" y1="758.0" x2="890.0" y2="758.0" stroke="#222" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="890.0,758.0 883.0,762.2 883.0,753.8" fill="#222"/>
+<line x1="850.0" y1="778.0" x2="890.0" y2="778.0" stroke="#222" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="890.0,778.0 883.0,782.2 883.0,773.8" fill="#222"/>
+<text x="904.0" y="772.0" font-size="11" fill="#3f8f4f" text-anchor="start" font-weight="bold">same way:</text>
+<text x="904.0" y="788.0" font-size="11" fill="#3f8f4f" text-anchor="start">plug in ✓</text>
+<rect x="820.0" y="814.0" width="190.0" height="60.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#cccccc" stroke-width="1.2"/>
+<line x1="850.0" y1="834.0" x2="890.0" y2="834.0" stroke="#222" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="890.0,834.0 883.0,838.2 883.0,829.8" fill="#222"/>
+<line x1="890.0" y1="854.0" x2="850.0" y2="854.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="850.0,854.0 857.0,849.8 857.0,858.2" fill="#c0392b"/>
+<text x="904.0" y="848.0" font-size="11" fill="#c0392b" text-anchor="start" font-weight="bold">opposite:</text>
+<text x="904.0" y="864.0" font-size="11" fill="#c0392b" text-anchor="start">turn the board ✗</text>
+<text x="820.0" y="900.0" font-size="10.5" fill="#666" text-anchor="start">upper arrow: board above</text>
+<text x="820.0" y="914.0" font-size="10.5" fill="#666" text-anchor="start">lower arrow: board below</text>
+</svg>

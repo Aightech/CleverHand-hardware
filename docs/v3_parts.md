@@ -194,7 +194,7 @@ warehouse (LCSC retail stock can be higher); price = USD per unit at 10 pcs.
 
 - **nRF52840 board**: the Raytac module is unavailable at JLC. The Ebyte
   E73-2G4M08S1C is in stock and cheap but 18 × 13 mm, so CTRL_NRF52840 becomes
-  an 18 × 13 mm board (still fine on a bracelet). If the 15 × 11 outline
+  an 18 × 13 mm board (still fine on a bracelet). If a smaller board
   matters more, buy MDBT50Q-1MV2 from LCSC retail or Raytac directly.
 - **PIC16F13145 VQFN** has 12 pieces at JLC: order them now, or use the
   SSOP-20 for the first COM_MOD_PIC spin.

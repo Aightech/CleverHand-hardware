@@ -831,6 +831,112 @@ def aux_contention():
     s.save("aux_contention.svg")
 
 
+# ---------------------------------------------------------------------------------------------- keying
+def keying():
+    W, H = 1160, 960
+    s = Svg(W, H)
+    s.text(24, 34, "Keying the DF40 joint: silkscreen arrows", 19, bold=True)
+    s.text(24, 54, "The DF40 is not polarized. A board turned 180° still plugs in, and every pin then lands on another line.", 12, DIM)
+
+    # ---- A: what a 180° turn connects
+    y = 76
+    s.rect(14, y, W - 28, 240, "#fbeeee", "#e3b5b0", rx=8)
+    s.text(28, y + 24, "A — a board turned 180° plugs in: pin k lands on pin k + 10", 15, K_CHAIN, bold=True)
+    s.text(28, y + 42, "Rows of the connector seen from the top: turning it half a turn swaps the two rows end for end.", 11.5, DIM)
+    cw, ch = 46, 26
+    def grid(x0, y0, names, title):
+        s.text(x0, y0 - 8, title, 12, INK, bold=True)
+        for col in range(10):
+            for row, pin in ((0, col + 1), (1, 20 - col)):
+                n = names[pin - 1]; c = net_col(n)
+                cx, cy = x0 + col * (cw + 3), y0 + row * (ch + 3)
+                s.rect(cx, cy, cw, ch, "#fff", c, 3, sw=1.6)
+                s.text(cx + cw / 2, cy + 12, n, 9.5 if len(n) > 5 else 10.5, c, "middle", True)
+                s.text(cx + cw / 2, cy + 23, str(pin), 8.5, DIM, "middle")
+    grid(40, y + 74, B20, "B20 (bus face)")
+    grid(40, y + 172, H20, "H20 (HMI face)")
+    def bad(face):
+        out = []
+        for k in range(1, 11):
+            a, b = face[k - 1], face[k + 9]
+            if a == b: continue
+            pw = {"GND", "3V3", "VIN"}
+            if a in pw or b in pw: out.append((k, a, k + 10, b))
+        return out
+    xr = 560
+    s.text(xr, y + 70, "Turned 180°, these pins meet (power on the wrong line):", 12, INK, bold=True)
+    rows = [("B20", r) for r in bad(B20)] + [("H20", r) for r in bad(H20)]
+    for i, (face, (k, a, k2, b)) in enumerate(rows):
+        yy = y + 92 + i * 19
+        s.text(xr, yy, face, 11, DIM, bold=True)
+        s.text(xr + 40, yy, f"{a} ({k})", 11.5, net_col(a), bold=True)
+        s.text(xr + 140, yy, "↔", 11.5, INK)
+        s.text(xr + 165, yy, f"{b} ({k2})", 11.5, net_col(b), bold=True)
+        hint = {"VIN": "battery voltage on a 3.3 V pin", "GND": "a signal shorted to ground", "3V3": "3.3 V forced onto a signal"}
+        s.text(xr + 270, yy, hint.get(a if a in hint else b), 11, DIM)
+
+    # ---- B: off-centre placement keys only if the outlines are held in line
+    y = 332
+    s.rect(14, y, W - 28, 290, "#fafafa", "#dddddd", rx=8)
+    s.text(28, y + 24, "B — an off-centre connector alone does not key: it only works if something holds the outlines in line", 15, INK, bold=True)
+    s.text(28, y + 42, "Top view. Lower board outline in grey, upper board in colour, connector as a dark bar.", 11.5, DIM)
+    def board(x, y0, w, h, c, label, cx, cy, op=0.12, dash=None):
+        s.rect(x, y0, w, h, c, c, 6, op=op, sw=1.8, dash=dash)
+        s.rect(x + cx - 17, y0 + cy - 5, 34, 10, "#555", rx=2)
+        if label: s.text(x + w / 2, y0 + h + 16, label, 11, INK, "middle")
+    # 1: aligned, correct
+    bx, by, bw, bh = 60, y + 62, 180, 120
+    cx, cy = 130, 90
+    board(bx, by, bw, bh, "#999999", None, cx, cy, op=0.08)
+    board(bx, by, bw, bh, K_SHARED, None, cx, cy, op=0.10)
+    s.text(bx + bw / 2, y + 252, "correct: outlines and connectors coincide", 11, INK, "middle")
+    # 2: rotated, outlines held in line -> connectors miss
+    bx2 = 420
+    board(bx2, by, bw, bh, "#999999", None, cx, cy, op=0.08)
+    board(bx2, by, bw, bh, K_SHARED, None, bw - cx, bh - cy, op=0.10, dash="6 3")
+    s.text(bx2 + bw / 2, y + 252, "turned 180°, outlines held by the housing:", 11, INK, "middle")
+    s.text(bx2 + bw / 2, y + 268, "the connectors no longer meet, it cannot plug in  ✓", 11, K_SHARED, "middle", True)
+    # 3: rotated freely around the connector -> mates, outline sticks out
+    bx3 = 780
+    board(bx3, by, bw, bh, "#999999", None, cx, cy, op=0.08)
+    rx, ry = bx3 + cx - (bw - cx), by + cy - (bh - cy)
+    board(rx, ry, bw, bh, K_CHAIN, None, bw - cx, bh - cy, op=0.10, dash="6 3")
+    s.text(bx3 + bw / 2 + 40, y + 252, "turned 180° with nothing holding it:", 11, INK, "middle")
+    s.text(bx3 + bw / 2 + 40, y + 268, "it pivots on the connector and plugs in  ✗", 11, K_CHAIN, "middle", True)
+
+    # ---- C: the rule: silkscreen arrows, free outlines
+    y = 638
+    s.rect(14, y, W - 28, 300, "#eef6ec", "#b5d6ad", rx=8)
+    s.text(28, y + 24, "C — the rule: outlines stay free, every DF40 carries a pin-1 dot and an arrow", 15, K_SHARED, bold=True)
+    s.text(28, y + 42, "Board size and shape depend on the project, so nothing mechanical keys the joint. "
+                       "The silkscreen does: when the stack is right, every arrow points the same way in top view.", 11.5, DIM)
+    def marked(x, y0, w, h, c, label, ax, ay, turned=False):
+        s.rect(x, y0, w, h, c, c, 8, op=0.08, sw=1.6)
+        dx = -1 if turned else 1
+        s.rect(x + ax - 17, y0 + ay - 5, 34, 10, "#555", rx=2)
+        px = x + ax - 21 if not turned else x + ax + 21
+        s.circle(px, y0 + ay - 9, 3, INK)                       # pin-1 dot
+        x1, x2 = x + ax - 18 * dx, x + ax + 18 * dx
+        s.line(x1, y0 + ay + 18, x2, y0 + ay + 18, INK, 2.4); s.arrow(x2, y0 + ay + 18, dx, 0, INK, 7)
+        if label: s.text(x + w / 2, y0 + h + 16, label, 11, INK, "middle")
+    marked(40, y + 74, 200, 170, ROLE["sense"][0], "sensing module (43 × 40 mm)", 150, 120)
+    marked(270, y + 64, 250, 190, ROLE["ctrl"][0], "CTRL (radio, USB-C, battery)", 120, 70)
+    marked(550, y + 120, 220, 90, ROLE["bus"][0], "bus board (connector strip)", 150, 30)
+    # stacked: right vs turned
+    sx = 820
+    s.text(sx, y + 84, "check before plugging", 12, INK, bold=True)
+    s.rect(sx, y + 100, 190, 60, "#fff", "#cccccc", 6)
+    s.line(sx + 30, y + 120, sx + 70, y + 120, INK, 2.4); s.arrow(sx + 70, y + 120, 1, 0, INK, 7)
+    s.line(sx + 30, y + 140, sx + 70, y + 140, INK, 2.4); s.arrow(sx + 70, y + 140, 1, 0, INK, 7)
+    s.text(sx + 84, y + 134, "same way:", 11, K_SHARED, bold=True); s.text(sx + 84, y + 150, "plug in ✓", 11, K_SHARED)
+    s.rect(sx, y + 176, 190, 60, "#fff", "#cccccc", 6)
+    s.line(sx + 30, y + 196, sx + 70, y + 196, INK, 2.4); s.arrow(sx + 70, y + 196, 1, 0, INK, 7)
+    s.line(sx + 70, y + 216, sx + 30, y + 216, K_CHAIN, 2.4); s.arrow(sx + 30, y + 216, -1, 0, K_CHAIN, 7)
+    s.text(sx + 84, y + 210, "opposite:", 11, K_CHAIN, bold=True); s.text(sx + 84, y + 226, "turn the board ✗", 11, K_CHAIN)
+    s.text(sx, y + 262, "upper arrow: board above", 10.5, DIM); s.text(sx, y + 276, "lower arrow: board below", 10.5, DIM)
+    s.save("keying.svg")
+
+
 if __name__ == "__main__":
     line_matrix()
     line_paths()
@@ -839,3 +945,4 @@ if __name__ == "__main__":
     face_map()
     cable_map()
     aux_contention()
+    keying()

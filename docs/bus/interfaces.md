@@ -67,7 +67,10 @@ The four target setups (standalone node, node + I²C module, flex array, bus cha
 ```
 
 - **Receptacle (`DS`) on the top face, header (`DP`) on the bottom face**, at
-  the same X-Y on every board, pin-1 marks at the same corner in top view.
+  the same X-Y on every board, pin-1 marks at the same corner in top view, and an orientation arrow next to each DF40 (keying, §3).
+
+  ![Keying the DF40 joint](../img/keying.svg)
+
   The board *below* a joint sets that joint's gap through its receptacle
   height (§3): it is the board whose top-side parts must fit in the gap.
 - **Two face maps** (§4): **B20** between a bus board and its master, **H20**
@@ -90,8 +93,9 @@ The four target setups (standalone node, node + I²C module, flex array, bus cha
 | Header (bottom face) | `DF40C-20DP-0.4V(51)`, LCSC C424637; symbol **and** footprint **`clvhd_stack:DF40C-20DP-0.4V_MATE`** (see below): pins 1–10 on one side, 11–20 on the other, like the footprint rows |
 | Other heights, same land pattern | 1.5 mm `DF40C-20DS` (C424638), 2.5 mm `DF40HC(2.5)-20DS`, 3.5 mm `DF40HC(3.5)-20DS` — no 3.0 or 4.0 mm for 20 contacts |
 | Size | receptacle 6.6 × 3.4 mm, header 5.5 mm long; pass-through via zone ≈ 7 × 8 mm on an HMI board |
-| Gap budget | 2.0 mm: 0402/0603, QFN, TQFP ≤ 1.2 mm fit under the board above; parts up to ≈ 3.2 mm need the 3.5 mm receptacle; taller parts go on the outer face of the last board |
-| Keying | by placement: the connector sits off-centre on **both** axes of the 15 × 11 mm outline (≤ 4 mm from one long and one short edge) so a board rotated 180° cannot engage |
+| Gap budget | 2.0 mm: 0402/0603, QFN, TQFP ≤ 1.2 mm fit under the board above; parts up to ≈ 3.2 mm need the 3.5 mm receptacle; taller parts go on the outer face of the last board, or outside the outline of the board above |
+| Chain head | the bus board's outline is a **keep-out zone** on the CTRL's top face: only parts ≤ 1.2 mm under it; the radio module, USB-C and battery sit outside it. A mono node leaves the top DS unfitted and has no such limit |
+| Keying | **by silkscreen, not by shape**: board size and outline are free per project, so nothing mechanical stops a board turned 180°, and the DF40 still plugs in that way (pin *k* lands on pin *k* + 10: `VIN` on `SDA` or `DRDY`, `GND` on `SCL` or `POCI`). Every board marks each DF40 on both faces with a pin-1 dot and an orientation arrow, drawn so that all arrows point the same way in top view when the stack is right. Check the arrows before plugging |
 | Support | Hirose: "not the main form of support". Keep the corner inserts / housing clamp; the joint alone will not hold a flexing bracelet stack |
 | Assembly | 0.4 mm pitch SMT on both faces of every pass-through board (two-sided assembly); 0.12 mm stencil; max two reflow cycles; hand solder 340 °C ≤ 3 s allowed |
 
@@ -309,5 +313,5 @@ interfaces:
    the same X-Y, check in the 3D viewer that the pin-1 corners coincide.
 2. Two-board scrap test of one DS/DP pair: locking feel, unmating without
    tools, solder joints after ten cycles.
-3. Assembler acceptance and fee for 0.4 mm pitch on both faces of a 15 × 11 mm
-   board.
+3. Assembler acceptance and fee for 0.4 mm pitch on both faces of a small board.
+4. Silkscreen: pin-1 dot and orientation arrow at every DF40, on both faces.
