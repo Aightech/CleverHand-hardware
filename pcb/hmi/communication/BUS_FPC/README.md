@@ -41,6 +41,7 @@ and v2 `COM_MOD` nodes share this cable pinout.
 | Stack header | Hirose DF40C-20DP-0.4V(51), `clvhd_stack:DF40C-20DP-0.4V_MATE` footprint, bottom face | 1 |
 | Power bypass | `JP1` IN→OUT `3V3` link, `JP2` cable→DF40 `3V3` tap (bridged solder jumpers); wire pads `W1`/`W2` `3V3`, `W3`/`W4` `GND`, `W5`/`W6` `VIN` (2.0 mm PTH) | 2 + 6 |
 | Test pads | `STOP_IN`, `STOP_OUT` | 2 |
+| Bus 3V3 sense | 100 kΩ `STOP_IN` → `3V3_IN`: at the chain head, where `STOP_IN` is unused, the CTRL reads it to know the chain's 3V3 is on | 1 |
 
 No active parts. Optional 100 nF on `3V3` at each connector. For a long chain, cut
 `JP1` on every bus board and feed `3V3`/`GND` by thick wires on the pads (see

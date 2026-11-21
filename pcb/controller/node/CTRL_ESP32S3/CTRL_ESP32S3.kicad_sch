@@ -6289,6 +6289,26 @@
 		)
 		(uuid "0a480053-8b83-49f5-9eec-2d2e01262d85")
 	)
+	(text_box "Bus 3V3 sense: B20-8 (STOP_IN, unused at the head) is pulled up to the cable 3V3 by 100k on every bus board. Firmware keeps the bus outputs off until it reads high."
+		(exclude_from_sim no)
+		(at 290 150 0)
+		(size 48 30)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "1170b87e-e264-4279-a457-3f3afbcc4bee")
+	)
 	(text_box "AREF DAC (optional): VOUTA -> AREF"
 		(exclude_from_sim no)
 		(at 42 296 0)
@@ -6372,10 +6392,6 @@
 	(no_connect
 		(at 331.47 95.25)
 		(uuid "0b1d2df7-41c5-487b-a088-77df231163ea")
-	)
-	(no_connect
-		(at 58.42 127)
-		(uuid "0dcb5c49-bc0a-4a8c-89b1-cfcfa650f674")
 	)
 	(no_connect
 		(at 53.34 251.46)
@@ -6496,10 +6512,6 @@
 	(no_connect
 		(at 101.6 134.62)
 		(uuid "e805e3c3-c582-4a3f-8988-58e04f02b0bb")
-	)
-	(no_connect
-		(at 322.58 74.93)
-		(uuid "ea84264a-abd2-4663-ac67-abe6f2ccd566")
 	)
 	(no_connect
 		(at 101.6 132.08)
@@ -6714,6 +6726,16 @@
 			(type default)
 		)
 		(uuid "13b892bd-e236-4400-a4c1-b313b4268db2")
+	)
+	(wire
+		(pts
+			(xy 58.42 127) (xy 55.88 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "145c2012-1aa3-43b6-b3b1-5a121eb7c8c8")
 	)
 	(wire
 		(pts
@@ -7357,6 +7379,16 @@
 	)
 	(wire
 		(pts
+			(xy 322.58 74.93) (xy 320.04 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a34d54c-2ffd-48f8-9c4b-5b10937498fe")
+	)
+	(wire
+		(pts
 			(xy 309.88 275.59) (xy 309.88 278.13)
 		)
 		(stroke
@@ -7484,6 +7516,16 @@
 			(type default)
 		)
 		(uuid "72b41ee9-78b0-4603-b6dd-ca17a1597bca")
+	)
+	(wire
+		(pts
+			(xy 309.88 166.37) (xy 309.88 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "746a27a1-308d-4732-a76e-baa56004be5c")
 	)
 	(wire
 		(pts
@@ -7954,6 +7996,16 @@
 			(type default)
 		)
 		(uuid "ae9a6387-ddf8-4335-b306-47bea6425059")
+	)
+	(wire
+		(pts
+			(xy 309.88 173.99) (xy 309.88 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aeafd85b-e6b8-44d1-a619-4b3d1a9bd807")
 	)
 	(wire
 		(pts
@@ -9427,6 +9479,30 @@
 			)
 		)
 	)
+	(global_label "STOP_IN"
+		(shape input)
+		(at 55.88 127 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "36bfaf9c-8766-4b21-ad1b-c3924d7b3aa7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 55.88 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "A1"
 		(shape input)
 		(at 55.88 99.06 180)
@@ -9440,6 +9516,30 @@
 		(uuid "382583a0-a0da-4480-aee3-c6fad00308af")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 55.88 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "STOP_IN"
+		(shape input)
+		(at 309.88 165.1 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3978d6ee-ae55-4147-8a40-694c8c417c2f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 309.88 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10352,6 +10452,30 @@
 		(uuid "b8e8e4a7-3baa-4a7f-8cb6-d89b09bd8ac9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 261.62 257.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "STOP_IN"
+		(shape input)
+		(at 320.04 74.93 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bb2f2d37-45b4-4593-95ab-9cb7cc2736d2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 320.04 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13544,6 +13668,84 @@
 			(project "CTRL_ESP32S3"
 				(path "/cf0f8eee-95a9-4815-98f6-949b22f15252"
 					(reference "#PWR035")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 309.88 170.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "31121df2-3ed9-4824-9220-7e6cf268c3d3")
+		(property "Reference" "R13"
+			(at 311.48 168.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1M"
+			(at 311.48 171.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 309.88 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 309.88 170.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "afbef59a-d818-4149-9f4f-000d4c293018")
+		)
+		(pin "2"
+			(uuid "c44bb1ba-812c-4570-a151-b5511ad6f0e3")
+		)
+		(instances
+			(project "CTRL_ESP32S3"
+				(path "/cf0f8eee-95a9-4815-98f6-949b22f15252"
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -20922,6 +21124,83 @@
 			(project "CTRL_ESP32S3"
 				(path "/cf0f8eee-95a9-4815-98f6-949b22f15252"
 					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 309.88 176.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "df3dabe9-c0ea-4d29-a0f8-6bbf15c3f47b")
+		(property "Reference" "#PWR097"
+			(at 309.88 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 309.88 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 309.88 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 309.88 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f98d0667-0761-475c-b59d-51e887c75f6f")
+		)
+		(instances
+			(project "CTRL_ESP32S3"
+				(path "/cf0f8eee-95a9-4815-98f6-949b22f15252"
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)

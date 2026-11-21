@@ -184,7 +184,7 @@ def node_stacking():
     for x, t in ((675, "mono node"), (830, "chain node"), (985, "chain head"), (1140, "legacy v2 board")):
         s.text(x, 315, t, 13, TXT, "middle", bold=True)
     s.lines(610, 340, ["dashed box = a DF40 joint · yellow bar = bus cable (18-way, v2 conductor order)",
-                       "mono: CTRL drives CSB itself, its top DS unpopulated · head: STOP_IN unused · one master per stack"], 11, DIM)
+                       "mono: CTRL drives CSB itself, its top DS unpopulated · head: STOP_IN = bus 3V3 sense · one master per stack"], 11, DIM)
     # ---------------- right bottom: cables
     s.panel(590, 400, 620, 340, "Chain along the bracelet — two cable variants, same protocol", "#f0a30a", "#d79b00")
     def nodes(y, label):

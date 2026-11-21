@@ -34,6 +34,7 @@ only, no cable conductor).
 | STOP link | JST SH 1.0 mm 2-pin, SM02B-SRSS-TB (board) + 2-wire jumper; or a 1.27 mm 1×2 pin pair | 1 |
 | Stack header | Hirose DF40C-20DP-0.4V(51), `clvhd_stack:DF40C-20DP-0.4V_MATE` footprint, bottom face | 1 |
 | Power bypass | `JP2`, wire pads `W1`…`W6` | 1 + 6 |
+| Bus 3V3 sense | 100 kΩ `STOP_IN` → `3V3_IN` (read by the head CTRL) | 1 |
 
 Ribbon pitch (1.27 mm connector / 0.635 mm ribbon) is the choice to confirm
 before ordering; a 2.54 mm variant is far larger.

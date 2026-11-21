@@ -696,7 +696,7 @@ def face_map():
     yy = Y(20) + 50
     s.text(24, yy, "Plain curves: copper pass-through (GND reaches two H20 pins). Boxes: logic on the master. Diamonds: lines that start on the master. "
                    "Dashed: COM jumper AUX3 → CLK (open by default).", 11, DIM)
-    s.text(24, yy + 18, "On a CTRL: A0…A4 and STOP_OUT are outputs (STOP_IN unused), SDA_L/SCL_L are strapped to SDA/SCL, "
+    s.text(24, yy + 18, "On a CTRL: A0…A4 and STOP_OUT are outputs (STOP_IN read as the bus 3V3 sense), SDA_L/SCL_L are strapped to SDA/SCL, "
                         "and CSB, CLK come from its GPIO / timer.", 11, DIM)
     s.save("face_map.svg")
 
@@ -937,6 +937,241 @@ def keying():
     s.save("keying.svg")
 
 
+# ---------------------------------------------------------------------------------------------- power paths per configuration
+P_BAT, P_33, P_ANA, P_EXT, P_OFF = "#d07a00", "#2f74c0", "#3f8f4f", "#7a4fb0", "#bbbbbb"
+
+
+def pboard(s, x, y, w, h, role, label):
+    st, fi = ROLE[role]
+    s.rect(x, y, w, h, fi, st, rx=6, sw=1.6)
+    s.text(x + 8, y + 13, label, 10.5, st, bold=True)
+
+
+def chip(s, x, y, w, label, c, h=22):
+    s.rect(x, y, w, h, "#fff", c, 3, sw=1.6)
+    s.text(x + w / 2, y + h / 2 + 4, label, 10, c, "middle", True)
+
+
+def pwire(s, pts, c, w=2.8, dash=None, end=True):
+    s.poly(pts, c, w, dash)
+    if end:
+        (x1, y1), (x2, y2) = pts[-2], pts[-1]
+        s.arrow(x2, y2, x2 - x1, y2 - y1, c, 6)
+
+
+def ptext(s, x, y, t, c=INK, size=10.5, bold=False, anchor="start"):
+    s.text(x, y, t, size, c, anchor, bold)
+
+
+def ctrl_chips(s, x, y, w):
+    """CTRL board power chain; returns (x of the LDO output, y of the chain line, x of VBAT)"""
+    yy = y + 24
+    chip(s, x + 10, yy, 50, "USB-C", "#555")
+    chip(s, x + 76, yy, 80, "charger", P_BAT)
+    chip(s, x + 172, yy, 50, "LiPo", P_BAT)
+    chip(s, x + 238, yy, 62, "LDO 3V3", P_33)
+    pwire(s, [(x + 60, yy + 11), (x + 76, yy + 11)], "#555", 2)
+    pwire(s, [(x + 156, yy + 11), (x + 172, yy + 11)], P_BAT, 2.4)
+    pwire(s, [(x + 222, yy + 11), (x + 238, yy + 11)], P_BAT, 2.4)
+    if w > 360:
+        chip(s, x + 318, yy, 80, "MCU + radio", P_33)
+        pwire(s, [(x + 300, yy + 11), (x + 318, yy + 11)], P_33, 2.4)
+    return x + 269, yy + 22, x + 197
+
+
+def sense_chips(s, x, y, top_x):
+    """sensing module: 3V3 in at top_x -> TPS7A02 -> AVDD, and DVDD direct"""
+    yy = y + 20
+    chip(s, top_x - 50, yy, 100, "TPS7A02", P_ANA)
+    chip(s, top_x + 70, yy, 90, "ADS1292R", INK)
+    pwire(s, [(top_x + 50, yy + 11), (top_x + 70, yy + 11)], P_ANA, 2.4)
+    ptext(s, top_x + 54, yy - 2, "AVDD", P_ANA, 9.5, True)
+
+
+def power_paths():
+    W, H = 1200, 1530
+    s = Svg(W, H)
+    s.text(24, 34, "Power paths in each configuration", 19, bold=True)
+    s.text(24, 54, "Where the current comes from and which joints it crosses. One DF40 contact carries 0.3 A, one cable conductor about 0.5 A.", 12, DIM)
+    lx = 24
+    for c, lab, d in ((P_BAT, "battery / VIN", None), (P_33, "3V3 (logic, LDO inputs)", None), (P_ANA, "local analog rail", None),
+                      (P_EXT, "external supply (long chain)", None), (P_OFF, "not used / cut", "4 3")):
+        s.line(lx, 72, lx + 22, 72, c, 3, d); ptext(s, lx + 28, 76, lab, INK, 11); lx += 60 + 6.4 * len(lab)
+
+    # ---- 1 standalone
+    x, y = 24, 92
+    panel(s, x, y, 568, 340, "1 · Standalone node", "one source: the CTRL's LiPo, charged over USB-C")
+    cx0 = x + 20
+    pboard(s, cx0, y + 60, 528, 60, "ctrl", "CTRL")
+    lo, ly, vb = ctrl_chips(s, cx0, y + 60, 528)
+    pboard(s, cx0, y + 230, 528, 56, "sense", "sensing module")
+    sense_chips(s, cx0, y + 230, lo)
+    pwire(s, [(lo, ly), (lo, y + 250)], P_33)
+    ptext(s, lo + 8, y + 170, "3V3 · H20-9", P_33, 10.5, True)
+    ptext(s, lo + 8, y + 184, "one contact, a few mA", DIM, 10)
+    s.line(vb, ly, vb, y + 230, P_OFF, 2, "4 3")
+    ptext(s, vb - 8, y + 170, "VIN · H20-17", P_BAT, 10.5, True, "end")
+    ptext(s, vb - 8, y + 184, "passes, unused here", DIM, 10, anchor="end")
+    ptext(s, x + 16, y + 320, "The sensing module makes its own clean analog rail from 3V3 (TPS7A02).", DIM, 11)
+
+    # ---- 2 node + I2C module
+    x = 608
+    panel(s, x, y, 568, 340, "2 · Node + I²C module", "same source; the actuator draws from VIN (battery), not 3V3")
+    cx0 = x + 20
+    pboard(s, cx0, y + 60, 528, 60, "ctrl", "CTRL")
+    lo, ly, vb = ctrl_chips(s, cx0, y + 60, 528)
+    pboard(s, cx0, y + 160, 528, 56, "i2c", "I²C module")
+    chip(s, vb - 60, y + 180, 120, "DRV2625 + motor", P_BAT)
+    pboard(s, cx0, y + 250, 528, 56, "sense", "sensing module")
+    sense_chips(s, cx0, y + 250, lo)
+    pwire(s, [(vb, ly), (vb, y + 180)], P_BAT)
+    ptext(s, vb - 8, y + 150, "VIN · H20-17", P_BAT, 10.5, True, "end")
+    pwire(s, [(lo, ly), (lo, y + 270)], P_33)
+    s.circle(lo, y + 188, 3.5, "#fff", P_33, 1.8)
+    ptext(s, lo + 8, y + 150, "3V3 · H20-9", P_33, 10.5, True)
+    ptext(s, lo + 8, y + 240, "passed through", DIM, 10)
+    ptext(s, x + 16, y + 320, "Draft VIB_DRV2625 still feeds the driver from 3V3: to move to VIN (§5 Power).", DIM, 11)
+
+    # ---- 3 flex array
+    x, y = 24, 448
+    panel(s, x, y, 1152, 290, "3 · Flex array", "one source: the CTRL at the end of the carrier; 3V3 spread to every module by the carrier")
+    cx0 = x + 20
+    pboard(s, cx0, y + 56, 420, 60, "ctrl", "CTRL")
+    lo, ly, vb = ctrl_chips(s, cx0, y + 56, 420)
+    st, fi = ROLE["flex"]
+    s.rect(cx0, y + 150, 1110, 30, fi, st, 6, sw=1.6); ptext(s, cx0 + 10, y + 169, "flex carrier: 3V3 plane", st, 10.5, True)
+    pwire(s, [(lo, ly), (lo, y + 165)], P_33, end=False)
+    s.line(lo, y + 165, cx0 + 1066, y + 165, P_33, 3)
+    ptext(s, lo + 8, y + 140, "3V3 · one H20 contact", P_33, 10.5, True)
+    for i in range(6):
+        mx = cx0 + 470 + i * 110
+        if i == 4:
+            ptext(s, mx + 45, y + 230, "…", DIM, 18, True, "middle"); continue
+        pboard(s, mx, y + 205, 92, 50, "sense", f"ADS {12 if i == 5 else i + 1}")
+        chip(s, mx + 8, y + 224, 76, "TPS7A02", P_ANA, 20)
+        pwire(s, [(mx + 46, y + 165), (mx + 46, y + 224)], P_33, 2.2)
+    ptext(s, x + 16, y + 274, "Twelve modules at a few mA each stay far below the 0.3 A of one DF40 contact.", DIM, 11)
+
+    # ---- chain helpers
+    def chain_stack(bx, yb, role, jp1="fit", jp2="fit", wpad=False, head=False):
+        """bus board + master + sensing; returns dict of key points"""
+        bw = 330
+        pboard(s, bx, yb, bw, 58, "bus", "bus board")
+        yl = yb + 32
+        jx = bx + 110
+        # IN -> junction -> JP1 -> OUT
+        c_in = P_OFF if head else P_33
+        s.line(bx, yl, jx, yl, c_in, 3, "4 3" if head else None)
+        s.circle(jx, yl, 3.5, INK)
+        c1 = P_33 if jp1 == "fit" else P_OFF
+        s.line(jx, yl, bx + 220, yl, c1, 3, None if jp1 == "fit" else "4 3")
+        chip(s, bx + 220, yl - 9, 36, "JP1" + (" ✂" if jp1 == "cut" else ""), INK if jp1 == "fit" else K_CHAIN, 18)
+        s.line(bx + 256, yl, bx + bw, yl, c1, 3, None if jp1 == "fit" else "4 3")
+        # W1/W2 pad
+        s.line(jx, yl, jx + 40, yb + 14, INK, 1.4); s.circle(jx + 46, yb + 12, 6, "#fff", INK, 1.6)
+        ptext(s, jx + 56, yb + 16, "W1/W2", DIM, 9.5)
+        # JP2 down to the stack
+        c2 = P_33 if jp2 == "fit" else P_OFF
+        chip(s, jx - 18, yb + 40, 36, "JP2" + (" ✂" if jp2 == "cut" else ""), INK if jp2 == "fit" else K_CHAIN, 16)
+        pboard(s, bx, yb + 90, bw, 50, role, "CTRL" if role == "ctrl" else "COM")
+        pboard(s, bx, yb + 170, bw, 50, "sense", "sensing module")
+        chip(s, jx - 50, yb + 190, 100, "TPS7A02", P_ANA, 20)
+        return {"jx": jx, "yl": yl, "yb": yb, "bw": bw, "c2": c2}
+
+    def chain(y, long_):
+        X = [24 + 30, 24 + 420, 24 + 810]
+        names = ["head", "node 1", "node n"]
+        yb = y + (110 if long_ else 70)
+        pts = []
+        for i, (bx, nm) in enumerate(zip(X, names)):
+            ptext(s, bx + 290, yb - 10, nm, INK, 12, True, "middle")
+            head = i == 0
+            k = chain_stack(bx, yb, "ctrl" if head else "com", jp2="cut" if (head and long_) else "fit", head=head)
+            pts.append((bx, k))
+            jx, yl = k["jx"], k["yl"]
+            if head:
+                chip(s, bx + 200, yb + 110, 50, "LiPo", P_BAT); chip(s, jx - 32, yb + 110, 64, "LDO 3V3", P_33)
+                pwire(s, [(bx + 200, yb + 121), (jx + 32, yb + 121)], P_BAT, 2.4)
+                # LDO -> own sensing module
+                pwire(s, [(jx, yb + 132), (jx, yb + 190)], P_33)
+                if long_:
+                    s.line(jx, yb + 56, jx, yb + 110, P_OFF, 2.4, "4 3")
+                    ptext(s, jx + 8, yb + 77, "JP2 cut: the CTRL powers only itself", K_CHAIN, 10, True)
+                else:
+                    pwire(s, [(jx, yb + 110), (jx, yb + 56)], P_33)
+                    ptext(s, jx + 8, yb + 77, "B20-2: the whole chain, one contact (0.3 A)", P_33, 10, True)
+            else:
+                chip(s, jx - 40, yb + 110, 80, "COM MCU", P_33)
+                pwire(s, [(jx, yb + 56), (jx, yb + 110)], P_33)
+                pwire(s, [(jx, yb + 132), (jx, yb + 190)], P_33)
+        # cable segments between bus boards
+        for (bxa, ka), (bxb, kb) in zip(pts, pts[1:]):
+            s.line(bxa + ka["bw"], ka["yl"], bxb, kb["yl"], P_33, 3.4)
+        ptext(s, 24 + 414, pts[0][1]["yl"] + 18, "cable 3V3", P_33, 10, True, "middle")
+        ptext(s, 24 + 765, pts[0][1]["yl"] + 52, "…", DIM, 20, True, "middle")
+        return pts, yb
+
+    # ---- 4 bus chain, short
+    y = 754
+    panel(s, 24, y, 1152, 330, "4 · Bus chain, short (default)", "one source: the head CTRL; 3V3 goes up through its top DF40, then along the cable to every node")
+    chain(y, False)
+    ptext(s, 40, y + 314, "Limit: everything crosses one DF40 contact (0.3 A) and the first cable conductor (≈ 0.5 A), so this holds for a handful of nodes.", DIM, 11)
+
+    # ---- 5 bus chain, long
+    y = 1100
+    panel(s, 24, y, 1152, 410, "5 · Bus chain, long", "one source: an external 3V3 supply on the wire pads; at the head JP2 is cut so the CTRL never meets it")
+    pts, yb = chain(y, True)
+    # external supply and its wire to the head and to node n
+    ex, ey = 24 + 470, y + 56
+    s.rect(ex, ey, 200, 26, "#fff", P_EXT, 4, sw=1.8); ptext(s, ex + 100, ey + 17, "external 3V3 supply", P_EXT, 11, True, "middle")
+    hx = pts[0][1]["jx"] + 46; nx = pts[2][1]["jx"] + 46
+    pwire(s, [(ex, ey + 13), (hx, ey + 13), (hx, yb + 6)], P_EXT, 3)
+    pwire(s, [(ex + 200, ey + 13), (nx, ey + 13), (nx, yb + 6)], P_EXT, 3, dash="6 3")
+    ptext(s, nx + 8, ey + 30, "optional extra feed", P_EXT, 10)
+    ptext(s, 40, y + 360, "GND gets a parallel wire and is never cut (the signals return through the cable). Actuators on chain nodes take VIN from the W5/W6 wire pads.", DIM, 11)
+    ptext(s, 40, y + 378, "Back-powering: every bus board pulls STOP_IN up to the cable 3V3 (100k); the head CTRL reads it and keeps its bus outputs off until the chain is powered.", DIM, 11)
+    s.save("power_paths.svg")
+
+
+# ---------------------------------------------------------------------------------------------- bus 3V3 sensing at the head
+def bus_sense():
+    W, H = 1160, 470
+    s = Svg(W, H)
+    s.text(24, 34, "Back-powering: how the head CTRL can tell the chain's 3V3 is on", 19, bold=True)
+    s.text(24, 54, "Long chain, head node, JP2 cut. B20-2 (3V3) is on the CTRL side of the cut, so it cannot show the cable's 3V3.", 12, DIM)
+    def head(x, y, title, sub, ok):
+        s.rect(x, y, 540, 380, "#eef6ec" if ok else "#fbeeee", "#b5d6ad" if ok else "#e3b5b0", rx=8)
+        s.text(x + 14, y + 24, title, 14, K_SHARED if ok else K_CHAIN, bold=True)
+        s.text(x + 14, y + 42, sub, 11, DIM)
+        pboard(s, x + 20, y + 70, 500, 120, "bus", "head bus board")
+        yl = y + 110; jx = x + 140
+        s.line(x + 20, yl, x + 520, yl, P_33, 3); s.circle(jx, yl, 3.5, INK)
+        ptext(s, x + 516, yl - 8, "3V3_IN = cable 3V3 (external supply)", P_33, 10, True, "end")
+        chip(s, jx - 18, yl + 20, 36, "JP2 ✂", K_CHAIN, 16)
+        s.line(jx, yl, jx, yl + 20, P_33, 2.4); s.line(jx, yl + 36, jx, y + 240, P_OFF, 2.4, "4 3")
+        pboard(s, x + 20, y + 240, 500, 110, "ctrl", "head CTRL")
+        chip(s, jx - 32, y + 270, 64, "LDO 3V3", P_33)
+        ptext(s, jx + 8, y + 222, "B20-2 = CTRL's own 3V3", DIM, 10)
+        chip(s, x + 330, y + 300, 120, "GPIO (sense)", INK)
+        if ok:
+            sx = x + 360
+            s.line(sx, yl, sx, yl + 22, P_33, 2.4); chip(s, sx - 22, yl + 22, 44, "100k", P_33, 16)
+            s.line(sx, yl + 38, sx, yl + 58, K_CHAIN, 2.4)
+            s.line(x + 300, yl + 58, x + 420, yl + 58, K_CHAIN, 2.4)
+            ptext(s, x + 296, yl + 62, "STOP_IN", K_CHAIN, 10, True, "end")
+            ptext(s, x + 424, yl + 62, "(unused at the head)", DIM, 10)
+            pwire(s, [(sx, yl + 58), (sx, y + 300)], K_CHAIN, 2.4)
+            ptext(s, sx + 8, y + 230, "B20-8", K_CHAIN, 10, True)
+            chip(s, x + 470, y + 300, 40, "1M", DIM, 22); s.line(x + 450, y + 311, x + 470, y + 311, DIM, 1.6)
+            ptext(s, x + 34, y + 336, "Cable 3V3 on → STOP_IN high → firmware enables the bus outputs.", INK, 10.5)
+        else:
+            s.line(jx, y + 220, x + 330, y + 311, K_CHAIN, 1.6, "4 3")
+            ptext(s, x + 34, y + 336, "Sensing B20-2 only sees the CTRL's own LDO: always on.", INK, 10.5)
+    head(14, 72, "Sensing B20-2: does not work", "B20-2 is the stack side of JP2", False)
+    head(606, 72, "Sensing STOP_IN: works", "100k pull-up from STOP_IN to 3V3_IN on every bus board, GPIO + 1M pull-down on the CTRL", True)
+    s.save("bus_sense.svg")
+
+
 if __name__ == "__main__":
     line_matrix()
     line_paths()
@@ -946,3 +1181,5 @@ if __name__ == "__main__":
     cable_map()
     aux_contention()
     keying()
+    power_paths()
+    bus_sense()

@@ -496,6 +496,7 @@ Both COM firmwares implement `0x0A`/`0x0C` identically, next to the `0x06` reset
 
 - `SCL` and `STOP` usable as GPIO during enumeration, then `SCL` handed to the I²C peripheral (nRF52840: any pin via `PSEL`; ESP32-S3: GPIO matrix; RP2040/Teensy: fixed pins, plan the shield accordingly).
 - 5 GPIO for `A0…A4` written as one port write (v2), or one SPI byte + strobe GPIO (8.3).
+- Bus 3V3 sense: read `STOP_IN` (B20-8) and keep every bus output high-impedance until it is high (`interfaces.md` §8).
 - Enumeration: `SCL` high and low phases ≥ `t_enum`, `STOP` changed only while `SCL` is low, one commit pulse after `SDA` rises (§4.2).
 - Never change the address while `SCLK` or the I²C bus is busy; respect `t_sel`.
 - Synchronous start by general call `0x0A` (raise its own `START` at the end of the transfer), stop by `0x0C`; read all nodes `t_guard` after the head's `DRDY` (§5.5).

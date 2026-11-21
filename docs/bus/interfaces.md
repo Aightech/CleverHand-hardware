@@ -182,7 +182,7 @@ fans out to the joint with straight, via-free traces. `SCLK` (5) faces `GND`
   `SDA_L`/`SCL_L` (PCA9306, `EN` = `¬CSB`); regenerates `STOP_IN` →
   `STOP_OUT`; passes power, SPI, `AREF`, `AUX0`…`AUX3` through. CTRL: drives
   `A0`…`A4`, `STOP_OUT`, `CSB`, `CLK` directly; connects `SDA_L` to `SDA` and
-  `SCL_L` to `SCL` on its own board; leaves `STOP_IN` open; its top DS is
+  `SCL_L` to `SCL` on its own board; reads `STOP_IN` on a GPIO as the bus 3V3 sense (§8); its top DS is
   populated only when it heads a chain.
 - **One master per stack.** A COM cannot sit under a CTRL: both would drive
   `CSB`, the local I²C and `STOP_OUT`, and the COM needs B20 where the CTRL
@@ -282,15 +282,19 @@ The bus boards stay passive; each carries a **power bypass**:
 | `JP1` cable IN → OUT `3V3` link, bridged | ✓ | — (ribbon conductor is continuous) |
 | `JP2` cable → DF40 `3V3` tap, bridged | ✓ | ✓ |
 | `W1`/`W2` `3V3` wire pads, `W3`/`W4` `GND`, `W5`/`W6` `VIN` (2.0 mm PTH) | ✓ | ✓ |
+| 100 kΩ `STOP_IN` → cable `3V3` (bus 3V3 sense for the head) | ✓ | ✓ |
 
-Short chain: nothing cut, the FFC carries power. Long chain: cut `JP1` on the
-head bus board so the CTRL's contact and regulator do not source the chain,
-solder a thick `3V3` wire (battery pack or bench supply) on the pads and run it
-to every bus board, cutting each `JP1` so the FFC conductor leaves the power
-path. `GND` gets a parallel wire and is never cut: the signals need their
-return through the cable. The CTRL keeps its battery, charger, USB-C and
-regulator; only its own draw crosses its DF40, and on short chains it still
-sources the cable `3V3` through `JP2`/`JP1`.
+The `W1`/`W2` pads sit on the cable side of the bus board (`3V3_IN`), and `JP2` joins that net to the stack, i.e. at the head to the CTRL's LDO output. The rule is **one 3V3 source per chain**:
+
+- **Short chain (default):** nothing cut. The head CTRL is the source: its LDO feeds its top DS, `JP2`, `JP1` and the cable.
+- **Long chain:** cut **`JP2` on the head bus board** (not `JP1`) and solder the external `3V3` wire (battery pack or bench supply) on its `W1`/`W2`. The chain is then fed through `JP1` and the cable, and the CTRL powers only itself and its own HMI boards; its LDO never meets the external supply. More feed points: run the same wire to `W1`/`W2` of other bus boards (with `JP1` bridged or cut, it is still one source). Never cut `JP2` on a COM node: that is its node's only supply.
+- **`GND`** gets a parallel wire and is never cut: the signals return through the cable.
+- Actuators on chain nodes take `VIN` from the `W5`/`W6` pads (§6).
+- **Back-powering.** With an external supply, the head CTRL can run while the chain's 3V3 is off; its bus outputs would then feed the unpowered nodes through their pins' protection diodes. Every bus board pulls `STOP_IN` (B20-8) up to the cable 3V3 through 100 kΩ; at the head nothing else drives `STOP_IN`, so the CTRL reads it on a GPIO (1 MΩ pull-down) and keeps every bus output off (high impedance) until it reads high. On the other nodes the pull-up only adds to `STOP`'s idle-high level.
+
+![Back-powering: sensing the chain's 3V3 at the head](../img/bus_sense.svg)
+
+![Power paths in each configuration](../img/power_paths.svg)
 
 ## 9. Metadata
 
