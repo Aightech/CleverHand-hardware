@@ -129,7 +129,7 @@
 <rect x="660.0" y="396.0" width="300.0" height="300.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
 <rect x="660.0" y="396.0" width="300.0" height="4.0" rx="2" fill="#d07a00" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
 <text x="674.0" y="422.0" font-size="14" fill="#d07a00" text-anchor="start" font-weight="bold">VIN</text>
-<text x="674.0" y="439.0" font-size="11" fill="#666" text-anchor="start">battery on a CTRL; on a chain node only if strapped</text>
+<text x="674.0" y="439.0" font-size="11" fill="#666" text-anchor="start">battery on a CTRL; on a chain node only from wire pads</text>
 <rect x="730.0" y="481.0" width="160.0" height="14.0" rx="3" fill="#e9e9e9" fill-opacity="1.0" stroke="#bbbbbb" stroke-width="1.2"/>
 <rect x="730.0" y="541.0" width="160.0" height="14.0" rx="3" fill="#e9e9e9" fill-opacity="1.0" stroke="#bbbbbb" stroke-width="1.2"/>
 <text x="898.0" y="552.0" font-size="10.5" fill="#666" text-anchor="start">master</text>
@@ -150,5 +150,4 @@
 <line x1="770.0" y1="488.0" x2="770.0" y2="548.0" stroke="#d07a00" stroke-width="2" stroke-linecap="butt" stroke-dasharray="4 3"/>
 <rect x="762.0" y="481.0" width="16.0" height="14.0" rx="2" fill="#fff" fill-opacity="1.0" stroke="#d07a00" stroke-width="1.6"/>
 <text x="778.0" y="524.0" font-size="10" fill="#d07a00" text-anchor="start">chain node: wire pads</text>
-<text x="778.0" y="536.0" font-size="10" fill="#d07a00" text-anchor="start">or JP3 strap on AUX2</text>
 </svg>

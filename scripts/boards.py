@@ -83,13 +83,17 @@ def stack_hmi(s,x,y,override=None,note="",last=False,used=None,brief=False):
     df40_ds(s,x,y-22,n)
     if not last: df40_dp(s,x,y+22,n)
 def bus_bypass(s,x,y,idc=False):
-    s.text_box("Power bypass: JP1 = cable IN->OUT 3V3 link, JP2 = cable->DF40 3V3 tap (bridged by default). Long chain: cut and feed a thick wire on W1/W2 (3V3), W3/W4 (GND). JP3 straps VIN to the AUX2 conductor (open by default; AUX3 carries the chain clock); W5/W6 = VIN wire pads."
-           if not idc else "Power bypass: the ribbon conductor is continuous through the IDC, so only JP2 (cable->DF40 3V3 tap, bridged) and the wire pads W1/W2 (3V3), W3/W4 (GND) exist. JP3 straps VIN to the AUX2 conductor (open by default; AUX3 carries the chain clock); W5/W6 = VIN wire pads.",x-14,y-22,90,58)
+    s.text_box("Power bypass: JP1 = cable IN->OUT 3V3 link, JP2 = cable->DF40 3V3 tap (bridged by default). Long chain: cut and feed a thick wire on W1/W2 (3V3), W3/W4 (GND). VIN has no cable conductor: W5/W6 = VIN wire pads only (no strap onto an AUX line, AUX0..3 stay 3.3 V logic)."
+           if not idc else "Power bypass: the ribbon conductor is continuous through the IDC, so only JP2 (cable->DF40 3V3 tap, bridged) and the wire pads W1/W2 (3V3), W3/W4 (GND) exist. VIN has no cable conductor: W5/W6 = VIN wire pads only.",x-14,y-22,90,58)
     if not idc: s.part("JP","Jumper","SolderJumper_2_Bridged",x,y,{"1":"3V3_IN","2":"3V3_OUT"},footprint=JPB,value="IN-OUT 3V3")
     s.part("JP","Jumper","SolderJumper_2_Bridged",x+25,y,{"1":"3V3_IN","2":P3},footprint=JPB,value="3V3 tap")
-    s.part("JP","Jumper","SolderJumper_2_Open",x+50,y,{"1":g("VIN"),"2":g("AUX2")},footprint=JPO,value="VIN-AUX2")
     for i,(net,lab) in enumerate([("3V3_IN","W 3V3"),("3V3_IN","W 3V3"),(G,"W GND"),(G,"W GND"),(g("VIN"),"W VIN"),(g("VIN"),"W VIN")]):
         s.part("W","Connector","TestPoint",x+i*12,y+25,{"1":net},value=lab,footprint=WPAD,stub=1.27)
+def aux_series(s,x,y):
+    """CTRL AUX0..3 drive cable lines shared by the whole chain: series resistors limit the current if another board drives the same line (bus README §3.3)"""
+    s.text_box("AUX0..3 series resistors: the head drives cable lines shared by every node. 330R limits a drive conflict to ~8 mA; AUX3 (512 kHz ADC clock) gets 100R to keep sharp edges.",x-14,y-22,70,40)
+    for i,(n,v) in enumerate((("AUX0","330"),("AUX1","330"),("AUX2","330"),("AUX3","100"))):
+        s.passive("R",v,x+i*12,y,n+"_MCU",g(n),size="0402")
 def pwr_flags(s,x,y):
     pass
 
@@ -193,7 +197,7 @@ def ctrl_nrf():
     s.part("U","00_lcsc","E73-2G4M08S1C",80,90,{
         "19":P3,"23":P3,"5":G,"21":G,"24":G,"25":"NC","27":VBUS,"29":"D-","31":"D+","26":"RESET","37":"SWDIO","39":"SWCLK","41":"NC","43":"NC",
         "32":g("SCLK"),"34":g("PICO"),"35":g("POCI"),"36":g("CSB"),"38":"NC","40":g("A0"),"42":g("A1"),"17":g("A2"),"2":g("A3"),"1":g("A4"),
-        "6":g("STOP_OUT"),"12":g("SDA"),"14":g("SCL"),"22":g("DRDY"),"16":g("AUX7"),"3":g("START"),"20":g("AUX6"),"28":"LED_DI","30":"BTN","4":g("AUX0"),"8":g("AUX1"),"9":g("AUX2"),"10":g("AUX3"),"33":g("CLK"),"15":"CHG_STAT",
+        "6":g("STOP_OUT"),"12":g("SDA"),"14":g("SCL"),"22":g("DRDY"),"16":g("AUX7"),"3":g("START"),"20":g("AUX6"),"28":"LED_DI","30":"BTN","4":"AUX0_MCU","8":"AUX1_MCU","9":"AUX2_MCU","10":"AUX3_MCU","33":g("CLK"),"15":"CHG_STAT",
         "7":"NC","11":"NC","13":"NC","18":"NC"},lcsc=LC["E73"])
     s.passive("C","100nF",150,60,P3,G); s.passive("C","10uF",160,60,P3,G,size="0402")
     button(s,150,90,"RESET"); button(s,190,90,"BTN")
@@ -202,7 +206,8 @@ def ctrl_nrf():
     usb_block(s,60,210)
     battery_block(s,200,210,"MIC")
     dac_block(s,60,270)
-    stack_ctrl(s,330,90,"AUX0..3 on ADC pins, DRDY/START/AUX6/AUX7 on GPIO.")
+    aux_series(s,250,150)
+    stack_ctrl(s,330,90,"AUX0..3 on ADC pins (through series R), DRDY/START/AUX6/AUX7 on GPIO.")
     s.flag("VBUS",20,250); s.flag("+BATT",30,250); s.flag("GND",40,250); s.flag("+3.3V",50,250)
     return s
 # ============ CTRL_ESP32S3 ============
@@ -212,7 +217,7 @@ def ctrl_esp():
     s.part("U","00_lcsc","ESP32-S3FH4R2",80,110,{
         "2":P3,"3":P3,"20":P3,"46":P3,"55":P3,"56":P3,"29":P3,"57":G,"4":"CHIP_PU","5":"GPIO0","1":"LNA_IN","53":"XTAL_N","54":"XTAL_P","25":"D-","26":"D+","49":"U0TXD","50":"U0RXD",
         "17":g("SCLK"),"16":g("PICO"),"18":g("POCI"),"15":g("CSB"),"14":g("AUX7"),"9":g("A0"),"10":g("A1"),"11":g("A2"),"12":g("A3"),"13":g("A4"),"19":g("STOP_OUT"),
-        "6":g("SDA"),"7":g("SCL"),"8":g("DRDY"),"23":g("AUX7"),"24":g("START"),"27":g("AUX6"),"43":"LED_DI","38":"BTN","39":g("AUX0"),"40":g("AUX1"),"41":g("AUX2"),"42":g("CLK"),"44":"CHG_STAT","45":g("AUX3"),
+        "6":g("SDA"),"7":g("SCL"),"8":g("DRDY"),"23":g("AUX7"),"24":g("START"),"27":g("AUX6"),"43":"LED_DI","38":"BTN","39":"AUX0_MCU","40":"AUX1_MCU","41":"AUX2_MCU","42":g("CLK"),"44":"CHG_STAT","45":"AUX3_MCU",
         "21":"NC","22":"NC","28":"NC","30":"NC","31":"NC","32":"NC","33":"NC","34":"NC","35":"NC","36":"NC","37":"NC","47":"NC","48":"NC","51":"NC","52":"NC"},lcsc=LC["ESP"])
     s.passive("C","10uF",150,60,P3,G,size="0402"); s.passive("C","100nF",160,60,P3,G); s.passive("C","100nF",170,60,P3,G); s.passive("C","100nF",180,60,P3,G); s.passive("C","1uF",190,60,P3,G)
     s.text("CHIP_PU: 10k pull-up + 1uF (RC reset), reset button. GPIO0: 10k pull-up + boot button.",150,80,1.3)
@@ -228,7 +233,8 @@ def ctrl_esp():
     usb_block(s,60,260)
     battery_block(s,200,260,"AP")
     dac_block(s,60,320)
-    stack_ctrl(s,330,90,"AUX0..3, DRDY/START/AUX6/AUX7 on GPIO.")
+    aux_series(s,250,150)
+    stack_ctrl(s,330,90,"AUX0..3 through series R, DRDY/START/AUX6/AUX7 on GPIO.")
     s.flag("VBUS",20,250); s.flag("+BATT",30,250); s.flag("GND",40,250); s.flag("+3.3V",50,250)
     return s
 # ============ VIB_DRV2625 ============

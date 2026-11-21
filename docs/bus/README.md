@@ -132,6 +132,7 @@ Connector shield tabs (19, 20) are `GND`.
 | `SDA`/`SCL` | open-drain, pull-ups on the controller (4.7 kΩ typ.). A node may **drive** `SDA` low only during enumeration (§4.3) |
 | `A0`…`A4` | push-pull from the controller, idle `00000` |
 | `STOP` | push-pull from the previous stage, idle **high** (= "keep counting") |
+| `AUX0`…`AUX3` (stack names) | 3.3 V logic, never power (no `VIN` strap). A board that drives one does so through a series resistor at its pin: 330 Ω, 100 Ω on `AUX3` (chain ADC clock); see `interfaces.md` §5 |
 | `POCI` | tri-state; a submodule must release it when its CSB is high (ADS129x DOUT does) |
 | `AREF` | analog, 0…3.3 V, one use per setup (§3.5): a DC reference from the controller DAC (`MCP4728` on the shields, DNP link on v3 CTRLs) **or** the RLD bus of one stack, never both |
 | SPI mode | set by the submodule: ADS1293 mode 0, ADS1292/1298 mode 1 (SCLK idles low in both) |
@@ -472,7 +473,7 @@ ADS1293 at 1 MHz that is ≈ 80 µs per node.
 | 8.9 | **Connector type.** Two candidates to be built and compared: (a) the current two 18-way 0.5 mm FPC per node (IN/OUT, straight FFC between nodes); (b) a **single IDC connector per node crimped mid-ribbon** on one continuous flat cable. See §8.10 for what (b) implies. Final choice also depends on the line count from 8.3/8.8. | open, both to be tried |
 | 8.10 | **Chained lines on a mid-ribbon IDC bus.** A continuous ribbon makes every conductor multidrop, so the two chained lines (`STOP`, `LED`) cannot be regenerated per node. Position-based enumeration needs at least one chained conductor. Options: (i) keep one FPC-style link only for the chain lines (a 2-pin `STOP_OUT`→`STOP_IN` jumper between neighbours, or the bracelet flex); (ii) notch the `STOP` conductor of the ribbon between consecutive IDC connectors (cheap, manual, fragile); (iii) on IDC busses drop position addressing and enumerate by MCU unique ID with an "identify" LED blink to map positions by hand. `LED` on a ribbon bus goes back to I²C-driven local LEDs. Recommendation: build (b) with option (i) first; it keeps the protocol identical on both connectors. | open |
 | 8.11 | **Stack joint = Hirose DF40 pair** (receptacle on top, header underneath, face maps B20 / H20, `interfaces.md`), replacing the soldered 3×10 pin field of the first v3 draft. Bus boards stay passive and carry a **power bypass** (cuttable `3V3` links + wire pads) for long chains; one master per stack (a COM never sits under a CTRL); v2 boards through `ADPT_V2`. | decided (2026-09) |
-| 8.12 | **Common ADC clock along a chain: stack `AUX3`** (cable pin 14, v2 `IO2`). The head CTRL drives its timer output on H20 `CLK` and on `AUX3`; every COM carries an `AUX3-CLK` solder jumper (`JP1`, open by default) to its H20 `CLK`. The bus-board `VIN` strap moved to stack `AUX2` (cable pin 4). To check on the bench: 512 kHz on the ribbon next to the analog lines. | decided (2026-11) |
+| 8.12 | **Common ADC clock along a chain: stack `AUX3`** (cable pin 14, v2 `IO2`). The head CTRL drives its timer output on H20 `CLK` and on `AUX3`; every COM carries an `AUX3-CLK` solder jumper (`JP1`, open by default) to its H20 `CLK`. To check on the bench: 512 kHz on the ribbon next to the analog lines. | decided (2026-11) |
 | 8.13 | **Register-selectable AUX routing on the COM.** Instead of fixed jumpers, the COM would expose registers (shared register map, C4) choosing what each of `AUX0`…`AUX3` carries on the node side: `DRDY` forward, `START` relay, clock pass-through, GPIO, or nothing. A clock or `DRDY` path must be a hardware route, not a firmware copy: the PIC16F13145 CLB/PPS or the SLG46826 GreenPAK can do it, an MCU GPIO loop cannot (jitter). The `AUX3-CLK` jumper stays as the fallback. | open |
 | 8.14 | **Enumeration edge rule and `t_enum`.** Nodes read `STOP_IN` on `SCL` ↑ and pass the token on (`STOP_OUT`, `SDA`) on `SCL` ↓ (§4.2), which removes the neighbour race of the v2 firmware. Measure the worst-case edge-to-action delay on each COM variant (HC32 software, PIC CLB, GreenPAK) and freeze `t_enum` (provisional 10 µs, with no LED refresh during enumeration). | decided (2026-11), `t_enum` to measure |
 
@@ -488,6 +489,7 @@ ADS1293 at 1 MHz that is ≈ 80 µs per node.
 - Never change the address while `SCLK` or the I²C bus is busy; respect `t_sel`.
 - I²C master with pull-ups; must accept client addresses ≥ `0x08` and send general call.
 - `LED` output capable of WS2812 timing (PWM/SPI/I2S DMA) **[v3]**.
+- `AUX0`…`AUX3` outputs through series resistors (330 Ω, 100 Ω on `AUX3`).
 - Optional `AREF` DAC behind a link that is not fitted by default (fit it only when the setup uses `AREF` as a DC reference, §3.5); optional `DRDY#` input with interrupt.
 - Mono variant: stack interface on the underside, drives `CSB` directly, no bus lines.
 

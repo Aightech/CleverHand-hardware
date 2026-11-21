@@ -101,7 +101,7 @@ ROWS = [
                               ("drive", "I²C master + pull-ups"), ("none", "not on H20")]),
         ("AREF", INK, [("pass", "shared"), ("pass", "through"), ("pass", "through"),
                        ("drive", "DAC, DNP link"), ("use", "one owner per setup")]),
-        ("AUX0 … AUX3", INK, [("pass", "shared"), ("pass", "through (+ VIN strap)"), ("pass", "through"),
+        ("AUX0 … AUX3", INK, [("pass", "shared"), ("pass", "through"), ("pass", "through"),
                               ("drive", "GPIO / timer (AUX3)"), ("use", "as declared")]),
     ]),
     ("Chained line — cut and rebuilt at every node", K_CHAIN, [
@@ -119,7 +119,7 @@ ROWS = [
                                    ("use", "ADS: START in, DRDY out")]),
         ("AUX6 · AUX7", K_LOCAL, [("none", ""), ("none", ""), ("none", "no spare GPIO"), ("create", "GPIO"),
                                   ("use", "as declared")]),
-        ("VIN", K_LOCAL, [("none", "not on v2 cable"), ("create", "wire pads / JP3 → AUX2"), ("pass", "through"),
+        ("VIN", K_LOCAL, [("none", "not on v2 cable"), ("create", "wire pads W5/W6"), ("pass", "through"),
                           ("drive", "battery"), ("use", "actuators, LDOs")]),
     ]),
 ]
@@ -261,7 +261,6 @@ def p_vin(s, g):
     s.line(g["cx"] - 40, g["bus"], g["cx"] - 40, g["mst"], l, 2, "4 3")
     s.rect(g["cx"] - 48, g["bus"] - 7, 16, 14, "#fff", l, 2, sw=1.6)
     s.text(g["cx"] - 32, g["bus"] + 36, "chain node: wire pads", 10, l)
-    s.text(g["cx"] - 32, g["bus"] + 48, "or JP3 strap on AUX2", 10, l)
 
 
 def line_paths():
@@ -276,7 +275,7 @@ def line_paths():
         ("I²C → local segment", "shared bus above, switched local copy below", C_I2C, p_i2c),
         ("Chained: STOP", "cut on the bus board, rebuilt by the master", K_CHAIN, p_stop),
         ("Node-local: CLK, START, DRDY, AUX6/7", "start at the master, stay in the stack", K_LOCAL, p_local),
-        ("VIN", "battery on a CTRL; on a chain node only if strapped", K_LOCAL, p_vin),
+        ("VIN", "battery on a CTRL; on a chain node only from wire pads", K_LOCAL, p_vin),
     ]
     for i, (t, sub, kc, fn) in enumerate(panels):
         mini_stack(s, 20 + (i % 3) * 320, 76 + (i // 3) * 320, t, sub, kc, fn)
@@ -747,24 +746,86 @@ def cable_map():
         s.rect(xb, y - 12, 150, 24, "#fff", c, 3, sw=1.8)
         s.text(xb + 8, y + 4, f"B20-{b}", 10, DIM); s.text(xb + 142, y + 4, st_name, 11.5, c, "end", True)
         if v2 != st_name: s.text(xb - 8, y - 5, f"{v2} → {st_name}", 9.5, L_AUX, "end")
-    # VIN: no conductor; pads + JP3 strap to stack AUX2 (cable pin 4)
+    # VIN: no conductor; wire pads only
     yv = Y(18) + 52
     c = L_PWR
     s.rect(xb, yv - 12, 150, 24, "#fff", c, 3, sw=1.8)
     s.text(xb + 8, yv + 4, "B20-20", 10, DIM); s.text(xb + 142, yv + 4, "VIN", 11.5, c, "end", True)
     s.line(xb + 150, yv, xb + 210, yv, c, 2); s.circle(xb + 216, yv, 6, "#fff", c, 2); s.circle(xb + 236, yv, 6, "#fff", c, 2)
     s.text(xb + 250, yv + 4, "W5/W6 wire pads", 10.5, c)
-    s.line(xb - 20, yv, xb, yv, c, 2, "4 3")
-    s.poly([(xb - 20, yv), (xb - 20, Y(4) + 14)], c, 1.8, "4 3")
-    s.rect(xb - 36, Y(4) + 10, 32, 14, "#fff", c, 2, sw=1.6, dash="3 2"); s.text(xb - 20, Y(4) + 21, "JP3", 9, c, "middle", True)
-    s.line(xb - 20, Y(4) + 10, xb - 20, Y(4), c, 1.8, "4 3"); s.circle(xb - 20, Y(4), 3, c)
-    s.text(xb - 44, yv + 4, "VIN has no cable conductor: wire pads, or JP3 (open) onto stack AUX2", 10.5, c, "end")
+    s.text(xb - 12, yv + 4, "VIN has no cable conductor and is never strapped onto an AUX line: wire pads only", 10.5, c, "end")
     s.text(24, yv + 44, "STOP has no copper IN → OUT: the master rebuilds it (B20-8 in, B20-9 out). GND also on the shield tabs 19, 20.", 11, DIM)
     s.text(24, yv + 62, "3V3: JP1 links IN → OUT (cut it to take the cable out of the power path), JP2 taps the cable to the stack; "
                         "W1/W2 3V3 and W3/W4 GND wire pads for the bypass.", 11, DIM)
     s.text(24, yv + 80, "IDC bus board: one 2×9 connector crimped mid-ribbon, same conductor order, no OUT connector and no JP1; "
                         "STOP leaves the ribbon and uses a 2-pin link to the neighbour.", 11, DIM)
     s.save("cable_map.svg")
+
+
+# ---------------------------------------------------------------------------------------------- AUX contention
+def resistor(s, x, y, label, c=INK, w=44):
+    """horizontal resistor box centred on (x, y)"""
+    s.rect(x - w / 2, y - 8, w, 16, "#fff", c, 2, sw=2)
+    s.text(x, y - 14, label, 11, c, "middle", True)
+
+
+def driver(s, x, y, level, who, c):
+    """push-pull output: box with the supply rail and a switch to it"""
+    s.rect(x, y - 46, 150, 92, "#fff", c, 6, sw=2)
+    s.text(x + 75, y - 28, who, 12, c, "middle", True)
+    s.text(x + 75, y - 12, f"GPIO driving {level}", 11, INK, "middle")
+    s.text(x + 75, y + 8, "≈ 30 Ω inside the pin", 10.5, DIM, "middle")
+    s.text(x + 75, y + 30, "3.3 V rail" if level == "HIGH" else "GND", 11, INK, "middle", True)
+
+
+def aux_contention():
+    W, H = 1100, 800
+    s = Svg(W, H)
+    s.text(24, 34, "Why a series resistor on the CTRL's AUX0…AUX3 pins", 19, bold=True)
+    s.text(24, 54, "At the head of a chain, the CTRL's AUX pins are wired straight onto cable lines shared by every node. "
+                   "If any other board drives the same line the other way, two outputs fight.", 12, DIM)
+
+    def scene(y, title, sub, with_r):
+        s.rect(14, y, W - 28, 250, "#fbeeee" if not with_r else "#eef6ec", "#e3b5b0" if not with_r else "#b5d6ad", rx=8)
+        s.text(28, y + 24, title, 15, K_CHAIN if not with_r else K_SHARED, bold=True)
+        s.text(28, y + 42, sub, 11.5, DIM)
+        yl = y + 130
+        driver(s, 40, yl, "HIGH", "head CTRL", ROLE["ctrl"][0])
+        driver(s, W - 190, yl, "LOW", "board in node k", ROLE["com"][0])
+        x1, x2 = 190, W - 190
+        if with_r:
+            s.line(x1, yl, 250, yl, INK, 2.4); resistor(s, 272, yl, "330 Ω", K_SHARED); s.line(294, yl, x2, yl, INK, 2.4)
+        else:
+            s.line(x1, yl, x2, yl, INK, 2.4)
+        s.rect(330, yl - 6, 440, 12, "#dddddd", rx=6, op=0.6)
+        s.text(550, yl + 24, "AUX1 on the cable — shared by the whole chain", 11, DIM, "middle")
+        c = K_CHAIN if not with_r else K_SHARED
+        s.line(360, yl - 30, 740, yl - 30, c, 2.4); s.arrow(740, yl - 30, 1, 0, c, 7)
+        if with_r:
+            s.text(550, yl - 40, "I = 3.3 V / (30 + 330 + 30 Ω) ≈ 8 mA", 13, c, "middle", True)
+            for i, t in enumerate(("Safe for both pins. The line sits near 0.3 V: the node wins, and the CTRL can see", "the conflict by reading its own pin back instead of being damaged by it.")):
+                s.text(550, yl + 58 + 16 * i, t, 11.5, INK, "middle")
+        else:
+            s.text(550, yl - 40, "I = 3.3 V / (30 + 30 Ω) ≈ 55 mA", 13, c, "middle", True)
+            for i, t in enumerate(("Above what a GPIO is rated for (typically 10–20 mA): the pins heat and can fail,", "the 3.3 V rail sags, and the line sits near 1.65 V, so nobody reads a valid level.")):
+                s.text(550, yl + 58 + 16 * i, t, 11.5, INK, "middle")
+
+    scene(72, "Without a resistor", "the CTRL drives AUX1 high while a board in some node drives it low", False)
+    scene(336, "With 330 Ω in series at the CTRL pin", "same mistake, the current is limited", True)
+
+    y = 604
+    s.text(24, y, "When can it happen?", 14, bold=True)
+    for i, t in enumerate((
+        "• Two boards drive the same AUX line: the rule forbids it, but AUX lines have no fixed function and each board only declares its own use.",
+        "• Power-up: before firmware runs, a board's pin may come up as an output in a default state.",
+        "• A v2 shield or an older board at the other end of the cable with something wired on that conductor.")):
+        s.text(24, y + 22 + 18 * i, t, 11.5, INK)
+    s.text(24, y + 92, "The cost: slower edges", 14, bold=True)
+    for i, t in enumerate((
+        "330 Ω × about 300 pF (one metre of cable and 31 node loads) ≈ 0.1 µs rise time constant: invisible for GPIO-speed signals (decoder inputs, sync, DRDY).",
+        "AUX3 carries the 512 kHz ADC clock (≈ 1 µs half-period): 0.1 µs still works, a lower 33–100 Ω keeps the edges sharper and still damps ringing on the long cable.")):
+        s.text(24, y + 114 + 18 * i, t, 11.5, INK)
+    s.save("aux_contention.svg")
 
 
 if __name__ == "__main__":
@@ -774,3 +835,4 @@ if __name__ == "__main__":
     setups_lines()
     face_map()
     cable_map()
+    aux_contention()

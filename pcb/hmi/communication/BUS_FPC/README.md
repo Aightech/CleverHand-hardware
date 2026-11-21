@@ -26,7 +26,7 @@ mates the master's top receptacle.
 | 16 | `SCL` | 11 |
 | 17 | `AUX2` | 17 (`AUX1`) |
 | 18 | `extRef` | 15 (`AREF`) |
-| — | `VIN` | 20, to wire pads `W5`/`W6` and `JP3` (strap to the `AUX3` conductor, open) |
+| — | `VIN` | 20, to wire pads `W5`/`W6` only (no cable conductor) |
 
 `STOP` is the only line that does not pass straight through: IN goes to the
 master, OUT comes back from it. The OUT connector is pin-reversed so a
@@ -39,7 +39,7 @@ and v2 `COM_MOD` nodes share this cable pinout.
 | --- | --- | :-: |
 | FPC connector 18-way 0.5 mm, bottom contact | FPC-05F-18PH20 (as `COM_MOD`) or Omron XF2J-1824-12A (as `BUS_CONN`) | 2 |
 | Stack header | Hirose DF40C-20DP-0.4V(51), `clvhd_stack:DF40C-20DP-0.4V_MATE` footprint, bottom face | 1 |
-| Power bypass | `JP1` IN→OUT `3V3` link, `JP2` cable→DF40 `3V3` tap (bridged solder jumpers), `JP3` `VIN`↔`AUX3` (open); wire pads `W1`/`W2` `3V3`, `W3`/`W4` `GND`, `W5`/`W6` `VIN` (2.0 mm PTH) | 3 + 6 |
+| Power bypass | `JP1` IN→OUT `3V3` link, `JP2` cable→DF40 `3V3` tap (bridged solder jumpers); wire pads `W1`/`W2` `3V3`, `W3`/`W4` `GND`, `W5`/`W6` `VIN` (2.0 mm PTH) | 2 + 6 |
 | Test pads | `STOP_IN`, `STOP_OUT` | 2 |
 
 No active parts. Optional 100 nF on `3V3` at each connector. For a long chain, cut

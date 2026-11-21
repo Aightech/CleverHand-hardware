@@ -138,8 +138,9 @@ fans out to the joint with straight, via-free traces. `SCLK` (5) faces `GND`
 
 - **`VIN`** is a higher-voltage supply (battery or 5 V) for boards that need
   more than the 3V3 rail: actuators, or a local LDO. A CTRL feeds it from its
-  battery; on a chain node it is only present if the cable carries it (§6) or
-  a wire is soldered on the bus board (§8).
+  battery; on a chain node it is only present if a wire is soldered on the
+  bus board's `W5`/`W6` pads (§8). The cable never carries it, and no AUX line
+  is ever strapped to it.
 - **`AUX0`…`AUX3`** are the four AUX conductors of the bus cable, brought into
   the stack by the bus board and passed to H20 by the master. **`AUX3`** (cable
   pin 14, v2 `IO2`) is the **chain ADC clock**: the head drives it, and each COM
@@ -187,7 +188,9 @@ fans out to the joint with straight, via-free traces. `SCLK` (5) faces `GND`
   addresses on different nodes are fine. 10 kΩ pull-ups on the master.
 - **AUX.** A master exposes `DRDY`, `START`, `AUX6`, `AUX7` on GPIO and `AUX0`…`AUX3` on
   ADC-capable pins where possible. Two boards in one node must not both drive
-  the same AUX.
+  the same AUX. `AUX0`…`AUX3` are 3.3 V logic lines shared by the whole chain and never carry power. Any board that drives one does so through a series resistor at its pin, 330 Ω on `AUX0`…`AUX2` and 100 Ω on `AUX3` (the chain ADC clock), so a drive conflict stays near 8 mA instead of about 55 mA.
+
+  ![Why a series resistor on the AUX pins](../img/aux_contention.svg)
 - **Power.** Draw actuator current from `VIN`, never `3V3`. One contact is
   rated 0.3 A: a board drawing more than ≈ 250 mA needs its own power path.
 - **v2 boards on a v3 master.** Through the `ADPT_V2` adapter
@@ -242,11 +245,7 @@ pinout unchanged**, so existing controller shields (`S_XIAO`, `S_PICO`,
 | 5 | `A0` | 11 | `PICO` | 17 | `AUX2` → `AUX1` (B20-17) |
 | 6 | `A1` | 12 | `SCLK` | 18 | `extRef` → `AREF` |
 
-All four cable AUX conductors reach the stack as `AUX0`…`AUX3`. `VIN` has no
-conductor on the v2 cable: on the bus board it ends on wire pads and on a
-solder jumper (`JP3`, open by default) to stack `AUX2`, i.e. cable pin 4 (v2
-`AUX3`), for a v3 cable that reuses that conductor. Stack `AUX3` (cable pin 14)
-is reserved for the chain ADC clock. On the FPC bus board the OUT connector is pin-reversed
+All four cable AUX conductors reach the stack as `AUX0`…`AUX3`, and all four stay 3.3 V logic lines (README §3.3). `VIN` has no conductor on the cable: on the bus board it ends on the `W5`/`W6` wire pads only. An earlier draft could strap `VIN` onto stack `AUX2` (cable pin 4); that strap was dropped (2026-11) because it put battery voltage on a line shared by the whole chain, including the head CTRL's 3.3 V GPIO. Stack `AUX3` (cable pin 14) is reserved for the chain ADC clock. On the FPC bus board the OUT connector is pin-reversed
 relative to IN, as in v2. On the IDC bus board (2×9 on an 18-conductor
 ribbon, same order) `STOP` leaves the ribbon and uses the neighbour link
 (bus §8.10).
@@ -259,7 +258,7 @@ ribbon, same order) `STOP` leaves the ribbon and uses the neighbour link
 | HMI `H-spi` | ✓ | ✓ | ✗ (no DF40 on v2) |
 | HMI `H-i2c` | ✓ | ✓ via PCA9306 | ✗ |
 | Bus board FPC / IDC | ✓ on the CTRL's top DS | ✓ | — (own connectors) |
-| HMI `H-pwr` on `VIN` | ✓ (battery) | only with a v3 cable or a `VIN` wire on the bus board | ✗ |
+| HMI `H-pwr` on `VIN` | ✓ (battery) | only with a `VIN` wire on the bus board (`W5`/`W6`) | ✗ |
 | v2 controller shield as chain head | — | ✓ | ✓ |
 
 ## 8. Chain power and the power bypass
@@ -278,7 +277,6 @@ The bus boards stay passive; each carries a **power bypass**:
 | --- | --- | --- |
 | `JP1` cable IN → OUT `3V3` link, bridged | ✓ | — (ribbon conductor is continuous) |
 | `JP2` cable → DF40 `3V3` tap, bridged | ✓ | ✓ |
-| `JP3` `VIN` ↔ stack `AUX2` (cable pin 4), open | ✓ | ✓ |
 | `W1`/`W2` `3V3` wire pads, `W3`/`W4` `GND`, `W5`/`W6` `VIN` (2.0 mm PTH) | ✓ | ✓ |
 
 Short chain: nothing cut, the FFC carries power. Long chain: cut `JP1` on the

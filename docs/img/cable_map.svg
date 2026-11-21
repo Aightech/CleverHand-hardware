@@ -208,13 +208,7 @@
 <circle cx="696.0" cy="724.0" r="6" fill="#fff" stroke="#777777" stroke-width="2"/>
 <circle cx="716.0" cy="724.0" r="6" fill="#fff" stroke="#777777" stroke-width="2"/>
 <text x="730.0" y="728.0" font-size="10.5" fill="#777777" text-anchor="start">W5/W6 wire pads</text>
-<line x1="460.0" y1="724.0" x2="480.0" y2="724.0" stroke="#777777" stroke-width="2" stroke-linecap="butt" stroke-dasharray="4 3"/>
-<polyline points="460.0,724.0 460.0,238.0" fill="none" stroke="#777777" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="4 3"/>
-<rect x="444.0" y="234.0" width="32.0" height="14.0" rx="2" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.6" stroke-dasharray="3 2"/>
-<text x="460.0" y="245.0" font-size="9" fill="#777777" text-anchor="middle" font-weight="bold">JP3</text>
-<line x1="460.0" y1="234.0" x2="460.0" y2="224.0" stroke="#777777" stroke-width="1.8" stroke-linecap="butt" stroke-dasharray="4 3"/>
-<circle cx="460.0" cy="224.0" r="3" fill="#777777" stroke="none" stroke-width="1.6"/>
-<text x="436.0" y="728.0" font-size="10.5" fill="#777777" text-anchor="end">VIN has no cable conductor: wire pads, or JP3 (open) onto stack AUX2</text>
+<text x="468.0" y="728.0" font-size="10.5" fill="#777777" text-anchor="end">VIN has no cable conductor and is never strapped onto an AUX line: wire pads only</text>
 <text x="24.0" y="768.0" font-size="11" fill="#666" text-anchor="start">STOP has no copper IN → OUT: the master rebuilds it (B20-8 in, B20-9 out). GND also on the shield tabs 19, 20.</text>
 <text x="24.0" y="786.0" font-size="11" fill="#666" text-anchor="start">3V3: JP1 links IN → OUT (cut it to take the cable out of the power path), JP2 taps the cable to the stack; W1/W2 3V3 and W3/W4 GND wire pads for the bypass.</text>
 <text x="24.0" y="804.0" font-size="11" fill="#666" text-anchor="start">IDC bus board: one 2×9 connector crimped mid-ribbon, same conductor order, no OUT connector and no JP1; STOP leaves the ribbon and uses a 2-pin link to the neighbour.</text>
