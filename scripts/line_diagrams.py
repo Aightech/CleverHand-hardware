@@ -112,7 +112,7 @@ ROWS = [
         ("CSB", C_ADDR, [("none", ""), ("none", ""), ("create", "from A0…A4"), ("create", "GPIO"),
                          ("use", "SPI chip select")]),
         ("SDA_L · SCL_L", C_I2C, [("none", ""), ("none", ""), ("switch", "PCA9306, on while CSB low"),
-                                  ("pass", "strapped to SDA/SCL"), ("use", "local I²C devices")]),
+                                  ("create", "2nd I²C bus (private)"), ("use", "local I²C devices")]),
         ("CLK", K_LOCAL, [("none", ""), ("none", ""), ("create", "from AUX3 (jumper)"), ("create", "timer"),
                           ("use", "ADC clock")]),
         ("START · DRDY", K_LOCAL, [("none", ""), ("none", ""), ("create", "START on general call"), ("create", "START out, DRDY in"),
@@ -696,7 +696,7 @@ def face_map():
     yy = Y(20) + 50
     s.text(24, yy, "Plain curves: copper pass-through (GND reaches two H20 pins). Boxes: logic on the master. Diamonds: lines that start on the master. "
                    "Dashed: COM jumper AUX3 → CLK (open by default).", 11, DIM)
-    s.text(24, yy + 18, "On a CTRL: A0…A4 and STOP_OUT are outputs (STOP_IN read as the bus 3V3 sense), SDA_L/SCL_L are strapped to SDA/SCL, "
+    s.text(24, yy + 18, "On a CTRL: A0…A4 and STOP_OUT are outputs (STOP_IN read as the bus 3V3 sense), SDA_L/SCL_L come from its second, private I²C bus, "
                         "and CSB, CLK come from its GPIO / timer.", 11, DIM)
     s.save("face_map.svg")
 
@@ -1172,6 +1172,76 @@ def bus_sense():
     s.save("bus_sense.svg")
 
 
+# ---------------------------------------------------------------------------------------------- I2C segments
+def i2c_segments():
+    W, H = 1160, 900
+    s = Svg(W, H)
+    s.text(24, 34, "I²C: who sees what on the shared bus", 19, bold=True)
+    s.text(24, 54, "The shared SDA/SCL runs along the whole chain. A COM's PCA9306 joins its node's local segment to it while that node is selected (CSB low).", 12, DIM)
+    B, L = C_I2C, "#6aa0d8"
+
+    def dev(x, y, name, addr, c=B, warn=False):
+        s.rect(x, y, 112, 34, "#fff", K_CHAIN if warn else c, 4, sw=2 if warn else 1.6)
+        s.text(x + 56, y + 14, name, 10.5, INK, "middle", True)
+        s.text(x + 56, y + 28, addr, 10, K_CHAIN if warn else DIM, "middle", warn)
+
+    def scene(y, title, sub, fixed):
+        s.rect(14, y, W - 28, 390, "#eef6ec" if fixed else "#fbeeee", "#b5d6ad" if fixed else "#e3b5b0", rx=8)
+        s.text(28, y + 24, title, 15, K_SHARED if fixed else K_CHAIN, bold=True)
+        s.text(28, y + 42, sub, 11.5, DIM)
+        ys = y + 120                      # shared bus
+        s.line(40, ys, W - 40, ys, B, 4); ptext(s, W - 44, ys - 8, "shared SDA/SCL (whole chain)", B, 11, True, "end")
+        # head CTRL
+        hx = 40
+        pboard(s, hx, y + 62, 300, 30, "ctrl", "head CTRL: I²C master")
+        s.line(hx + 150, y + 92, hx + 150, ys, B, 3)
+        if fixed:
+            s.line(hx + 60, y + 92, hx + 60, y + 150, L, 3, "6 3")
+            s.rect(hx + 10, y + 150, 300, 150, "#fff", L, 6, sw=1.4, dash="5 3")
+            ptext(s, hx + 18, y + 166, "CTRL's 2nd I²C bus (private)", L, 10.5, True)
+            dev(hx + 20, y + 178, "BQ27421 gauge", "0x55"); dev(hx + 150, y + 178, "MCP4728 DAC", "0x60")
+            dev(hx + 20, y + 230, "head HMI device", "e.g. DRV2625 0x5A"); ptext(s, hx + 140, y + 252, "(H20 SDA_L/SCL_L)", DIM, 10)
+            ptext(s, hx + 18, y + 290, "never sees enumeration or general calls", K_SHARED, 10.5, True)
+        else:
+            for i, (n, a, w) in enumerate((("BQ27421 gauge", "0x55", False), ("MCP4728 DAC", "0x60 · general call!", True),
+                                           ("head HMI device", "on SDA_L = SDA", True))):
+                dx = hx + 20 + i * 100 if False else hx + i * 120
+                dev(dx, ys + 40, n, a, warn=w); s.line(dx + 56, ys, dx + 56, ys + 40, B, 2)
+            ptext(s, hx, ys + 100, "Strapped to the shared bus: they see the enumeration", K_CHAIN, 10.5, True)
+            ptext(s, hx, ys + 114, "pulses and every general call (0x06, 0x0A, 0x0C).", K_CHAIN, 10.5, True)
+        # COM nodes
+        for k, (nx, n, sel) in enumerate(((440, 16, True), (800, 3, False))):
+            pboard(s, nx, y + 62, 300, 30, "com", f"node {n}: COM client 0x{8 + n:02X}" + ("  (selected)" if sel and not fixed else ""))
+            s.line(nx + 60, y + 92, nx + 60, ys, B, 3)
+            # bridge
+            bx = nx + 200
+            s.line(bx, ys, bx, ys + 30, B, 3)
+            closed = sel and not fixed
+            s.rect(bx - 40, ys + 30, 80, 24, "#fff", B, 4, sw=1.6)
+            ptext(s, bx, ys + 46, "PCA9306 " + ("on" if (sel and not fixed) or (sel and fixed and False) else "off"), B, 10, True, "middle")
+            c = B if closed else P_OFF
+            s.line(bx, ys + 54, bx, ys + 84, c, 3, None if closed else "4 3")
+            s.rect(nx + 60, ys + 84, 240, 110, "#fff", c, 6, sw=1.4, dash=None if closed else "5 3")
+            ptext(s, nx + 68, ys + 100, f"node {n} local segment", c, 10.5, True)
+            if n == 16:
+                dev(nx + 80, ys + 112, "LIS3DH accel.", "0x18 = COM 16!" if not fixed else "0x18: no clash", warn=not fixed)
+                dev(nx + 200, ys + 112, "DRV2625", "0x5A")
+            else:
+                dev(nx + 80, ys + 112, "DRV2625", "0x5A"); dev(nx + 200, ys + 112, "IMU", "0x68")
+        if fixed:
+            for i, t in enumerate(("Rule: talk to the COMs (and send general calls) only with A0…A4 = 0, so no local segment is connected;",
+                                   "talk to node n's devices with A0…A4 = n. Then a local device may use any address, even 0x18.")):
+                ptext(s, 440, y + 350 + 16 * i, t, INK, 11)
+        else:
+            for i, t in enumerate(("While node 16 is selected, its LIS3DH (0x18) and the COM of node 16 (0x08 + 16 = 0x18) answer together.",
+                                   "General calls also reach the selected node's local devices.")):
+                ptext(s, 440, y + 350 + 16 * i, t, INK, 11)
+
+    scene(76, "A — today", "the head's own devices and its HMI segment sit on the shared bus; a selected node joins its segment to it", False)
+    scene(484, "B — proposed", "the CTRL keeps its devices on a second, private I²C bus; COMs are only addressed while no node is selected", True)
+    s.save("i2c_segments.svg")
+
+
 if __name__ == "__main__":
     line_matrix()
     line_paths()
@@ -1183,3 +1253,4 @@ if __name__ == "__main__":
     keying()
     power_paths()
     bus_sense()
+    i2c_segments()

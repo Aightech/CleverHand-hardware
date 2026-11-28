@@ -404,6 +404,10 @@ controller must therefore never change the address during a transfer.
   sat directly on the shared bus.
 - The `PCA9306` is a pass-gate: no address, no latency to speak of, and it also
   level-shifts should a future submodule run its I²C at 1.8 V.
+- **Addressing rule.** While node *n* is selected its local devices are on the shared bus, so one at `0x09`…`0x27` would answer together with a COM (e.g. an LIS3DH at `0x18` = COM 16). The controller therefore talks to the COMs, and sends every general call (§4.4, §5.5), only with `A0…A4 = 0` (no local segment connected), and talks to node *n*'s local devices only with `A0…A4 = n`. Local devices may then use any 7-bit address.
+- **Head.** The head CTRL keeps its own I²C devices (battery gauge, `AREF` DAC) and its H20 `SDA_L`/`SCL_L` on a **second, private I²C controller** with its own 10 kΩ pull-ups. They never see the enumeration pulses or the general calls, whatever codes those use.
+
+![I²C: who sees what on the shared bus](../img/i2c_segments.svg)
 
 ### 5.3 COM MCU client address
 
@@ -500,7 +504,8 @@ Both COM firmwares implement `0x0A`/`0x0C` identically, next to the `0x06` reset
 - Enumeration: `SCL` high and low phases ≥ `t_enum`, `STOP` changed only while `SCL` is low, one commit pulse after `SDA` rises (§4.2).
 - Never change the address while `SCLK` or the I²C bus is busy; respect `t_sel`.
 - Synchronous start by general call `0x0A` (raise its own `START` at the end of the transfer), stop by `0x0C`; read all nodes `t_guard` after the head's `DRDY` (§5.5).
-- I²C master with pull-ups; must accept client addresses ≥ `0x08` and send general call.
+- I²C master with pull-ups; must accept client addresses ≥ `0x08` and send general call. COM traffic and general calls only with `A0…A4 = 0`; node *n*'s local devices only with `A0…A4 = n` (§5.2).
+- Its own I²C devices and its H20 `SDA_L`/`SCL_L` on a second, private I²C controller (§5.2).
 - `LED` output capable of WS2812 timing (PWM/SPI/I2S DMA) **[v3]**.
 - `AUX0`…`AUX3` outputs through series resistors (330 Ω, 100 Ω on `AUX3`).
 - Optional `AREF` DAC behind a link that is not fitted by default (fit it only when the setup uses `AREF` as a DC reference, §3.5); optional `DRDY#` input with interrupt.

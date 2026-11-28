@@ -185,5 +185,5 @@
 <text x="878.0" y="656.0" font-size="10" fill="#666" text-anchor="start">20</text>
 <text x="992.0" y="656.0" font-size="11.5" fill="#5a6f8f" text-anchor="end" font-weight="bold">AUX7</text>
 <text x="24.0" y="702.0" font-size="11" fill="#666" text-anchor="start">Plain curves: copper pass-through (GND reaches two H20 pins). Boxes: logic on the master. Diamonds: lines that start on the master. Dashed: COM jumper AUX3 → CLK (open by default).</text>
-<text x="24.0" y="720.0" font-size="11" fill="#666" text-anchor="start">On a CTRL: A0…A4 and STOP_OUT are outputs (STOP_IN read as the bus 3V3 sense), SDA_L/SCL_L are strapped to SDA/SCL, and CSB, CLK come from its GPIO / timer.</text>
+<text x="24.0" y="720.0" font-size="11" fill="#666" text-anchor="start">On a CTRL: A0…A4 and STOP_OUT are outputs (STOP_IN read as the bus 3V3 sense), SDA_L/SCL_L come from its second, private I²C bus, and CSB, CLK come from its GPIO / timer.</text>
 </svg>

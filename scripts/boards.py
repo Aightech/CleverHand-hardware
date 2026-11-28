@@ -67,8 +67,8 @@ def stack_master(s,x,y,note="",refs=(None,None),h20_override=None):
     s.part("JP","Jumper","SolderJumper_2_Open",x+22,y+44,{"1":g("AUX3"),"2":g("CLK")},footprint=JPO,value="AUX3-CLK",
            desc="open by default; bridge to feed H20 CLK from the chain clock on bus AUX3")
 def stack_ctrl(s,x,y,note=""):
-    s.text_box("DF40 stack joint, CTRL: top DS = B20 (chain head only, DNP on a mono node; 3V3 sourced, STOP_IN = bus 3V3 sense on a GPIO), bottom DP = H20 (SDA_L/SCL_L strapped to SDA/SCL, VIN = battery). "+note,x-33,y-52,66,96)
-    df40_ds(s,x,y-22,face(B20,{"VIN":VB}),dnp=True); df40_dp(s,x,y+22,face(H20,{"SDA_L":g("SDA"),"SCL_L":g("SCL"),"VIN":VB}))
+    s.text_box("DF40 stack joint, CTRL: top DS = B20 (chain head only, DNP on a mono node; 3V3 sourced, STOP_IN = bus 3V3 sense on a GPIO), bottom DP = H20 (SDA_L/SCL_L on the private I2C bus, VIN = battery). "+note,x-33,y-52,66,96)
+    df40_ds(s,x,y-22,face(B20,{"VIN":VB}),dnp=True); df40_dp(s,x,y+22,face(H20,{"VIN":VB}))
 def stack_bus(s,x,y,note=""):
     s.text_box("DF40 stack joint, bus board: bottom DP only = B20, mates the master's top DS. "+note,x-33,y-28,66,50)
     df40_dp(s,x,y,face(B20,{"VIN":g("VIN")}))
@@ -178,7 +178,7 @@ def battery_block(s,x,y,ldo):
     s.text_box("LiPo: MCP73831 charger (PROG 4.7k ~ 210 mA), BQ27421 gauge (low-side 10 mR sense), 3V3 LDO from VBAT",x-20,y-38,215,96)
     s.part("U","00_lcsc","MCP73831T-2ACI_OT",x,y,{"4":VBUS,"2":G,"3":VB,"5":"PROG","1":"CHG_STAT"},lcsc=LC["CHG"])
     s.passive("R","4.7k",x+25,y+12,"PROG",G); s.passive("C","4.7uF",x+35,y+12,VB,G,size="0402")
-    s.part("U","00_lcsc","BQ27421YZFR-G1A",x+80,y,{"C3":VB,"C2":"BAT_N","B3":"GAUGE_VDD","B1":"GAUGE_BIN","A1":"NC","A2":g("SDA"),"A3":g("SCL"),"B2":G,"C1":G},lcsc=LC["GAUGE"])
+    s.part("U","00_lcsc","BQ27421YZFR-G1A",x+80,y,{"C3":VB,"C2":"BAT_N","B3":"GAUGE_VDD","B1":"GAUGE_BIN","A1":"NC","A2":g("SDA_L"),"A3":g("SCL_L"),"B2":G,"C1":G},lcsc=LC["GAUGE"])
     s.passive("C","1uF",x+110,y+12,"GAUGE_VDD",G); s.passive("R","10k",x+120,y+12,"GAUGE_BIN",G); s.passive("C","100nF",x+130,y+12,VB,G)
     s.part("R","00_lcsc","HOJLR0805-1_2W-10MR-1%",x+150,y,{"1":"BAT_N","2":G},lcsc=LC["RS"],value="10mR")
     s.part("J","00_lcsc","SM02B-SRSS-TB(LF)(SN)",x+180,y,{"1":VB,"2":"BAT_N","3":G,"4":G},lcsc=LC["SH"],value="BATTERY")
@@ -189,17 +189,18 @@ def battery_block(s,x,y,ldo):
     s.passive("C","1uF",x+70,y+45,VB,G); s.passive("C","1uF",x+80,y+45,P3,G); s.passive("C","10uF",x+90,y+45,P3,G,size="0402")
 def dac_block(s,x,y):
     s.text_box("AREF DAC (optional): VOUTA -> AREF",x-18,y-24,70,46)
-    s.part("U","00_lcsc","MCP4728A0T-E_UN",x,y,{"1":P3,"10":G,"2":g("SCL"),"3":g("SDA"),"4":G,"5":"NC","6":g("AREF"),"7":"NC","8":"NC","9":"NC"},lcsc=LC["DAC"])
+    s.part("U","00_lcsc","MCP4728A0T-E_UN",x,y,{"1":P3,"10":G,"2":g("SCL_L"),"3":g("SDA_L"),"4":G,"5":"NC","6":g("AREF"),"7":"NC","8":"NC","9":"NC"},lcsc=LC["DAC"])
     s.passive("C","100nF",x+30,y,P3,G)
 # ============ CTRL_NRF52840 ============
 def ctrl_nrf():
     s=Sheet("CTRL_NRF52840","CTRL_NRF52840 - nRF52840 controller node (E73-2G4M08S1C)")
-    s.text("E73-2G4M08S1C: VDH tied to VCC (normal voltage mode), VBS = VBUS for USB detect. Mono node or chain head; SDA_L/SCL_L strapped to SDA/SCL (no bridge).",20,20,1.8)
+    s.text("E73-2G4M08S1C: VDH tied to VCC (normal voltage mode), VBS = VBUS for USB detect. Mono node or chain head; SDA_L/SCL_L on a private 2nd I2C bus (with gauge and DAC).",20,20,1.8)
     s.part("U","00_lcsc","E73-2G4M08S1C",80,90,{
         "19":P3,"23":P3,"5":G,"21":G,"24":G,"25":"NC","27":VBUS,"29":"D-","31":"D+","26":"RESET","37":"SWDIO","39":"SWCLK","41":"NC","43":"NC",
         "32":g("SCLK"),"34":g("PICO"),"35":g("POCI"),"36":g("CSB"),"38":g("STOP_IN"),"40":g("A0"),"42":g("A1"),"17":g("A2"),"2":g("A3"),"1":g("A4"),
         "6":g("STOP_OUT"),"12":g("SDA"),"14":g("SCL"),"22":g("DRDY"),"16":g("AUX7"),"3":g("START"),"20":g("AUX6"),"28":"LED_DI","30":"BTN","4":"AUX0_MCU","8":"AUX1_MCU","9":"AUX2_MCU","10":"AUX3_MCU","33":g("CLK"),"15":"CHG_STAT",
-        "7":"NC","11":"NC","13":"NC","18":"NC"},lcsc=LC["E73"])
+        "7":g("SDA_L"),"11":"NC","13":"NC","18":g("SCL_L")},lcsc=LC["E73"])
+    s.passive("R","10k",220,58,P3,g("SDA_L"),size="0402"); s.passive("R","10k",232,58,P3,g("SCL_L"),size="0402")   # private I2C pull-ups
     s.passive("R","1M",310,170,g("STOP_IN"),G,size="0402")   # bus 3V3 sense pull-down (interfaces §8)
     s.passive("C","100nF",150,60,P3,G); s.passive("C","10uF",160,60,P3,G,size="0402")
     button(s,150,90,"RESET"); button(s,190,90,"BTN")
@@ -215,13 +216,14 @@ def ctrl_nrf():
 # ============ CTRL_ESP32S3 ============
 def ctrl_esp():
     s=Sheet("CTRL_ESP32S3","CTRL_ESP32S3 - ESP32-S3FH4R2 controller node (chip-down)")
-    s.text("ESP32-S3FH4R2 chip-down: 40 MHz crystal, TDK chip antenna with pi-match (values TBD at tuning), native USB on GPIO19/20. Mono node or chain head; SDA_L/SCL_L strapped.",20,20,1.8)
+    s.text("ESP32-S3FH4R2 chip-down: 40 MHz crystal, TDK chip antenna with pi-match (values TBD at tuning), native USB on GPIO19/20. Mono node or chain head; SDA_L/SCL_L on a private 2nd I2C bus.",20,20,1.8)
     s.part("U","00_lcsc","ESP32-S3FH4R2",80,110,{
         "2":P3,"3":P3,"20":P3,"46":P3,"55":P3,"56":P3,"29":P3,"57":G,"4":"CHIP_PU","5":"GPIO0","1":"LNA_IN","53":"XTAL_N","54":"XTAL_P","25":"D-","26":"D+","49":"U0TXD","50":"U0RXD",
         "17":g("SCLK"),"16":g("PICO"),"18":g("POCI"),"15":g("CSB"),"14":g("AUX7"),"9":g("A0"),"10":g("A1"),"11":g("A2"),"12":g("A3"),"13":g("A4"),"19":g("STOP_OUT"),
-        "6":g("SDA"),"7":g("SCL"),"8":g("DRDY"),"23":g("AUX7"),"24":g("START"),"27":g("AUX6"),"43":"LED_DI","38":"BTN","39":"AUX0_MCU","40":"AUX1_MCU","41":"AUX2_MCU","42":g("CLK"),"44":"CHG_STAT","45":"AUX3_MCU",
-        "21":g("STOP_IN"),"22":"NC","28":"NC","30":"NC","31":"NC","32":"NC","33":"NC","34":"NC","35":"NC","36":"NC","37":"NC","47":"NC","48":"NC","51":"NC","52":"NC"},lcsc=LC["ESP"])
+        "6":g("SDA"),"7":g("SCL"),"8":g("DRDY"),"23":g("SCL_L"),"24":g("START"),"27":g("AUX6"),"43":"LED_DI","38":"BTN","39":"AUX0_MCU","40":"AUX1_MCU","41":"AUX2_MCU","42":g("CLK"),"44":"CHG_STAT","45":"AUX3_MCU",
+        "21":g("STOP_IN"),"22":g("SDA_L"),"28":"NC","30":"NC","31":"NC","32":"NC","33":"NC","34":"NC","35":"NC","36":"NC","37":"NC","47":"NC","48":"NC","51":"NC","52":"NC"},lcsc=LC["ESP"])
     s.passive("R","1M",310,170,g("STOP_IN"),G,size="0402")   # bus 3V3 sense pull-down (interfaces §8)
+    s.passive("R","10k",220,58,P3,g("SDA_L"),size="0402"); s.passive("R","10k",232,58,P3,g("SCL_L"),size="0402")   # private I2C pull-ups
     s.passive("C","10uF",150,60,P3,G,size="0402"); s.passive("C","100nF",160,60,P3,G); s.passive("C","100nF",170,60,P3,G); s.passive("C","100nF",180,60,P3,G); s.passive("C","1uF",190,60,P3,G)
     s.text("CHIP_PU: 10k pull-up + 1uF (RC reset), reset button. GPIO0: 10k pull-up + boot button.",150,80,1.3)
     s.passive("R","10k",150,95,P3,"CHIP_PU"); s.passive("C","1uF",160,95,"CHIP_PU",G); button(s,175,95,"CHIP_PU",False)

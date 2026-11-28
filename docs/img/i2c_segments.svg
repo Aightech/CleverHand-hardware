@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="900" viewBox="0 0 1160 900" font-family="Helvetica, Arial, sans-serif">
+<rect width="1160" height="900" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">I²C: who sees what on the shared bus</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">The shared SDA/SCL runs along the whole chain. A COM's PCA9306 joins its node's local segment to it while that node is selected (CSB low).</text>
+<rect x="14.0" y="76.0" width="1132.0" height="390.0" rx="8" fill="#fbeeee" fill-opacity="1.0" stroke="#e3b5b0" stroke-width="1.2"/>
+<text x="28.0" y="100.0" font-size="15" fill="#c0392b" text-anchor="start" font-weight="bold">A — today</text>
+<text x="28.0" y="118.0" font-size="11.5" fill="#666" text-anchor="start">the head's own devices and its HMI segment sit on the shared bus; a selected node joins its segment to it</text>
+<line x1="40.0" y1="196.0" x2="1120.0" y2="196.0" stroke="#2f74c0" stroke-width="4" stroke-linecap="butt"/>
+<text x="1116.0" y="188.0" font-size="11" fill="#2f74c0" text-anchor="end" font-weight="bold">shared SDA/SCL (whole chain)</text>
+<rect x="40.0" y="138.0" width="300.0" height="30.0" rx="6" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="48.0" y="151.0" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="bold">head CTRL: I²C master</text>
+<line x1="190.0" y1="168.0" x2="190.0" y2="196.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<rect x="40.0" y="236.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="96.0" y="250.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">BQ27421 gauge</text>
+<text x="96.0" y="264.0" font-size="10" fill="#666" text-anchor="middle">0x55</text>
+<line x1="96.0" y1="196.0" x2="96.0" y2="236.0" stroke="#2f74c0" stroke-width="2" stroke-linecap="butt"/>
+<rect x="160.0" y="236.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="2"/>
+<text x="216.0" y="250.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">MCP4728 DAC</text>
+<text x="216.0" y="264.0" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="bold">0x60 · general call!</text>
+<line x1="216.0" y1="196.0" x2="216.0" y2="236.0" stroke="#2f74c0" stroke-width="2" stroke-linecap="butt"/>
+<rect x="280.0" y="236.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="2"/>
+<text x="336.0" y="250.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">head HMI device</text>
+<text x="336.0" y="264.0" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="bold">on SDA_L = SDA</text>
+<line x1="336.0" y1="196.0" x2="336.0" y2="236.0" stroke="#2f74c0" stroke-width="2" stroke-linecap="butt"/>
+<text x="40.0" y="296.0" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="bold">Strapped to the shared bus: they see the enumeration</text>
+<text x="40.0" y="310.0" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="bold">pulses and every general call (0x06, 0x0A, 0x0C).</text>
+<rect x="440.0" y="138.0" width="300.0" height="30.0" rx="6" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="448.0" y="151.0" font-size="10.5" fill="#2f74c0" text-anchor="start" font-weight="bold">node 16: COM client 0x18  (selected)</text>
+<line x1="500.0" y1="168.0" x2="500.0" y2="196.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<line x1="640.0" y1="196.0" x2="640.0" y2="226.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<rect x="600.0" y="226.0" width="80.0" height="24.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="640.0" y="242.0" font-size="10" fill="#2f74c0" text-anchor="middle" font-weight="bold">PCA9306 on</text>
+<line x1="640.0" y1="250.0" x2="640.0" y2="280.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<rect x="500.0" y="280.0" width="240.0" height="110.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.4"/>
+<text x="508.0" y="296.0" font-size="10.5" fill="#2f74c0" text-anchor="start" font-weight="bold">node 16 local segment</text>
+<rect x="520.0" y="308.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="2"/>
+<text x="576.0" y="322.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">LIS3DH accel.</text>
+<text x="576.0" y="336.0" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="bold">0x18 = COM 16!</text>
+<rect x="640.0" y="308.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="696.0" y="322.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">DRV2625</text>
+<text x="696.0" y="336.0" font-size="10" fill="#666" text-anchor="middle">0x5A</text>
+<rect x="800.0" y="138.0" width="300.0" height="30.0" rx="6" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="808.0" y="151.0" font-size="10.5" fill="#2f74c0" text-anchor="start" font-weight="bold">node 3: COM client 0x0B</text>
+<line x1="860.0" y1="168.0" x2="860.0" y2="196.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1000.0" y1="196.0" x2="1000.0" y2="226.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<rect x="960.0" y="226.0" width="80.0" height="24.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="1000.0" y="242.0" font-size="10" fill="#2f74c0" text-anchor="middle" font-weight="bold">PCA9306 off</text>
+<line x1="1000.0" y1="250.0" x2="1000.0" y2="280.0" stroke="#bbbbbb" stroke-width="3" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<rect x="860.0" y="280.0" width="240.0" height="110.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#bbbbbb" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="868.0" y="296.0" font-size="10.5" fill="#bbbbbb" text-anchor="start" font-weight="bold">node 3 local segment</text>
+<rect x="880.0" y="308.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="936.0" y="322.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">DRV2625</text>
+<text x="936.0" y="336.0" font-size="10" fill="#666" text-anchor="middle">0x5A</text>
+<rect x="1000.0" y="308.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="1056.0" y="322.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">IMU</text>
+<text x="1056.0" y="336.0" font-size="10" fill="#666" text-anchor="middle">0x68</text>
+<text x="440.0" y="426.0" font-size="11" fill="#222" text-anchor="start">While node 16 is selected, its LIS3DH (0x18) and the COM of node 16 (0x08 + 16 = 0x18) answer together.</text>
+<text x="440.0" y="442.0" font-size="11" fill="#222" text-anchor="start">General calls also reach the selected node's local devices.</text>
+<rect x="14.0" y="484.0" width="1132.0" height="390.0" rx="8" fill="#eef6ec" fill-opacity="1.0" stroke="#b5d6ad" stroke-width="1.2"/>
+<text x="28.0" y="508.0" font-size="15" fill="#3f8f4f" text-anchor="start" font-weight="bold">B — proposed</text>
+<text x="28.0" y="526.0" font-size="11.5" fill="#666" text-anchor="start">the CTRL keeps its devices on a second, private I²C bus; COMs are only addressed while no node is selected</text>
+<line x1="40.0" y1="604.0" x2="1120.0" y2="604.0" stroke="#2f74c0" stroke-width="4" stroke-linecap="butt"/>
+<text x="1116.0" y="596.0" font-size="11" fill="#2f74c0" text-anchor="end" font-weight="bold">shared SDA/SCL (whole chain)</text>
+<rect x="40.0" y="546.0" width="300.0" height="30.0" rx="6" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="48.0" y="559.0" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="bold">head CTRL: I²C master</text>
+<line x1="190.0" y1="576.0" x2="190.0" y2="604.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<line x1="100.0" y1="576.0" x2="100.0" y2="634.0" stroke="#6aa0d8" stroke-width="3" stroke-linecap="butt" stroke-dasharray="6 3"/>
+<rect x="50.0" y="634.0" width="300.0" height="150.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#6aa0d8" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="58.0" y="650.0" font-size="10.5" fill="#6aa0d8" text-anchor="start" font-weight="bold">CTRL's 2nd I²C bus (private)</text>
+<rect x="60.0" y="662.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="116.0" y="676.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">BQ27421 gauge</text>
+<text x="116.0" y="690.0" font-size="10" fill="#666" text-anchor="middle">0x55</text>
+<rect x="190.0" y="662.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="246.0" y="676.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">MCP4728 DAC</text>
+<text x="246.0" y="690.0" font-size="10" fill="#666" text-anchor="middle">0x60</text>
+<rect x="60.0" y="714.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="116.0" y="728.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">head HMI device</text>
+<text x="116.0" y="742.0" font-size="10" fill="#666" text-anchor="middle">e.g. DRV2625 0x5A</text>
+<text x="180.0" y="736.0" font-size="10" fill="#666" text-anchor="start">(H20 SDA_L/SCL_L)</text>
+<text x="58.0" y="774.0" font-size="10.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">never sees enumeration or general calls</text>
+<rect x="440.0" y="546.0" width="300.0" height="30.0" rx="6" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="448.0" y="559.0" font-size="10.5" fill="#2f74c0" text-anchor="start" font-weight="bold">node 16: COM client 0x18</text>
+<line x1="500.0" y1="576.0" x2="500.0" y2="604.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<line x1="640.0" y1="604.0" x2="640.0" y2="634.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<rect x="600.0" y="634.0" width="80.0" height="24.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="640.0" y="650.0" font-size="10" fill="#2f74c0" text-anchor="middle" font-weight="bold">PCA9306 off</text>
+<line x1="640.0" y1="658.0" x2="640.0" y2="688.0" stroke="#bbbbbb" stroke-width="3" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<rect x="500.0" y="688.0" width="240.0" height="110.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#bbbbbb" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="508.0" y="704.0" font-size="10.5" fill="#bbbbbb" text-anchor="start" font-weight="bold">node 16 local segment</text>
+<rect x="520.0" y="716.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="576.0" y="730.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">LIS3DH accel.</text>
+<text x="576.0" y="744.0" font-size="10" fill="#666" text-anchor="middle">0x18: no clash</text>
+<rect x="640.0" y="716.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="696.0" y="730.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">DRV2625</text>
+<text x="696.0" y="744.0" font-size="10" fill="#666" text-anchor="middle">0x5A</text>
+<rect x="800.0" y="546.0" width="300.0" height="30.0" rx="6" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="808.0" y="559.0" font-size="10.5" fill="#2f74c0" text-anchor="start" font-weight="bold">node 3: COM client 0x0B</text>
+<line x1="860.0" y1="576.0" x2="860.0" y2="604.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<line x1="1000.0" y1="604.0" x2="1000.0" y2="634.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<rect x="960.0" y="634.0" width="80.0" height="24.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="1000.0" y="650.0" font-size="10" fill="#2f74c0" text-anchor="middle" font-weight="bold">PCA9306 off</text>
+<line x1="1000.0" y1="658.0" x2="1000.0" y2="688.0" stroke="#bbbbbb" stroke-width="3" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<rect x="860.0" y="688.0" width="240.0" height="110.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#bbbbbb" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="868.0" y="704.0" font-size="10.5" fill="#bbbbbb" text-anchor="start" font-weight="bold">node 3 local segment</text>
+<rect x="880.0" y="716.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="936.0" y="730.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">DRV2625</text>
+<text x="936.0" y="744.0" font-size="10" fill="#666" text-anchor="middle">0x5A</text>
+<rect x="1000.0" y="716.0" width="112.0" height="34.0" rx="4" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="1056.0" y="730.0" font-size="10.5" fill="#222" text-anchor="middle" font-weight="bold">IMU</text>
+<text x="1056.0" y="744.0" font-size="10" fill="#666" text-anchor="middle">0x68</text>
+<text x="440.0" y="834.0" font-size="11" fill="#222" text-anchor="start">Rule: talk to the COMs (and send general calls) only with A0…A4 = 0, so no local segment is connected;</text>
+<text x="440.0" y="850.0" font-size="11" fill="#222" text-anchor="start">talk to node n's devices with A0…A4 = n. Then a local device may use any address, even 0x18.</text>
+</svg>

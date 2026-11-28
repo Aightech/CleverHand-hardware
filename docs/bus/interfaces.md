@@ -38,7 +38,7 @@ Only the **master** (COM or CTRL) reads the bus. Between its two faces it:
 
 - decodes `A0`…`A4` (B20) into `CSB` (H20),
 - bridges shared `SDA`/`SCL` (B20) to the local `SDA_L`/`SCL_L` (H20) with a
-  PCA9306, `EN` = `¬CSB` — a CTRL simply straps them,
+  PCA9306, `EN` = `¬CSB` — a CTRL drives `SDA_L`/`SCL_L` from its second, private I²C controller instead,
 - regenerates `STOP_IN` → `STOP_OUT` (both B20),
 - passes everything else straight through on its own copper.
 
@@ -181,14 +181,14 @@ fans out to the joint with straight, via-free traces. `SCLK` (5) faces `GND`
 - **Master.** COM: reads `A0`…`A4`, drives `CSB`; bridges `SDA`/`SCL` to
   `SDA_L`/`SCL_L` (PCA9306, `EN` = `¬CSB`); regenerates `STOP_IN` →
   `STOP_OUT`; passes power, SPI, `AREF`, `AUX0`…`AUX3` through. CTRL: drives
-  `A0`…`A4`, `STOP_OUT`, `CSB`, `CLK` directly; connects `SDA_L` to `SDA` and
-  `SCL_L` to `SCL` on its own board; reads `STOP_IN` on a GPIO as the bus 3V3 sense (§8); its top DS is
+  `A0`…`A4`, `STOP_OUT`, `CSB`, `CLK` directly; puts `SDA_L`/`SCL_L` on its
+  second I²C controller (a private bus shared with its gauge and DAC, 10 kΩ pull-ups); reads `STOP_IN` on a GPIO as the bus 3V3 sense (§8); its top DS is
   populated only when it heads a chain.
 - **One master per stack.** A COM cannot sit under a CTRL: both would drive
   `CSB`, the local I²C and `STOP_OUT`, and the COM needs B20 where the CTRL
   presents H20. The head node is BUS / CTRL / HMI; a COM node is BUS / COM /
   HMI; a bus board over a bare HMI board (no master) does not work.
-- **Local I²C.** All HMI I²C devices sit on `SDA_L`/`SCL_L`; identical
+- **Local I²C.** Any 7-bit address is allowed, because the controller talks to the COMs only while no node is selected (README §5.2). All HMI I²C devices sit on `SDA_L`/`SCL_L`; identical
   addresses on different nodes are fine. 10 kΩ pull-ups on the master.
 - **AUX.** A master exposes `DRDY`, `START`, `AUX6`, `AUX7` on GPIO and `AUX0`…`AUX3` on
   ADC-capable pins where possible. Two boards in one node must not both drive
