@@ -100,9 +100,9 @@ Parts to source: [`v3_parts.md`](v3_parts.md).
 
 | # | Repo | Change |
 | --- | --- | --- |
-| C1 | `hc32l110_clvhd` | `set_address()` writes the SLG46826 LUTs over the private link (A2); enumeration per bus §4.2: `STOP_OUT`/`SDA` on `SCL` ↓, counter saturating at 32, no LED refresh until addressed (also reflash v2 `COM_MOD`); general-call re-enumeration (`0x06`) and synchronous start/stop (`0x0A`/`0x0C` drive H20 `START`, bus §5.5); client address `0x08 + n`; LED chain pass-through; a second build for the v2 `COM_MOD` (HC32L110 + 74HC688, no GreenPAK) so v2 nodes can join v3 chains |
+| C1 | `hc32l110_clvhd` | `set_address()` writes the SLG46826 LUTs over the private link (A2); enumeration per bus §4.2: `STOP_OUT`/`SDA` on `SCL` ↓, counter saturating at 32, no LED refresh until addressed (also reflash v2 `COM_MOD`); general-call re-enumeration (`0x06`) and synchronous start/stop (`0x0A`/`0x0C` drive H20 `START`, bus §5.5); client address `0x08 + n`; node LEDs driven locally, set over I²C (bus §6); a second build for the v2 `COM_MOD` (HC32L110 + 74HC688, no GreenPAK) so v2 nodes can join v3 chains |
 | C2 | new PIC16F13145 firmware | Port of the enumeration state machine, CLB bitstream with `CLBSWIN` address, MSSP client, general-call `0x06`/`0x0A`/`0x0C` as C1, same register map as C1 |
-| C3 | controller firmware (nRF / ESP) | Enumeration driver (`t_enum` phases, commit pulse, `EDGE_MAX`), synchronous start (`0x0A`) and read `t_guard` after the head's `DRDY`, bus outputs high-impedance until `STOP_IN` reads high (bus 3V3 sense), COM traffic and general calls only with `A0…A4 = 0` (bus §5.2), private second I²C bus for its own devices, select + `t_sel`, PCA9306-aware I²C access, WS2812 streaming, USB/BLE/Wi-Fi transport for the comparison |
+| C3 | controller firmware (nRF / ESP) | Enumeration driver (`t_enum` phases, commit pulse, `EDGE_MAX`), synchronous start (`0x0A`) and read `t_guard` after the head's `DRDY`, bus outputs high-impedance until `STOP_IN` reads high (bus 3V3 sense), COM traffic and general calls only with `A0…A4 = 0` (bus §5.2), private second I²C bus for its own devices, select + `t_sel`, PCA9306-aware I²C access, USB/BLE/Wi-Fi transport for the comparison |
 | C4 | shared register map | One document used by C1, C2, C3; includes the AUX routing registers of the COM (bus §8.13) |
 
 ## Suggested order

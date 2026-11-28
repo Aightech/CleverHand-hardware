@@ -10,7 +10,7 @@ Two revisions are covered:
 | Revision | Status | Summary |
 | --- | :---: | --- |
 | **v2** | implemented (`COM_MOD`, `S_*` shields, `hc32l110_clvhd` firmware) | 18-way 0.5 mm FPC, 5-bit parallel address bus, shared I²C |
-| **v3** | planned (this design iteration) | separable bus connector, per-node I²C bridge, NeoPixel chain, address bus form to be decided |
+| **v3** | planned (this design iteration) | same cable and parallel address bus; separable bus connector (bus board), Hirose DF40 stack joint, per-node I²C bridge, shared ADC clock and synchronous start |
 
 Where v3 differs from v2 it is marked **[v3]**. Everything unmarked applies to both.
 
@@ -59,7 +59,7 @@ flowchart LR
     N2[Node 2<br/>master + HMI]
     N3[Node N<br/>master + HMI]
     C -- "STOP" --> N1 -- "STOP (regenerated)" --> N2 -- "STOP (regenerated)" --> N3
-    BUS([shared lines: A0…A4 · SCLK PICO POCI · SDA SCL · AREF AUX0 AUX1 · 3V3 GND])
+    BUS([shared lines: A0…A4 · SCLK PICO POCI · SDA SCL · AREF · AUX0…AUX3 · 3V3 GND])
     C -.- BUS
     BUS -.- N1
     BUS -.- N2
@@ -72,18 +72,17 @@ Roles:
 
 | Role | Board(s) | Responsibility |
 | --- | --- | --- |
-| **Controller** | `S_TEENSY4`, `S_PICO`, `S_XIAO`, `MONO_CTRL`, future nRF52840 / ESP32-S3 boards | Bus master: enumeration, address, SPI/I²C master, AREF, LED data |
-| **Communication module (COM)** | `COM_MOD` (v2), `COM_MOD` A/B (v3) | Per-node: counts its position, decodes the address into CSB, gates the local I²C segment **[v3]**, forwards the chained lines |
-| **Submodule** | `EMG_DAQ_*`, `IMU_*`, `VIB_*`, `FES_*`, … | Consumer of CSB, SPI, local I²C, AREF and power. Never touches the address or chained lines |
+| **Controller** | v3: `CTRL_NRF52840`, `CTRL_ESP32S3`; v2: `S_TEENSY4`, `S_PICO`, `S_XIAO`, `MONO_CTRL` | Bus master: enumeration, address, SPI/I²C master, chain ADC clock, synchronous start, `AREF` |
+| **Communication module (COM)** | v3: `COM_MOD_PIC` (A), `COM_MOD_PAK` (B); v2: `COM_MOD` | Per-node: counts its position, decodes the address into CSB, gates the local I²C segment **[v3]**, forwards the chained lines |
+| **Submodule (HMI board)** | `EMG_DAQ_*`, `IMU_*`, `VIB_*`, `FES_*`, … | Consumer of `CSB`, SPI, local I²C, `CLK`/`START`/`DRDY`, `AREF` and power. Never touches the address or chained lines |
 
-A node is a stack: COM module on top of one or more submodules, connected by the
-1.27 mm **stack interface** (§3.6). The bus itself only enters the COM module.
+A v3 node is a stack: a passive **bus board** (cable connectors) on top, the master (a COM, or a CTRL at the head) below it, then the HMI boards, joined by Hirose DF40 pairs (§3.6, `interfaces.md`). The bus enters the stack through the bus board, and only the master reads it. In v2 the COM module carried the cable connectors itself and the submodules plugged in through 1.27 mm pins.
 
 ![Node stacking](../img/node_stacking.svg)
 
 **Mono configuration.** A controller with the stack interface on its underside
-(`MONO_CTRL`, planned nRF/ESP boards) sits directly on the submodules with no COM
-module and no bus: it drives CSB and the local I²C itself. The submodules cannot
+(`MONO_CTRL` in v2; `CTRL_NRF52840`, `CTRL_ESP32S3` in v3) sits directly on the submodules with no COM
+module and no bus: it drives `CSB` and the local I²C (its private I²C bus, §5.2) itself. The submodules cannot
 tell the difference.
 
 ---
@@ -97,28 +96,27 @@ tell the difference.
 | Power | `3V3`, `GND` | shared | 3.3 V logic and analog pre-regulator rail, see §7 |
 | SPI | `SCLK`, `PICO`, `POCI` | shared | Controller is master. Only the selected node's submodule drives `POCI` |
 | I²C | `SDA`, `SCL` | shared | 3.3 V, pull-ups on the controller. `SCL` doubles as the enumeration clock (§4) |
-| Address | `A0`…`A4` (v2) | shared | 5-bit parallel, driven by the controller. Form under review for v3 (§8.3) |
+| Address | `A0`…`A4` | shared | 5-bit parallel, driven by the controller; kept in v3 (§8.3) |
 | Chain | `STOP` | chained | Enumeration stop token: `STOP_IN` from the previous node, `STOP_OUT` to the next |
-| NeoPixel **[v3]** | `LED` | chained | WS2812 data: `LED_IN` → node LEDs → `LED_OUT` |
 | Analog AUX | `AREF`, `AUX1`…`AUX3`, `IO2` | shared | `AREF`: shared analog line with one owner per setup (DAC reference or RLD bus, §3.5); the four spare lines reach the v3 stack as `AUX0`…`AUX3` |
 
-### 3.2 v2 connector pinout (18-way 0.5 mm FPC, `FPC-05F-18PH20` / `XF2J-1824`)
+### 3.2 Cable pinout, v2 and v3 (18-way 0.5 mm FPC, `FPC-05F-18PH20` / `XF2J-1824`)
 
 Pin numbers below are those of the **IN** connector on a node and of the OUT
 connector on a controller shield. The node's OUT connector is pin-reversed
 (pin 1 = `AREF` … pin 18 = `AUX1`) so that a plain same-side 18-way FFC links
-OUT to the next IN.
+OUT to the next IN. Line names are the v2 ones; v3 renames the four AUX conductors in the stack (Group column, and `interfaces.md` §6).
 
 | Pin | Line | Dir (node) | Group | Pin | Line | Dir (node) | Group |
 | --: | --- | :-: | --- | --: | --- | :-: | --- |
-| 1 | `AUX1` | – | AUX | 10 | `POCI` | out | SPI |
+| 1 | `AUX1` | – | AUX (stack `AUX0`) | 10 | `POCI` | out | SPI |
 | 2 | `3V3` | in | Power | 11 | `PICO` | in | SPI |
 | 3 | `GND` | – | Power | 12 | `SCLK` | in | SPI |
-| 4 | `AUX3` | – | AUX | 13 | `STOP` | in (regenerated on OUT) | Chain |
-| 5 | `A0` | in | Address | 14 | `IO2` | – | AUX (wired to a SYNC header on `S_XIAO`) |
+| 4 | `AUX3` | – | AUX (stack `AUX2`) | 13 | `STOP` | in (regenerated on OUT) | Chain |
+| 5 | `A0` | in | Address | 14 | `IO2` | – | AUX (stack `AUX3`: chain ADC clock; SYNC header on `S_XIAO`) |
 | 6 | `A1` | in | Address | 15 | `SDA` | bidir | I²C |
 | 7 | `A2` | in | Address | 16 | `SCL` | in | I²C |
-| 8 | `A3` | in | Address | 17 | `AUX2` | – | AUX |
+| 8 | `A3` | in | Address | 17 | `AUX2` | – | AUX (stack `AUX1`) |
 | 9 | `A4` | in | Address | 18 | `AREF` | in | AUX |
 
 Connector shield tabs (19, 20) are `GND`.
@@ -142,20 +140,9 @@ Connector shield tabs (19, 20) are `GND`.
 A chained line is *not* passed through. The COM module receives it on the IN
 connector and drives a new copy on the OUT connector.
 
-- **`STOP`** carries the enumeration token (§4). Idle high. A node pulls its
-  `STOP_OUT` low once it has latched its own address and keeps it low until
-  re-enumeration.
-Chained lines are what tie the protocol to the connector: they need a
-break between consecutive nodes, which two-connector schemes (FPC IN/OUT,
-flex bracelet) provide and a single mid-ribbon IDC tap does not (§8.10).
+- **`STOP`** is the only chained line. It carries the enumeration token (§4), idle high. A node pulls its `STOP_OUT` low once it has passed the token on and keeps it low until re-enumeration.
 
-- **`LED` [v3]** carries the WS2812 bit-stream. The node's own LEDs are inserted
-  in the chain, so the controller sees one long strip whose LED index follows
-  the node order: with *k* LEDs per node, node *n* owns indices
-  `k·(n−1) … k·n−1`. Every WS2812 re-times the stream, so chain length is not a
-  signal-integrity concern. In v2 the LEDs are driven locally by the COM MCU and
-  only reachable through I²C; v3 moves them to the bus so the controller can
-  update all LEDs with one stream and the mono configuration has LEDs at all.
+Chained lines are what tie the protocol to the connector: they need a break between consecutive nodes, which two-connector schemes (FPC IN/OUT, flex bracelet) provide and a single mid-ribbon IDC tap does not (§8.10). Node LEDs are not on the bus (§6).
 
 ### 3.5 Analog AUX
 
@@ -166,10 +153,7 @@ flex bracelet) provide and a single mid-ribbon IDC tap does not (§8.10).
   Never both in one setup: a DAC driving the RLD summing node fights the RLD loop. Route `AREF` away from `SCLK`/`PICO` in either case.
 
   ![AREF: one owner per setup](../img/aref_owner.svg)
-- **`AUX1`…`AUX3`, `IO2`** are uncommitted lines that reach the stack interface.
-  Nothing on the v2 chain drives them by default. Proposed v3 assignment: one of
-  them becomes a shared open-drain **`DRDY#`/`IRQ#`** so the controller can wait
-  for the ADCs instead of polling (§8.4).
+- **`AUX0`…`AUX3`** (v2 cable `AUX1`, `AUX2`, `AUX3`, `IO2`) reach the stack of every node. They are 3.3 V logic, driven through series resistors (§3.3). Conventions: `AUX0` = wired-OR data-ready, `AUX1` = sync broadcast (§8.4), `AUX3` = chain ADC clock (§8.12); otherwise each board declares its use (`interfaces.md` §4).
 
 ### 3.6 Stack interface (intra-node)
 
@@ -395,7 +379,7 @@ controller must therefore never change the address during a transfer.
 - The **shared segment** carries the controller and every COM MCU. The COM MCU
   is always reachable, whatever the address bus says.
 - Each node has a **local segment** behind a `PCA9306` bidirectional bus switch.
-  `EN` is driven by the inverted `CSB` (`SN74LVC1G04` on `emgvib`), so the local
+  `EN` is driven by the inverted `CSB` (`SN74LVC1G04` on the COM boards), so the local
   segment is connected exactly while the node is selected. `VREF2` is tied to
   `3V3` through 200 kΩ as per datasheet; `CSB`'s pull-up guarantees `EN` low,
   i.e. isolated, before any firmware runs. The local segment has its own 10 kΩ
@@ -440,7 +424,7 @@ ADS1293 at 1 MHz that is ≈ 80 µs per node.
 
 All nodes convert from one clock (the head's timer on `AUX3`, copied to each node's H20 `CLK` by the COM's `AUX3-CLK` jumper, §8.12), so their samples stay in step once they have started together. Starting together and knowing when the data is ready work as follows:
 
-- **Start.** Every master holds its H20 `START` low from reset. The controller sends an I²C **general call** (`0x00`) with command byte **`0x0A` (START conversions)**; every COM raises its node's `START` when it receives the byte, and the head CTRL raises its own `START` at the end of the same transfer. All nodes receive the byte at the same moment, so they start within a few µs of each other (interrupt latency); with the shared clock that offset then stays fixed, far below one sample period. Command byte **`0x0C`** lowers `START` again (stop conversions). Both codes are unused by the I²C specification, so other devices on the bus ignore them.
+- **Start.** Every master holds its H20 `START` low from reset. The controller sends an I²C **general call** (`0x00`) with command byte **`0x0A` (START conversions)**; every COM raises its node's `START` when it receives the byte, and the head CTRL raises its own `START` at the end of the same transfer. All nodes receive the byte at the same moment, so they start within a few µs of each other (interrupt latency); with the shared clock that offset then stays fixed, far below one sample period. Command byte **`0x0C`** lowers `START` again (stop conversions). The I²C specification leaves these codes free, but some parts define general-call commands of their own (the MCP4728 DAC, for one): that is why general calls are sent only with `A0…A4 = 0` and the head keeps its own devices on a private bus (§5.2), so only COMs receive them.
 - **Data ready.** The controller watches only the head's `DRDY`. When it falls, the controller waits a guard time **`t_guard`** (longer than the worst start offset between nodes) and then reads every node in turn (§5.1, §5.4). `t_guard` is to be measured with `t_enum` (§8.14); 20 µs is the provisional value.
 - **Re-sync.** After a re-enumeration (§4.4) or a lost node, the controller sends `0x0C`, then `0x0A` again.
 
@@ -448,19 +432,12 @@ Both COM firmwares implement `0x0A`/`0x0C` identically, next to the `0x06` reset
 
 ---
 
-## 6. NeoPixel chain **[v3]**
+## 6. Node LEDs
 
-- Line `LED` (§3.4), WS2812 protocol at 800 kbit/s, 3.3 V data with 3.3 V LED
-  supply (in spec for the WS2812B-2020 used on `COM_MOD`).
-- Reset: keep the line low ≥ 280 µs between frames (covers all WS2812 variants).
-- The controller streams `k·N` pixels; node *n* shows pixels `k·(n−1)…k·n−1`.
-  Because the LED index and the enumeration address both follow chain position,
-  "light the LED of node *n*" needs no lookup table.
-- Current budget: a WS2812B-2020 draws up to ~15 mA per colour. Cap brightness
-  in firmware on long chains (§7).
-- The COM MCU can still drive the LEDs itself (status during enumeration: red
-  blinks per counted edge, then the address colour) by inserting itself in the
-  chain and passing the bus stream through once enumeration is done.
+Each node's status LEDs (WS2812) are driven by its own master: the COM MCU on a chain node, the CTRL at the head or in a mono node. They are not on the bus: the 18-way cable has no free conductor and all four AUX lines are assigned (§8.8). The controller sets them over I²C through the COM register map (C4).
+
+- During enumeration the COM shows its state itself (one blink per counted edge, then its address colour), but must not refresh its LEDs while interrupts are needed (§4.2, `t_enum`).
+- Current budget: a WS2812B-2020 draws up to ~15 mA per colour. Cap brightness in firmware on long chains (§7).
 
 ---
 
@@ -468,12 +445,12 @@ Both COM firmwares implement `0x0A`/`0x0C` identically, next to the `0x06` reset
 
 | Item | Value / rule |
 | --- | --- |
-| Rail | `3V3` supplied by the controller, single rail on the bus. The v3 stack field also has a `VIN` position (battery / 5 V) fed by a CTRL node; it is not on the v2 cable |
-| Per-node regulation | Acquisition submodules regenerate their analog rail locally (`AP2112K` on `EMG_DAQ_ADS1293`, `TPS7A02` on `emgvib`) to reject drop and noise accumulated along the chain |
+| Rail | `3V3`, single rail on the bus, from one source per chain: the head CTRL, or an external supply on long chains (`interfaces.md` §8). The v3 stack also carries `VIN` (battery / 5 V): from the CTRL's battery, or on a chain node from the bus board's `W5`/`W6` wire pads; it is never on the cable |
+| Per-node regulation | Acquisition submodules regenerate their analog rail locally (`AP2112K` on `EMG_DAQ_ADS1293`, `TPS7A02` on `EMG_DAQ_ADS1292`) to reject drop and noise accumulated along the chain |
 | Typical node current | 5–15 mA without LEDs; up to ~40 mA more with two WS2812 at full white |
-| Connector rating (0.5 mm FPC) | ~0.5 A per contact. With one `3V3` contact this caps a chain at roughly 15–20 nodes at full LED brightness; keep LEDs dimmed or **[v3]** add a second `3V3` contact |
-| Return path | v2 has three `GND` contacts. Keep at least three in v3 |
-| Feedback submodules | `VIB_*` and `FES_*` must draw their actuator current from a separate rail (`VCC`/battery input on `VIB_STSPIN240`), never from `3V3` |
+| Connector rating | 0.5 mm FPC: ~0.5 A per contact; DF40: 0.3 A per contact. With one `3V3` conductor a chain powered by the head holds a handful of nodes; beyond that use the long-chain bypass (`interfaces.md` §8) |
+| Return path | The cable has one `GND` conductor plus the two shield tabs. The B20 face has one `GND` pin: it only carries its node's own current, and long chains add a parallel `GND` wire (`interfaces.md` §8) |
+| Feedback submodules | `VIB_*` and `FES_*` draw their actuator current from `VIN` (`VCC`/battery input on `VIB_STSPIN240`), not from `3V3` |
 
 ---
 
@@ -488,11 +465,11 @@ Both COM firmwares implement `0x0A`/`0x0C` identically, next to the `0x06` reset
 | 8.5 | **Measure `t_sel`** on each controller (address write → first `SCLK` edge) and freeze the ≥ 1 µs rule or tighten it. | to do |
 | 8.6 | **Re-enumeration** by general call (§4.4) in both COM v3 firmwares and in the controllers. | to do |
 | 8.7 | **Client address offset** `0x08` (§5.3). | decided |
-| 8.8 | **NeoPixel on the bus** (§6). Needs one chained conductor on the cable and two stack positions (in/out); the 18-way cable has no free conductor and both DF40 faces are full, so it would ride on two AUX lines by convention. Optional extension, not part of the base bus. | optional |
-| 8.9 | **Connector type.** Two candidates to be built and compared: (a) the current two 18-way 0.5 mm FPC per node (IN/OUT, straight FFC between nodes); (b) a **single IDC connector per node crimped mid-ribbon** on one continuous flat cable. See §8.10 for what (b) implies. Final choice also depends on the line count from 8.3/8.8. | open, both to be tried |
-| 8.10 | **Chained lines on a mid-ribbon IDC bus.** A continuous ribbon makes every conductor multidrop, so the two chained lines (`STOP`, `LED`) cannot be regenerated per node. Position-based enumeration needs at least one chained conductor. Options: (i) keep one FPC-style link only for the chain lines (a 2-pin `STOP_OUT`→`STOP_IN` jumper between neighbours, or the bracelet flex); (ii) notch the `STOP` conductor of the ribbon between consecutive IDC connectors (cheap, manual, fragile); (iii) on IDC busses drop position addressing and enumerate by MCU unique ID with an "identify" LED blink to map positions by hand. `LED` on a ribbon bus goes back to I²C-driven local LEDs. Recommendation: build (b) with option (i) first; it keeps the protocol identical on both connectors. | open |
+| 8.8 | **NeoPixel on the bus.** Would need a chained conductor on the cable and two stack positions; the cable has no free conductor and all four AUX lines are now assigned. LEDs stay local to each node (§6). | dropped (2026-11) |
+| 8.9 | **Connector type.** Two candidates to be built and compared: (a) the current two 18-way 0.5 mm FPC per node (IN/OUT, straight FFC between nodes); (b) a **single IDC connector per node crimped mid-ribbon** on one continuous flat cable. See §8.10 for what (b) implies. | open, both to be tried |
+| 8.10 | **Chained lines on a mid-ribbon IDC bus.** A continuous ribbon makes every conductor multidrop, so the chained line (`STOP`) cannot be regenerated per node. Position-based enumeration needs at least one chained conductor. Options: (i) keep one FPC-style link only for the chain lines (a 2-pin `STOP_OUT`→`STOP_IN` jumper between neighbours, or the bracelet flex); (ii) notch the `STOP` conductor of the ribbon between consecutive IDC connectors (cheap, manual, fragile); (iii) on IDC busses drop position addressing and enumerate by MCU unique ID with an "identify" LED blink to map positions by hand. Recommendation: build (b) with option (i) first; it keeps the protocol identical on both connectors. | open |
 | 8.11 | **Stack joint = Hirose DF40 pair** (receptacle on top, header underneath, face maps B20 / H20, `interfaces.md`), replacing the soldered 3×10 pin field of the first v3 draft. Bus boards stay passive and carry a **power bypass** (cuttable `3V3` links + wire pads) for long chains; one master per stack (a COM never sits under a CTRL); v2 boards through `ADPT_V2`. | decided (2026-09) |
-| 8.12 | **Common ADC clock along a chain: stack `AUX3`** (cable pin 14, v2 `IO2`). The head CTRL drives its timer output on H20 `CLK` and on `AUX3`; every COM carries an `AUX3-CLK` solder jumper (`JP1`, open by default) to its H20 `CLK`. To check on the bench: 512 kHz on the ribbon next to the analog lines. | decided (2026-11) |
+| 8.12 | **Common ADC clock along a chain: stack `AUX3`** (cable pin 14, v2 `IO2`). The head CTRL drives its timer output on H20 `CLK` and on `AUX3`; every COM carries an `AUX3-CLK` solder jumper (open by default) to its H20 `CLK`. To check on the bench: 512 kHz on the ribbon next to the analog lines. | decided (2026-11) |
 | 8.13 | **Register-selectable AUX routing on the COM.** Instead of fixed jumpers, the COM would expose registers (shared register map, C4) choosing what each of `AUX0`…`AUX3` carries on the node side: `DRDY` forward, `START` relay, clock pass-through, GPIO, or nothing. A clock or `DRDY` path must be a hardware route, not a firmware copy: the PIC16F13145 CLB/PPS or the SLG46826 GreenPAK can do it, an MCU GPIO loop cannot (jitter). The `AUX3-CLK` jumper stays as the fallback. | open |
 | 8.14 | **Enumeration edge rule and `t_enum`.** Nodes read `STOP_IN` on `SCL` ↑ and pass the token on (`STOP_OUT`, `SDA`) on `SCL` ↓ (§4.2), which removes the neighbour race of the v2 firmware. Measure the worst-case edge-to-action delay on each COM variant (HC32 software, PIC CLB, GreenPAK) and freeze `t_enum` (provisional 10 µs, with no LED refresh during enumeration). | decided (2026-11), `t_enum` to measure |
 | 8.15 | **Synchronous start.** I²C general-call command `0x0A` raises every master's `START`, `0x0C` lowers it; the controller reads all nodes `t_guard` after the head's `DRDY` (§5.5). Measure the start offset between nodes and freeze `t_guard` (provisional 20 µs). | decided (2026-11), `t_guard` to measure |
@@ -504,17 +481,16 @@ Both COM firmwares implement `0x0A`/`0x0C` identically, next to the `0x06` reset
 ### Controller (chain head)
 
 - `SCL` and `STOP` usable as GPIO during enumeration, then `SCL` handed to the I²C peripheral (nRF52840: any pin via `PSEL`; ESP32-S3: GPIO matrix; RP2040/Teensy: fixed pins, plan the shield accordingly).
-- 5 GPIO for `A0…A4` written as one port write (v2), or one SPI byte + strobe GPIO (8.3).
+- 5 GPIO for `A0…A4`, written in one port write where the MCU allows it (§5.1 glitch rule).
 - Bus 3V3 sense: read `STOP_IN` (B20-8) and keep every bus output high-impedance until it is high (`interfaces.md` §8).
 - Enumeration: `SCL` high and low phases ≥ `t_enum`, `STOP` changed only while `SCL` is low, one commit pulse after `SDA` rises (§4.2).
 - Never change the address while `SCLK` or the I²C bus is busy; respect `t_sel`.
 - Synchronous start by general call `0x0A` (raise its own `START` at the end of the transfer), stop by `0x0C`; read all nodes `t_guard` after the head's `DRDY` (§5.5).
 - I²C master with pull-ups; must accept client addresses ≥ `0x08` and send general call. COM traffic and general calls only with `A0…A4 = 0`; node *n*'s local devices only with `A0…A4 = n` (§5.2).
 - Its own I²C devices and its H20 `SDA_L`/`SCL_L` on a second, private I²C controller (§5.2).
-- `LED` output capable of WS2812 timing (PWM/SPI/I2S DMA) **[v3]**.
 - `AUX0`…`AUX3` outputs through series resistors (330 Ω, 100 Ω on `AUX3`).
 - Optional `AREF` DAC behind a link that is not fitted by default (fit it only when the setup uses `AREF` as a DC reference, §3.5); optional `DRDY#` input with interrupt.
-- Mono variant: stack interface on the underside, drives `CSB` directly, no bus lines.
+- Mono variant: stack interface on the underside, top DS unfitted, drives `CSB` directly, no bus board.
 
 ### Communication module
 
@@ -524,22 +500,24 @@ Both COM firmwares implement `0x0A`/`0x0C` identically, next to the `0x06` reset
 - Position counter that saturates at 32 (never wraps); a node at position > 31 goes inert as in §4.2.
 - `SDA` driven low from reset until the token is passed on; `SCL` ↑ and ↓ interrupts until the commit edge.
 - Runtime-programmable I²C client address.
-- `LED_IN`/`LED_OUT` regeneration **[v3]**.
+- Drives its own node LEDs, set by the controller over I²C (§6).
 - General-call reset to the §4.1 state **[v3]**.
 - `START` (H20 pin 1) held low from reset, raised on general call `0x0A`, lowered on `0x0C` (§5.5) **[v3]**.
 - Common register map shared by all COM variants (to be written in the firmware repository).
 
 ### Submodule
 
-- Consumes only `CSB`, SPI, local I²C, `AREF`, `AUX`, power from the stack.
+- Consumes only `CSB`, SPI, local I²C, `CLK`, `START`/`DRDY`, `AREF`, its declared AUX lines and power (`3V3`, `VIN`) from the stack.
 - Releases `POCI` when `CSB` is high.
 - May use any fixed I²C address; must tolerate its local segment being connected and disconnected at any time while idle.
-- Never drives `STOP`, `LED`, `A0…A4`, `SCL`.
+- Never drives `STOP`, `A0…A4`, `SCL`.
 
 ---
 
 ## 10. Related documents
 
+- [Node stack interface (DF40 joint, face maps, power, keying)](interfaces.md)
+- [v3 iteration work list and target setups](../v3_iteration.md)
 - [Initialisation protocol notes (v2 firmware)](../initialisation/README.md)
 - Firmware: [hc32l110_clvhd](https://github.com/Aightech/hc32l110_clvhd)
 - Boards: [`COM_MOD`](../../pcb/hmi/communication/COM_MOD/README.md), [`BUS_CONN`](../../pcb/tool/bridge/BUS_CONN/README.md), [`S_XIAO`](../../pcb/controller/shield/S_XIAO/README.md), [`MONO_CTRL`](../../pcb/hmi/communication/MONO_CTRL/README.md)

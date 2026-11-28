@@ -85,8 +85,8 @@ def stack_hmi(s,x,y,override=None,note="",last=False,used=None,brief=False):
 def bus_bypass(s,x,y,idc=False):
     s.text_box("Power bypass: JP1 = cable IN->OUT 3V3 link, JP2 = cable->DF40 3V3 tap (bridged by default). Long chain: cut and feed a thick wire on W1/W2 (3V3), W3/W4 (GND). VIN has no cable conductor: W5/W6 = VIN wire pads only (no strap onto an AUX line, AUX0..3 stay 3.3 V logic)."
            if not idc else "Power bypass: the ribbon conductor is continuous through the IDC, so only JP2 (cable->DF40 3V3 tap, bridged) and the wire pads W1/W2 (3V3), W3/W4 (GND) exist. VIN has no cable conductor: W5/W6 = VIN wire pads only.",x-14,y-22,90,58)
-    if not idc: s.part("JP","Jumper","SolderJumper_2_Bridged",x,y,{"1":"3V3_IN","2":"3V3_OUT"},footprint=JPB,value="IN-OUT 3V3")
-    s.part("JP","Jumper","SolderJumper_2_Bridged",x+25,y,{"1":"3V3_IN","2":P3},footprint=JPB,value="3V3 tap")
+    if not idc: s.part("JP","Jumper","SolderJumper_2_Bridged",x,y,{"1":"3V3_IN","2":"3V3_OUT"},footprint=JPB,value="IN-OUT 3V3",ref="JP1")
+    s.part("JP","Jumper","SolderJumper_2_Bridged",x+25,y,{"1":"3V3_IN","2":P3},footprint=JPB,value="3V3 tap",ref="JP2")   # same name on FPC and IDC (interfaces §8)
     s.passive("R","100k",x+50,y,"3V3_IN",g("STOP_IN"),size="0402")   # bus 3V3 sense: at the head STOP_IN is unused and reads the cable 3V3 (interfaces §8)
     for i,(net,lab) in enumerate([("3V3_IN","W 3V3"),("3V3_IN","W 3V3"),(G,"W GND"),(G,"W GND"),(g("VIN"),"W VIN"),(g("VIN"),"W VIN")]):
         s.part("W","Connector","TestPoint",x+i*12,y+25,{"1":net},value=lab,footprint=WPAD,stub=1.27)
@@ -245,11 +245,13 @@ def ctrl_esp():
 # ============ VIB_DRV2625 ============
 def vib_drv():
     s=Sheet("VIB_DRV2625","VIB_DRV2625 - haptic submodule (H-i2c profile)")
-    s.text("DRV2625 on the node-local I2C (SDA_L/SCL_L, addr 0x5A). NRST on AUX6 (EN by convention), TRIG/INTZ on AUX7. Motor from 3V3; VIN available on the field for a higher-power variant.",20,20,1.8)
-    s.part("U","00_lcsc","DRV2625YFFR",80,90,{"C2":P3,"B3":G,"A2":"REG","C3":"OUT-","A3":"OUT+","B1":g("SDA_L"),"C1":g("SCL_L"),"A1":g("AUX7"),"B2":g("AUX6")},lcsc=LC["DRV"])
-    s.passive("C","1uF",130,80,"REG",G); s.passive("C","1uF",140,80,P3,G); s.passive("C","10uF",150,80,P3,G,size="0402")
+    s.text("DRV2625 on the node-local I2C (SDA_L/SCL_L, addr 0x5A). NRST on AUX6 (EN by convention), TRIG/INTZ on AUX7. Driver supply DRV_VDD from VIN through a 0R (or from 3V3 through the DNP 0R on a chain node without a VIN wire).",20,20,1.8)
+    s.part("U","00_lcsc","DRV2625YFFR",80,90,{"C2":g("DRV_VDD"),"B3":G,"A2":"REG","C3":"OUT-","A3":"OUT+","B1":g("SDA_L"),"C1":g("SCL_L"),"A1":g("AUX7"),"B2":g("AUX6")},lcsc=LC["DRV"])
+    s.passive("C","1uF",130,80,"REG",G); s.passive("C","1uF",140,80,g("DRV_VDD"),G); s.passive("C","10uF",150,80,g("DRV_VDD"),G,size="0402")
+    s.part("R","Device","R",120,135,{"1":g("VIN"),"2":g("DRV_VDD")},value="0R VIN",footprint="Resistor_SMD:R_0402_1005Metric",stub=1.27)
+    s.part("R","Device","R",135,135,{"1":P3,"2":g("DRV_VDD")},value="0R 3V3",footprint="Resistor_SMD:R_0402_1005Metric",stub=1.27,dnp=True)   # actuator on VIN (interfaces §5 Power)
     s.part("J","00_lcsc","SM02B-SRSS-TB(LF)(SN)",80,140,{"1":"OUT+","2":"OUT-","3":G,"4":G},lcsc=LC["SH"],value="MOTOR")
-    stack_hmi(s,250,110,note="H-i2c: uses 3V3, GND, SDA_L, SCL_L, AUX6, AUX7.")
+    stack_hmi(s,250,110,note="H-i2c: uses 3V3, VIN, GND, SDA_L, SCL_L, AUX6, AUX7.")
     s.flag("+3.3V",20,200); s.flag("GND",30,200)
     return s
 

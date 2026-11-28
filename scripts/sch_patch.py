@@ -215,6 +215,29 @@ def patch_ctrl_i2c(name):
     s.passive("R","10k",220,58,B.P3,B.g("SDA_L"),size="0402"); s.passive("R","10k",232,58,B.P3,B.g("SCL_L"),size="0402")
     items=add_fragment(items,s); save(path,items); print("saved",path)
 
+def power_to_label(items,ref,newname,template):
+    """replace power symbol `ref` (e.g. a +3.3V) by a global label `newname` at the same pin point, cloned from `template` (name, at)"""
+    sym=[it for it in items if kind(it)=="symbol" and sym_ref(it)==ref]; assert len(sym)==1, ref
+    x,y=sym_at(sym[0]); items=[it for it in items if it is not sym[0]]
+    tn,(tx,ty)=template
+    items.append(clone_xy(items,"global_label",tn,(tx,ty),x-tx,y-ty,newname))
+    print(f"  ~ {ref} -> global label {newname} at {(x,y)}")
+    return items
+def patch_vib_vin():
+    """DRV2625 supply from VIN (bus README §7, interfaces §5 Power): VDD and its two caps on DRV_VDD, 0R from VIN (fitted) or from 3V3 (DNP)"""
+    path=f"{REPO}/pcb/hmi/submodule/feedback/VIB_DRV2625/VIB_DRV2625.kicad_sch"; items=load(path)
+    lab=[it for it in items if kind(it)=="global_label" and re.match(r'\(global_label "SDA_L"',it)][0]
+    tmpl=("SDA_L",coords(lab)[0])
+    for ref in ("#PWR02","#PWR04","#PWR06"):      # U1 C2 (VDD), C2 1uF, C3 10uF
+        items=power_to_label(items,ref,"DRV_VDD",tmpl)
+    s=Sheet("VIB_DRV2625","",uuid=root_uuid(items)); s.refcount["#PWR0"]=max_pwr(items)
+    s.refcount["R"]=max([int(m) for it in items for m in re.findall(r'"R(\d+)"',it)]+[0])
+    s.text_box("DRV2625 supply: from VIN (battery / 5 V) by default, so the motor current stays off the 3V3 rail. "
+               "On a chain node without a VIN wire on its bus board, fit the 3V3 link instead (never both).",110,100,60,26)
+    s.part("R","Device","R",120,135,{"1":B.g("VIN"),"2":B.g("DRV_VDD")},value="0R VIN",footprint="Resistor_SMD:R_0402_1005Metric",stub=1.27)
+    s.part("R","Device","R",135,135,{"1":B.P3,"2":B.g("DRV_VDD")},value="0R 3V3",footprint="Resistor_SMD:R_0402_1005Metric",stub=1.27,dnp=True)
+    items=add_fragment(items,s); save(path,items); print("saved",path)
+
 if __name__=="__main__":
     a=sys.argv[1:]
     if a and a[0]=="scan":
@@ -225,4 +248,5 @@ if __name__=="__main__":
     elif a[:1]==["CTRL_AUX"]: [patch_ctrl_aux(n) for n in a[1:]]
     elif a[:1]==["CTRL_SENSE"]: [patch_ctrl_sense(n) for n in a[1:]]
     elif a[:1]==["CTRL_I2C"]: [patch_ctrl_i2c(n) for n in a[1:]]
+    elif a==["VIB_VIN"]: patch_vib_vin()
     else: print(__doc__)

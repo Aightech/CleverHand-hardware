@@ -1030,7 +1030,7 @@ def power_paths():
     s.circle(lo, y + 188, 3.5, "#fff", P_33, 1.8)
     ptext(s, lo + 8, y + 150, "3V3 · H20-9", P_33, 10.5, True)
     ptext(s, lo + 8, y + 240, "passed through", DIM, 10)
-    ptext(s, x + 16, y + 320, "Draft VIB_DRV2625 still feeds the driver from 3V3: to move to VIN (§5 Power).", DIM, 11)
+    ptext(s, x + 16, y + 320, "VIB_DRV2625: DRV_VDD from VIN through a 0R; a DNP 0R from 3V3 for chain nodes without a VIN wire.", DIM, 11)
 
     # ---- 3 flex array
     x, y = 24, 448

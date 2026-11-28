@@ -1071,6 +1071,146 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "clvhd_stack:DF40C-20DP-0.4V_MATE"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -2002,7 +2142,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "DRV2625 on the node-local I2C (SDA_L/SCL_L, addr 0x5A). NRST on AUX6 (EN by convention), TRIG/INTZ on AUX7. Motor from 3V3; VIN available on the field for a higher-power variant."
+	(text "DRV2625 on the node-local I2C (SDA_L/SCL_L, addr 0x5A). NRST on AUX6 (EN by convention), TRIG/INTZ on AUX7. Driver supply DRV_VDD from VIN through a 0R (or from 3V3 through the DNP 0R on a chain node without a VIN wire)."
 		(exclude_from_sim no)
 		(at 20 20 0)
 		(effects
@@ -2013,7 +2153,27 @@
 		)
 		(uuid "4d9a6ec7-f769-4895-bc79-4045ab61af76")
 	)
-	(text_box "DF40 stack joint, HMI: top DS and bottom DP both = H20, every pin passed through; the board taps the lines it uses. H-i2c: uses 3V3, GND, SDA_L, SCL_L, AUX6, AUX7."
+	(text_box "DRV2625 supply: from VIN (battery / 5 V) by default, so the motor current stays off the 3V3 rail. On a chain node without a VIN wire on its bus board, fit the 3V3 link instead (never both)."
+		(exclude_from_sim no)
+		(at 110 100 0)
+		(size 60 26)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "43a9dbf1-1ce3-4110-9784-5a4abe45cbee")
+	)
+	(text_box "DF40 stack joint, HMI: top DS and bottom DP both = H20, every pin passed through; the board taps the lines it uses. H-i2c: uses 3V3, VIN, GND, SDA_L, SCL_L, AUX6, AUX7."
 		(exclude_from_sim no)
 		(at 217 58 0)
 		(size 66 96)
@@ -2111,6 +2271,16 @@
 	)
 	(wire
 		(pts
+			(xy 119.38 130.81) (xy 119.38 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c063f5b-e8c1-43b4-9fca-bbe75aa03e15")
+	)
+	(wire
+		(pts
 			(xy 242.57 96.52) (xy 237.49 96.52)
 		)
 		(stroke
@@ -2198,6 +2368,16 @@
 			(type default)
 		)
 		(uuid "2b22b8d1-9241-4209-800d-b74f8f7cabfd")
+	)
+	(wire
+		(pts
+			(xy 134.62 130.81) (xy 134.62 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31f2c718-493f-496a-b0d2-6b4f06b212b7")
 	)
 	(wire
 		(pts
@@ -2471,6 +2651,16 @@
 	)
 	(wire
 		(pts
+			(xy 119.38 138.43) (xy 119.38 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5f62c37-6025-4d9f-867d-4bcfe97d7f4b")
+	)
+	(wire
+		(pts
 			(xy 242.57 86.36) (xy 240.03 86.36)
 		)
 		(stroke
@@ -2588,6 +2778,16 @@
 			(type default)
 		)
 		(uuid "dab6d382-2390-4f71-9d37-f342dea21041")
+	)
+	(wire
+		(pts
+			(xy 134.62 138.43) (xy 134.62 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e404225c-fb0e-41a9-9372-cc0af237254e")
 	)
 	(wire
 		(pts
@@ -2712,6 +2912,30 @@
 		(uuid "02e86ca7-8aee-4106-90c5-ce307b0ac961")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 261.62 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "DRV_VDD"
+		(shape input)
+		(at 119.38 139.7 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "13eb5091-ecb0-4705-8e2f-d30a6ec00ba0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2891,6 +3115,30 @@
 			)
 		)
 	)
+	(global_label "DRV_VDD"
+		(shape input)
+		(at 134.62 139.7 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5ef64706-8496-454f-87be-a21930ce62c8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 134.62 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "VIN"
 		(shape input)
 		(at 261.62 128.27 0)
@@ -2987,6 +3235,30 @@
 			)
 		)
 	)
+	(global_label "DRV_VDD"
+		(shape input)
+		(at 149.86 73.66 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "76ef765c-6a52-41ea-b0f7-5fa1fc61c68c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 149.86 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "POCI"
 		(shape input)
 		(at 240.03 88.9 180)
@@ -3072,6 +3344,30 @@
 		(uuid "92047e17-9785-4935-ab55-1cfa61cabb57")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 261.62 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "DRV_VDD"
+		(shape input)
+		(at 139.7 73.66 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "953416ab-f532-4ae3-8a54-4c00ec931031")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 139.7 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3264,6 +3560,30 @@
 		(uuid "b7aa2a4b-2f18-4cd5-a039-e9d1ee57c37d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 97.79 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "VIN"
+		(shape input)
+		(at 119.38 129.54 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ba533046-5a4c-41a9-b049-acc6f7f5f47c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3539,6 +3859,30 @@
 			)
 		)
 	)
+	(global_label "DRV_VDD"
+		(shape input)
+		(at 59.69 85.09 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f30ffc1c-774f-4119-9c0b-3b96938fb2b1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 59.69 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "AREF"
 		(shape input)
 		(at 240.03 99.06 180)
@@ -3608,83 +3952,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 149.86 73.66 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0d9ffa29-58a5-455f-9125-17f94dcfb512")
-		(property "Reference" "#PWR06"
-			(at 149.86 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 149.86 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 149.86 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 149.86 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "000aa65f-305e-4c6d-a03f-22da72a54728")
-		)
-		(instances
-			(project "VIB_DRV2625"
-				(path "/0eb25248-0947-47d5-b5f7-94f6a44aedd3"
-					(reference "#PWR06")
-					(unit 1)
-				)
 			)
 		)
 	)
@@ -4236,6 +4503,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 134.62 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "4d9d7b66-2b86-4949-942c-90c81639dab5")
+		(property "Reference" "R2"
+			(at 136.22 133.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0R 3V3"
+			(at 136.22 136.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 134.62 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 134.62 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "50c99eaa-5ee0-4727-952f-2b032223084e")
+		)
+		(pin "2"
+			(uuid "5caf6e78-1427-4098-8130-67b389a58c72")
+		)
+		(instances
+			(project "VIB_DRV2625"
+				(path "/0eb25248-0947-47d5-b5f7-94f6a44aedd3"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "00_lcsc:SM02B-SRSS-TB(LF)(SN)")
 		(at 80.01 139.7 0)
 		(unit 1)
@@ -4413,83 +4758,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3.3V")
-		(at 59.69 85.09 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6cb10612-6589-43b8-b02d-7aad6a39c3b1")
-		(property "Reference" "#PWR02"
-			(at 59.69 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 53.34 85.09 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 59.69 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 59.69 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 59.69 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "89a94a2d-0095-4d68-8837-7f3ab5fad5ed")
-		)
-		(instances
-			(project "VIB_DRV2625"
-				(path "/0eb25248-0947-47d5-b5f7-94f6a44aedd3"
-					(reference "#PWR02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "00_lcsc:DF40C")
 		(at 250.19 87.63 0)
 		(unit 1)
@@ -4632,6 +4900,84 @@
 			(project "VIB_DRV2625"
 				(path "/0eb25248-0947-47d5-b5f7-94f6a44aedd3"
 					(reference "CN1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 119.38 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "79260988-e8bc-426a-bef4-f186813489f3")
+		(property "Reference" "R1"
+			(at 120.98 133.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0R VIN"
+			(at 120.98 136.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "095925c1-6ce7-415c-92ce-7e14be14ae33")
+		)
+		(pin "2"
+			(uuid "fd9d6142-e84a-497d-a723-fa6433359db5")
+		)
+		(instances
+			(project "VIB_DRV2625"
+				(path "/0eb25248-0947-47d5-b5f7-94f6a44aedd3"
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -5292,83 +5638,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3.3V")
-		(at 139.7 73.66 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b0f55e4c-2510-4663-900e-41d5de7cacce")
-		(property "Reference" "#PWR04"
-			(at 139.7 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 139.7 69.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 139.7 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 139.7 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7b413af9-aaea-45d4-96f2-1d56a6b55115")
-		)
-		(instances
-			(project "VIB_DRV2625"
-				(path "/0eb25248-0947-47d5-b5f7-94f6a44aedd3"
-					(reference "#PWR04")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 236.22 138.43 270)
 		(unit 1)
@@ -5594,6 +5863,83 @@
 			(project "VIB_DRV2625"
 				(path "/0eb25248-0947-47d5-b5f7-94f6a44aedd3"
 					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 134.62 128.27 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ec2757f5-ebe2-4aa6-b23a-3b8b819a2eac")
+		(property "Reference" "#PWR020"
+			(at 134.62 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 134.62 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 134.62 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 134.62 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eda71444-05b8-4d99-8bde-e222e19bde99")
+		)
+		(instances
+			(project "VIB_DRV2625"
+				(path "/0eb25248-0947-47d5-b5f7-94f6a44aedd3"
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)

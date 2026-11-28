@@ -96,7 +96,7 @@
 <circle cx="897.0" cy="280.0" r="3.5" fill="#fff" stroke="#2f74c0" stroke-width="1.8"/>
 <text x="905.0" y="242.0" font-size="10.5" fill="#2f74c0" text-anchor="start" font-weight="bold">3V3 · H20-9</text>
 <text x="905.0" y="332.0" font-size="10" fill="#666" text-anchor="start">passed through</text>
-<text x="624.0" y="412.0" font-size="11" fill="#666" text-anchor="start">Draft VIB_DRV2625 still feeds the driver from 3V3: to move to VIN (§5 Power).</text>
+<text x="624.0" y="412.0" font-size="11" fill="#666" text-anchor="start">VIB_DRV2625: DRV_VDD from VIN through a 0R; a DNP 0R from 3V3 for chain nodes without a VIN wire.</text>
 <rect x="24.0" y="448.0" width="1152.0" height="290.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
 <text x="40.0" y="474.0" font-size="15" fill="#222" text-anchor="start" font-weight="bold">3 · Flex array</text>
 <text x="40.0" y="492.0" font-size="11" fill="#666" text-anchor="start">one source: the CTRL at the end of the carrier; 3V3 spread to every module by the carrier</text>

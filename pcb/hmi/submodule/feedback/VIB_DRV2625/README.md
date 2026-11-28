@@ -13,15 +13,13 @@ header underneath, every H20 line passed through). See
 
 | H20 pin | Line | Use |
 | :-: | --- | --- |
-| 1, 3 | `GND` | ground |
-| 2, 4 | `3V3`, `VIN` | logic supply; `VIN` reserved for a higher-power variant |
+| 8, 16 | `GND` | ground |
+| 9, 17 | `3V3`, `VIN` | `3V3`: logic and pull-ups; `VIN`: driver supply (`DRV_VDD`) through a 0 Ω |
 | 11, 12 | `SDA_L`, `SCL_L` | node-local I²C, fixed address 0x5A |
 | 19 | `AUX6` | → `NRST` (enable convention) |
 | 20 | `AUX7` | → `TRIG/INTZ` (interrupt convention) |
 
-The motor draws from `3V3` here; `VIN` (H20 pin 4) is available for a variant that
-needs more current. Keep the motor current path short and decoupled
-(10 µF) so it does not couple into the ADC of the same node; 
+The driver supply `DRV_VDD` comes from `VIN` (battery / 5 V, H20 pin 17) through a fitted 0 Ω, so the motor current stays off the `3V3` rail (bus `README.md` §7). On a chain node whose bus board has no `VIN` wire, fit the 3V3 0 Ω instead (DNP by default), never both. Keep the motor current path short and decoupled.
 
 ## Key parts
 
