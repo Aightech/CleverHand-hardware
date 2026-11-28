@@ -1242,6 +1242,59 @@ def i2c_segments():
     s.save("i2c_segments.svg")
 
 
+# ---------------------------------------------------------------------------------------------- mixed v2/v3 chains
+def mixed_chain():
+    W, H = 1180, 760
+    s = Svg(W, H)
+    s.text(24, 34, "Mixing v2 boards into a v3 chain", 19, bold=True)
+    s.text(24, 54, "Same 18-way cable, so v2 boards plug in. What still works, per feature. v2 COM_MOD: HC32L110 + 74HC688, shared SDA/SCL wired straight to its submodule row, no PCA9306.", 12, DIM)
+    OK, MID, NO = K_SHARED, "#d07a00", K_CHAIN
+    cols = [("v3 COM node", "reference"), ("v2 COM_MOD,", "current firmware"), ("v2 COM_MOD,", "reflashed (C1 build)"), ("v2 shield as head", "S_XIAO / S_PICO / S_TEENSY4")]
+    rows = [
+        ("Enumeration", [(OK, "✓"), (MID, "works, but its downstream neighbour can take its address (rising-edge race)"), (OK, "✓ falling-edge rule"), (OK, "✓ firmware: commit pulse")]),
+        ("More than 31 nodes", [(OK, "inert overflow"), (NO, "counter wraps to 0: answers 'nobody'"), (OK, "✓"), (OK, "✓ firmware")]),
+        ("I²C client address", [(OK, "0x08 + n"), (NO, "n (1…7 in the reserved range)"), (OK, "0x08 + n"), (OK, "—")]),
+        ("Re-enumeration (0x06)", [(OK, "✓"), (NO, "general call off: power-cycle"), (OK, "✓"), (OK, "✓ firmware")]),
+        ("Synchronous START (0x0A)", [(OK, "✓ drives H20 START"), (NO, "✗"), (MID, "no START on the v2 row"), (OK, "✓ firmware")]),
+        ("Shared ADC clock (AUX3)", [(OK, "AUX3-CLK jumper"), (NO, "IO2 not routed to the stack"), (NO, "✗ hardware"), (NO, "IO2 = SYNC header, no timer")]),
+        ("Local I²C isolation", [(OK, "PCA9306"), (NO, "submodule I²C on the shared bus"), (NO, "✗ hardware"), (NO, "shield DAC on the shared bus")]),
+        ("Bus 3V3 sense / bypass", [(OK, "bus board"), (MID, "own FPCs, 3V3 straight through"), (MID, "same"), (NO, "no sense: back-powering possible")]),
+        ("HMI boards", [(OK, "DF40 H20"), (MID, "v2 1.27 mm row only"), (MID, "same"), (OK, "—")]),
+    ]
+    x0, lw, cw, rh = 24, 200, 238, 44
+    y = 80
+    for i, (a, b) in enumerate(cols):
+        cx = x0 + lw + i * cw
+        s.rect(cx + 2, y, cw - 4, 40, "#f2f2f2", rx=5)
+        s.text(cx + 12, y + 17, a, 12.5, bold=True); s.text(cx + 12, y + 32, b, 10.5, DIM)
+    y += 48
+    def wrap(t, n=34):
+        out, cur = [], ""
+        for w in t.split():
+            if len(cur) + len(w) + 1 > n: out.append(cur); cur = w
+            else: cur = (cur + " " + w).strip()
+        return out + [cur]
+    for name, cells in rows:
+        s.line(x0, y + rh, W - x0, y + rh, GRID, 1)
+        s.text(x0 + 6, y + rh / 2 + 4, name, 12.5, INK, bold=True)
+        for i, (c, t) in enumerate(cells):
+            cx = x0 + lw + i * cw + 10
+            s.circle(cx + 5, y + rh / 2, 5, c)
+            lines = wrap(t)
+            for k, ln in enumerate(lines[:2]):
+                s.text(cx + 16, y + rh / 2 + 4 + (k - (len(lines[:2]) - 1) / 2) * 13, ln, 10.5, INK)
+        y += rh
+    y += 24
+    s.text(24, y, "What it means for a mixed chain", 14, bold=True)
+    for i, t in enumerate((
+        "• The controller has to know which nodes are v2 (address n, no general call) — it cannot tell from enumeration alone.",
+        "• A v2 node's submodule I²C devices sit on the shared bus all the time: they see enumeration and general calls, and must not share an address with any",
+        "  COM (0x09…0x27) or with another v2 node's devices. The A0…A4 = 0 rule (§5.2) does not protect them.",
+        "• No shared clock and no START: a v2 node samples on its own clock, so its data cannot be aligned sample by sample with the v3 nodes.")):
+        s.text(24, y + 22 + 18 * i, t, 11.5, INK)
+    s.save("mixed_chain.svg")
+
+
 if __name__ == "__main__":
     line_matrix()
     line_paths()
@@ -1254,3 +1307,4 @@ if __name__ == "__main__":
     power_paths()
     bus_sense()
     i2c_segments()
+    mixed_chain()

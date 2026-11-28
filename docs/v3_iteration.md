@@ -85,8 +85,8 @@ Parts to source: [`v3_parts.md`](v3_parts.md).
 | B3 | `pcb/hmi/communication/XIAO_COM` | Re-run jobset to rename plots from `XIAO_ADAPTER_*`; fix title block. Optional rev 1.1: replace the 1×10 header by the DF40 master pair so it takes v3 HMI boards and a bus board | — |
 | B4 | `pcb/hmi/communication/MONO_CTRL` | Optional rev: DF40 master pair instead of single pins; otherwise README note "v2 stack only" | — |
 | B5 | `pcb/hmi/communication/MONO_CTRL`, `XIAO_COM` | Optional move to `pcb/controller/node/` next to A5/A6; update `location:` and README links | — |
-| B6 | `pcb/hmi/communication/COM_MOD` | README: bus v2 reference design, cable-compatible with v3 chains; no hardware change | — |
-| B7 | `pcb/controller/shield/S_XIAO`, `S_PICO`, `S_TEENSY4` | README note: usable as head of a v3 chain (same cable pinout) | — |
+| B6 | `pcb/hmi/communication/COM_MOD` | README: bus v2 reference design; in a v3 chain only with the v3 firmware (C1 `COM_MOD` build), limits in bus §4.2 (no shared clock, no `START`, submodule I²C on the shared bus); no hardware change | C1 |
+| B7 | `pcb/controller/shield/S_XIAO`, `S_PICO`, `S_TEENSY4` | README note: usable as head of a v3 chain with updated controller firmware; no `AUX3` clock, no bus 3V3 sense, DAC on the shared bus (bus §4.2) | C3 |
 | B8 | `pcb/tool/bridge/BUS_CONN` | Add the 2×9 IDC footprint variant next to the two FPC | A4 |
 | B9 | `pcb/tool/flexBracelet` | Confirm pad set = 18-way v2 order; add the STOP break between node positions if the flex is used as the bus | — |
 | B10 | v2 submodules (`EMG_DAQ_ADS1293`, `EMG_DAQ_ADS1298`, `EMG_INA331*`, `IMU_ICM2094`, `FES_AO4882`, `VIB_STSPIN240`) | **No change required**: they stack under a v3 master through `ADPT_V2` (`H-v2` profile). Optional on next spin: DF40 H20 pair (`DRDY` pin 7, `START` pin 1) | — |
@@ -100,7 +100,7 @@ Parts to source: [`v3_parts.md`](v3_parts.md).
 
 | # | Repo | Change |
 | --- | --- | --- |
-| C1 | `hc32l110_clvhd` | `set_address()` writes the SLG46826 LUTs over the private link (A2); enumeration per bus §4.2: `STOP_OUT`/`SDA` on `SCL` ↓, counter saturating at 32, no LED refresh until addressed (also reflash v2 `COM_MOD`); general-call re-enumeration (`0x06`) and synchronous start/stop (`0x0A`/`0x0C` drive H20 `START`, bus §5.5); client address `0x08 + n`; LED chain pass-through |
+| C1 | `hc32l110_clvhd` | `set_address()` writes the SLG46826 LUTs over the private link (A2); enumeration per bus §4.2: `STOP_OUT`/`SDA` on `SCL` ↓, counter saturating at 32, no LED refresh until addressed (also reflash v2 `COM_MOD`); general-call re-enumeration (`0x06`) and synchronous start/stop (`0x0A`/`0x0C` drive H20 `START`, bus §5.5); client address `0x08 + n`; LED chain pass-through; a second build for the v2 `COM_MOD` (HC32L110 + 74HC688, no GreenPAK) so v2 nodes can join v3 chains |
 | C2 | new PIC16F13145 firmware | Port of the enumeration state machine, CLB bitstream with `CLBSWIN` address, MSSP client, general-call `0x06`/`0x0A`/`0x0C` as C1, same register map as C1 |
 | C3 | controller firmware (nRF / ESP) | Enumeration driver (`t_enum` phases, commit pulse, `EDGE_MAX`), synchronous start (`0x0A`) and read `t_guard` after the head's `DRDY`, bus outputs high-impedance until `STOP_IN` reads high (bus 3V3 sense), COM traffic and general calls only with `A0…A4 = 0` (bus §5.2), private second I²C bus for its own devices, select + `t_sel`, PCA9306-aware I²C access, WS2812 streaming, USB/BLE/Wi-Fi transport for the comparison |
 | C4 | shared register map | One document used by C1, C2, C3; includes the AUX routing registers of the COM (bus §8.13) |

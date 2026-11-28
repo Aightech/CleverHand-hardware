@@ -301,7 +301,12 @@ hand SDA/SCL to the I²C peripheral
 
 **Timing.** `SCL` is controller-paced. Each high and each low phase lasts at least **`t_enum`**, which must exceed the worst-case delay between an `SCL` edge and the end of the matching node action (interrupt latency, including any section that runs with interrupts disabled, plus the handler itself). `t_enum` is to be measured (§8.14); 10 µs is the provisional value and holds only if no node disables interrupts for longer during enumeration. The v2 LED driver does (≈ 30 µs per `RGB_SetColor`), so a node must not refresh its LEDs while enumerating, or `t_enum` must exceed 40 µs. `STOP` must change while `SCL` is low. A 31-node chain enumerates in 32 pulses (31 + commit) × 2 × `t_enum` ≈ 0.64 ms at 10 µs.
 
-**Mixed chains.** A v2 `COM_MOD` running the original `hc32l110_clvhd` (token passed on the rising edge) follows the same sequence and counter start, so it enumerates in a v3 chain, but its downstream neighbour remains exposed to the race above until it is reflashed with the falling-edge rule (C1).
+**Mixed chains.** v2 boards plug into a v3 chain (same cable), with these conditions (`interfaces.md` §7):
+
+- A v2 `COM_MOD` node is supported only once reflashed with the v3 firmware (the `COM_MOD` build of C1): with the original `hc32l110_clvhd` its downstream neighbour is exposed to the race above, its counter wraps past 31 nodes, it answers at address *n* instead of `0x08 + n` and ignores general calls. Even reflashed, three hardware limits stay: no shared ADC clock (`IO2`/`AUX3` is not routed to its stack), no `START` on the v2 submodule row, and its submodules' I²C devices sit on the shared bus permanently (they see enumeration and general calls, and must use addresses outside `0x00`…`0x27` and unique along the chain; the `A0…A4 = 0` rule of §5.2 does not protect them). Its samples are therefore not sample-aligned with the v3 nodes.
+- A v2 controller shield (`S_XIAO`, `S_PICO`, `S_TEENSY4`) may head a v3 chain with updated controller firmware (§4.2 timing, commit pulse, general calls, §5.2 rule). Limits: no clock on `AUX3` (every node then runs on its internal oscillator, so no sample alignment), no bus 3V3 sense (§7 power, back-powering possible), and the shield's DAC sits on the shared bus. Good for bring-up and tests.
+
+![Mixing v2 boards into a v3 chain](../img/mixed_chain.svg)
 
 Node-side lifecycle:
 
