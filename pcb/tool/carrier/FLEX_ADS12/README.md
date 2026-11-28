@@ -40,4 +40,3 @@ Unused H20 lines towards the modules: `SDA_L`, `SCL_L`, `AUX0`…`AUX3`, `AUX6`,
 - Route (2 layers, bend zones without vias between the connector islands), and decide whether to narrow the spine to tabs between modules for flexibility.
 - Series resistor on `CLK` at the oscillator for twelve loads along ~30 cm.
 - Stiffener and coverlay specification with the flex supplier; confirm the 0.4 mm DF40 on a flex with the assembler.
-- The DF40 receptacle footprint is not in the user's LCSC library any more (only a copy in `scripts/lib_fallback/`): re-import C597932 before "Update PCB from schematic".
