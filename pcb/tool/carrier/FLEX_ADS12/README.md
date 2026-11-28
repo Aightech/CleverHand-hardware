@@ -13,6 +13,8 @@ A 2-layer polyimide flex that holds up to twelve `EMG_DAQ_ADS1292` sensing modul
 
 ## Geometry (draft)
 
+Other possible form factors (fishbone, 3 × 4 patch, two rings) are compared in [`docs/img/flex_formfactors.svg`](../../../../docs/img/flex_formfactors.svg); the draft is option A.
+
 Two rows of six modules (43.2 × 40.4 mm, pitch 46 mm), meant to wrap around the forearm along the rows (6 × 46 = 276 mm). Row B is turned 180° so both rows' connectors sit on one 36 mm wide spine; the outline is the spine plus the CTRL tab (42 × 52 mm), 325 mm long overall. Module and CTRL outlines are drawn on `Dwgs.User` for reference.
 
 | Module | Connector | Row | Notes |
