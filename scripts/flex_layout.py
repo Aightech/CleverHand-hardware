@@ -1,0 +1,237 @@
+"""Draft layout of the flex carrier FLEX_ADS12 (docs/v3_iteration.md A9): board outline, part positions, nets.
+
+usage: python3 scripts/flex_layout.py
+Reads pcb/tool/carrier/FLEX_ADS12/FLEX_ADS12.kicad_sch (netlist through kicad-cli), writes FLEX_ADS12.kicad_pcb
+with every footprint placed and netted (ratsnest only, no tracks), the Edge.Cuts outline, the outlines of the
+sensing modules and of the CTRL on Dwgs.User, stiffener outlines on Cmts.User, and a pin-1 dot plus an orientation
+arrow at every DF40 (keying rule, docs/bus/interfaces.md §3). Re-running discards manual edits of the PCB.
+
+Geometry (mm, top view of the carrier, the modules hang underneath with their electrodes on the skin):
+  - 12 sensing modules in two rows of 6 (wrapped around the forearm along the rows), module 43.2 x 40.4 mm
+    (routed EMG_DAQ_ADS1292), pitch 46 mm; row B is turned 180 deg so both rows' DF40 sit on a 36 mm spine;
+  - the CTRL plugs on the top face at the end of the spine, on a wider tab.
+"""
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+import pcbnew
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PRJ = os.path.join(REPO, "pcb", "tool", "carrier", "FLEX_ADS12")
+SCH = os.path.join(PRJ, "FLEX_ADS12.kicad_sch")
+PCB = os.path.join(PRJ, "FLEX_ADS12.kicad_pcb")
+FPLIBS = {"00_lcsc": "/home/adev/KICAD/kicad_libs/easyeda_library/00_lcsc.pretty",
+          "clvhd_stack": os.path.join(REPO, "pcb", "config_file", "clvhd_stack.pretty")}
+STD_FP = "/usr/share/kicad/footprints"
+
+# ---- geometry
+PITCH, MW, MH, GAP = 46.0, 43.2, 40.4, 3.0
+CONN = (35.2, 31.73)                  # DF40 centre from the module's top-left corner (EMG_DAQ_ADS1292 PCB)
+ROW_B_Y = MH + GAP                     # top edge of row B
+SPINE = (24.0, 60.0)                   # y range of the flex spine
+TAB_X, TAB_Y = (280.0, 322.0), (16.0, 68.0)
+CTRL_AT = (301.0, 42.0)
+
+
+def mm(v):
+    return pcbnew.FromMM(v)
+
+
+def V(x, y):
+    return pcbnew.VECTOR2I(mm(x), mm(y))
+
+
+def module_slot(k):
+    """module k (1..12): (top-left x, top-left y, rotation, DF40 centre)"""
+    if k <= 6:
+        x, y = (k - 1) * PITCH, 0.0
+        return x, y, 0, (x + CONN[0], y + CONN[1])
+    x, y = (k - 7) * PITCH, ROW_B_Y
+    return x, y, 180, (x + MW - CONN[0], y + MH - CONN[1])
+
+
+PLACE = {   # ref -> (x, y, rot, side); the logic sits on the CTRL tab, under the CTRL (parts <= 1.2 mm in the 2.0 mm gap)
+    "CN1": (CTRL_AT[0], CTRL_AT[1], 0, "top"),
+    "U1": (288.0, 26.0, 0, "top"), "C4": (294.5, 22.0, 90, "top"),
+    "U2": (313.0, 26.0, 0, "top"), "C5": (319.0, 31.0, 90, "top"),
+    "Y1": (288.0, 58.0, 0, "top"), "C3": (292.5, 58.0, 90, "top"),
+    "R2": (297.0, 62.0, 90, "top"), "R3": (300.0, 62.0, 90, "top"), "R4": (303.0, 62.0, 90, "top"),
+    "C1": (309.0, 58.0, 90, "top"), "C2": (312.0, 58.0, 90, "top"), "R1": (315.0, 58.0, 90, "top"),
+}
+for k in range(1, 13):
+    _, _, rot, (cx, cy) = module_slot(k)
+    PLACE[f"CN{k + 1}"] = (cx, cy, rot, "bottom")
+
+
+def netlist():
+    with tempfile.TemporaryDirectory() as d:
+        out = os.path.join(d, "n.xml")
+        subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml", "-o", out, SCH],
+                       check=True, capture_output=True)
+        root = ET.parse(out).getroot()
+    comps = {}
+    for c in root.iter("comp"):
+        fields = {f.get("name"): (f.text or "") for f in c.iter("field")}
+        comps[c.get("ref")] = (c.findtext("value"), c.findtext("footprint"), c.findtext("tstamps"), fields.get("LCSC", ""),
+                               c.findtext("datasheet") or "", fields.get("Description", ""))
+    pads = {}
+    for n in root.iter("net"):
+        name = n.get("name")
+        for node in n.iter("node"):
+            pads[(node.get("ref"), node.get("pin"))] = name
+    return comps, pads
+
+
+def dnp_refs():
+    t = open(SCH).read()
+    out = set()
+    for m in re.finditer(r'\(symbol\s*\(lib_id "[^"]+"\)[\s\S]*?\n\t\)', t):
+        blk = m.group(0)
+        if "(dnp yes)" in blk:
+            r = re.search(r'\(property "Reference" "([^"]+)"', blk)
+            if r: out.add(r.group(1))
+    return out
+
+
+def load_fp(fpid):
+    lib, name = fpid.split(":")
+    path = FPLIBS.get(lib, os.path.join(STD_FP, lib + ".pretty"))
+    fp = pcbnew.FootprintLoad(path, name) if os.path.exists(os.path.join(path, name + ".kicad_mod")) else None
+    if fp is None:   # repo copies of footprints missing from the system library (as for symbols, kicad_gen.py)
+        path = os.path.join(REPO, "scripts", "lib_fallback", lib + ".pretty")
+        fp = pcbnew.FootprintLoad(path, name)
+    if fp is None:
+        raise SystemExit(f"footprint not found: {fpid} in {path}")
+    return fp
+
+
+def shape(board, kind, layer, width=0.1):
+    s = pcbnew.PCB_SHAPE(board)
+    s.SetShape(kind)
+    s.SetLayer(layer)
+    s.SetWidth(mm(width))
+    board.Add(s)
+    return s
+
+
+def line(board, a, b, layer, width=0.1):
+    s = shape(board, pcbnew.SHAPE_T_SEGMENT, layer, width)
+    s.SetStart(V(*a)); s.SetEnd(V(*b))
+
+
+def rect(board, a, b, layer, width=0.1):
+    s = shape(board, pcbnew.SHAPE_T_RECT, layer, width)
+    s.SetStart(V(*a)); s.SetEnd(V(*b))
+
+
+def text(board, t, at, layer, size=1.5, mirror=False):
+    x = pcbnew.PCB_TEXT(board)
+    x.SetText(t); x.SetPosition(V(*at)); x.SetLayer(layer)
+    x.SetTextSize(V(size, size)); x.SetTextThickness(mm(size * 0.15))
+    if mirror: x.SetMirrored(True)
+    board.Add(x)
+
+
+def arrow(board, c, rot, layer, length=4.0):
+    """orientation arrow, pointing along +x of the connector frame (rot in degrees)"""
+    import math
+    a = math.radians(rot)
+    ux, uy = math.cos(a), math.sin(a)
+    px, py = -uy, ux
+    cx, cy = c
+    tail = (cx - ux * length / 2 + px * 3.6, cy - uy * length / 2 + py * 3.6)
+    head = (cx + ux * length / 2 + px * 3.6, cy + uy * length / 2 + py * 3.6)
+    line(board, tail, head, layer, 0.2)
+    for s in (1, -1):
+        wing = (head[0] - ux * 1.2 + s * px * 0.8, head[1] - uy * 1.2 + s * py * 0.8)
+        line(board, head, wing, layer, 0.2)
+
+
+def dot(board, at, layer, r=0.35):
+    s = shape(board, pcbnew.SHAPE_T_CIRCLE, layer, 0.3)
+    s.SetStart(V(*at)); s.SetEnd(V(at[0] + r, at[1]))
+
+
+def main():
+    comps, pads = netlist()
+    dnp = dnp_refs()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import kicad_gen, boards
+    open(PCB, "w").write(kicad_gen.pcb_header(boards.TPCB, "FLEX_ADS12"))   # start from an empty board every run
+    board = pcbnew.LoadBoard(PCB)
+    ds = board.GetDesignSettings()
+    ds.SetBoardThickness(mm(0.2))
+    board.SetCopperLayerCount(2)
+
+    nets = {}
+    def net(name):
+        if name not in nets:
+            n = pcbnew.NETINFO_ITEM(board, name); board.Add(n); nets[name] = n
+        return nets[name]
+
+    for ref, (val, fpid, tstamp, lcsc, dsheet, desc) in sorted(comps.items()):
+        if ref not in PLACE:
+            print("not placed:", ref); continue
+        x, y, rot, side = PLACE[ref]
+        fp = load_fp(fpid)
+        fp.SetReference(ref); fp.SetValue(val)
+        lib, name = fpid.split(":")
+        fp.SetFPID(pcbnew.LIB_ID(lib, name))                      # keep the library nickname (schematic parity)
+        fp.SetPath(pcbnew.KIID_PATH("/" + tstamp))                 # link to the symbol, so Update PCB matches it
+        fp.SetSheetname("FLEX_ADS12"); fp.SetSheetfile("FLEX_ADS12.kicad_sch")
+        for fld in fp.GetFields():
+            if fld.GetName() == "Datasheet": fld.SetText("" if dsheet == "~" else dsheet)
+            if fld.GetName() == "Description": fld.SetText(desc)
+        if lcsc:
+            fld = pcbnew.PCB_FIELD(fp, fp.GetNextFieldOrdinal(), "LCSC"); fld.SetText(lcsc); fld.SetVisible(False)
+            fld.SetLayer(pcbnew.F_Fab); fp.Add(fld)
+        board.Add(fp)
+        fp.SetPosition(V(x, y))
+        if side == "bottom":
+            fp.SetLayerAndFlip(pcbnew.B_Cu)
+        fp.SetOrientationDegrees(rot)
+        if ref in dnp and hasattr(fp, "SetDNP"): fp.SetDNP(True)
+        for p in fp.Pads():
+            n = pads.get((ref, p.GetNumber()))
+            if n: p.SetNet(net(n))
+        # keying marks at every DF40: pin-1 dot and orientation arrow on the connector's own face
+        if ref.startswith("CN"):
+            silk = pcbnew.F_SilkS if side == "top" else pcbnew.B_SilkS
+            p1 = [p for p in fp.Pads() if p.GetNumber() == "1"][0].GetPosition()
+            c = (pcbnew.ToMM(fp.GetPosition().x), pcbnew.ToMM(fp.GetPosition().y))
+            q = (pcbnew.ToMM(p1.x), pcbnew.ToMM(p1.y))
+            dot(board, (q[0] + (q[0] - c[0]) * 0.45, q[1] + (q[1] - c[1]) * 0.9), silk)
+            arrow(board, c, rot, silk)
+
+    # ---- outline (Edge.Cuts): spine plus a wider tab under the CTRL
+    pts = [(-3, SPINE[0]), (TAB_X[0], SPINE[0]), (TAB_X[0], TAB_Y[0]), (TAB_X[1], TAB_Y[0]),
+           (TAB_X[1], TAB_Y[1]), (TAB_X[0], TAB_Y[1]), (TAB_X[0], SPINE[1]), (-3, SPINE[1])]
+    for a, b in zip(pts, pts[1:] + pts[:1]): line(board, a, b, pcbnew.Edge_Cuts, 0.1)
+
+    # ---- reference outlines (Dwgs.User): modules underneath, CTRL on top
+    for k in range(1, 13):
+        x, y, rot, (cx, cy) = module_slot(k)
+        rect(board, (x, y), (x + MW, y + MH), pcbnew.Dwgs_User, 0.12)
+        tx = x + 6 if rot == 0 else x + MW - 18
+        ty = y + 5 if rot == 0 else y + MH - 4
+        text(board, f"ADS {k}" + (" (RLD leader, DRDY)" if k == 1 else ""), (tx + 6, ty), pcbnew.Dwgs_User, 1.6)
+    rect(board, (CTRL_AT[0] - 18, CTRL_AT[1] - 23), (CTRL_AT[0] + 18, CTRL_AT[1] + 23), pcbnew.Dwgs_User, 0.12)
+    text(board, "CTRL (top face)", (CTRL_AT[0], CTRL_AT[1] - 19), pcbnew.Dwgs_User, 1.6)
+    # ---- stiffeners (Cmts.User): one under every DF40, on the opposite face of the connector
+    for ref, (x, y, rot, side) in PLACE.items():
+        if ref.startswith("CN"):
+            rect(board, (x - 6, y - 4), (x + 6, y + 4), pcbnew.Cmts_User, 0.1)
+    text(board, "Cmts.User: stiffener (FR4 0.2 mm or steel) under every DF40, on the face opposite the connector", (140, 64), pcbnew.Cmts_User, 1.2)
+    text(board, "FLEX_ADS12 draft: 2-layer polyimide flex 0.2 mm; modules underneath (B.Cu DF40 headers), CTRL on top (F.Cu receptacle)",
+         (140, 20), pcbnew.Dwgs_User, 1.2)
+
+    board.Save(PCB)
+    print("saved", PCB, "footprints:", len(board.GetFootprints()), "nets:", len(nets))
+
+
+if __name__ == "__main__":
+    main()

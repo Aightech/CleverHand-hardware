@@ -272,6 +272,52 @@ def adpt_v2():
     s.flag("+3.3V",20,200); s.flag("GND",30,200)
     return s
 
+# ============ FLEX_ADS12 (A9) ============
+FLEX_N=12
+def flex_ads12():
+    """flex carrier: one CTRL (DS on top, at one end) + up to 12 sensing modules (DP headers underneath, one per module).
+    The carrier replaces the bus: chip selects from two 74HC138, one oscillator for every CLK, START to all, DRDY from module 1,
+    AREF = shared RLD bus between the modules. docs/v3_iteration.md A9, docs/bus/interfaces.md."""
+    s=Sheet("FLEX_ADS12","FLEX_ADS12 - flex carrier, 12 sensing modules + 1 MCU module (draft)")
+    s.text("Flex carrier (A9): the CTRL plugs on top at one end (DS, H20), every sensing module plugs underneath (DP _MATE, H20). No bus board, no COM.",20,14,1.6)
+    s.text("CS1..CS12 from two 74HC138 (A,B,C = AUX0..AUX2, AUX3 picks the decoder, enable = CSB); one oscillator drives every CLK; START to all; DRDY from module 1 only;",20,19,1.6)
+    s.text("AREF_RLD joins the modules' RLDINV (R23 fitted on all, R10 on module 1 only).",20,24,1.6)
+    # CTRL receptacle (top face): the CTRL drives CSB, AUX0..3 (decoder), START, SPI; reads DRDY1
+    ctrl={"CSB":g("CSB"),"AUX0":g("DEC_A"),"AUX1":g("DEC_B"),"AUX2":g("DEC_C"),"AUX3":g("DEC_SEL"),"CLK":"CTRL_CLK","AREF":"CTRL_AREF",
+          "DRDY":g("DRDY1"),"START":g("START"),"SDA_L":"NC","SCL_L":"NC","AUX6":"NC","AUX7":"NC","VIN":"NC"}
+    s.text_box("CTRL (MCU module) plugs here, top face, at the end of the carrier",22,38,46,8)
+    df40_ds(s,45,75,face(H20,ctrl),ref="CN1")
+    s.passive("C","10uF",22,108,P3,G,size="0402"); s.passive("C","100nF",32,108,P3,G,size="0402")
+    s.passive("R","10k",42,108,P3,g("CSB"),size="0402")          # all CS high until the CTRL drives CSB
+    # clock: oscillator on the carrier (default) or the CTRL timer (DNP); AREF of the CTRL kept off the RLD bus (DNP)
+    s.text_box("Clock: oscillator (fitted) or CTRL timer (DNP), never both. 2 MHz part for the draft: pick a 2.048 MHz CMOS oscillator (ADS1292 CLK_DIV = 1).",20,120,62,16)
+    s.part("Y","00_lcsc","ECS-2520MVLC-020-BN-TR",40,150,{"1":P3,"2":G,"3":"OSC_OUT","4":P3},lcsc="C2599577",value="2.048 MHz CMOS osc (TBD)")
+    s.passive("C","100nF",72,150,P3,G,size="0402")
+    s.part("R","Device","R",30,172,{"1":"OSC_OUT","2":g("CLK")},value="0R OSC",footprint="Resistor_SMD:R_0402_1005Metric",stub=1.27)
+    s.part("R","Device","R",45,172,{"1":"CTRL_CLK","2":g("CLK")},value="0R CTRL CLK",footprint="Resistor_SMD:R_0402_1005Metric",stub=1.27,dnp=True)
+    s.part("R","Device","R",60,172,{"1":"CTRL_AREF","2":g("AREF_RLD")},value="0R CTRL AREF",footprint="Resistor_SMD:R_0402_1005Metric",stub=1.27,dnp=True)
+    # decoders: AUX3 = 0 -> U1 (CS1..CS8), AUX3 = 1 -> U2 (CS9..CS12); CSB low enables both
+    s.text_box("CS decode: code AUX2..AUX0 = k-1 with AUX3 = 0 selects CS1..CS8 (U1); AUX3 = 1 selects CS9..CS12 (U2). CSB high: every CS high.",20,190,62,14)
+    d1={"1":g("DEC_A"),"2":g("DEC_B"),"3":g("DEC_C"),"4":g("CSB"),"5":g("DEC_SEL"),"6":P3,"8":G,"16":P3}
+    d2={"1":g("DEC_A"),"2":g("DEC_B"),"3":g("DEC_C"),"4":g("CSB"),"5":G,"6":g("DEC_SEL"),"8":G,"16":P3}
+    ys={"15":0,"14":1,"13":2,"12":3,"11":4,"10":5,"9":6,"7":7}          # Yk pin -> k
+    for pin,k in ys.items():
+        d1[pin]=g(f"CS{k+1}")
+        d2[pin]=g(f"CS{k+9}") if k<4 else "NC"
+    s.part("U","00_lcsc","SN74HC138PWR",40,225,d1,lcsc="C157527")
+    s.part("U","00_lcsc","SN74HC138PWR",40,262,d2,lcsc="C157527")
+    s.passive("C","100nF",62,225,P3,G,size="0402"); s.passive("C","100nF",62,262,P3,G,size="0402")
+    # sensing modules: DP headers on the bottom face
+    for i in range(FLEX_N):
+        n=i+1
+        o={"CSB":g(f"CS{n}"),"CLK":g("CLK"),"START":g("START"),"DRDY":g("DRDY1") if n==1 else "NC","AREF":g("AREF_RLD"),
+           "SDA_L":"NC","SCL_L":"NC","AUX0":"NC","AUX1":"NC","AUX2":"NC","AUX3":"NC","AUX6":"NC","AUX7":"NC","VIN":"NC"}
+        x=130+(i%4)*72; y=60+(i//4)*78
+        s.text(f"module {n}"+(" (RLD leader, DRDY)" if n==1 else ""),x-14,y-26,1.5)
+        df40_dp(s,x,y,face(H20,o),ref=f"CN{n+1}")
+    s.flag("+3.3V",20,285); s.flag("GND",30,285)
+    return s
+
 BOARDS=[("pcb/hmi/communication/COM_MOD_PIC",com_mod_pic,"../../../config_file"),
         ("pcb/hmi/communication/COM_MOD_PAK",com_mod_pak,"../../../config_file"),
         ("pcb/hmi/communication/BUS_FPC",bus_fpc,"../../../config_file"),
@@ -279,7 +325,8 @@ BOARDS=[("pcb/hmi/communication/COM_MOD_PIC",com_mod_pic,"../../../config_file")
         ("pcb/controller/node/CTRL_NRF52840",ctrl_nrf,"../../../config_file"),
         ("pcb/controller/node/CTRL_ESP32S3",ctrl_esp,"../../../config_file"),
         ("pcb/hmi/submodule/feedback/VIB_DRV2625",vib_drv,"../../../../config_file"),
-        ("pcb/tool/adapter/ADPT_V2",adpt_v2,"../../../config_file")]
+        ("pcb/tool/adapter/ADPT_V2",adpt_v2,"../../../config_file"),
+        ("pcb/tool/carrier/FLEX_ADS12",flex_ads12,"../../../config_file")]
 if __name__=="__main__":
     only=[a for a in sys.argv[1:] if not a.startswith("--")]
     for d,fn,rel in BOARDS:
