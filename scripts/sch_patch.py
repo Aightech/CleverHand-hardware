@@ -246,6 +246,29 @@ def patch_pak_start():
     s.passive("R","100k",182,100,B.g("START"),B.G,size="0402")
     items=add_fragment(items,s); save(path,items); print("saved",path)
 
+def patch_passive_footprints(name, sizes=None):
+    """give every Device:R/C symbol without a footprint its standard footprint (0201 unless listed in `sizes`) and LCSC number"""
+    import kicad_gen as K
+    path=[os.path.join(dp,name+".kicad_sch") for dp,_,fs in os.walk(f"{REPO}/pcb") if name+".kicad_sch" in fs][0]
+    items=load(path); sizes=sizes or {}; n=0
+    for i,it in enumerate(items):
+        m=re.match(r'\(symbol\s*\(lib_id "Device:([RC])"\)',it)
+        if not m: continue
+        if re.search(r'\(property "Footprint" "[^"]+"',it): continue
+        it=re.sub(r'\t\t\(property "Footprint" ""[\s\S]*?\n\t\t\)\n','',it,count=1)
+        ref=sym_ref(it); size=sizes.get(ref,"0201")
+        fp={"R":f"Resistor_SMD:R_{size}_{dict(zip(('0201','0402'),('0603Metric','1005Metric')))[size]}",
+            "C":f"Capacitor_SMD:C_{size}_{dict(zip(('0201','0402'),('0603Metric','1005Metric')))[size]}"}[m.group(1)]
+        val=re.search(r'\(property "Value" "([^"]*)"',it).group(1)
+        lcsc=K.lcsc_mapping().get((fp.split(":")[1],val))
+        at=sym_at(it)
+        extra=f'\t\t(property "Footprint" "{fp}"\n\t\t\t(at {at[0]} {at[1]} 0)\n\t\t\t(hide yes)\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n'
+        if lcsc and '(property "LCSC"' not in it:
+            extra+=f'\t\t(property "LCSC" "{lcsc}"\n\t\t\t(at {at[0]} {at[1]} 0)\n\t\t\t(hide yes)\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n'
+        j=it.index("\t\t(pin ") if "\t\t(pin " in it else it.index("\t\t(instances")
+        items[i]=it[:j]+extra+it[j:]; n+=1
+    save(path,items); print(f"  ~ {n} passives got a footprint in {name}")
+
 if __name__=="__main__":
     a=sys.argv[1:]
     if a and a[0]=="scan":
@@ -258,4 +281,5 @@ if __name__=="__main__":
     elif a[:1]==["CTRL_I2C"]: [patch_ctrl_i2c(n) for n in a[1:]]
     elif a==["VIB_VIN"]: patch_vib_vin()
     elif a==["PAK_START"]: patch_pak_start()
+    elif a==["PAK_FP"]: patch_passive_footprints("COM_MOD_PAK",{"R10":"0402"})
     else: print(__doc__)

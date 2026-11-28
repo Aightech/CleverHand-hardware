@@ -99,9 +99,10 @@ class Sheet:
         w=(max(xs)-min(xs)) if ps else 10; h=(max(ys)-min(ys)) if ps else 5
         body=f'\t(symbol\n\t\t(lib_id "{key}")\n\t\t(at {f(x)} {f(y)} 0)\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp {"yes" if dnp else "no"})\n\t\t(uuid "{U()}")\n'
         if lib=="Device" and name in ("R","C","L"):
-            body+=s._prop("Reference",ref,x+1.6,y-1.4,justify="left")+s._prop("Value",value,x+1.6,y+1.4,justify="left")
+            body+=s._prop("Reference",ref,x+1.6,y-1.4,justify="left")+s._prop("Value",value,x+1.6,y+1.4,justify="left")+s._prop("Footprint",footprint,x,y,True,"left")+s._prop("Datasheet",ds,x,y,True,"left")
         elif prefix in ("TP","#PWR0"):
             body+=s._prop("Reference",ref,x,y-2.54)+s._prop("Value",value,x,y+2.54)
+            if prefix=="TP": body+=s._prop("Footprint",footprint,x,y,True,"left")
         else:
             body+=s._prop("Reference",ref,x-w/2,y-h/2-2.5,justify="left")+s._prop("Value",value,x-w/2,y+h/2+2.5,justify="left")+s._prop("Footprint",footprint,x,y,True,"left")+s._prop("Datasheet",ds,x,y,True,"left")+s._prop("Description",desc or (sym_prop(lib,name,"Description") or ""),x,y,True)
         if lcsc: body+=s._prop("LCSC",lcsc,x,y,True)
@@ -178,7 +179,11 @@ def write_project(dirpath,name,sheet,template_pro,template_pcb,libtables=None):
     j["sheets"]=[[sheet.uuid,"Root"]]
     for k in ("boards",): j[k]=[]
     json.dump(j,open(os.path.join(dirpath,f"{name}.kicad_pro"),"w"),indent=2)
-    # pcb: keep header items only, copied verbatim (re-serializing would lose string quoting)
+    open(os.path.join(dirpath,f"{name}.kicad_pcb"),"w").write(pcb_header(template_pcb,name))
+    if libtables:
+        write_libtables(dirpath,libtables)
+def pcb_header(template_pcb,name):
+    """an empty board: the template's header items only, copied verbatim (re-serializing would lose string quoting)"""
     s=open(template_pcb).read()
     keep=("version","generator","generator_version","general","paper","layers","setup")
     out="(kicad_pcb\n"
@@ -207,8 +212,7 @@ def write_project(dirpath,name,sheet,template_pro,template_pcb,libtables=None):
     out+='\t(net 0 "")\n)\n'
     out=out.replace("(version 20241229)","(version 20260206)").replace('(generator_version "9.0")','(generator_version "10.0")')
     out=out.replace('(title "Com. module")',f'(title "{name}")')
-    open(os.path.join(dirpath,f"{name}.kicad_pcb"),"w").write(out)
-    if libtables:
-        rel=libtables
+    return out
+def write_libtables(dirpath,rel):
         open(os.path.join(dirpath,"sym-lib-table"),"w").write(f'(sym_lib_table\n  (version 7)\n  (lib (name "clvhd_stack")(type "KiCad")(uri "${{KIPRJMOD}}/{rel}/clvhd_stack.kicad_sym")(options "")(descr "CleverHand stack field symbols"))\n)\n')
         open(os.path.join(dirpath,"fp-lib-table"),"w").write(f'(fp_lib_table\n  (version 7)\n  (lib (name "clvhd_stack")(type "KiCad")(uri "${{KIPRJMOD}}/{rel}/clvhd_stack.pretty")(options "")(descr "CleverHand stack field footprints"))\n)\n')
