@@ -107,6 +107,7 @@ def com_mod_pic():
         "11":g("A2"),"12":g("A1"),"13":g("A0"),"14":"LED_DI","15":"ICSPCLK","16":"ICSPDAT","17":G,"18":P3,"19":g("AUX6"),"20":g("START"),"21":G},lcsc=LC["PIC"])
     s.passive("C","100nF",150,80,P3,G); s.passive("C","1uF",160,80,P3,G)
     s.passive("R","10k",150,110,P3,"MCLR"); s.passive("R","10k",160,110,P3,g("CSB")); s.passive("R","10k",170,110,P3,g("AUX6"))
+    s.passive("R","100k",180,110,g("START"),G,size="0402")   # START low until the firmware drives it (bus README §5.5)
     tp(s,190,80,"ICSPDAT"); tp(s,200,80,"ICSPCLK"); tp(s,210,80,"MCLR")
     button(s,150,140,"MCLR",False)
     bridge_block(s,90,180)
@@ -123,6 +124,7 @@ def com_mod_pak():
         "11":"NC","12":"NC","13":"NC","14":"SWDIO","15":g("STOP_IN"),"16":g("AUX7"),"17":"PAK_SDA","18":"PAK_SCL","19":g("SDA"),"20":g("SCL"),"21":G},lcsc=LC["HC32"])
     s.passive("C","100nF",150,70,P3,G); s.passive("C","1uF",160,70,P3,G); s.passive("C","1uF",170,70,"VCAP",G)
     s.passive("R","10k",150,100,P3,"RESETB"); s.passive("R","10k",160,100,P3,g("CSB")); s.passive("R","10k",170,100,P3,g("AUX6"))
+    s.passive("R","100k",180,100,g("START"),G,size="0402")   # START low until the firmware drives it (bus README §5.5)
     s.passive("R","4.7k",150,130,P3,"PAK_SDA"); s.passive("R","4.7k",160,130,P3,"PAK_SCL")
     tp(s,190,70,"SWDIO"); tp(s,200,70,"G:STOP_IN"); tp(s,210,70,"RESETB")
     s.text("SWCLK is shared with STOP_IN as in v2",185,62,1.3)
@@ -188,8 +190,9 @@ def battery_block(s,x,y,ldo):
         s.part("U","00_lcsc","AP2112K-3.3TRG1",x+40,y+45,{"1":VB,"3":VB,"2":G,"5":P3,"4":"NC"},lcsc=LC["AP"])
     s.passive("C","1uF",x+70,y+45,VB,G); s.passive("C","1uF",x+80,y+45,P3,G); s.passive("C","10uF",x+90,y+45,P3,G,size="0402")
 def dac_block(s,x,y):
-    s.text_box("AREF DAC (optional): VOUTA -> AREF",x-18,y-24,70,46)
-    s.part("U","00_lcsc","MCP4728A0T-E_UN",x,y,{"1":P3,"10":G,"2":g("SCL_L"),"3":g("SDA_L"),"4":G,"5":"NC","6":g("AREF"),"7":"NC","8":"NC","9":"NC"},lcsc=LC["DAC"])
+    s.text_box("AREF DAC (optional): VOUTA -> 0R (DNP) -> AREF. Fit the 0R only when the setup uses AREF as a DC reference, never with the RLD bus (bus README §3.5).",x-18,y-24,70,46)
+    s.part("U","00_lcsc","MCP4728A0T-E_UN",x,y,{"1":P3,"10":G,"2":g("SCL_L"),"3":g("SDA_L"),"4":G,"5":"NC","6":"DAC_A","7":"NC","8":"NC","9":"NC"},lcsc=LC["DAC"])
+    s.part("R","Device","R",x+42,y,{"1":"DAC_A","2":g("AREF")},value="0R AREF",footprint="Resistor_SMD:R_0402_1005Metric",stub=1.27,dnp=True)
     s.passive("C","100nF",x+30,y,P3,G)
 # ============ CTRL_NRF52840 ============
 def ctrl_nrf():
@@ -202,6 +205,7 @@ def ctrl_nrf():
         "7":g("SDA_L"),"11":"NC","13":"NC","18":g("SCL_L")},lcsc=LC["E73"])
     s.passive("R","10k",220,58,P3,g("SDA_L"),size="0402"); s.passive("R","10k",232,58,P3,g("SCL_L"),size="0402")   # private I2C pull-ups
     s.passive("R","1M",310,170,g("STOP_IN"),G,size="0402")   # bus 3V3 sense pull-down (interfaces §8)
+    s.passive("R","100k",322,170,g("START"),G,size="0402")   # START low until the firmware drives it (bus README §5.5)
     s.passive("C","100nF",150,60,P3,G); s.passive("C","10uF",160,60,P3,G,size="0402")
     button(s,150,90,"RESET"); button(s,190,90,"BTN")
     tp(s,150,120,"SWDIO"); tp(s,160,120,"SWCLK"); tp(s,170,120,"RESET")
@@ -223,6 +227,7 @@ def ctrl_esp():
         "6":g("SDA"),"7":g("SCL"),"8":g("DRDY"),"23":g("SCL_L"),"24":g("START"),"27":g("AUX6"),"43":"LED_DI","38":"BTN","39":"AUX0_MCU","40":"AUX1_MCU","41":"AUX2_MCU","42":g("CLK"),"44":"CHG_STAT","45":"AUX3_MCU",
         "21":g("STOP_IN"),"22":g("SDA_L"),"28":"NC","30":"NC","31":"NC","32":"NC","33":"NC","34":"NC","35":"NC","36":"NC","37":"NC","47":"NC","48":"NC","51":"NC","52":"NC"},lcsc=LC["ESP"])
     s.passive("R","1M",310,170,g("STOP_IN"),G,size="0402")   # bus 3V3 sense pull-down (interfaces §8)
+    s.passive("R","100k",322,170,g("START"),G,size="0402")   # START low until the firmware drives it (bus README §5.5)
     s.passive("R","10k",220,58,P3,g("SDA_L"),size="0402"); s.passive("R","10k",232,58,P3,g("SCL_L"),size="0402")   # private I2C pull-ups
     s.passive("C","10uF",150,60,P3,G,size="0402"); s.passive("C","100nF",160,60,P3,G); s.passive("C","100nF",170,60,P3,G); s.passive("C","100nF",180,60,P3,G); s.passive("C","1uF",190,60,P3,G)
     s.text("CHIP_PU: 10k pull-up + 1uF (RC reset), reset button. GPIO0: 10k pull-up + boot button.",150,80,1.3)
@@ -260,7 +265,9 @@ def adpt_v2():
     s=Sheet("ADPT_V2","ADPT_V2 - adapter: DF40 H20 receptacle to the v2 single-row submodule pins")
     s.text("Sits under a v3 master (COM or CTRL). Top DS = H20; the v2 submodule solders on the 1x8 1.27 mm row on the bottom face (v2 row order: 3V3 GND CLK POCI PICO SCLK CSB AREF). No DP: the v2 board is the last board of the stack.",20,20,1.8)
     stack_hmi(s,120,110,last=True,used=("3V3","GND","CLK","POCI","PICO","SCLK","CSB","AREF"))
-    s.part("J","Connector_Generic","Conn_01x08",220,110,{"1":P3,"2":G,"3":g("CLK"),"4":g("POCI"),"5":g("PICO"),"6":g("SCLK"),"7":g("CSB"),"8":g("AREF")},
+    s.part("JP","Jumper","SolderJumper_2_Bridged",190,140,{"1":g("AREF"),"2":"V2_AREF"},footprint=JPB,value="AREF",
+           desc="bridged by default (v2 behaviour); cut when the setup uses AREF as the RLD bus (bus README §3.5)")
+    s.part("J","Connector_Generic","Conn_01x08",220,110,{"1":P3,"2":G,"3":g("CLK"),"4":g("POCI"),"5":g("PICO"),"6":g("SCLK"),"7":g("CSB"),"8":"V2_AREF"},
            value="V2 ROW",footprint="Connector_PinHeader_1.27mm:PinHeader_1x08_P1.27mm_Vertical",desc="v2 submodule row, 1x8 1.27 mm PTH, bottom face")
     s.flag("+3.3V",20,200); s.flag("GND",30,200)
     return s

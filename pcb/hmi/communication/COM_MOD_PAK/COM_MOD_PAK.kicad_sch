@@ -6217,6 +6217,16 @@
 	)
 	(wire
 		(pts
+			(xy 181.61 104.14) (xy 181.61 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61d0a146-571c-4322-9574-021da5f9cc1b")
+	)
+	(wire
+		(pts
 			(xy 219.71 283.21) (xy 219.71 284.48)
 		)
 		(stroke
@@ -6274,6 +6284,16 @@
 			(type default)
 		)
 		(uuid "748495cc-53f2-4982-b1a6-7169449e121d")
+	)
+	(wire
+		(pts
+			(xy 181.61 96.52) (xy 181.61 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75625936-5107-4379-b902-4620d256a5bf")
 	)
 	(wire
 		(pts
@@ -8614,6 +8634,30 @@
 		(uuid "de9e5c98-0449-49f8-8193-535f0a7f6432")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 341.63 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "START"
+		(shape input)
+		(at 181.61 95.25 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dfab7736-2829-485d-b800-8f1aa7fa2419")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 181.61 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11235,6 +11279,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 181.61 100.33 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "60cc8ce0-78d5-4098-8b40-6273dbb7e96b")
+		(property "Reference" "R10"
+			(at 183.21 98.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 183.21 101.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 181.61 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 181.61 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 181.61 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7d663043-fb40-41a9-a020-356d77b14c5c")
+		)
+		(pin "2"
+			(uuid "6bc50598-e7fe-4743-80a5-f6fd9c683ce1")
+		)
+		(instances
+			(project "COM_MOD_PAK"
+				(path "/0b29bed4-73ce-4a5a-b1f1-796963dbdd90"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 284.48 199.39 0)
 		(unit 1)
@@ -13838,6 +13960,83 @@
 			(project "COM_MOD_PAK"
 				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
 					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 181.61 106.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c9eb413b-cc5f-464b-9dbb-f549e84c2aaa")
+		(property "Reference" "#PWR050"
+			(at 181.61 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 181.61 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 181.61 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 181.61 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 181.61 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "05ce5472-5ddd-498b-aca7-3ca5eda8fe55")
+		)
+		(instances
+			(project "COM_MOD_PAK"
+				(path "/0b29bed4-73ce-4a5a-b1f1-796963dbdd90"
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)

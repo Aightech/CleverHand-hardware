@@ -238,6 +238,14 @@ def patch_vib_vin():
     s.part("R","Device","R",135,135,{"1":B.P3,"2":B.g("DRV_VDD")},value="0R 3V3",footprint="Resistor_SMD:R_0402_1005Metric",stub=1.27,dnp=True)
     items=add_fragment(items,s); save(path,items); print("saved",path)
 
+def patch_pak_start():
+    """START pull-down (bus README §5.5): H20 START low until the HC32 firmware drives it"""
+    path=f"{REPO}/pcb/hmi/communication/COM_MOD_PAK/COM_MOD_PAK.kicad_sch"; items=load(path)
+    s=Sheet("COM_MOD_PAK","",uuid=root_uuid(items)); s.refcount["#PWR0"]=max_pwr(items)
+    s.refcount["R"]=max([int(m) for it in items for m in re.findall(r'"R(\d+)"',it)]+[0])
+    s.passive("R","100k",182,100,B.g("START"),B.G,size="0402")
+    items=add_fragment(items,s); save(path,items); print("saved",path)
+
 if __name__=="__main__":
     a=sys.argv[1:]
     if a and a[0]=="scan":
@@ -249,4 +257,5 @@ if __name__=="__main__":
     elif a[:1]==["CTRL_SENSE"]: [patch_ctrl_sense(n) for n in a[1:]]
     elif a[:1]==["CTRL_I2C"]: [patch_ctrl_i2c(n) for n in a[1:]]
     elif a==["VIB_VIN"]: patch_vib_vin()
+    elif a==["PAK_START"]: patch_pak_start()
     else: print(__doc__)

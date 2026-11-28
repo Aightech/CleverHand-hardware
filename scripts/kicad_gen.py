@@ -13,11 +13,19 @@ def libtext(lib):
 def libparsed(lib):
     if lib not in _libparsed:
         root=parse(libtext(lib))[0]; _libparsed[lib]={s[1]:s for s in find(root,"symbol")}
+        fb=os.path.join(os.path.dirname(os.path.abspath(__file__)),"lib_fallback",lib+".kicad_sym")
+        if os.path.exists(fb):   # repo copies of symbols missing from the system library
+            for sym in find(parse(open(fb).read())[0],"symbol"): _libparsed[lib].setdefault(sym[1],sym)
     return _libparsed[lib]
+FALLBACK=os.path.join(os.path.dirname(os.path.abspath(__file__)),"lib_fallback")
 def symbol_text(lib,name):
-    """raw text of a top-level symbol definition, with name prefixed by lib"""
+    """raw text of a top-level symbol definition, with name prefixed by lib.
+    Symbols missing from the system library are taken from scripts/lib_fallback/<lib>.kicad_sym (kept in the repo)."""
     s=libtext(lib); key='(symbol "%s"'%name
     ms=list(re.finditer(r'\n[ \t]+'+re.escape(key)+r'(?=[\s)])',s))
+    fb=os.path.join(FALLBACK,lib+".kicad_sym")
+    if not ms and os.path.exists(fb):
+        s=open(fb).read(); ms=list(re.finditer(r'\n[ \t]+'+re.escape(key)+r'(?=[\s)])',s))
     if not ms: raise KeyError(f"{lib}:{name}")
     m=ms[-1]
     i=m.end()-len(key); depth=0; j=i; instr=False
@@ -136,10 +144,13 @@ class Sheet:
         s.power(net,x,y,0)
         s.power("PWR_FLAG",x,y,0)
     def passive(s,kind,value,x,y,net1,net2,size="0201",lcsc=None):
+        """standard passive on Device:*; the LCSC number comes from the user's mapping.csv when not given"""
         lib="Device"; name={"C":"C","R":"R","L":"L"}[kind]
         fp={"C":{"0201":"Capacitor_SMD:C_0201_0603Metric","0402":"Capacitor_SMD:C_0402_1005Metric","0603":"Capacitor_SMD:C_0603_1608Metric"},
             "R":{"0201":"Resistor_SMD:R_0201_0603Metric","0402":"Resistor_SMD:R_0402_1005Metric","0805":"Resistor_SMD:R_0805_2012Metric"},
             "L":{"0201":"Inductor_SMD:L_0201_0603Metric","0402":"Inductor_SMD:L_0402_1005Metric"}}[kind][size]
+        lcsc=lcsc or lcsc_mapping().get((fp.split(":")[1],value))
+        if not lcsc: MISSING_LCSC.add((fp.split(":")[1],value))
         return s.part(kind,lib,name,x,y,{"1":net1,"2":net2},value=value,footprint=fp,lcsc=lcsc,stub=1.27)
     def write(s,path):
         out=f'(kicad_sch\n\t(version 20260306)\n\t(generator "eeschema")\n\t(generator_version "10.0")\n\t(uuid "{s.uuid}")\n\t(paper "{s.paper}")\n\t(title_block\n\t\t(title "{esc(s.title)}")\n\t\t(date "2026-09-05")\n\t\t(rev "0.1")\n\t\t(company "Aightech")\n\t\t(comment 1 "generated draft: parts placed and netted by labels, layout to be tidied")\n\t)\n\t(lib_symbols\n'
@@ -149,6 +160,17 @@ class Sheet:
         out+='\t(sheet_instances\n\t\t(path "/"\n\t\t\t(page "1")\n\t\t)\n\t)\n\t(embedded_fonts no)\n)\n'
         open(path,"w").write(out)
 
+MAPPING_CSV="/home/adev/KICAD/kicad_libs/mapping.csv"     # footprint, value -> LCSC (the user's library mapping)
+MISSING_LCSC=set()
+_mapping=None
+def lcsc_mapping():
+    global _mapping
+    if _mapping is None:
+        import csv
+        _mapping={}
+        if os.path.exists(MAPPING_CSV):
+            for r in csv.DictReader(open(MAPPING_CSV)): _mapping[(r["Footprint"],r["Part Value"])]=r["LCSC Part"]
+    return _mapping
 def write_project(dirpath,name,sheet,template_pro,template_pcb,libtables=None):
     os.makedirs(dirpath,exist_ok=True)
     j=json.load(open(template_pro))
