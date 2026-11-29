@@ -13,9 +13,9 @@ A 2-layer polyimide flex that holds up to twelve `EMG_DAQ_ADS1292` sensing modul
 
 ## Geometry (draft)
 
-One row of twelve modules (12 × 1) for one forearm ring. Each module is 16 × 11 mm (`EMG_DAQ_ADS1292`: DF40 centred on the 16 mm side, 2.5 mm from the edge, two Ø2.1 mm corner holes); pitch 20 mm, so 240 mm of modules. The flex is a 10 mm band over the connectors, with holes matching the modules' corner holes, plus a 40 × 30 mm tab at the start for the CTRL and the logic: about 285 × 30 mm overall. Module and CTRL outlines are drawn on `Dwgs.User` for reference.
+One row of twelve modules (12 × 1) for one forearm ring, option 1 of the build options (one flex strip, fixed length). Each module is 16 × 11 mm (`EMG_DAQ_ADS1292`: DF40 centred on the 16 mm side, 2.5 mm from the edge, two Ø2.1 mm corner holes); pitch 20 mm, so 240 mm of modules. The flex is a 10 mm band over the connectors, with holes matching the modules' corner holes, plus a 40 × 30 mm tab at the start for the CTRL and the logic. Module and CTRL outlines are drawn on `Dwgs.User` for reference.
 
-**Cuttable:** every line runs from the CTRL end along the band, so the strip can be cut between any two modules at the far end (cut marks on both silkscreens); modules 1…k keep working.
+**Fixed dimensions** (dimensioned on `Dwgs.User`): overall 280 × 30 mm; band 240 × 10 mm; CTRL tab 40 × 30 mm; module pitch 20 mm; outer corners R1 mm, inner corners (band/tab) filleted R1.5 mm as tear relief; 24 Ø2.1 mm holes matching the modules' corner holes. Fixed length: 12 positions.
 
 Other ways to build the same 12 × 1 bracelet (zig-zag panel, CTRL folded over the strip, identical segments with shifted chip-select lanes, rigid link boards, rigid-flex, bus chain) are compared in [`docs/img/flex_12x1.svg`](../../../../docs/img/flex_12x1.svg); this draft is option 1.
 
