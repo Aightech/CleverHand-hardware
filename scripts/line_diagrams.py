@@ -919,7 +919,7 @@ def keying():
         x1, x2 = x + ax - 18 * dx, x + ax + 18 * dx
         s.line(x1, y0 + ay + 18, x2, y0 + ay + 18, INK, 2.4); s.arrow(x2, y0 + ay + 18, dx, 0, INK, 7)
         if label: s.text(x + w / 2, y0 + h + 16, label, 11, INK, "middle")
-    marked(40, y + 74, 200, 170, ROLE["sense"][0], "sensing module (43 × 40 mm)", 150, 120)
+    marked(40, y + 74, 200, 170, ROLE["sense"][0], "sensing module (16 × 11 mm)", 150, 120)
     marked(270, y + 64, 250, 190, ROLE["ctrl"][0], "CTRL (radio, USB-C, battery)", 120, 70)
     marked(550, y + 120, 220, 90, ROLE["bus"][0], "bus board (connector strip)", 150, 30)
     # stacked: right vs turned
@@ -1295,105 +1295,172 @@ def mixed_chain():
     s.save("mixed_chain.svg")
 
 
-# ---------------------------------------------------------------------------------------------- flex carrier form factors
-def flex_formfactors():
-    W, H = 1240, 760
+
+
+# ---------------------------------------------------------------------------------------------- 12 x 1 forearm bracelet: build options
+def flex_12x1():
+    W, H = 1300, 1500
     s = Svg(W, H)
-    s.text(24, 34, "Flex carrier for 12 modules: possible form factors", 19, bold=True)
-    s.text(24, 54, "Top view, to scale inside each panel. Module 43 × 40 mm (EMG_DAQ_ADS1292), its DF40 near one corner; the flex runs over the connectors only.", 12, DIM)
-    MW, MH, CX, CY = 43.2, 40.4, 35.2, 31.7          # module and connector offset (mm)
+    s.text(24, 34, "12 × 1 forearm bracelet: build options", 19, bold=True)
+    s.text(24, 54, "Top view, same scale everywhere (3 px per mm). Module 16 × 11 mm (EMG_DAQ_ADS1292), pitch 20 mm: 12 modules = 240 mm, one forearm ring. "
+                   "Flex purple, rigid yellow, FFC grey.", 12, DIM)
+    sc = 3.0
+    MW, MH, P = 16.0, 11.0, 20.0
     FLEX, FLEX_ST = "#7a4fb0", "#5c3a8a"
-    def module(x0, y0, sc, x, y, rot=0, n=None):
-        X, Y = x0 + x * sc, y0 + y * sc
-        s.rect(X, Y, MW * sc, MH * sc, ROLE["sense"][1], ROLE["sense"][0], 3, sw=1.2)
-        cx, cy = (CX, CY) if rot == 0 else (MW - CX, MH - CY)
-        s.rect(X + cx * sc - 3.3 * sc, Y + cy * sc - 1.7 * sc, 6.6 * sc, 3.4 * sc, "#555", rx=1)
-        if n is not None: s.text(X + 4, Y + 12, str(n), 9.5, DIM)
-        return (x + cx, y + cy)
-    def flexpoly(x0, y0, sc, pts, op=0.30):
-        p = " ".join(f"{x0 + a * sc:.1f},{y0 + b * sc:.1f}" for a, b in pts)
-        s.add(f'<polygon points="{p}" fill="{FLEX}" fill-opacity="{op}" stroke="{FLEX_ST}" stroke-width="1.4"/>')
-    def frect(x0, y0, sc, a, b, c, d, op=0.30):
-        flexpoly(x0, y0, sc, [(a, b), (c, b), (c, d), (a, d)], op)
-    def ctrl(x0, y0, sc, x, y, w=36, h=46):
-        s.rect(x0 + x * sc, y0 + y * sc, w * sc, h * sc, ROLE["ctrl"][1], ROLE["ctrl"][0], 4, sw=1.6)
-        s.text(x0 + (x + w / 2) * sc, y0 + (y + h / 2) * sc + 4, "CTRL", 10.5, ROLE["ctrl"][0], "middle", True)
-    def panel_box(x, y, w, h, title, sub, notes):
-        s.rect(x, y, w, h, "#fafafa", "#dddddd", rx=8)
-        s.text(x + 14, y + 24, title, 14, bold=True)
-        s.text(x + 14, y + 41, sub, 11, DIM)
+    def mod(x, y, n=None, rot=False):
+        w, h = (MH, MW) if rot else (MW, MH)
+        s.rect(x, y, w * sc, h * sc, ROLE["sense"][1], ROLE["sense"][0], 2, sw=1)
+        if n: s.text(x + w * sc / 2, y + h * sc / 2 + 4, str(n), 9.5, DIM, "middle")
+    def flex(x, y, w, h, op=0.35, dash=None):
+        s.rect(x, y, w, h, FLEX, FLEX_ST, 3, op=op, sw=1.3, dash=dash)
+    def rigid(x, y, w, h):
+        s.rect(x, y, w, h, ROLE["bus"][1], ROLE["bus"][0], 2, sw=1.2)
+    def ffc(x, y, w, h=8):
+        s.rect(x, y, w, h, "#cccccc", "#999999", 2, sw=1)
+    def ctrl(x, y, w=30 * sc, h=34 * sc, dash=None):
+        s.rect(x, y, w, h, ROLE["ctrl"][1], ROLE["ctrl"][0], 4, sw=1.4, dash=dash, op=0.9)
+        s.text(x + w / 2, y + h / 2 + 4, "CTRL", 10.5, ROLE["ctrl"][0], "middle", True)
+    def row(y, h, n, title, sub, notes, cost):
+        s.rect(14, y, W - 28, h, "#fafafa", "#dddddd", rx=8)
+        s.text(30, y + 24, f"{n} · {title}", 14, bold=True)
+        s.text(30, y + 41, sub, 11, DIM)
+        s.text(W - 30, y + 24, cost, 11.5, DIM, "end", True)
         for i, (c, t) in enumerate(notes):
-            s.circle(x + 20, y + h - 52 + i * 17 - 4, 4, c)
-            s.text(x + 30, y + h - 52 + i * 17, t, 11, INK)
+            s.circle(906, y + 66 + i * 18 - 4, 4, c)
+            s.text(916, y + 66 + i * 18, t, 11, INK)
+    X = 40
+    GOOD, MEH, BAD = K_SHARED, "#d07a00", K_CHAIN
 
-    # ---- A: 2 x 6 band with a wide spine (current draft)
-    x, y, w, h = 20, 70, 590, 300
-    panel_box(x, y, w, h, "A · 2 × 6 band (current draft)", "row B turned 180°: all 12 connectors on one 36 mm spine · ≈ 325 × 88 mm",
-              [(K_SHARED, "one flex strip, simple routing, wraps the forearm along the rows (≈ 276 mm)"),
-               (C_ADDR, "the spine covers the whole width under the connectors"),
-               (K_CHAIN, "wide spine = stiff across the arm; the CTRL tab sticks out at one end")])
-    sc, ox, oy = 1.62, x + 18, y + 90
+    # 1 single strip
+    y = 72
+    row(y, 150, 1, "One flex strip (current draft)", "a 10 mm band over the 12 connectors, CTRL tab at the start · ≈ 285 × 30 mm",
+        [(GOOD, "one part, simplest; small area (≈ 280 × 10 mm band)"),
+         (GOOD, "cut marks between modules: shorten it for a thinner arm"),
+         (MEH, "long and thin: poor panel use, check the fab's maximum length"),
+         (BAD, "one defect scraps all 12 positions")], "cost: low–medium")
+    yy = y + 62
+    flex(X, yy - 6, 40 * sc, 30 * sc); ctrl(X + 5 * sc, yy - 8, 30 * sc, 34 * sc)
+    flex(X + 40 * sc, yy + 2 * sc, 238 * sc, 10 * sc)
+    for k in range(12): mod(X + 40 * sc + 2 * sc + k * P * sc, yy + 4 * sc, k + 1)
+
+    # 2 zig-zag on the panel
+    y = 238
+    row(y, 190, 2, "Zig-zag on the panel, unfolded after assembly", "three runs of 4 joined by U-turns; the U-turns are opened (or folded flat) into one strip",
+        [(GOOD, "panel ≈ 140 × 50 mm (with the CTRL tab) instead of 285 mm long"),
+         (GOOD, "same circuit as 1; only the outline changes"),
+         (MEH, "U-turn zones: no vias, no planes, hatched copper, curved traces"),
+         (MEH, "the opened strip has two 180° turns to stretch out (or keep them as slack)")], "cost: low")
+    yy = y + 58
+    for r in range(3):
+        ry = yy + r * 16 * sc
+        flex(X + 54 * sc, ry, 80 * sc, 10 * sc)
+        order = range(4) if r % 2 == 0 else range(3, -1, -1)
+        for i, k in enumerate(order): mod(X + 54 * sc + 2 * sc + k * P * sc, ry + 1 * sc, r * 4 + i + 1)
+        if r < 2:
+            ux = X + 134 * sc if r % 2 == 0 else X + 44 * sc
+            flex(ux, ry, 10 * sc, 26 * sc)
+    flex(X + 40 * sc, yy, 14 * sc, 10 * sc)
+    flex(X, yy - 6, 40 * sc, 30 * sc); ctrl(X + 5 * sc, yy - 8, 30 * sc, 34 * sc)
+    s.text(X + 150 * sc, yy + 20, "U-turn", 10, FLEX_ST); s.text(X + 150 * sc, yy + 34, "fold zone", 10, FLEX_ST)
+
+    # 3 CTRL folded over the strip
+    y = 444
+    row(y, 150, 3, "CTRL folded over the strip (uses the 3D freedom)", "a short flex neck folded 180°: the CTRL sits on top of modules 1–2 instead of sticking out",
+        [(GOOD, "no tab beyond the ring: compact, nothing to catch"),
+         (GOOD, "combines with 1, 2 or 4"),
+         (MEH, "the neck must bend 180° with ≥ 1 mm radius: single copper layer there"),
+         (MEH, "stack height over modules 1–2 grows by the CTRL (battery!)")], "cost: = base option")
+    yy = y + 62
+    flex(X + 40 * sc, yy + 2 * sc, 238 * sc, 10 * sc)
+    for k in range(12): mod(X + 40 * sc + 2 * sc + k * P * sc, yy + 4 * sc, k + 1)
+    flex(X + 10 * sc, yy + 2 * sc, 30 * sc, 10 * sc, dash="5 3")
+    ctrl(X + 40 * sc, yy - 6, 30 * sc, 24 * sc + 12, dash="6 3")
+    s.text(X + 2, yy + 46, "neck, folded", 10, FLEX_ST)
+
+    # 4 identical segments + FFC
+    y = 610
+    row(y, 160, 4, "Identical segments of 4 (or 6), joined by FFC or board-to-board", "one short flex ordered 3 (or 2) times; small end board with the decoders and the oscillator",
+        [(GOOD, "≈ 80 mm segments: tiny panels, a broken segment is swapped"),
+         (GOOD, "drop or add a segment: 8, 12 or 16 modules"),
+         (MEH, "shifted chip-select lanes keep the segments identical (see below)"),
+         (BAD, "2 connectors per joint; a 24-way FFC between segments")], "cost: low")
+    yy = y + 62
+    rigid(X, yy, 20 * sc, 14 * sc); s.text(X + 10 * sc, yy + 25, "end", 9.5, "#8a6d00", "middle")
+    for g in range(3):
+        gx = X + 26 * sc + g * 84 * sc
+        ffc(gx - 4 * sc, yy + 5 * sc, 6 * sc, 4 * sc)
+        flex(gx + 2 * sc, yy + 2 * sc, 80 * sc, 10 * sc)
+        for k in range(4): mod(gx + 4 * sc + k * P * sc, yy + 3 * sc, g * 4 + k + 1)
+
+    # 5 rigid link boards
+    y = 786
+    row(y, 150, 5, "Rigid link board per module, FFC between them", "a ≈ 14 × 10 mm FR4 board: DF40 header + FFC in + FFC out; the cable sets the spacing",
+        [(GOOD, "cheapest parts (rigid 2-layer + stock FFC), standard assembly"),
+         (GOOD, "any arm size: change the cable length; any module count"),
+         (MEH, "same lane shift as 4, one lane per board"),
+         (BAD, "3 connectors per module: thicker, more contacts to fail")], "cost: lowest")
+    yy = y + 62
+    rigid(X, yy, 30 * sc, 14 * sc); s.text(X + 15 * sc, yy + 25, "end", 9.5, "#8a6d00", "middle")
     for k in range(12):
-        col, row = k % 6, k // 6
-        module(ox, oy, sc, col * 46, row * 43.4, 0 if row == 0 else 180, k + 1)
-    frect(ox, oy, sc, -2, 24, 280, 60)
-    flexpoly(ox, oy, sc, [(280, 18), (318, 18), (318, 66), (280, 66)])
-    ctrl(ox, oy, sc, 281, 19)
+        kx = X + 34 * sc + k * P * sc * 0.97
+        mod(kx, yy + 2 * sc, k + 1)
+        rigid(kx + 1 * sc, yy + 3.5 * sc, 14 * sc, 8 * sc)
+        if k < 11: ffc(kx + 15 * sc, yy + 6 * sc, 5 * sc, 2.5 * sc)
 
-    # ---- B: fishbone
-    x = 630
-    panel_box(x, y, w, h, "B · 2 × 6 fishbone", "same module layout; a narrow spine with one short tab per connector",
-              [(K_SHARED, "more flexible: the spine bends between tabs, modules move on their own"),
-               (C_ADDR, "same electronics and pin-out as A, only the outline changes"),
-               (K_CHAIN, "narrow spine (≈ 10 mm) limits the trace count: 2 layers, 0.1 mm lines")])
-    ox = x + 18
+    # 6 rigid-flex
+    y = 952
+    row(y, 150, 6, "Rigid-flex", "a rigid island under each connector (replaces the stiffeners), flex hinges between them",
+        [(GOOD, "most robust joint support, best for repeated wear"),
+         (GOOD, "the CTRL can be a rigid island of the same part"),
+         (BAD, "several times the price of a plain flex, longer lead time"),
+         (MEH, "worth it once the layout is frozen, not for the first spin")], "cost: high")
+    yy = y + 62
+    flex(X + 40 * sc, yy + 4 * sc, 238 * sc, 6 * sc)
     for k in range(12):
-        col, row = k % 6, k // 6
-        module(ox, oy, sc, col * 46, row * 43.4, 0 if row == 0 else 180, k + 1)
-    frect(ox, oy, sc, -2, 37, 282, 47)
-    for col in range(6):
-        ax = col * 46 + CX
-        frect(ox, oy, sc, ax - 5, 27.5, ax + 5, 37)
-        bx = col * 46 + (MW - CX)
-        frect(ox, oy, sc, bx - 5, 47, bx + 5, 56.5)
-    flexpoly(ox, oy, sc, [(282, 18), (318, 18), (318, 66), (282, 66)])
-    ctrl(ox, oy, sc, 282, 19)
+        kx = X + 40 * sc + 2 * sc + k * P * sc
+        rigid(kx - 2, yy + 2 * sc, 16 * sc + 4, 10 * sc); mod(kx, yy + 13 * sc, k + 1)
+    rigid(X, yy - 6, 36 * sc, 28 * sc); s.text(X + 18 * sc, yy + 40, "CTRL island", 9.5, "#8a6d00", "middle")
 
-    # ---- C: 3 x 4 patch
-    y2 = 390
-    x = 20
-    panel_box(x, y2, w, 350, "C · 3 × 4 patch", "a comb: one trunk, three fingers · ≈ 190 × 140 mm, over one muscle group",
-              [(K_SHARED, "compact: for a dense map of one area (forearm flexors, thigh)"),
-               (C_ADDR, "rows 1 and 2 share one finger (row 2 turned 180°), row 3 has its own"),
-               (K_CHAIN, "does not wrap around a limb: a patch, held by tape or a sleeve")])
-    sc, ox, oy = 1.3, x + 150, y2 + 56
-    rows = [(0, 0), (43.4, 180), (86.8, 0)]
-    for r, (ry, rot) in enumerate(rows):
-        for c in range(4):
-            module(ox, oy, sc, c * 46, ry, rot, r * 4 + c + 1)
-    frect(ox, oy, sc, -2, 25, 186, 58)                    # finger shared by rows 1 and 2
-    frect(ox, oy, sc, 26, 112, 186, 123)                  # finger row 3
-    frect(ox, oy, sc, -14, 25, -2, 123)                   # trunk
-    flexpoly(ox, oy, sc, [(-58, 55), (-14, 55), (-14, 95), (-58, 95)])
-    ctrl(ox, oy, sc, -56, 52, 40, 46)
+    # 7 bus chain
+    y = 1118
+    row(y, 150, 7, "Bus chain (existing design)", "bus board + COM on every module, 18-way cable between nodes",
+        [(GOOD, "already specified and partly drawn; no new board"),
+         (MEH, "2 extra boards per module (bus board + COM): tallest stack"),
+         (BAD, "12 COMs (MCU each): the most expensive per module"),
+         (MEH, "only option that also runs long chains (> 12, up to 31)")], "cost: highest")
+    yy = y + 62
+    ctrl(X, yy - 4, 30 * sc, 30 * sc)
+    for k in range(12):
+        kx = X + 34 * sc + k * P * sc * 0.97
+        mod(kx, yy + 2 * sc, k + 1)
+        s.rect(kx + 1 * sc, yy + 0.5 * sc, 14 * sc, 6 * sc, ROLE["com"][1], ROLE["com"][0], 2, sw=1)
+        if k < 11: ffc(kx + 15 * sc, yy + 2 * sc, 5 * sc, 2 * sc)
 
-    # ---- D: two rings
-    x = 630
-    panel_box(x, y2, w, 350, "D · two 1 × 6 rings", "proximal and distal forearm bracelets joined by a bridge · 2 × (≈ 280 × 44 mm)",
-              [(K_SHARED, "two separate EMG rings: proximal and distal muscles at once"),
-               (C_ADDR, "each ring stays narrow and flexible; the ring spacing is set by the bridge"),
-               (K_CHAIN, "the bridge carries all the far ring's lines: its 6 CS lines plus SPI, CLK, START, power")])
-    sc, ox, oy = 1.45, x + 30, y2 + 56
-    for k in range(6):
-        module(ox, oy, sc, k * 46, 0, 0, k + 1)
-        module(ox, oy, sc, k * 46, 92, 0, k + 7)
-    frect(ox, oy, sc, -2, 26, 282, 37)
-    frect(ox, oy, sc, -2, 118, 282, 129)
-    frect(ox, oy, sc, 282, 26, 296, 129)                  # bridge
-    flexpoly(ox, oy, sc, [(296, 55), (334, 55), (334, 101), (296, 101)])
-    ctrl(ox, oy, sc, 297, 56, 36, 44)
-    s.text(ox + 140 * sc, oy + 80 * sc, "≈ 50 mm between rings (set by the bridge)", 10, DIM, "middle")
-    s.save("flex_formfactors.svg")
+    # lane shift inset
+    y = 1284
+    s.rect(14, y, W - 28, 200, "#f6f2fb", "#d8c9ee", rx=8)
+    s.text(30, y + 24, "Shifted chip-select lanes (options 4 and 5): every segment or link board is identical", 14, bold=True)
+    s.text(30, y + 42, "Each board takes lane 1 for its own module(s) and passes the remaining lanes on, shifted down. Shared lines run straight through. "
+                       "Cutting or unplugging at the far end just drops the last modules.", 11, DIM)
+    for b in range(3):
+        bx, by = 80 + b * 300, y + 62
+        rigid(bx, by, 150, 112); s.text(bx + 75, by + 14, f"board {b + 1}", 10.5, "#8a6d00", "middle", True)
+        for i in range(5):
+            ly = by + 30 + i * 16
+            lane = b + i + 1
+            s.text(bx - 6, ly + 4, f"CS{lane}", 9.5, C_ADDR, "end")
+            if i == 0:
+                s.line(bx, ly, bx + 60, ly, ROLE["sense"][0], 2.2); s.line(bx + 60, ly, bx + 60, by + 112, ROLE["sense"][0], 2.2)
+                s.arrow(bx + 60, by + 112, 0, 1, ROLE["sense"][0], 5)
+            else:
+                s.add(f'<path d="M{bx},{ly} C{bx + 75},{ly} {bx + 75},{ly - 16} {bx + 150},{ly - 16}" fill="none" stroke="{C_ADDR}" stroke-width="1.8"/>')
+        s.text(bx + 66, by + 106, "own module", 9.5, ROLE["sense"][0])
+    s.text(1000, y + 80, "Joint: 12 CS + SPI (3) + START", 11, INK)
+    s.text(1000, y + 96, "+ CLK + DRDY + AREF_RLD + 3V3", 11, INK)
+    s.text(1000, y + 112, "+ 2 GND ≈ 21 lines: 24-way FFC", 11, INK)
+    s.text(1000, y + 136, "DRDY: solder jumper on the first", 11, INK)
+    s.text(1000, y + 152, "module's board only", 11, INK)
+    s.save("flex_12x1.svg")
 
 
 if __name__ == "__main__":
@@ -1409,4 +1476,4 @@ if __name__ == "__main__":
     bus_sense()
     i2c_segments()
     mixed_chain()
-    flex_formfactors()
+    flex_12x1()

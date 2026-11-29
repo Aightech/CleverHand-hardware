@@ -13,14 +13,16 @@ A 2-layer polyimide flex that holds up to twelve `EMG_DAQ_ADS1292` sensing modul
 
 ## Geometry (draft)
 
-Other possible form factors (fishbone, 3 × 4 patch, two rings) are compared in [`docs/img/flex_formfactors.svg`](../../../../docs/img/flex_formfactors.svg); the draft is option A.
+One row of twelve modules (12 × 1) for one forearm ring. Each module is 16 × 11 mm (`EMG_DAQ_ADS1292`: DF40 centred on the 16 mm side, 2.5 mm from the edge, two Ø2.1 mm corner holes); pitch 20 mm, so 240 mm of modules. The flex is a 10 mm band over the connectors, with holes matching the modules' corner holes, plus a 40 × 30 mm tab at the start for the CTRL and the logic: about 285 × 30 mm overall. Module and CTRL outlines are drawn on `Dwgs.User` for reference.
 
-Two rows of six modules (43.2 × 40.4 mm, pitch 46 mm), meant to wrap around the forearm along the rows (6 × 46 = 276 mm). Row B is turned 180° so both rows' connectors sit on one 36 mm wide spine; the outline is the spine plus the CTRL tab (42 × 52 mm), 325 mm long overall. Module and CTRL outlines are drawn on `Dwgs.User` for reference.
+**Cuttable:** every line runs from the CTRL end along the band, so the strip can be cut between any two modules at the far end (cut marks on both silkscreens); modules 1…k keep working.
 
-| Module | Connector | Row | Notes |
-| :-: | :-: | :-: | --- |
-| 1…6 | `CN2`…`CN7` | A (0°) | module 1: RLD leader (`R10` + `R23`), its `DRDY` goes to the CTRL |
-| 7…12 | `CN8`…`CN13` | B (180°) | |
+Other ways to build the same 12 × 1 bracelet (zig-zag panel, CTRL folded over the strip, identical segments with shifted chip-select lanes, rigid link boards, rigid-flex, bus chain) are compared in [`docs/img/flex_12x1.svg`](../../../../docs/img/flex_12x1.svg); this draft is option 1.
+
+| Module | Connector | Notes |
+| :-: | :-: | --- |
+| 1 | `CN2` | RLD leader (`R10` + `R23`), its `DRDY` goes to the CTRL; nearest the CTRL tab |
+| 2…12 | `CN3`…`CN13` | followers (`R23` only) |
 
 ## Signals
 

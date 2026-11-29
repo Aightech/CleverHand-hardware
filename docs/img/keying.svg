@@ -191,7 +191,7 @@
 <circle cx="169.0" cy="823.0" r="3" fill="#222" stroke="none" stroke-width="1.6"/>
 <line x1="172.0" y1="850.0" x2="208.0" y2="850.0" stroke="#222" stroke-width="2.4" stroke-linecap="butt"/>
 <polygon points="208.0,850.0 201.0,854.2 201.0,845.8" fill="#222"/>
-<text x="140.0" y="898.0" font-size="11" fill="#222" text-anchor="middle">sensing module (43 × 40 mm)</text>
+<text x="140.0" y="898.0" font-size="11" fill="#222" text-anchor="middle">sensing module (16 × 11 mm)</text>
 <rect x="270.0" y="702.0" width="250.0" height="190.0" rx="8" fill="#c0392b" fill-opacity="0.08" stroke="#c0392b" stroke-width="1.6"/>
 <rect x="373.0" y="767.0" width="34.0" height="10.0" rx="2" fill="#555" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
 <circle cx="369.0" cy="763.0" r="3" fill="#222" stroke="none" stroke-width="1.6"/>

@@ -21,7 +21,7 @@ image: /images/FLEX_ADS12_LDtop.png
 location: CleverHand-hardware/pcb/tool/carrier
 
 # Hardware intent
-description: Flex carrier for up to 12 EMG_DAQ_ADS1292 sensing modules and one MCU module (CTRL). Replaces the bus for a dense array - one chip-select per module from two 74HC138, one oscillator for every ADC clock, START to all, DRDY from module 1, AREF as the shared right-leg-drive bus.
+description: Flex carrier, 12 x 1 forearm bracelet, for up to 12 EMG_DAQ_ADS1292 sensing modules and one MCU module (CTRL); cuttable between modules. Replaces the bus for a dense array - one chip-select per module from two 74HC138, one oscillator for every ADC clock, START to all, DRDY from module 1, AREF as the shared right-leg-drive bus.
 
 intended_use:
   - Research

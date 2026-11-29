@@ -1,0 +1,403 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1500" viewBox="0 0 1300 1500" font-family="Helvetica, Arial, sans-serif">
+<rect width="1300" height="1500" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">12 × 1 forearm bracelet: build options</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">Top view, same scale everywhere (3 px per mm). Module 16 × 11 mm (EMG_DAQ_ADS1292), pitch 20 mm: 12 modules = 240 mm, one forearm ring. Flex purple, rigid yellow, FFC grey.</text>
+<rect x="14.0" y="72.0" width="1272.0" height="150.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="30.0" y="96.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">1 · One flex strip (current draft)</text>
+<text x="30.0" y="113.0" font-size="11" fill="#666" text-anchor="start">a 10 mm band over the 12 connectors, CTRL tab at the start · ≈ 285 × 30 mm</text>
+<text x="1270.0" y="96.0" font-size="11.5" fill="#666" text-anchor="end" font-weight="bold">cost: low–medium</text>
+<circle cx="906.0" cy="134.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="138.0" font-size="11" fill="#222" text-anchor="start">one part, simplest; small area (≈ 280 × 10 mm band)</text>
+<circle cx="906.0" cy="152.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="156.0" font-size="11" fill="#222" text-anchor="start">cut marks between modules: shorten it for a thinner arm</text>
+<circle cx="906.0" cy="170.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="174.0" font-size="11" fill="#222" text-anchor="start">long and thin: poor panel use, check the fab's maximum length</text>
+<circle cx="906.0" cy="188.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="192.0" font-size="11" fill="#222" text-anchor="start">one defect scraps all 12 positions</text>
+<rect x="40.0" y="128.0" width="120.0" height="90.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="55.0" y="126.0" width="90.0" height="102.0" rx="4" fill="#f6dcd9" fill-opacity="0.9" stroke="#c0392b" stroke-width="1.4"/>
+<text x="100.0" y="181.0" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="bold">CTRL</text>
+<rect x="160.0" y="140.0" width="714.0" height="30.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="166.0" y="146.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="190.0" y="166.5" font-size="9.5" fill="#666" text-anchor="middle">1</text>
+<rect x="226.0" y="146.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="250.0" y="166.5" font-size="9.5" fill="#666" text-anchor="middle">2</text>
+<rect x="286.0" y="146.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="310.0" y="166.5" font-size="9.5" fill="#666" text-anchor="middle">3</text>
+<rect x="346.0" y="146.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="370.0" y="166.5" font-size="9.5" fill="#666" text-anchor="middle">4</text>
+<rect x="406.0" y="146.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="430.0" y="166.5" font-size="9.5" fill="#666" text-anchor="middle">5</text>
+<rect x="466.0" y="146.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="490.0" y="166.5" font-size="9.5" fill="#666" text-anchor="middle">6</text>
+<rect x="526.0" y="146.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="550.0" y="166.5" font-size="9.5" fill="#666" text-anchor="middle">7</text>
+<rect x="586.0" y="146.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="610.0" y="166.5" font-size="9.5" fill="#666" text-anchor="middle">8</text>
+<rect x="646.0" y="146.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="670.0" y="166.5" font-size="9.5" fill="#666" text-anchor="middle">9</text>
+<rect x="706.0" y="146.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="730.0" y="166.5" font-size="9.5" fill="#666" text-anchor="middle">10</text>
+<rect x="766.0" y="146.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="790.0" y="166.5" font-size="9.5" fill="#666" text-anchor="middle">11</text>
+<rect x="826.0" y="146.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="850.0" y="166.5" font-size="9.5" fill="#666" text-anchor="middle">12</text>
+<rect x="14.0" y="238.0" width="1272.0" height="190.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="30.0" y="262.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">2 · Zig-zag on the panel, unfolded after assembly</text>
+<text x="30.0" y="279.0" font-size="11" fill="#666" text-anchor="start">three runs of 4 joined by U-turns; the U-turns are opened (or folded flat) into one strip</text>
+<text x="1270.0" y="262.0" font-size="11.5" fill="#666" text-anchor="end" font-weight="bold">cost: low</text>
+<circle cx="906.0" cy="300.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="304.0" font-size="11" fill="#222" text-anchor="start">panel ≈ 140 × 50 mm (with the CTRL tab) instead of 285 mm long</text>
+<circle cx="906.0" cy="318.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="322.0" font-size="11" fill="#222" text-anchor="start">same circuit as 1; only the outline changes</text>
+<circle cx="906.0" cy="336.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="340.0" font-size="11" fill="#222" text-anchor="start">U-turn zones: no vias, no planes, hatched copper, curved traces</text>
+<circle cx="906.0" cy="354.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="358.0" font-size="11" fill="#222" text-anchor="start">the opened strip has two 180° turns to stretch out (or keep them as slack)</text>
+<rect x="202.0" y="296.0" width="240.0" height="30.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="208.0" y="299.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="232.0" y="319.5" font-size="9.5" fill="#666" text-anchor="middle">1</text>
+<rect x="268.0" y="299.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="292.0" y="319.5" font-size="9.5" fill="#666" text-anchor="middle">2</text>
+<rect x="328.0" y="299.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="352.0" y="319.5" font-size="9.5" fill="#666" text-anchor="middle">3</text>
+<rect x="388.0" y="299.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="412.0" y="319.5" font-size="9.5" fill="#666" text-anchor="middle">4</text>
+<rect x="442.0" y="296.0" width="30.0" height="78.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="202.0" y="344.0" width="240.0" height="30.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="388.0" y="347.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="412.0" y="367.5" font-size="9.5" fill="#666" text-anchor="middle">5</text>
+<rect x="328.0" y="347.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="352.0" y="367.5" font-size="9.5" fill="#666" text-anchor="middle">6</text>
+<rect x="268.0" y="347.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="292.0" y="367.5" font-size="9.5" fill="#666" text-anchor="middle">7</text>
+<rect x="208.0" y="347.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="232.0" y="367.5" font-size="9.5" fill="#666" text-anchor="middle">8</text>
+<rect x="172.0" y="344.0" width="30.0" height="78.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="202.0" y="392.0" width="240.0" height="30.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="208.0" y="395.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="232.0" y="415.5" font-size="9.5" fill="#666" text-anchor="middle">9</text>
+<rect x="268.0" y="395.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="292.0" y="415.5" font-size="9.5" fill="#666" text-anchor="middle">10</text>
+<rect x="328.0" y="395.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="352.0" y="415.5" font-size="9.5" fill="#666" text-anchor="middle">11</text>
+<rect x="388.0" y="395.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="412.0" y="415.5" font-size="9.5" fill="#666" text-anchor="middle">12</text>
+<rect x="160.0" y="296.0" width="42.0" height="30.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="40.0" y="290.0" width="120.0" height="90.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="55.0" y="288.0" width="90.0" height="102.0" rx="4" fill="#f6dcd9" fill-opacity="0.9" stroke="#c0392b" stroke-width="1.4"/>
+<text x="100.0" y="343.0" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="bold">CTRL</text>
+<text x="490.0" y="316.0" font-size="10" fill="#5c3a8a" text-anchor="start">U-turn</text>
+<text x="490.0" y="330.0" font-size="10" fill="#5c3a8a" text-anchor="start">fold zone</text>
+<rect x="14.0" y="444.0" width="1272.0" height="150.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="30.0" y="468.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">3 · CTRL folded over the strip (uses the 3D freedom)</text>
+<text x="30.0" y="485.0" font-size="11" fill="#666" text-anchor="start">a short flex neck folded 180°: the CTRL sits on top of modules 1–2 instead of sticking out</text>
+<text x="1270.0" y="468.0" font-size="11.5" fill="#666" text-anchor="end" font-weight="bold">cost: = base option</text>
+<circle cx="906.0" cy="506.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="510.0" font-size="11" fill="#222" text-anchor="start">no tab beyond the ring: compact, nothing to catch</text>
+<circle cx="906.0" cy="524.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="528.0" font-size="11" fill="#222" text-anchor="start">combines with 1, 2 or 4</text>
+<circle cx="906.0" cy="542.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="546.0" font-size="11" fill="#222" text-anchor="start">the neck must bend 180° with ≥ 1 mm radius: single copper layer there</text>
+<circle cx="906.0" cy="560.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="564.0" font-size="11" fill="#222" text-anchor="start">stack height over modules 1–2 grows by the CTRL (battery!)</text>
+<rect x="160.0" y="512.0" width="714.0" height="30.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="166.0" y="518.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="190.0" y="538.5" font-size="9.5" fill="#666" text-anchor="middle">1</text>
+<rect x="226.0" y="518.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="250.0" y="538.5" font-size="9.5" fill="#666" text-anchor="middle">2</text>
+<rect x="286.0" y="518.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="310.0" y="538.5" font-size="9.5" fill="#666" text-anchor="middle">3</text>
+<rect x="346.0" y="518.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="370.0" y="538.5" font-size="9.5" fill="#666" text-anchor="middle">4</text>
+<rect x="406.0" y="518.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="430.0" y="538.5" font-size="9.5" fill="#666" text-anchor="middle">5</text>
+<rect x="466.0" y="518.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="490.0" y="538.5" font-size="9.5" fill="#666" text-anchor="middle">6</text>
+<rect x="526.0" y="518.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="550.0" y="538.5" font-size="9.5" fill="#666" text-anchor="middle">7</text>
+<rect x="586.0" y="518.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="610.0" y="538.5" font-size="9.5" fill="#666" text-anchor="middle">8</text>
+<rect x="646.0" y="518.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="670.0" y="538.5" font-size="9.5" fill="#666" text-anchor="middle">9</text>
+<rect x="706.0" y="518.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="730.0" y="538.5" font-size="9.5" fill="#666" text-anchor="middle">10</text>
+<rect x="766.0" y="518.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="790.0" y="538.5" font-size="9.5" fill="#666" text-anchor="middle">11</text>
+<rect x="826.0" y="518.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="850.0" y="538.5" font-size="9.5" fill="#666" text-anchor="middle">12</text>
+<rect x="70.0" y="512.0" width="90.0" height="30.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3" stroke-dasharray="5 3"/>
+<rect x="160.0" y="500.0" width="90.0" height="84.0" rx="4" fill="#f6dcd9" fill-opacity="0.9" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="6 3"/>
+<text x="205.0" y="546.0" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="bold">CTRL</text>
+<text x="42.0" y="552.0" font-size="10" fill="#5c3a8a" text-anchor="start">neck, folded</text>
+<rect x="14.0" y="610.0" width="1272.0" height="160.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="30.0" y="634.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">4 · Identical segments of 4 (or 6), joined by FFC or board-to-board</text>
+<text x="30.0" y="651.0" font-size="11" fill="#666" text-anchor="start">one short flex ordered 3 (or 2) times; small end board with the decoders and the oscillator</text>
+<text x="1270.0" y="634.0" font-size="11.5" fill="#666" text-anchor="end" font-weight="bold">cost: low</text>
+<circle cx="906.0" cy="672.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="676.0" font-size="11" fill="#222" text-anchor="start">≈ 80 mm segments: tiny panels, a broken segment is swapped</text>
+<circle cx="906.0" cy="690.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="694.0" font-size="11" fill="#222" text-anchor="start">drop or add a segment: 8, 12 or 16 modules</text>
+<circle cx="906.0" cy="708.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="712.0" font-size="11" fill="#222" text-anchor="start">shifted chip-select lanes keep the segments identical (see below)</text>
+<circle cx="906.0" cy="726.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="730.0" font-size="11" fill="#222" text-anchor="start">2 connectors per joint; a 24-way FFC between segments</text>
+<rect x="40.0" y="672.0" width="60.0" height="42.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<text x="70.0" y="697.0" font-size="9.5" fill="#8a6d00" text-anchor="middle">end</text>
+<rect x="106.0" y="687.0" width="18.0" height="12.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="124.0" y="678.0" width="240.0" height="30.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="130.0" y="681.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="154.0" y="701.5" font-size="9.5" fill="#666" text-anchor="middle">1</text>
+<rect x="190.0" y="681.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="214.0" y="701.5" font-size="9.5" fill="#666" text-anchor="middle">2</text>
+<rect x="250.0" y="681.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="274.0" y="701.5" font-size="9.5" fill="#666" text-anchor="middle">3</text>
+<rect x="310.0" y="681.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="334.0" y="701.5" font-size="9.5" fill="#666" text-anchor="middle">4</text>
+<rect x="358.0" y="687.0" width="18.0" height="12.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="376.0" y="678.0" width="240.0" height="30.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="382.0" y="681.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="406.0" y="701.5" font-size="9.5" fill="#666" text-anchor="middle">5</text>
+<rect x="442.0" y="681.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="466.0" y="701.5" font-size="9.5" fill="#666" text-anchor="middle">6</text>
+<rect x="502.0" y="681.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="526.0" y="701.5" font-size="9.5" fill="#666" text-anchor="middle">7</text>
+<rect x="562.0" y="681.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="586.0" y="701.5" font-size="9.5" fill="#666" text-anchor="middle">8</text>
+<rect x="610.0" y="687.0" width="18.0" height="12.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="628.0" y="678.0" width="240.0" height="30.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="634.0" y="681.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="658.0" y="701.5" font-size="9.5" fill="#666" text-anchor="middle">9</text>
+<rect x="694.0" y="681.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="718.0" y="701.5" font-size="9.5" fill="#666" text-anchor="middle">10</text>
+<rect x="754.0" y="681.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="778.0" y="701.5" font-size="9.5" fill="#666" text-anchor="middle">11</text>
+<rect x="814.0" y="681.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="838.0" y="701.5" font-size="9.5" fill="#666" text-anchor="middle">12</text>
+<rect x="14.0" y="786.0" width="1272.0" height="150.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="30.0" y="810.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">5 · Rigid link board per module, FFC between them</text>
+<text x="30.0" y="827.0" font-size="11" fill="#666" text-anchor="start">a ≈ 14 × 10 mm FR4 board: DF40 header + FFC in + FFC out; the cable sets the spacing</text>
+<text x="1270.0" y="810.0" font-size="11.5" fill="#666" text-anchor="end" font-weight="bold">cost: lowest</text>
+<circle cx="906.0" cy="848.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="852.0" font-size="11" fill="#222" text-anchor="start">cheapest parts (rigid 2-layer + stock FFC), standard assembly</text>
+<circle cx="906.0" cy="866.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="870.0" font-size="11" fill="#222" text-anchor="start">any arm size: change the cable length; any module count</text>
+<circle cx="906.0" cy="884.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="888.0" font-size="11" fill="#222" text-anchor="start">same lane shift as 4, one lane per board</text>
+<circle cx="906.0" cy="902.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="906.0" font-size="11" fill="#222" text-anchor="start">3 connectors per module: thicker, more contacts to fail</text>
+<rect x="40.0" y="848.0" width="90.0" height="42.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<text x="85.0" y="873.0" font-size="9.5" fill="#8a6d00" text-anchor="middle">end</text>
+<rect x="142.0" y="854.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="166.0" y="874.5" font-size="9.5" fill="#666" text-anchor="middle">1</text>
+<rect x="145.0" y="858.5" width="42.0" height="24.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="187.0" y="866.0" width="15.0" height="7.5" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="200.2" y="854.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="224.2" y="874.5" font-size="9.5" fill="#666" text-anchor="middle">2</text>
+<rect x="203.2" y="858.5" width="42.0" height="24.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="245.2" y="866.0" width="15.0" height="7.5" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="258.4" y="854.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="282.4" y="874.5" font-size="9.5" fill="#666" text-anchor="middle">3</text>
+<rect x="261.4" y="858.5" width="42.0" height="24.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="303.4" y="866.0" width="15.0" height="7.5" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="316.6" y="854.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="340.6" y="874.5" font-size="9.5" fill="#666" text-anchor="middle">4</text>
+<rect x="319.6" y="858.5" width="42.0" height="24.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="361.6" y="866.0" width="15.0" height="7.5" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="374.8" y="854.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="398.8" y="874.5" font-size="9.5" fill="#666" text-anchor="middle">5</text>
+<rect x="377.8" y="858.5" width="42.0" height="24.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="419.8" y="866.0" width="15.0" height="7.5" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="433.0" y="854.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="457.0" y="874.5" font-size="9.5" fill="#666" text-anchor="middle">6</text>
+<rect x="436.0" y="858.5" width="42.0" height="24.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="478.0" y="866.0" width="15.0" height="7.5" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="491.2" y="854.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="515.2" y="874.5" font-size="9.5" fill="#666" text-anchor="middle">7</text>
+<rect x="494.2" y="858.5" width="42.0" height="24.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="536.2" y="866.0" width="15.0" height="7.5" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="549.4" y="854.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="573.4" y="874.5" font-size="9.5" fill="#666" text-anchor="middle">8</text>
+<rect x="552.4" y="858.5" width="42.0" height="24.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="594.4" y="866.0" width="15.0" height="7.5" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="607.6" y="854.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="631.6" y="874.5" font-size="9.5" fill="#666" text-anchor="middle">9</text>
+<rect x="610.6" y="858.5" width="42.0" height="24.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="652.6" y="866.0" width="15.0" height="7.5" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="665.8" y="854.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="689.8" y="874.5" font-size="9.5" fill="#666" text-anchor="middle">10</text>
+<rect x="668.8" y="858.5" width="42.0" height="24.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="710.8" y="866.0" width="15.0" height="7.5" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="724.0" y="854.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="748.0" y="874.5" font-size="9.5" fill="#666" text-anchor="middle">11</text>
+<rect x="727.0" y="858.5" width="42.0" height="24.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="769.0" y="866.0" width="15.0" height="7.5" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="782.2" y="854.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="806.2" y="874.5" font-size="9.5" fill="#666" text-anchor="middle">12</text>
+<rect x="785.2" y="858.5" width="42.0" height="24.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="14.0" y="952.0" width="1272.0" height="150.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="30.0" y="976.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">6 · Rigid-flex</text>
+<text x="30.0" y="993.0" font-size="11" fill="#666" text-anchor="start">a rigid island under each connector (replaces the stiffeners), flex hinges between them</text>
+<text x="1270.0" y="976.0" font-size="11.5" fill="#666" text-anchor="end" font-weight="bold">cost: high</text>
+<circle cx="906.0" cy="1014.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="1018.0" font-size="11" fill="#222" text-anchor="start">most robust joint support, best for repeated wear</text>
+<circle cx="906.0" cy="1032.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="1036.0" font-size="11" fill="#222" text-anchor="start">the CTRL can be a rigid island of the same part</text>
+<circle cx="906.0" cy="1050.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="1054.0" font-size="11" fill="#222" text-anchor="start">several times the price of a plain flex, longer lead time</text>
+<circle cx="906.0" cy="1068.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="1072.0" font-size="11" fill="#222" text-anchor="start">worth it once the layout is frozen, not for the first spin</text>
+<rect x="160.0" y="1026.0" width="714.0" height="18.0" rx="3" fill="#7a4fb0" fill-opacity="0.35" stroke="#5c3a8a" stroke-width="1.3"/>
+<rect x="164.0" y="1020.0" width="52.0" height="30.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="166.0" y="1053.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="190.0" y="1073.5" font-size="9.5" fill="#666" text-anchor="middle">1</text>
+<rect x="224.0" y="1020.0" width="52.0" height="30.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="226.0" y="1053.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="250.0" y="1073.5" font-size="9.5" fill="#666" text-anchor="middle">2</text>
+<rect x="284.0" y="1020.0" width="52.0" height="30.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="286.0" y="1053.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="310.0" y="1073.5" font-size="9.5" fill="#666" text-anchor="middle">3</text>
+<rect x="344.0" y="1020.0" width="52.0" height="30.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="346.0" y="1053.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="370.0" y="1073.5" font-size="9.5" fill="#666" text-anchor="middle">4</text>
+<rect x="404.0" y="1020.0" width="52.0" height="30.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="406.0" y="1053.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="430.0" y="1073.5" font-size="9.5" fill="#666" text-anchor="middle">5</text>
+<rect x="464.0" y="1020.0" width="52.0" height="30.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="466.0" y="1053.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="490.0" y="1073.5" font-size="9.5" fill="#666" text-anchor="middle">6</text>
+<rect x="524.0" y="1020.0" width="52.0" height="30.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="526.0" y="1053.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="550.0" y="1073.5" font-size="9.5" fill="#666" text-anchor="middle">7</text>
+<rect x="584.0" y="1020.0" width="52.0" height="30.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="586.0" y="1053.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="610.0" y="1073.5" font-size="9.5" fill="#666" text-anchor="middle">8</text>
+<rect x="644.0" y="1020.0" width="52.0" height="30.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="646.0" y="1053.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="670.0" y="1073.5" font-size="9.5" fill="#666" text-anchor="middle">9</text>
+<rect x="704.0" y="1020.0" width="52.0" height="30.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="706.0" y="1053.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="730.0" y="1073.5" font-size="9.5" fill="#666" text-anchor="middle">10</text>
+<rect x="764.0" y="1020.0" width="52.0" height="30.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="766.0" y="1053.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="790.0" y="1073.5" font-size="9.5" fill="#666" text-anchor="middle">11</text>
+<rect x="824.0" y="1020.0" width="52.0" height="30.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<rect x="826.0" y="1053.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="850.0" y="1073.5" font-size="9.5" fill="#666" text-anchor="middle">12</text>
+<rect x="40.0" y="1008.0" width="108.0" height="84.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<text x="94.0" y="1054.0" font-size="9.5" fill="#8a6d00" text-anchor="middle">CTRL island</text>
+<rect x="14.0" y="1118.0" width="1272.0" height="150.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="30.0" y="1142.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">7 · Bus chain (existing design)</text>
+<text x="30.0" y="1159.0" font-size="11" fill="#666" text-anchor="start">bus board + COM on every module, 18-way cable between nodes</text>
+<text x="1270.0" y="1142.0" font-size="11.5" fill="#666" text-anchor="end" font-weight="bold">cost: highest</text>
+<circle cx="906.0" cy="1180.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="1184.0" font-size="11" fill="#222" text-anchor="start">already specified and partly drawn; no new board</text>
+<circle cx="906.0" cy="1198.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="1202.0" font-size="11" fill="#222" text-anchor="start">2 extra boards per module (bus board + COM): tallest stack</text>
+<circle cx="906.0" cy="1216.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="1220.0" font-size="11" fill="#222" text-anchor="start">12 COMs (MCU each): the most expensive per module</text>
+<circle cx="906.0" cy="1234.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="916.0" y="1238.0" font-size="11" fill="#222" text-anchor="start">only option that also runs long chains (&gt; 12, up to 31)</text>
+<rect x="40.0" y="1176.0" width="90.0" height="90.0" rx="4" fill="#f6dcd9" fill-opacity="0.9" stroke="#c0392b" stroke-width="1.4"/>
+<text x="85.0" y="1225.0" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="bold">CTRL</text>
+<rect x="142.0" y="1186.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="166.0" y="1206.5" font-size="9.5" fill="#666" text-anchor="middle">1</text>
+<rect x="145.0" y="1181.5" width="42.0" height="18.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1"/>
+<rect x="187.0" y="1186.0" width="15.0" height="6.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="200.2" y="1186.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="224.2" y="1206.5" font-size="9.5" fill="#666" text-anchor="middle">2</text>
+<rect x="203.2" y="1181.5" width="42.0" height="18.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1"/>
+<rect x="245.2" y="1186.0" width="15.0" height="6.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="258.4" y="1186.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="282.4" y="1206.5" font-size="9.5" fill="#666" text-anchor="middle">3</text>
+<rect x="261.4" y="1181.5" width="42.0" height="18.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1"/>
+<rect x="303.4" y="1186.0" width="15.0" height="6.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="316.6" y="1186.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="340.6" y="1206.5" font-size="9.5" fill="#666" text-anchor="middle">4</text>
+<rect x="319.6" y="1181.5" width="42.0" height="18.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1"/>
+<rect x="361.6" y="1186.0" width="15.0" height="6.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="374.8" y="1186.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="398.8" y="1206.5" font-size="9.5" fill="#666" text-anchor="middle">5</text>
+<rect x="377.8" y="1181.5" width="42.0" height="18.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1"/>
+<rect x="419.8" y="1186.0" width="15.0" height="6.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="433.0" y="1186.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="457.0" y="1206.5" font-size="9.5" fill="#666" text-anchor="middle">6</text>
+<rect x="436.0" y="1181.5" width="42.0" height="18.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1"/>
+<rect x="478.0" y="1186.0" width="15.0" height="6.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="491.2" y="1186.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="515.2" y="1206.5" font-size="9.5" fill="#666" text-anchor="middle">7</text>
+<rect x="494.2" y="1181.5" width="42.0" height="18.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1"/>
+<rect x="536.2" y="1186.0" width="15.0" height="6.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="549.4" y="1186.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="573.4" y="1206.5" font-size="9.5" fill="#666" text-anchor="middle">8</text>
+<rect x="552.4" y="1181.5" width="42.0" height="18.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1"/>
+<rect x="594.4" y="1186.0" width="15.0" height="6.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="607.6" y="1186.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="631.6" y="1206.5" font-size="9.5" fill="#666" text-anchor="middle">9</text>
+<rect x="610.6" y="1181.5" width="42.0" height="18.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1"/>
+<rect x="652.6" y="1186.0" width="15.0" height="6.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="665.8" y="1186.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="689.8" y="1206.5" font-size="9.5" fill="#666" text-anchor="middle">10</text>
+<rect x="668.8" y="1181.5" width="42.0" height="18.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1"/>
+<rect x="710.8" y="1186.0" width="15.0" height="6.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="724.0" y="1186.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="748.0" y="1206.5" font-size="9.5" fill="#666" text-anchor="middle">11</text>
+<rect x="727.0" y="1181.5" width="42.0" height="18.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1"/>
+<rect x="769.0" y="1186.0" width="15.0" height="6.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#999999" stroke-width="1"/>
+<rect x="782.2" y="1186.0" width="48.0" height="33.0" rx="2" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1"/>
+<text x="806.2" y="1206.5" font-size="9.5" fill="#666" text-anchor="middle">12</text>
+<rect x="785.2" y="1181.5" width="42.0" height="18.0" rx="2" fill="#dbe8f7" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1"/>
+<rect x="14.0" y="1284.0" width="1272.0" height="200.0" rx="8" fill="#f6f2fb" fill-opacity="1.0" stroke="#d8c9ee" stroke-width="1.2"/>
+<text x="30.0" y="1308.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">Shifted chip-select lanes (options 4 and 5): every segment or link board is identical</text>
+<text x="30.0" y="1326.0" font-size="11" fill="#666" text-anchor="start">Each board takes lane 1 for its own module(s) and passes the remaining lanes on, shifted down. Shared lines run straight through. Cutting or unplugging at the far end just drops the last modules.</text>
+<rect x="80.0" y="1346.0" width="150.0" height="112.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<text x="155.0" y="1360.0" font-size="10.5" fill="#8a6d00" text-anchor="middle" font-weight="bold">board 1</text>
+<text x="74.0" y="1380.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS1</text>
+<line x1="80.0" y1="1376.0" x2="140.0" y2="1376.0" stroke="#3f8f4f" stroke-width="2.2" stroke-linecap="butt"/>
+<line x1="140.0" y1="1376.0" x2="140.0" y2="1458.0" stroke="#3f8f4f" stroke-width="2.2" stroke-linecap="butt"/>
+<polygon points="140.0,1458.0 137.0,1453.0 143.0,1453.0" fill="#3f8f4f"/>
+<text x="74.0" y="1396.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS2</text>
+<path d="M80,1392 C155,1392 155,1376 230,1376" fill="none" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="74.0" y="1412.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS3</text>
+<path d="M80,1408 C155,1408 155,1392 230,1392" fill="none" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="74.0" y="1428.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS4</text>
+<path d="M80,1424 C155,1424 155,1408 230,1408" fill="none" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="74.0" y="1444.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS5</text>
+<path d="M80,1440 C155,1440 155,1424 230,1424" fill="none" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="146.0" y="1452.0" font-size="9.5" fill="#3f8f4f" text-anchor="start">own module</text>
+<rect x="380.0" y="1346.0" width="150.0" height="112.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<text x="455.0" y="1360.0" font-size="10.5" fill="#8a6d00" text-anchor="middle" font-weight="bold">board 2</text>
+<text x="374.0" y="1380.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS2</text>
+<line x1="380.0" y1="1376.0" x2="440.0" y2="1376.0" stroke="#3f8f4f" stroke-width="2.2" stroke-linecap="butt"/>
+<line x1="440.0" y1="1376.0" x2="440.0" y2="1458.0" stroke="#3f8f4f" stroke-width="2.2" stroke-linecap="butt"/>
+<polygon points="440.0,1458.0 437.0,1453.0 443.0,1453.0" fill="#3f8f4f"/>
+<text x="374.0" y="1396.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS3</text>
+<path d="M380,1392 C455,1392 455,1376 530,1376" fill="none" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="374.0" y="1412.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS4</text>
+<path d="M380,1408 C455,1408 455,1392 530,1392" fill="none" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="374.0" y="1428.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS5</text>
+<path d="M380,1424 C455,1424 455,1408 530,1408" fill="none" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="374.0" y="1444.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS6</text>
+<path d="M380,1440 C455,1440 455,1424 530,1424" fill="none" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="446.0" y="1452.0" font-size="9.5" fill="#3f8f4f" text-anchor="start">own module</text>
+<rect x="680.0" y="1346.0" width="150.0" height="112.0" rx="2" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.2"/>
+<text x="755.0" y="1360.0" font-size="10.5" fill="#8a6d00" text-anchor="middle" font-weight="bold">board 3</text>
+<text x="674.0" y="1380.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS3</text>
+<line x1="680.0" y1="1376.0" x2="740.0" y2="1376.0" stroke="#3f8f4f" stroke-width="2.2" stroke-linecap="butt"/>
+<line x1="740.0" y1="1376.0" x2="740.0" y2="1458.0" stroke="#3f8f4f" stroke-width="2.2" stroke-linecap="butt"/>
+<polygon points="740.0,1458.0 737.0,1453.0 743.0,1453.0" fill="#3f8f4f"/>
+<text x="674.0" y="1396.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS4</text>
+<path d="M680,1392 C755,1392 755,1376 830,1376" fill="none" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="674.0" y="1412.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS5</text>
+<path d="M680,1408 C755,1408 755,1392 830,1392" fill="none" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="674.0" y="1428.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS6</text>
+<path d="M680,1424 C755,1424 755,1408 830,1408" fill="none" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="674.0" y="1444.0" font-size="9.5" fill="#7a4fb0" text-anchor="end">CS7</text>
+<path d="M680,1440 C755,1440 755,1424 830,1424" fill="none" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="746.0" y="1452.0" font-size="9.5" fill="#3f8f4f" text-anchor="start">own module</text>
+<text x="1000.0" y="1364.0" font-size="11" fill="#222" text-anchor="start">Joint: 12 CS + SPI (3) + START</text>
+<text x="1000.0" y="1380.0" font-size="11" fill="#222" text-anchor="start">+ CLK + DRDY + AREF_RLD + 3V3</text>
+<text x="1000.0" y="1396.0" font-size="11" fill="#222" text-anchor="start">+ 2 GND ≈ 21 lines: 24-way FFC</text>
+<text x="1000.0" y="1420.0" font-size="11" fill="#222" text-anchor="start">DRDY: solder jumper on the first</text>
+<text x="1000.0" y="1436.0" font-size="11" fill="#222" text-anchor="start">module's board only</text>
+</svg>
