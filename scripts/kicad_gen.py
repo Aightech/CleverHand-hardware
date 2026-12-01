@@ -70,6 +70,24 @@ class Sheet:
     def text_box(s,txt,x,y,w,h,size=1.27):
         """framed region of interest: box at (x,y) of size (w,h), text at its top-left (wrapped by KiCad)"""
         s.items.append(f'\t(text_box "{esc(txt)}"\n\t\t(exclude_from_sim no)\n\t\t(at {f(x)} {f(y)} 0)\n\t\t(size {f(w)} {f(h)})\n\t\t(margins 0.9525 0.9525 0.9525 0.9525)\n\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type default)\n\t\t)\n\t\t(fill\n\t\t\t(type none)\n\t\t)\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size {size} {size})\n\t\t\t)\n\t\t\t(justify left top)\n\t\t)\n\t\t(uuid "{U()}")\n\t)\n')
+    BLOCK_COLORS={"power":(0,132,132),"reg":(132,0,0),"mcu":(0,72,0),"conn":(0,0,0),"periph":(0,0,194)}
+    def block(s,title,x,y,w,h,kind="periph",note=None,chars=None):
+        """functional frame in the style of lyeons/device and SA_S3: dashed coloured box, bold title, italic note under it
+        (power = teal, regulators = dark red, MCU = green, connectors/programming = black, peripherals = blue)"""
+        r,g_,b=s.BLOCK_COLORS[kind]
+        s.items.append(f'\t(text_box "{esc(title)}"\n\t\t(exclude_from_sim no)\n\t\t(at {f(x)} {f(y)} 0)\n\t\t(size {f(w)} {f(h)})\n\t\t(margins 0.9525 0.9525 0.9525 0.9525)\n\t\t(stroke\n\t\t\t(width 0.3)\n\t\t\t(type dash)\n\t\t\t(color {r} {g_} {b} 1)\n\t\t)\n\t\t(fill\n\t\t\t(type none)\n\t\t)\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1.27 1.27)\n\t\t\t\t(thickness 0.254)\n\t\t\t\t(bold yes)\n\t\t\t)\n\t\t\t(justify left top)\n\t\t)\n\t\t(uuid "{U()}")\n\t)\n')
+        if note:
+            import textwrap
+            n="\n".join(textwrap.wrap(note,chars or max(20,int((w-3)/0.9))))
+            s.items.append(f'\t(text "{esc(n)}"\n\t\t(exclude_from_sim no)\n\t\t(at {f(x+1.27)} {f(y+3.81)} 0)\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1 1)\n\t\t\t\t(italic yes)\n\t\t\t\t(color 0 132 132 1)\n\t\t\t)\n\t\t\t(justify left top)\n\t\t)\n\t\t(uuid "{U()}")\n\t)\n')
+    def arrow(s,pts,color=(132,0,0)):
+        """power-flow arrow (thick polyline + head) between blocks, as on the reference sheets"""
+        import math
+        def line(p,q):
+            s.items.append(f'\t(polyline\n\t\t(pts\n\t\t\t(xy {f(p[0])} {f(p[1])}) (xy {f(q[0])} {f(q[1])})\n\t\t)\n\t\t(stroke\n\t\t\t(width 0.5)\n\t\t\t(type default)\n\t\t\t(color {color[0]} {color[1]} {color[2]} 1)\n\t\t)\n\t\t(uuid "{U()}")\n\t)\n')
+        for p,q in zip(pts,pts[1:]): line(p,q)
+        (x0,y0),(x1,y1)=pts[-2],pts[-1]; a=math.atan2(y1-y0,x1-x0)
+        for da in (2.6,-2.6): line((x1,y1),(x1+2*math.cos(a+da),y1+2*math.sin(a+da)))
     def noconnect(s,x,y):
         s.items.append(f'\t(no_connect\n\t\t(at {f(x)} {f(y)})\n\t\t(uuid "{U()}")\n\t)\n')
     def text(s,txt,x,y,size=1.5):
