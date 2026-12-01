@@ -54,7 +54,8 @@ T, B = "top", "bottom"
 # Same arrangement on both boards (coherence):
 #  - DF40 pair 2.5 mm from the bottom edge, centred, turned 180 deg (module and bus-board zone = bottom 11 mm, x -8..8);
 #  - top face outside the zone: the tall parts (USB-C, radio); top face in the zone (<= 1.2 mm): DS, DAC;
-#  - bottom face in the zone (<= 0.8 mm): charger, gauge, LDO, AUX series R, pull-ups, debug pads (row along y = 1 above the DP);
+#  - bottom face in the zone (<= 0.8 mm): charger, gauge, LDO, AUX series R, pull-ups; the five debug pads in a row 6.4 mm above
+#    the DF40 centre at x = -6, -3, 0, 3, 6 on both boards (one pogo jig for both);
 #  - bottom face outside the zone: battery plug, button; LED on the top-right strip beside the zone, visible in every setup.
 BOARDS = {
     # ---------------------------------------------------------------- nRF54L15: 20 x 20 mm
@@ -100,12 +101,12 @@ BOARDS = {
             "RF1": (7.6, -5.1, 0, B), "R7": (5.5, -6.7, 0, B), "C21": (9.2, 3.4, 90, T), "J2": (7.35, 0.0, 270, B), "SW1": (-8.3, -2.3, 90, B),
             "R1": (-2.0, -6.0, 90, B), "R2": (-2.0, -4.2, 90, B), "R3": (-0.4, -6.0, 90, B), "R4": (-0.4, -1.2, 90, B),
             # bottom, module zone (<= 0.8 mm): pads, charger, gauge, LDO, AUX series R, pull-ups, reset RC, USB TVS, DP
-            "TP1": (-6.0, 3.9, 0, B), "TP2": (-3.0, 3.9, 0, B), "TP3": (0.0, 3.9, 0, B), "TP4": (3.0, 3.9, 0, B), "TP5": (6.0, 3.9, 0, B),
-            "C2": (-7.3, 6.6, 90, B), "U1": (-5.6, 6.6, 0, B), "C3": (-3.9, 6.6, 90, B), "R5": (-5.6, 7.8, 0, B),
-            "U2": (-5.6, 9.9, 0, B), "C4": (-3.7, 9.9, 90, B),
-            "C6": (2.5, 6.6, 90, B), "U4": (5.0, 6.6, 0, B), "C7": (7.3, 6.6, 90, B),
-            "R8": (-1.6, 5.9, 0, B), "C20": (0.4, 5.9, 0, B), "R9": (-1.6, 7.0, 0, B), "D1": (0.4, 7.3, 90, B), "C1": (-1.6, 8.2, 0, B),
-            "R10": (4.0, 9.7, 90, B), "R11": (5.3, 9.7, 90, B), "R12": (6.6, 9.7, 90, B), "R13": (7.9, 9.7, 90, B),
+            "TP1": (-6.0, 4.7, 0, B), "TP2": (-3.0, 4.7, 0, B), "TP3": (0.0, 4.7, 0, B), "TP4": (3.0, 4.7, 0, B), "TP5": (6.0, 4.7, 0, B),
+            "C2": (-7.3, 7.0, 90, B), "U1": (-5.6, 7.0, 0, B), "C3": (-3.9, 7.0, 90, B), "R5": (-5.6, 8.2, 0, B),
+            "U2": (-5.6, 10.2, 0, B), "C4": (-3.7, 10.2, 90, B),
+            "C6": (2.5, 7.0, 90, B), "U4": (5.0, 7.0, 0, B), "C7": (7.3, 7.0, 90, B),
+            "R8": (-1.6, 6.3, 0, B), "C20": (0.4, 6.3, 0, B), "R9": (-1.6, 7.4, 0, B), "D1": (0.4, 7.7, 90, B), "C1": (-1.6, 8.6, 0, B),
+            "R10": (4.0, 10.0, 90, B), "R11": (5.3, 10.0, 90, B), "R12": (6.6, 10.0, 90, B), "R13": (7.9, 10.0, 90, B),
             "R14": (-7.4, 12.9, 0, B), "R15": (-5.6, 12.9, 0, B), "R16": (5.4, 12.9, 0, B), "R17": (7.2, 12.9, 0, B),
             "CN2": (0.0, 11.1, 180, B),
         }),
