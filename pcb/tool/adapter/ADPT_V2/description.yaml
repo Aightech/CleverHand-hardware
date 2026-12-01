@@ -53,7 +53,7 @@ interfaces:
 # Compatibility
 compatible_with:
   - COM_MOD_PIC / COM_MOD_PAK
-  - CTRL_NRF52840 / CTRL_ESP32S3
+  - CTRL_NRF54L15 / CTRL_ESP32S3
   - v2 submodules (EMG_DAQ_ADS1293, EMG_DAQ_ADS1298, EMG_INA331*, IMU_ICM2094, FES_AO4882, VIB_STSPIN240)
 
 # Documentation pointers (relative to module root)

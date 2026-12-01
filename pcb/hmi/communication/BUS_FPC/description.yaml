@@ -54,7 +54,7 @@ interfaces:
 compatible_with:
   - Cleverhand bus (v2 cable pinout)
   - COM_MOD_PIC / COM_MOD_PAK
-  - CTRL_NRF52840 / CTRL_ESP32S3
+  - CTRL_NRF54L15 / CTRL_ESP32S3
 
 # Documentation pointers (relative to module root)
 docs:

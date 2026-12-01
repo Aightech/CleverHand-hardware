@@ -180,7 +180,7 @@ fans out to the joint with straight, via-free traces. `SCLK` (5) faces `GND`
   `SDA_L`/`SCL_L` (PCA9306, `EN` = `¬CSB`); regenerates `STOP_IN` →
   `STOP_OUT`; passes power, SPI, `AREF`, `AUX0`…`AUX3` through. CTRL: drives
   `A0`…`A4`, `STOP_OUT`, `CSB`, `CLK` directly; puts `SDA_L`/`SCL_L` on its
-  second I²C controller (a private bus shared with its gauge and DAC, 10 kΩ pull-ups); reads `STOP_IN` on a GPIO as the bus 3V3 sense (§8); its top DS is
+  second I²C controller (a private bus shared with its charger, gauge and DAC, 10 kΩ pull-ups); reads `STOP_IN` on a GPIO as the bus 3V3 sense (§8); its top DS is
   populated only when it heads a chain.
 - **One master per stack.** A COM cannot sit under a CTRL: both would drive
   `CSB`, the local I²C and `STOP_OUT`, and the COM needs B20 where the CTRL

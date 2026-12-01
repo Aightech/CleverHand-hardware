@@ -54,7 +54,7 @@ platform) with an SLG46826 socket adapter.
 | Ribbon cable | 18-conductor, 0.635 mm pitch, 28 AWG | — |
 | STOP link connector | JST SM02B-SRSS-TB (SH 1.0 mm, 2-pin, side entry) + SHR-02V-S housings and pre-crimped wires | 1 + cable |
 
-## A5 CTRL_NRF52840
+## A5 CTRL_NRF52840 (superseded by CTRL_NRF54L15, 2026-12)
 
 | Function | Part | Package | Qty |
 | --- | --- | --- | :-: |

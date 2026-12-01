@@ -3,36 +3,33 @@
 > **Status:** KiCad project created with a generated draft schematic (all parts placed with values and nets attached by labels, no wiring tidy-up, empty PCB). Generator: `scripts/boards.py`. Plots below appear after running the jobset.
 
 
-Same role and DF40 stack joint as `CTRL_NRF52840`, with a chip-down ESP32-S3 for the
-Wi-Fi / BLE / USB comparison. RF, antenna and power blocks follow `MONO_CTRL`
-(ESP32-C3 chip-down), charger and gauge follow `XIAO_COM`. See
-[`docs/bus/interfaces.md`](../../../../docs/bus/interfaces.md).
+Same role and DF40 stack joint as `CTRL_NRF54L15`, with a chip-down ESP32-S3 for the Wi-Fi / BLE / USB comparison. The ESP32-S3 core, RF chain and crystal are copied from axonctrl `SA_S3_RHD2132` (Wi-Fi validated 2026-01); the power block is the lyeons V6 one shared with `CTRL_NRF54L15`. Target outline: smaller than 20 × 20 mm. See [`docs/bus/interfaces.md`](../../../../docs/bus/interfaces.md).
 
 ## Function
 
-Identical block diagram to `CTRL_NRF52840` with the ESP32-S3FH4R2 in place of
-the nRF module; the S3 GPIO matrix routes SPI, I²C and the `SCL`-as-clock
-enumeration trick to any pin.
+Same block diagram as `CTRL_NRF54L15` with the ESP32-S3FH4R2 in place of the nRF module and a USB-C with data; the S3 GPIO matrix routes SPI, I²C and the `SCL`-as-clock enumeration trick to any pin.
 
-- **Radio**: Wi-Fi (TCP streaming of a full chain) and BLE 5; USB OTG FS.
-- **Power**: Wi-Fi bursts reach 300 mA, so the LDO is a 600 mA class part and
-  the battery path is sized accordingly. The LiPo is a separate pouch on the JST SH lead.
-- **Schematic checklist (Espressif HW design guidelines):** `VDD_SPI` is a supply output (3.3 V from `VDD3P3_RTC` through ≈ 14 Ω) feeding the in-package flash/PSRAM: decoupled with 0.1 µF + 1 µF, not tied to the 3.3 V rail; keep `VDD3P3_RTC` above 3.0 V. GPIO33–GPIO37 are free with the FH4R2's quad in-package PSRAM. Strapping: `GPIO0` pull-up + boot button, `GPIO45`/`GPIO46` left open (internal pull-downs: 3.3 V `VDD_SPI`, SPI boot); `GPIO3` carries `DRDY` (only selects the JTAG source when an eFuse asks for it). `AUX0`…`AUX2` on ADC1 (GPIO4–GPIO6); `AUX3` (chain clock) on GPIO40. 40 MHz crystal (CL 12 pF): 15 pF load caps to start, 24 nH series on `XTAL_P`, tune to ±10 ppm in TX tone mode.
+- **Radio**: Wi-Fi (TCP streaming of a full chain) and BLE 5. TI SWRA117D inverted-F PCB trace antenna (15.7 × 6.1 mm, on the board edge, keep-out on all layers), π-match 3.3 pF shunt / 2.2 nH series / 3.3 pF shunt as SA_S3. u.FL option: fit the 0 Ω (not fitted by default) and cut the antenna feed.
+- **USB**: native USB on GPIO19/20 through 22 Ω, CC1/CC2 5.1 kΩ pull-downs on the CC pins (SA_S3 placed them on SBU1/SBU2 by mistake; not copied), TVS on VBUS.
+- **Power**: BQ25180 charger + power path, MAX17048 gauge, TPS74633 1 A LDO from `SYS` (Wi-Fi TX peaks ≈ 350 mA, as SA_S3). Stack `VIN` = `SYS`. The LiPo is a separate pouch on a Pico-EZmate lead.
+- **Schematic checklist (Espressif HW design guidelines):** `VDD_SPI` is a supply output feeding the in-package flash/PSRAM: decoupled with 0.1 µF + 1 µF, not tied to the 3.3 V rail. `VDD3P3` (pins 2–3, RF/analog) through 2.2 nH + 100 nF as SA_S3. GPIO33–GPIO37 are free with the FH4R2's quad in-package PSRAM. Strapping: `GPIO0` pull-up + boot button, `GPIO45`/`GPIO46` left open; `GPIO3` carries `DRDY`. `AUX0`…`AUX2` on ADC1 (GPIO4–GPIO6); `AUX3` (chain clock) on GPIO40; `CHG_INT_N` GPIO39, `GG_ALRT_N` GPIO41. 40 MHz 2016 crystal with 10 pF load caps, no series inductor (as SA_S3).
 
 ## Key parts
 
-| Function | Part | Notes |
-| --- | --- | --- |
-| SoC | ESP32-S3FH4R2 (4 MB flash + 2 MB PSRAM in package) | QFN-56 7×7; no external flash needed |
-| Crystal | 40 MHz, 3225, ±10 ppm, 10 pF (e.g. ECS-400-10-33-CKM or X322540MSB4SI) | |
-| Antenna | TDK ANT016008LCS2442MA1 chip antenna (the Johanson part of `MONO_CTRL` is out of stock) + π-match (0402 L/C, values at tuning) | keep-out per datasheet |
-| LiPo charger | MCP73831T-2ACI/OT | 500 mA |
-| Fuel gauge | BQ27421YZFR-G1A + 10 mΩ sense | |
-| 3V3 LDO | AP2112K-3.3TRG1 (600 mA, in the library) or TLV75533PDBVR | MIC5504 is too small here |
-| USB-C receptacle + ESD | 16-pin USB-C, USBLC6-2SC6 | native USB on GPIO19/20 |
-| AREF DAC | MCP4728A0T-E/UN | optional |
-| LED, buttons, battery connector | WS2812C-2020-V1, TS-1088R-02026 ×2 (boot, reset), JST SH 2-pin | |
-| Programming | USB (native), plus TX/RX/EN/IO0 pads | |
+| Function | Part | LCSC | Notes |
+| --- | --- | --- | --- |
+| SoC | ESP32-S3FH4R2 (4 MB flash + 2 MB PSRAM in package) | C3013940 | QFN-56 7 × 7 |
+| Crystal | 40 MHz 2016 (as SA_S3) | C37635335 | 10 pF load caps |
+| Antenna | TI SWRA117D PCB trace (`RF_Antenna:Texas_SWRA117D_2.4GHz_Right`) + u.FL BWIPX-1-001E (not fitted) | C496552 | π-match C76906 / C91240 |
+| Charger | BQ25180YBGR | C3682423 | power path, I²C |
+| Fuel gauge | MAX17048G+T10 | C2682616 | |
+| 3V3 LDO | TPS74633PQWDRVRQ1 (WSON-6 2 × 2, 1 A) | C2876216 | as SA_S3 |
+| USB-C | TYPE-C16PIN2MD (6-pin) | C2765186 | USB 2.0 data |
+| VBUS TVS | PGB1010402KR | C10676 | |
+| Battery connector | Molex Pico-EZmate 78171-0002 | C505023 | |
+| AREF DAC | MCP4728A0T-E/UN | C627341 | optional, trim undecided |
+| LED, buttons | WS2812E-1313, TS-1088R-02026 × 3 (boot, reset, user) | C5446700, C455280 | |
+| Programming | USB (native), plus TX/RX pads | — | |
 
 ## Electrical schematic
 ![CTRL_ESP32S3_sch](plots/CTRL_ESP32S3.svg)

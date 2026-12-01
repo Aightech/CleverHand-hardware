@@ -1,27 +1,27 @@
 #Module identity 
-id: CTRL_NRF52840
-name: Ctrl nRF52840
-sku: CH-CTRL-NODE-CTRL_NRF52840
+id: CTRL_NRF54L15
+name: Ctrl nRF54L15
+sku: CH-CTRL-NODE-CTRL_NRF54L15
 rev: 0.0
 
 # Classification
 classification:
   category: Controllers
   family: Node
-  model: CTRL_NRF52840
-  subtype: ['controller','node','master','CTRL_NRF52840']
+  model: CTRL_NRF54L15
+  subtype: ['controller','node','master','CTRL_NRF54L15']
 
 # Maturity
 readiness: DEVELOPMENT
 
 # Image
-image: /images/CTRL_NRF52840_LDtop.png
+image: /images/CTRL_NRF54L15_LDtop.png
 
 # Location
 location: CleverHand-hardware/pcb/controller/node
 
 # Hardware intent
-description: nRF52840 controller in node form factor: BLE 5 / USB, LiPo charger and fuel gauge, master footprint of the DF40 stack joint. Works as a mono node directly on HMI boards or as chain head under a bus board.
+description: nRF54L15 controller (Raytac AN54LV-15) in node form factor: BLE 6.0, USB-C charge only, LiPo charger and fuel gauge, master footprint of the DF40 stack joint. Works as a mono node directly on HMI boards or as chain head under a bus board.
 
 intended_use:
   - Research
@@ -48,7 +48,7 @@ interfaces:
     face: B20/H20
     profile: M-full
     connectors: [DS, DP]      # DS (B20, top) populated on a chain head only; DP (H20) always
-    aux: {AUX0: ADC, AUX1: ADC, AUX2: ADC, AUX3: ADC, AUX4: GPIO, AUX5: GPIO, AUX6: GPIO, AUX7: GPIO}
+    aux: {AUX0: GPIO, AUX1: GPIO, AUX2: GPIO, AUX3: PWM, AUX4: GPIO, AUX5: GPIO, AUX6: GPIO, AUX7: GPIO}
 
 # Compatibility
 compatible_with:

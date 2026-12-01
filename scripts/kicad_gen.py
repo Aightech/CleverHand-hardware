@@ -149,7 +149,7 @@ class Sheet:
         lib="Device"; name={"C":"C","R":"R","L":"L"}[kind]
         fp={"C":{"0201":"Capacitor_SMD:C_0201_0603Metric","0402":"Capacitor_SMD:C_0402_1005Metric","0603":"Capacitor_SMD:C_0603_1608Metric"},
             "R":{"0201":"Resistor_SMD:R_0201_0603Metric","0402":"Resistor_SMD:R_0402_1005Metric","0805":"Resistor_SMD:R_0805_2012Metric"},
-            "L":{"0201":"Inductor_SMD:L_0201_0603Metric","0402":"Inductor_SMD:L_0402_1005Metric"}}[kind][size]
+            "L":{"0201":"Inductor_SMD:L_0201_0603Metric","0402":"Inductor_SMD:L_0402_1005Metric","0603":"Inductor_SMD:L_0603_1608Metric"}}[kind][size]
         lcsc=lcsc or lcsc_mapping().get((fp.split(":")[1],value))
         if not lcsc: MISSING_LCSC.add((fp.split(":")[1],value))
         return s.part(kind,lib,name,x,y,{"1":net1,"2":net2},value=value,footprint=fp,lcsc=lcsc,stub=1.27)
@@ -213,6 +213,9 @@ def pcb_header(template_pcb,name):
     out=out.replace("(version 20241229)","(version 20260206)").replace('(generator_version "9.0")','(generator_version "10.0")')
     out=out.replace('(title "Com. module")',f'(title "{name}")')
     return out
+PROJECT_LIBS=(("clvhd_stack","CleverHand stack field"),("clvhd_parts","CleverHand parts not in the LCSC library (copied from proven designs)"))
 def write_libtables(dirpath,rel):
-        open(os.path.join(dirpath,"sym-lib-table"),"w").write(f'(sym_lib_table\n  (version 7)\n  (lib (name "clvhd_stack")(type "KiCad")(uri "${{KIPRJMOD}}/{rel}/clvhd_stack.kicad_sym")(options "")(descr "CleverHand stack field symbols"))\n)\n')
-        open(os.path.join(dirpath,"fp-lib-table"),"w").write(f'(fp_lib_table\n  (version 7)\n  (lib (name "clvhd_stack")(type "KiCad")(uri "${{KIPRJMOD}}/{rel}/clvhd_stack.pretty")(options "")(descr "CleverHand stack field footprints"))\n)\n')
+    sym="".join(f'  (lib (name "{n}")(type "KiCad")(uri "${{KIPRJMOD}}/{rel}/{n}.kicad_sym")(options "")(descr "{d} symbols"))\n' for n,d in PROJECT_LIBS)
+    fp="".join(f'  (lib (name "{n}")(type "KiCad")(uri "${{KIPRJMOD}}/{rel}/{n}.pretty")(options "")(descr "{d} footprints"))\n' for n,d in PROJECT_LIBS)
+    open(os.path.join(dirpath,"sym-lib-table"),"w").write("(sym_lib_table\n  (version 7)\n"+sym+")\n")
+    open(os.path.join(dirpath,"fp-lib-table"),"w").write("(fp_lib_table\n  (version 7)\n"+fp+")\n")

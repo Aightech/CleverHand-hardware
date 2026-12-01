@@ -55,7 +55,7 @@ interfaces:
 # Compatibility
 compatible_with:
   - EMG_DAQ_ADS1292 (up to 12)
-  - CTRL_NRF52840, CTRL_ESP32S3
+  - CTRL_NRF54L15, CTRL_ESP32S3
 
 # Documentation pointers (relative to module root)
 docs:

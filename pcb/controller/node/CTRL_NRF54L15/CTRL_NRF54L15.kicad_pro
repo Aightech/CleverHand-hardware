@@ -508,7 +508,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "CTRL_NRF52840.kicad_pro",
+    "filename": "CTRL_NRF54L15.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -692,7 +692,7 @@
   },
   "sheets": [
     [
-      "4f729eee-8997-4f68-a0a2-b260bbd8c90b",
+      "7d5a9570-74e5-407a-b5e8-ccb9dcbd836b",
       "Root"
     ]
   ],

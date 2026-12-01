@@ -1199,11 +1199,11 @@ def i2c_segments():
             s.line(hx + 60, y + 92, hx + 60, y + 150, L, 3, "6 3")
             s.rect(hx + 10, y + 150, 300, 150, "#fff", L, 6, sw=1.4, dash="5 3")
             ptext(s, hx + 18, y + 166, "CTRL's 2nd I²C bus (private)", L, 10.5, True)
-            dev(hx + 20, y + 178, "BQ27421 gauge", "0x55"); dev(hx + 150, y + 178, "MCP4728 DAC", "0x60")
+            dev(hx + 20, y + 178, "gauge + charger", "0x36 · 0x6A"); dev(hx + 150, y + 178, "MCP4728 DAC", "0x60")
             dev(hx + 20, y + 230, "head HMI device", "e.g. DRV2625 0x5A"); ptext(s, hx + 140, y + 252, "(H20 SDA_L/SCL_L)", DIM, 10)
             ptext(s, hx + 18, y + 290, "never sees enumeration or general calls", K_SHARED, 10.5, True)
         else:
-            for i, (n, a, w) in enumerate((("BQ27421 gauge", "0x55", False), ("MCP4728 DAC", "0x60 · general call!", True),
+            for i, (n, a, w) in enumerate((("gauge + charger", "0x36 · 0x6A", False), ("MCP4728 DAC", "0x60 · general call!", True),
                                            ("head HMI device", "on SDA_L = SDA", True))):
                 dx = hx + 20 + i * 100 if False else hx + i * 120
                 dev(dx, ys + 40, n, a, warn=w); s.line(dx + 56, ys, dx + 56, ys + 40, B, 2)
