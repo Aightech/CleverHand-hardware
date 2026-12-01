@@ -76,6 +76,8 @@ nets by labels, DF40 pair; ERC clean apart from pin-type warnings from LCSC symb
 (re-link by reference) and `CN1` moved to `B.Cu`. Generator: `scripts/boards.py`.
 Parts to source: [`v3_parts.md`](v3_parts.md).
 
+**Controller decision (2026-12):** keep both CTRL boards, A5 (nRF52840 module, BLE) and A6 (ESP32-S3 chip-down, Wi-Fi + BLE), and compare them on hardware. The required sample rate is still open: twelve modules need ≈ 0.58 Mbit/s at 1 kSPS (BLE is enough with a good central) and ≈ 1.15 Mbit/s at 2 kSPS (Wi-Fi or USB). Options and link budget: [`img/ctrl_options.svg`](img/ctrl_options.svg).
+
 ## B. Existing projects / files to edit
 
 | # | Path | Change | Blocks |

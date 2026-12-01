@@ -1463,6 +1463,93 @@ def flex_12x1():
     s.save("flex_12x1.svg")
 
 
+# ---------------------------------------------------------------------------------------------- controller options
+def ctrl_options():
+    W, H = 1300, 1134
+    s = Svg(W, H)
+    s.text(24, 34, "Controller (CTRL): options", 19, bold=True)
+    s.text(24, 54, "What drives a standalone node, heads a bus chain and sits on the flex tab: MCU + radio, USB, LiPo charger, fuel gauge, DF40 to the stack.", 12, DIM)
+    GOOD, MEH, BAD = K_SHARED, "#d07a00", K_CHAIN
+
+    # ---- data rate vs link
+    y = 72
+    s.rect(14, y, W - 28, 330, "#fafafa", "#dddddd", rx=8)
+    s.text(30, y + 24, "1 · What the link has to carry: 12 modules × 2 channels × 24 bit", 14, bold=True)
+    s.text(30, y + 41, "72 bytes per sample, before packet overhead. Link figures are typical application throughput, not radio data rates; they depend on the other end (phone, PC dongle).", 11, DIM)
+    x0, x1, yy = 250, 1250, y + 70
+    mx = 8.0                                   # Mbit/s at x1
+    X = lambda v: x0 + (x1 - x0) * min(v, mx) / mx
+    for t in (0, 1, 2, 4, 6, 8):
+        s.line(X(t), yy - 8, X(t), y + 286, GRID, 1)
+        s.text(X(t), y + 298, f"{t} Mbit/s", 10, DIM, "middle")
+    need = [("500 SPS", 0.29), ("1 kSPS", 0.58), ("2 kSPS (EMG max useful)", 1.15)]
+    for i, (lab, v) in enumerate(need):
+        by = yy + i * 24
+        s.text(x0 - 10, by + 13, "need · " + lab, 11, INK, "end", True)
+        s.rect(x0, by, X(v) - x0, 16, C_ADDR, rx=2, op=0.8)
+        s.text(X(v) + 6, by + 13, f"{v:.2f}", 10.5, C_ADDR, bold=True)
+    links = [("BLE, nRF52840 → phone", 0.3, 0.8, MEH), ("BLE, nRF52840 → PC dongle, 2M PHY", 0.8, 1.3, MEH),
+             ("BLE, ESP32-S3", 0.3, 0.7, BAD), ("Wi-Fi, ESP32-S3 (TCP)", 3.0, 8.0, GOOD), ("USB full speed (wired)", 5.0, 8.0, GOOD)]
+    for i, (lab, a, b, c) in enumerate(links):
+        by = yy + 84 + i * 24
+        s.text(x0 - 10, by + 13, lab, 11, INK, "end")
+        s.rect(X(a), by, X(b) - X(a), 16, c, rx=2, op=0.55)
+        if b >= mx: s.text(X(a) + 8, by + 13, f"≈ {a:g}–{b:g}+ Mbit/s", 10.5, "#ffffff", bold=True)
+        else: s.text(X(b) + 6, by + 13, f"≈ {a:g}–{b:g}", 10.5, c, bold=True)
+    s.line(X(1.15), yy - 6, X(1.15), yy + 84 + 5 * 24, C_ADDR, 1.4, "5 3")
+    s.text(30, y + 318, "Reading: BLE carries 12 modules up to ≈ 1 kSPS with a good central; 2 kSPS needs Wi-Fi, USB, or on-board compression / storage.", 11.5, INK, bold=True)
+
+    # ---- options
+    cards = [
+        ("A · nRF52840 module", "Ebyte E73-2G4M08S1C (in stock, C356849, ≈ $7.3)", (18, 13), "#2f74c0",
+         [(GOOD, "certified module, PCB antenna: no RF design"), (GOOD, "lowest power: BLE streaming at a few mA"),
+          (MEH, "BLE only: ≈ 1 kSPS × 12 ceiling (see 1)"), (MEH, "18 × 13 mm module: board ≈ 20 × 24 mm"),
+          (GOOD, "draft A5 exists (patched, generator in sync)")]),
+        ("B · ESP32-S3 chip-down", "ESP32-S3FH4R2 (C3013940, ≈ $3) + 40 MHz crystal + chip antenna; board ≈ 16 × 20 mm (estimate)", (16, 20), "#c0392b",
+         [(GOOD, "Wi-Fi: 12 modules at 2 kSPS with margin"), (GOOD, "cheapest silicon; draft A6 exists"),
+          (BAD, "RF layout, π-match tuning, certification for a product"), (BAD, "Wi-Fi streaming ≈ 100 mA+: small LiPo lasts hours"),
+          (MEH, "needs 4 layers for a clean RF ground")]),
+        ("C · ESP32-S3 module", "ESP32-S3-MINI-1 (15.4 × 20.5 mm, antenna on module); stock and price to check", (15.4, 20.5), "#c0392b",
+         [(GOOD, "Wi-Fi without RF design, certified"), (MEH, "larger than the chip-down board"),
+          (BAD, "same Wi-Fi power as B"), (GOOD, "2-layer carrier is enough"), (MEH, "antenna end must overhang or stay clear of copper")]),
+        ("D · XIAO plug-in", "Seeed XIAO nRF52840 or XIAO ESP32-S3 soldered on a thin DF40 adapter (XIAO_COM idea)", (21, 17.8), "#555555",
+         [(GOOD, "fastest to a working bracelet: buy, solder, code"), (GOOD, "USB-C and LiPo charger already on the XIAO"),
+          (MEH, "two boards stacked: thicker; XIAO_COM needs its DF40 rev (B3)"), (BAD, "not assembled by JLC: hand-soldered, per unit"),
+          (MEH, "swap nRF ↔ ESP by swapping the XIAO: an easy comparison")]),
+        ("E · Controller on the flex tab", "MCU (A or B) placed on the stiffened tab of FLEX_ADS12: no CTRL board, no DF40 for it", (40, 30), "#7a4fb0",
+         [(GOOD, "thinnest and cheapest bracelet: one assembled part"), (GOOD, "the tab already carries the decoder and oscillator"),
+          (BAD, "flex-only: standalone and chain heads still need a CTRL board"), (MEH, "RF part and USB-C on a flex: stiffener and keep-out"),
+          (MEH, "a dead MCU scraps the whole strip")]),
+        ("F · Keep two CTRL boards (A + B)", "the original plan: build both, compare autonomy, throughput, SPI timing on hardware", (18, 13), "#16927f",
+         [(GOOD, "answers the BLE vs Wi-Fi question with data"), (GOOD, "same DF40 pinout: interchangeable on any setup"),
+          (MEH, "two layouts, two firmwares (C3) to maintain"), (MEH, "pick one later; the other stays a variant"),
+          (GOOD, "A and B drafts already generated")]),
+    ]
+    cw, chh = 412, 312
+    for i, (t, sub, (bw, bh), c, notes) in enumerate(cards):
+        cx, cy = 14 + (i % 3) * (cw + 15), 418 + (i // 3) * (chh + 14)
+        s.rect(cx, cy, cw, chh, "#fafafa", "#dddddd", rx=8)
+        s.rect(cx, cy, cw, 5, c, rx=2)
+        s.text(cx + 14, cy + 26, t, 14, bold=True)
+        lines, cur = [], ""
+        for wd in sub.split():
+            if len(cur) + len(wd) + 1 > 66: lines.append(cur); cur = wd
+            else: cur = (cur + " " + wd).strip()
+        lines.append(cur)
+        for k, ln in enumerate(lines[:2]): s.text(cx + 14, cy + 44 + 14 * k, ln, 10.5, DIM)
+        # size to scale (4 px / mm): the controller footprint next to a 16 x 11 mm sensing module
+        sc = 4.0; fx, fy = cx + 20, cy + 82
+        s.rect(fx, fy, bw * sc, bh * sc, "#ffffff", c, 4, sw=2)
+        s.text(fx + bw * sc / 2, fy + bh * sc / 2 + 4, f"{bw:g} × {bh:g}", 10.5, c, "middle", True)
+        mxx = fx + bw * sc + 18
+        s.rect(mxx, fy, 16 * sc, 11 * sc, ROLE["sense"][1], ROLE["sense"][0], 3, sw=1.2)
+        s.text(mxx + 8 * sc, fy + 11 * sc + 14, "module 16 × 11", 9.5, DIM, "middle")
+        ny = cy + 82 + max(bh * sc, 60) + 26
+        for k, (nc, nt) in enumerate(notes):
+            s.circle(cx + 20, ny + k * 18 - 4, 4, nc); s.text(cx + 30, ny + k * 18, nt, 11, INK)
+    s.save("ctrl_options.svg")
+
+
 if __name__ == "__main__":
     line_matrix()
     line_paths()
@@ -1477,3 +1564,4 @@ if __name__ == "__main__":
     i2c_segments()
     mixed_chain()
     flex_12x1()
+    ctrl_options()

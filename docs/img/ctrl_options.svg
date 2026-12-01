@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1134" viewBox="0 0 1300 1134" font-family="Helvetica, Arial, sans-serif">
+<rect width="1300" height="1134" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">Controller (CTRL): options</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">What drives a standalone node, heads a bus chain and sits on the flex tab: MCU + radio, USB, LiPo charger, fuel gauge, DF40 to the stack.</text>
+<rect x="14.0" y="72.0" width="1272.0" height="330.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="30.0" y="96.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">1 · What the link has to carry: 12 modules × 2 channels × 24 bit</text>
+<text x="30.0" y="113.0" font-size="11" fill="#666" text-anchor="start">72 bytes per sample, before packet overhead. Link figures are typical application throughput, not radio data rates; they depend on the other end (phone, PC dongle).</text>
+<line x1="250.0" y1="134.0" x2="250.0" y2="358.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="250.0" y="370.0" font-size="10" fill="#666" text-anchor="middle">0 Mbit/s</text>
+<line x1="375.0" y1="134.0" x2="375.0" y2="358.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="375.0" y="370.0" font-size="10" fill="#666" text-anchor="middle">1 Mbit/s</text>
+<line x1="500.0" y1="134.0" x2="500.0" y2="358.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="500.0" y="370.0" font-size="10" fill="#666" text-anchor="middle">2 Mbit/s</text>
+<line x1="750.0" y1="134.0" x2="750.0" y2="358.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="750.0" y="370.0" font-size="10" fill="#666" text-anchor="middle">4 Mbit/s</text>
+<line x1="1000.0" y1="134.0" x2="1000.0" y2="358.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="1000.0" y="370.0" font-size="10" fill="#666" text-anchor="middle">6 Mbit/s</text>
+<line x1="1250.0" y1="134.0" x2="1250.0" y2="358.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="1250.0" y="370.0" font-size="10" fill="#666" text-anchor="middle">8 Mbit/s</text>
+<text x="240.0" y="155.0" font-size="11" fill="#222" text-anchor="end" font-weight="bold">need · 500 SPS</text>
+<rect x="250.0" y="142.0" width="36.2" height="16.0" rx="2" fill="#7a4fb0" fill-opacity="0.8" stroke="none" stroke-width="1.2"/>
+<text x="292.2" y="155.0" font-size="10.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">0.29</text>
+<text x="240.0" y="179.0" font-size="11" fill="#222" text-anchor="end" font-weight="bold">need · 1 kSPS</text>
+<rect x="250.0" y="166.0" width="72.5" height="16.0" rx="2" fill="#7a4fb0" fill-opacity="0.8" stroke="none" stroke-width="1.2"/>
+<text x="328.5" y="179.0" font-size="10.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">0.58</text>
+<text x="240.0" y="203.0" font-size="11" fill="#222" text-anchor="end" font-weight="bold">need · 2 kSPS (EMG max useful)</text>
+<rect x="250.0" y="190.0" width="143.8" height="16.0" rx="2" fill="#7a4fb0" fill-opacity="0.8" stroke="none" stroke-width="1.2"/>
+<text x="399.8" y="203.0" font-size="10.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">1.15</text>
+<text x="240.0" y="239.0" font-size="11" fill="#222" text-anchor="end">BLE, nRF52840 → phone</text>
+<rect x="287.5" y="226.0" width="62.5" height="16.0" rx="2" fill="#d07a00" fill-opacity="0.55" stroke="none" stroke-width="1.2"/>
+<text x="356.0" y="239.0" font-size="10.5" fill="#d07a00" text-anchor="start" font-weight="bold">≈ 0.3–0.8</text>
+<text x="240.0" y="263.0" font-size="11" fill="#222" text-anchor="end">BLE, nRF52840 → PC dongle, 2M PHY</text>
+<rect x="350.0" y="250.0" width="62.5" height="16.0" rx="2" fill="#d07a00" fill-opacity="0.55" stroke="none" stroke-width="1.2"/>
+<text x="418.5" y="263.0" font-size="10.5" fill="#d07a00" text-anchor="start" font-weight="bold">≈ 0.8–1.3</text>
+<text x="240.0" y="287.0" font-size="11" fill="#222" text-anchor="end">BLE, ESP32-S3</text>
+<rect x="287.5" y="274.0" width="50.0" height="16.0" rx="2" fill="#c0392b" fill-opacity="0.55" stroke="none" stroke-width="1.2"/>
+<text x="343.5" y="287.0" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="bold">≈ 0.3–0.7</text>
+<text x="240.0" y="311.0" font-size="11" fill="#222" text-anchor="end">Wi-Fi, ESP32-S3 (TCP)</text>
+<rect x="625.0" y="298.0" width="625.0" height="16.0" rx="2" fill="#3f8f4f" fill-opacity="0.55" stroke="none" stroke-width="1.2"/>
+<text x="633.0" y="311.0" font-size="10.5" fill="#ffffff" text-anchor="start" font-weight="bold">≈ 3–8+ Mbit/s</text>
+<text x="240.0" y="335.0" font-size="11" fill="#222" text-anchor="end">USB full speed (wired)</text>
+<rect x="875.0" y="322.0" width="375.0" height="16.0" rx="2" fill="#3f8f4f" fill-opacity="0.55" stroke="none" stroke-width="1.2"/>
+<text x="883.0" y="335.0" font-size="10.5" fill="#ffffff" text-anchor="start" font-weight="bold">≈ 5–8+ Mbit/s</text>
+<line x1="393.8" y1="136.0" x2="393.8" y2="346.0" stroke="#7a4fb0" stroke-width="1.4" stroke-linecap="butt" stroke-dasharray="5 3"/>
+<text x="30.0" y="390.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="bold">Reading: BLE carries 12 modules up to ≈ 1 kSPS with a good central; 2 kSPS needs Wi-Fi, USB, or on-board compression / storage.</text>
+<rect x="14.0" y="418.0" width="412.0" height="312.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<rect x="14.0" y="418.0" width="412.0" height="5.0" rx="2" fill="#2f74c0" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="28.0" y="444.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">A · nRF52840 module</text>
+<text x="28.0" y="462.0" font-size="10.5" fill="#666" text-anchor="start">Ebyte E73-2G4M08S1C (in stock, C356849, ≈ $7.3)</text>
+<rect x="34.0" y="500.0" width="72.0" height="52.0" rx="4" fill="#ffffff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="2"/>
+<text x="70.0" y="530.0" font-size="10.5" fill="#2f74c0" text-anchor="middle" font-weight="bold">18 × 13</text>
+<rect x="124.0" y="500.0" width="64.0" height="44.0" rx="3" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.2"/>
+<text x="156.0" y="558.0" font-size="9.5" fill="#666" text-anchor="middle">module 16 × 11</text>
+<circle cx="34.0" cy="582.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="44.0" y="586.0" font-size="11" fill="#222" text-anchor="start">certified module, PCB antenna: no RF design</text>
+<circle cx="34.0" cy="600.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="44.0" y="604.0" font-size="11" fill="#222" text-anchor="start">lowest power: BLE streaming at a few mA</text>
+<circle cx="34.0" cy="618.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="44.0" y="622.0" font-size="11" fill="#222" text-anchor="start">BLE only: ≈ 1 kSPS × 12 ceiling (see 1)</text>
+<circle cx="34.0" cy="636.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="44.0" y="640.0" font-size="11" fill="#222" text-anchor="start">18 × 13 mm module: board ≈ 20 × 24 mm</text>
+<circle cx="34.0" cy="654.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="44.0" y="658.0" font-size="11" fill="#222" text-anchor="start">draft A5 exists (patched, generator in sync)</text>
+<rect x="441.0" y="418.0" width="412.0" height="312.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<rect x="441.0" y="418.0" width="412.0" height="5.0" rx="2" fill="#c0392b" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="455.0" y="444.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">B · ESP32-S3 chip-down</text>
+<text x="455.0" y="462.0" font-size="10.5" fill="#666" text-anchor="start">ESP32-S3FH4R2 (C3013940, ≈ $3) + 40 MHz crystal + chip antenna;</text>
+<text x="455.0" y="476.0" font-size="10.5" fill="#666" text-anchor="start">board ≈ 16 × 20 mm (estimate)</text>
+<rect x="461.0" y="500.0" width="64.0" height="80.0" rx="4" fill="#ffffff" fill-opacity="1.0" stroke="#c0392b" stroke-width="2"/>
+<text x="493.0" y="544.0" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="bold">16 × 20</text>
+<rect x="543.0" y="500.0" width="64.0" height="44.0" rx="3" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.2"/>
+<text x="575.0" y="558.0" font-size="9.5" fill="#666" text-anchor="middle">module 16 × 11</text>
+<circle cx="461.0" cy="602.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="471.0" y="606.0" font-size="11" fill="#222" text-anchor="start">Wi-Fi: 12 modules at 2 kSPS with margin</text>
+<circle cx="461.0" cy="620.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="471.0" y="624.0" font-size="11" fill="#222" text-anchor="start">cheapest silicon; draft A6 exists</text>
+<circle cx="461.0" cy="638.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="471.0" y="642.0" font-size="11" fill="#222" text-anchor="start">RF layout, π-match tuning, certification for a product</text>
+<circle cx="461.0" cy="656.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="471.0" y="660.0" font-size="11" fill="#222" text-anchor="start">Wi-Fi streaming ≈ 100 mA+: small LiPo lasts hours</text>
+<circle cx="461.0" cy="674.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="471.0" y="678.0" font-size="11" fill="#222" text-anchor="start">needs 4 layers for a clean RF ground</text>
+<rect x="868.0" y="418.0" width="412.0" height="312.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<rect x="868.0" y="418.0" width="412.0" height="5.0" rx="2" fill="#c0392b" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="882.0" y="444.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">C · ESP32-S3 module</text>
+<text x="882.0" y="462.0" font-size="10.5" fill="#666" text-anchor="start">ESP32-S3-MINI-1 (15.4 × 20.5 mm, antenna on module); stock and</text>
+<text x="882.0" y="476.0" font-size="10.5" fill="#666" text-anchor="start">price to check</text>
+<rect x="888.0" y="500.0" width="61.6" height="82.0" rx="4" fill="#ffffff" fill-opacity="1.0" stroke="#c0392b" stroke-width="2"/>
+<text x="918.8" y="545.0" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="bold">15.4 × 20.5</text>
+<rect x="967.6" y="500.0" width="64.0" height="44.0" rx="3" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.2"/>
+<text x="999.6" y="558.0" font-size="9.5" fill="#666" text-anchor="middle">module 16 × 11</text>
+<circle cx="888.0" cy="604.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="898.0" y="608.0" font-size="11" fill="#222" text-anchor="start">Wi-Fi without RF design, certified</text>
+<circle cx="888.0" cy="622.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="898.0" y="626.0" font-size="11" fill="#222" text-anchor="start">larger than the chip-down board</text>
+<circle cx="888.0" cy="640.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="898.0" y="644.0" font-size="11" fill="#222" text-anchor="start">same Wi-Fi power as B</text>
+<circle cx="888.0" cy="658.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="898.0" y="662.0" font-size="11" fill="#222" text-anchor="start">2-layer carrier is enough</text>
+<circle cx="888.0" cy="676.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="898.0" y="680.0" font-size="11" fill="#222" text-anchor="start">antenna end must overhang or stay clear of copper</text>
+<rect x="14.0" y="744.0" width="412.0" height="312.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<rect x="14.0" y="744.0" width="412.0" height="5.0" rx="2" fill="#555555" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="28.0" y="770.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">D · XIAO plug-in</text>
+<text x="28.0" y="788.0" font-size="10.5" fill="#666" text-anchor="start">Seeed XIAO nRF52840 or XIAO ESP32-S3 soldered on a thin DF40</text>
+<text x="28.0" y="802.0" font-size="10.5" fill="#666" text-anchor="start">adapter (XIAO_COM idea)</text>
+<rect x="34.0" y="826.0" width="84.0" height="71.2" rx="4" fill="#ffffff" fill-opacity="1.0" stroke="#555555" stroke-width="2"/>
+<text x="76.0" y="865.6" font-size="10.5" fill="#555555" text-anchor="middle" font-weight="bold">21 × 17.8</text>
+<rect x="136.0" y="826.0" width="64.0" height="44.0" rx="3" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.2"/>
+<text x="168.0" y="884.0" font-size="9.5" fill="#666" text-anchor="middle">module 16 × 11</text>
+<circle cx="34.0" cy="919.2" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="44.0" y="923.2" font-size="11" fill="#222" text-anchor="start">fastest to a working bracelet: buy, solder, code</text>
+<circle cx="34.0" cy="937.2" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="44.0" y="941.2" font-size="11" fill="#222" text-anchor="start">USB-C and LiPo charger already on the XIAO</text>
+<circle cx="34.0" cy="955.2" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="44.0" y="959.2" font-size="11" fill="#222" text-anchor="start">two boards stacked: thicker; XIAO_COM needs its DF40 rev (B3)</text>
+<circle cx="34.0" cy="973.2" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="44.0" y="977.2" font-size="11" fill="#222" text-anchor="start">not assembled by JLC: hand-soldered, per unit</text>
+<circle cx="34.0" cy="991.2" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="44.0" y="995.2" font-size="11" fill="#222" text-anchor="start">swap nRF ↔ ESP by swapping the XIAO: an easy comparison</text>
+<rect x="441.0" y="744.0" width="412.0" height="312.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<rect x="441.0" y="744.0" width="412.0" height="5.0" rx="2" fill="#7a4fb0" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="455.0" y="770.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">E · Controller on the flex tab</text>
+<text x="455.0" y="788.0" font-size="10.5" fill="#666" text-anchor="start">MCU (A or B) placed on the stiffened tab of FLEX_ADS12: no CTRL</text>
+<text x="455.0" y="802.0" font-size="10.5" fill="#666" text-anchor="start">board, no DF40 for it</text>
+<rect x="461.0" y="826.0" width="160.0" height="120.0" rx="4" fill="#ffffff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="2"/>
+<text x="541.0" y="890.0" font-size="10.5" fill="#7a4fb0" text-anchor="middle" font-weight="bold">40 × 30</text>
+<rect x="639.0" y="826.0" width="64.0" height="44.0" rx="3" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.2"/>
+<text x="671.0" y="884.0" font-size="9.5" fill="#666" text-anchor="middle">module 16 × 11</text>
+<circle cx="461.0" cy="968.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="471.0" y="972.0" font-size="11" fill="#222" text-anchor="start">thinnest and cheapest bracelet: one assembled part</text>
+<circle cx="461.0" cy="986.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="471.0" y="990.0" font-size="11" fill="#222" text-anchor="start">the tab already carries the decoder and oscillator</text>
+<circle cx="461.0" cy="1004.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="471.0" y="1008.0" font-size="11" fill="#222" text-anchor="start">flex-only: standalone and chain heads still need a CTRL board</text>
+<circle cx="461.0" cy="1022.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="471.0" y="1026.0" font-size="11" fill="#222" text-anchor="start">RF part and USB-C on a flex: stiffener and keep-out</text>
+<circle cx="461.0" cy="1040.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="471.0" y="1044.0" font-size="11" fill="#222" text-anchor="start">a dead MCU scraps the whole strip</text>
+<rect x="868.0" y="744.0" width="412.0" height="312.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<rect x="868.0" y="744.0" width="412.0" height="5.0" rx="2" fill="#16927f" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="882.0" y="770.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">F · Keep two CTRL boards (A + B)</text>
+<text x="882.0" y="788.0" font-size="10.5" fill="#666" text-anchor="start">the original plan: build both, compare autonomy, throughput, SPI</text>
+<text x="882.0" y="802.0" font-size="10.5" fill="#666" text-anchor="start">timing on hardware</text>
+<rect x="888.0" y="826.0" width="72.0" height="52.0" rx="4" fill="#ffffff" fill-opacity="1.0" stroke="#16927f" stroke-width="2"/>
+<text x="924.0" y="856.0" font-size="10.5" fill="#16927f" text-anchor="middle" font-weight="bold">18 × 13</text>
+<rect x="978.0" y="826.0" width="64.0" height="44.0" rx="3" fill="#dcefdf" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.2"/>
+<text x="1010.0" y="884.0" font-size="9.5" fill="#666" text-anchor="middle">module 16 × 11</text>
+<circle cx="888.0" cy="908.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="898.0" y="912.0" font-size="11" fill="#222" text-anchor="start">answers the BLE vs Wi-Fi question with data</text>
+<circle cx="888.0" cy="926.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="898.0" y="930.0" font-size="11" fill="#222" text-anchor="start">same DF40 pinout: interchangeable on any setup</text>
+<circle cx="888.0" cy="944.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="898.0" y="948.0" font-size="11" fill="#222" text-anchor="start">two layouts, two firmwares (C3) to maintain</text>
+<circle cx="888.0" cy="962.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="898.0" y="966.0" font-size="11" fill="#222" text-anchor="start">pick one later; the other stays a variant</text>
+<circle cx="888.0" cy="980.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="898.0" y="984.0" font-size="11" fill="#222" text-anchor="start">A and B drafts already generated</text>
+</svg>
