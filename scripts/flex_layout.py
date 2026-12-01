@@ -8,8 +8,9 @@ arrow at every DF40 (keying rule, docs/bus/interfaces.md §3). Re-running discar
 
 Geometry (mm, top view of the carrier, the modules hang underneath with their electrodes on the skin):
   - 12 sensing modules in one row (12 x 1), module 16 x 11 mm (routed EMG_DAQ_ADS1292: DF40 centred on the 16 mm side,
-    2.5 mm from the edge, two 2.1 mm corner holes), pitch 20 mm: 240 mm, one forearm ring; a 10 mm flex band over the
-    connectors, with holes matching the modules' corner holes;
+    2.5 mm from the edge, two 2.1 mm corner holes), turned 90 deg so the 11 mm side runs along the strip; pitch 13 mm
+    (2 mm gap: the modules sit ~3.5 mm inside the flex, so a gap closes by ~1.2 mm on a forearm, radius ~40 mm);
+    a 17 mm flex band over the connectors, with holes matching the modules' corner holes;
   - the CTRL plugs on the top face of a tab at the start of the band; fixed length (12 positions);
   - outline with rounded corners and filleted inner corners (tear relief where the band meets the tab), dimensioned
     on Dwgs.User.
@@ -32,14 +33,14 @@ FPLIBS = {"00_lcsc": "/home/adev/KICAD/kicad_libs/easyeda_library/00_lcsc.pretty
 STD_FP = "/usr/share/kicad/footprints"
 
 # ---- geometry
-PITCH, MW, MH = 20.0, 16.0, 11.0
-CONN = (8.0, 2.52)                     # DF40 centre from the module's top-left corner (EMG_DAQ_ADS1292 PCB)
+PITCH, MW, MH = 13.0, 16.0, 11.0      # pitch along the strip; module 16 x 11 mm (unrotated frame)
+MOD_ROT = 90                           # modules turned 90 deg: the 11 mm side along the strip
+CONN = (8.0, 2.52)                     # DF40 centre from the module's top-left corner, unrotated frame (EMG_DAQ_ADS1292 PCB)
 HOLES = ((2.0, 2.0), (14.0, 2.0)); HOLE_D = 2.1   # module corner holes (M2), repeated in the flex
-BAND = (-2.5, 7.5)                     # y range of the flex band
-BAND_END = 11 * PITCH + MW + 2.0       # just past module 12
-TAB_X, TAB_Y = (-42.0, -2.0), (-12.0, 18.0)
+BAND = (-8.5, 8.5)                     # y range of the flex band (covers the turned modules' corner holes)
+TAB_X, TAB_Y = (-42.0, -2.0), (-15.0, 15.0)
 R_OUT, R_IN = 1.0, 1.5                 # outer corner radius, inner fillet (tear relief) radius
-CTRL_AT = (-22.0, 3.0)
+CTRL_AT = (-22.0, 0.0)
 
 
 def mm(v):
@@ -50,19 +51,32 @@ def V(x, y):
     return pcbnew.VECTOR2I(mm(x), mm(y))
 
 
+def to_board(k, u, v):
+    """point (u, v) of module k, unrotated module frame (top-left origin), to board coordinates.
+    KiCad rotation by +90 deg (counter-clockwise on screen, y down): local (x, y) -> (y, -x) around the DF40 centre."""
+    cx, cy = CONN[1] + (k - 1) * PITCH, 0.0     # DF40 centre, 2.52 mm from the module edge facing the CTRL
+    du, dv = u - CONN[0], v - CONN[1]
+    return (cx + dv, cy - du)
+
+
 def module_slot(k):
-    """module k (1..12): (top-left x, top-left y, rotation, DF40 centre)"""
-    x, y = (k - 1) * PITCH, 0.0
-    return x, y, 0, (x + CONN[0], y + CONN[1])
+    """module k (1..12): (left x, top y, rotation, DF40 centre) of the turned module"""
+    c = to_board(k, *CONN)
+    xs = [to_board(k, u, v)[0] for u in (0, MW) for v in (0, MH)]
+    ys = [to_board(k, u, v)[1] for u in (0, MW) for v in (0, MH)]
+    return min(xs), min(ys), MOD_ROT, c
+
+
+BAND_END = module_slot(12)[0] + MH + 1.5          # just past module 12
 
 
 PLACE = {   # ref -> (x, y, rot, side); the logic sits on the CTRL tab, under the CTRL (parts <= 1.2 mm in the 2.0 mm gap)
     "CN1": (CTRL_AT[0], CTRL_AT[1], 0, "top"),
-    "U1": (-34.0, -6.0, 0, "top"), "C4": (-29.0, -9.5, 90, "top"),
-    "U2": (-10.0, -6.0, 0, "top"), "C5": (-5.0, -9.5, 90, "top"),
-    "Y1": (-34.0, 12.5, 0, "top"), "C3": (-29.5, 12.5, 90, "top"),
-    "R2": (-24.0, 14.5, 90, "top"), "R3": (-21.0, 14.5, 90, "top"), "R4": (-18.0, 14.5, 90, "top"),
-    "C1": (-12.0, 12.5, 90, "top"), "C2": (-9.0, 12.5, 90, "top"), "R1": (-6.0, 12.5, 90, "top"),
+    "U1": (-34.0, -9.0, 0, "top"), "C4": (-29.0, -12.5, 90, "top"),
+    "U2": (-10.0, -9.0, 0, "top"), "C5": (-5.0, -12.5, 90, "top"),
+    "Y1": (-34.0, 9.5, 0, "top"), "C3": (-29.5, 9.5, 90, "top"),
+    "R2": (-24.0, 11.5, 90, "top"), "R3": (-21.0, 11.5, 90, "top"), "R4": (-18.0, 11.5, 90, "top"),
+    "C1": (-12.0, 9.5, 90, "top"), "C2": (-9.0, 9.5, 90, "top"), "R1": (-6.0, 9.5, 90, "top"),
 }
 for k in range(1, 13):
     _, _, rot, (cx, cy) = module_slot(k)
@@ -142,7 +156,7 @@ def arrow(board, c, rot, layer, length=4.0):
     """orientation arrow, pointing along +x of the connector frame (rot in degrees)"""
     import math
     a = math.radians(rot)
-    ux, uy = math.cos(a), math.sin(a)
+    ux, uy = math.cos(a), -math.sin(a)          # KiCad: +x of the footprint, rotated counter-clockwise on screen
     px, py = -uy, ux
     cx, cy = c
     tail = (cx - ux * length / 2 + px * 3.6, cy - uy * length / 2 + py * 3.6)
@@ -252,10 +266,10 @@ def main():
     radii = [R_OUT, R_OUT, R_IN, R_OUT, R_OUT, R_IN, R_OUT, R_OUT]      # corners 3 and 6: inner fillets (tear relief)
     rounded_outline(board, pts, radii, pcbnew.Edge_Cuts)
     for k in range(1, 13):
-        x, y, rot, _ = module_slot(k)
-        for hx, hy in HOLES:
+        for hu, hv in HOLES:
+            hx, hy = to_board(k, hu, hv)
             c = shape(board, pcbnew.SHAPE_T_CIRCLE, pcbnew.Edge_Cuts, 0.1)
-            c.SetStart(V(x + hx, y + hy)); c.SetEnd(V(x + hx + HOLE_D / 2, y + hy))
+            c.SetStart(V(hx, hy)); c.SetEnd(V(hx + HOLE_D / 2, hy))
     # ---- dimensions (Dwgs.User)
     dimension(board, (TAB_X[0], TAB_Y[1]), (BAND_END, TAB_Y[1]), 8)                 # overall length
     dimension(board, (TAB_X[1], BAND[1]), (BAND_END, BAND[1]), 7.5)                 # band length (below the module outlines)
@@ -267,18 +281,19 @@ def main():
     # ---- reference outlines (Dwgs.User): modules underneath, CTRL on top
     for k in range(1, 13):
         x, y, rot, (cx, cy) = module_slot(k)
-        rect(board, (x, y), (x + MW, y + MH), pcbnew.Dwgs_User, 0.12)
-        text(board, f"ADS {k}", (x + MW / 2, y + 9.5), pcbnew.Dwgs_User, 1.0)
+        rect(board, (x, y), (x + MH, y + MW), pcbnew.Dwgs_User, 0.12)
+        text(board, f"ADS{k}", (x + MH / 2, y + MW - 1.2), pcbnew.Dwgs_User, 0.9)
     rect(board, (CTRL_AT[0] - 15, CTRL_AT[1] - 17), (CTRL_AT[0] + 15, CTRL_AT[1] + 17), pcbnew.Dwgs_User, 0.12)
     text(board, "CTRL (top face, size TBD)", (CTRL_AT[0], CTRL_AT[1] - 15.5), pcbnew.Dwgs_User, 1.0)
     # ---- stiffeners (Cmts.User): one under every DF40, on the opposite face of the connector
     for ref, (x, y, rot, side) in PLACE.items():
         if ref.startswith("CN"):
-            rect(board, (x - 6, y - 4), (x + 6, y + 4), pcbnew.Cmts_User, 0.1)
+            hx, hy = (4, 4.5) if rot in (90, 270) else (6, 4)      # stays clear of the corner holes (6 mm off-axis)
+            rect(board, (x - hx, y - hy), (x + hx, y + hy), pcbnew.Cmts_User, 0.1)
     text(board, "Cmts.User: stiffener (FR4 0.2 mm or steel) under every DF40, on the face opposite the connector; the corner holes go through it",
-         (110, 12.5), pcbnew.Cmts_User, 0.9)
+         (75, 18.5), pcbnew.Cmts_User, 0.9)
     text(board, "FLEX_ADS12 draft, 12 x 1: 2-layer polyimide flex 0.2 mm; modules underneath (B.Cu DF40 headers), CTRL on top (F.Cu receptacle); fixed length, 12 positions",
-         (110, -5.5), pcbnew.Dwgs_User, 0.9)
+         (75, -11.5), pcbnew.Dwgs_User, 0.9)
 
     board.Save(PCB)
     print("saved", PCB, "footprints:", len(board.GetFootprints()), "nets:", len(nets))

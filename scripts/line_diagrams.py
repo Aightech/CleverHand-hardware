@@ -1302,7 +1302,7 @@ def flex_12x1():
     W, H = 1300, 1500
     s = Svg(W, H)
     s.text(24, 34, "12 × 1 forearm bracelet: build options", 19, bold=True)
-    s.text(24, 54, "Top view, same scale everywhere (3 px per mm). Module 16 × 11 mm (EMG_DAQ_ADS1292), pitch 20 mm: 12 modules = 240 mm, one forearm ring. "
+    s.text(24, 54, "Top view, same scale everywhere (3 px per mm). Module 16 × 11 mm (EMG_DAQ_ADS1292), drawn unturned at a 20 mm pitch; the chosen draft (option 1) turns them 90° at 13 mm (156 mm). "
                    "Flex purple, rigid yellow, FFC grey.", 12, DIM)
     sc = 3.0
     MW, MH, P = 16.0, 11.0, 20.0

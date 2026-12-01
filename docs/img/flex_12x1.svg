@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1500" viewBox="0 0 1300 1500" font-family="Helvetica, Arial, sans-serif">
 <rect width="1300" height="1500" fill="#ffffff"/>
 <text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">12 × 1 forearm bracelet: build options</text>
-<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">Top view, same scale everywhere (3 px per mm). Module 16 × 11 mm (EMG_DAQ_ADS1292), pitch 20 mm: 12 modules = 240 mm, one forearm ring. Flex purple, rigid yellow, FFC grey.</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">Top view, same scale everywhere (3 px per mm). Module 16 × 11 mm (EMG_DAQ_ADS1292), drawn unturned at a 20 mm pitch; the chosen draft (option 1) turns them 90° at 13 mm (156 mm). Flex purple, rigid yellow, FFC grey.</text>
 <rect x="14.0" y="72.0" width="1272.0" height="150.0" rx="8" fill="#fafafa" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
 <text x="30.0" y="96.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">1 · One flex strip (current draft)</text>
 <text x="30.0" y="113.0" font-size="11" fill="#666" text-anchor="start">a 10 mm band over the 12 connectors, CTRL tab at the start · ≈ 285 × 30 mm</text>
