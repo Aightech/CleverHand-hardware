@@ -49,7 +49,7 @@ BOARDS = {
             "U4": (-5.5, -5.8, 0, T), "C6": (-5.5, -7.0, 0, T), "C7": (-5.5, -4.5, 0, T),
             # top, under the bus board (<= 1.2 mm): charger and gauge, DC/DC parts next to DCC/DECD, DS, DAC, AUX series R, pull-ups
             # (the USB-C legs and pegs come through at x = -7.9 / -4.25 / -3.7: the rows keep clear of them)
-            "C1": (-8.3, 0.8, 90, T), "U1": (-6.6, 0.7, 0, T), "C2": (-4.9, 0.8, 90, T), "C3": (-3.7, 0.8, 90, T), "R3": (-6.6, 1.8, 0, T),
+            "C1": (-8.3, 0.8, 90, T), "U1": (-6.6, 0.7, 0, T), "C3": (-4.9, 0.8, 90, T), "C2": (-3.7, 0.8, 90, T), "R3": (-6.6, 1.8, 0, T),
             "U2": (-1.4, 0.8, 0, T), "C4": (0.3, 0.8, 90, T),
             "L1": (7.8, 0.3, 0, T), "C8": (4.6, 0.3, 0, T), "C9": (4.6, 1.5, 0, T), "C10": (6.2, 1.5, 0, T),
             "U3": (-5.6, 5.4, 0, T), "C5": (-5.6, 9.1, 0, T), "R4": (-2.8, 4.2, 90, T),
@@ -70,19 +70,19 @@ BOARDS = {
             # and VDD3P3 (pins 2-3) face the feed; one row of 0201/0402 in the 1.7 mm band between the QFN and the antenna
             "AE1": (6.3, -8.0, 0, T),
             "U5": (1.6, -1.4, 180, T),
-            "C13": (0.0, -6.45, 0, T), "L1": (1.9, -6.45, 0, T), "C18": (3.85, -6.45, 0, T), "L2": (5.6, -6.45, 0, T),
-            "C19": (7.4, -6.45, 0, T), "R7": (8.9, -6.45, 0, T),
-            # crystal on the XTAL side (pins 53/54, right after the turn), VDDA/VDD3P3_CPU decoupling, LED
-            "Y1": (7.5, -3.0, 90, T), "C14": (7.5, -5.1, 0, T), "C15": (7.5, -0.9, 0, T),
-            "C11": (6.1, 0.6, 0, T), "C12": (6.1, 1.6, 0, T), "D2": (8.8, 1.7, 0, T), "C21": (9.0, 0.3, 0, T),
-            # top-left, outside the bus board: user button, LDO, bulk and VDD3P3_RTC decoupling
+            "C10": (0.0, -6.45, 0, T), "L2": (1.9, -6.45, 0, T), "C8": (3.85, -6.45, 0, T), "L1": (5.6, -6.45, 0, T),
+            "C9": (7.4, -6.45, 0, T), "R7": (8.9, -6.45, 0, T),
+            # crystal on the XTAL side (pins 53/54, right after the turn), VDD3P3_CPU and VDDA 100 nF decoupling, LED
+            "Y1": (7.5, -3.0, 90, T), "C16": (7.5, -5.1, 0, T), "C17": (7.5, -0.9, 0, T),
+            "C12": (6.1, 0.6, 0, T), "C15": (6.1, 1.6, 0, T), "D2": (8.8, 1.7, 0, T), "C21": (9.0, 0.3, 0, T),
+            # top-left, outside the bus board: user button, LDO, VDDA bulk (10 uF, 1 uF) and VDD3P3_RTC decoupling
             # (the USB-C shell legs and pegs come through at x = -7.9 / -4.25 / -3.7: nothing on top over them)
             "SW3": (-8.4, -3.05, 90, T),
-            "C9": (-2.6, -5.0, 90, T), "C10": (-2.6, -3.4, 90, T), "C8": (-3.0, -1.6, 90, T),
+            "C14": (-2.6, -5.0, 90, T), "C11": (-2.6, -3.4, 90, T), "C13": (-3.0, -1.6, 90, T),
             "U4": (-5.0, -3.5, 0, T), "C6": (-4.8, -1.6, 0, T), "C7": (-6.3, -0.4, 90, T),
             # top, under the bus board (<= 1.2 mm): charger, gauge, VDD_SPI, reset RC, DAC, AUX series R, pull-ups, DS
-            "C16": (-1.6, 3.0, 0, T), "C17": (-1.6, 3.9, 0, T),
-            "C1": (0.3, 3.6, 90, T), "U1": (2.2, 3.6, 0, T), "C2": (3.9, 3.6, 90, T), "C3": (5.1, 3.6, 90, T), "R5": (2.2, 4.7, 0, T),
+            "C18": (-1.6, 3.0, 0, T), "C19": (-1.6, 3.9, 0, T),
+            "C1": (0.3, 3.6, 90, T), "U1": (2.2, 3.6, 0, T), "C3": (3.9, 3.6, 90, T), "C2": (5.1, 3.6, 90, T), "R5": (2.2, 4.7, 0, T),
             "U2": (7.0, 3.8, 0, T), "C4": (9.0, 3.8, 90, T),
             "R8": (-3.6, 3.2, 0, T), "C20": (-3.6, 4.1, 0, T), "R9": (-5.5, 3.2, 0, T), "R10": (-5.5, 4.1, 0, T),
             "U3": (-5.8, 8.2, 0, T), "C5": (-5.8, 12.2, 0, T), "R6": (-3.0, 7.2, 90, T),
@@ -114,7 +114,7 @@ def netlist(sch):
     pads = {}
     for n in root.iter("net"):
         name = n.get("name")
-        if name.startswith("unconnected-("): name = name.replace("/", "{slash}")   # as KiCad escapes it (schematic parity)
+        if name.startswith(("unconnected-(", "Net-(")): name = name.replace("/", "{slash}")   # auto names: KiCad escapes pin-name slashes (schematic parity)
         for node in n.iter("node"):
             pads[(node.get("ref"), node.get("pin"))] = name
     return comps, pads

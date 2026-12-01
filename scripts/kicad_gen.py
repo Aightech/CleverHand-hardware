@@ -52,16 +52,26 @@ def esc(s): return s.replace('\\','\\\\').replace('"','\\"').replace('\n','\\n')
 class Sheet:
     def __init__(s,project,title,paper="A3",uuid=None):
         s.project=project; s.title=title; s.paper=paper; s.uuid=uuid or U()
-        s.libsyms={}; s.items=[]; s.refcount={}
+        s.libsyms={}; s.items=[]; s.refcount={}; s.pins={}
+        s.glob_all=False   # True: every net label is a global label (no local labels drawn above the wire next to global-label boxes)
     def nextref(s,prefix):
         s.refcount[prefix]=s.refcount.get(prefix,0)+1; return f"{prefix}{s.refcount[prefix]}"
-    def _prop(s,name,val,x,y,hide=False,justify=None,angle=0):
+    def _prop(s,name,val,x,y,hide=False,justify=None,angle=0,size=1.27):
         j=f"\n\t\t\t\t(justify {justify})" if justify else ""
         h="\n\t\t\t(hide yes)" if hide else ""
-        return f'\t\t(property "{esc(name)}" "{esc(val)}"\n\t\t\t(at {f(x)} {f(y)} {angle}){h}\n\t\t\t(show_name no)\n\t\t\t(do_not_autoplace no)\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t){j}\n\t\t\t)\n\t\t)\n'
+        return f'\t\t(property "{esc(name)}" "{esc(val)}"\n\t\t\t(at {f(x)} {f(y)} {angle}){h}\n\t\t\t(show_name no)\n\t\t\t(do_not_autoplace no)\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size {size} {size})\n\t\t\t\t){j}\n\t\t\t)\n\t\t)\n'
     def wire(s,x1,y1,x2,y2):
         s.items.append(f'\t(wire\n\t\t(pts\n\t\t\t(xy {f(x1)} {f(y1)}) (xy {f(x2)} {f(y2)})\n\t\t)\n\t\t(stroke\n\t\t\t(width 0)\n\t\t\t(type default)\n\t\t)\n\t\t(uuid "{U()}")\n\t)\n')
+    def w(s,*pts):
+        """polyline of wires through the points"""
+        for (x1,y1),(x2,y2) in zip(pts,pts[1:]): s.wire(x1,y1,x2,y2)
+    def j(s,x,y):
+        s.items.append(f'\t(junction\n\t\t(at {f(x)} {f(y)})\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid "{U()}")\n\t)\n')
+    def P(s,ref,num):
+        """sheet position of a placed pin (its connection point)"""
+        return s.pins[(ref,num)]
     def label(s,name,x,y,rot=0,glob=False,shape="passive"):
+        glob=glob or s.glob_all
         just={0:"left bottom",90:"left bottom",180:"right bottom",270:"right bottom"}[rot]
         if glob:
             s.items.append(f'\t(global_label "{esc(name)}"\n\t\t(shape {shape})\n\t\t(at {f(x)} {f(y)} {rot})\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1.27 1.27)\n\t\t\t)\n\t\t\t(justify {just.split()[0]})\n\t\t)\n\t\t(uuid "{U()}")\n\t\t(property "Intersheetrefs" "${{INTERSHEET_REFS}}"\n\t\t\t(at {f(x)} {f(y)} 0)\n\t\t\t(hide yes)\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t)\n\t\t\t\t(justify left)\n\t\t\t)\n\t\t)\n\t)\n')
@@ -99,28 +109,45 @@ class Sheet:
         if key not in s.libsyms: s.libsyms[key]=symbol_text(lib,name)
         ref=s.nextref("#PWR0")
         body=f'\t(symbol\n\t\t(lib_id "{key}")\n\t\t(at {f(x)} {f(y)} {rot})\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp no)\n\t\t(uuid "{U()}")\n'
-        body+=s._prop("Reference",ref,x,y+6.35,hide=True)+s._prop("Value",net,*(vpos or (x,y+3.81 if rot==0 and net=="GND" else y-3.81)),angle=90 if rot in (90,270) else 0)+s._prop("Footprint","",x,y,True)+s._prop("Datasheet","",x,y,True)+s._prop("Description","",x,y,True)
+        gnd=net.upper().startswith("GND")
+        if vpos: vx,vy,vj=vpos[0],vpos[1],None
+        elif rot in (90,270):        # sideways symbol: name beyond its tip, on the same row (horizontal text)
+            d=1 if (rot==90)==gnd else -1
+            vx,vy,vj=x+d*5.08,y,("left" if d>0 else "right")
+        else: vx,vy,vj=x,(y+3.81 if gnd or rot==180 else y-3.81),None
+        body+=s._prop("Reference",ref,x,y+6.35,hide=True)+s._prop("Value",net,vx,vy,hide=gnd and rot in (90,270),justify=vj,angle=90 if rot in (90,270) else 0)   # a sideways ground needs no name+s._prop("Footprint","",x,y,True)+s._prop("Datasheet","",x,y,True)+s._prop("Description","",x,y,True)
         body+=f'\t\t(pin "1"\n\t\t\t(uuid "{U()}")\n\t\t)\n\t\t(instances\n\t\t\t(project "{s.project}"\n\t\t\t\t(path "/{s.uuid}"\n\t\t\t\t\t(reference "{ref}")\n\t\t\t\t\t(unit 1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)\n'
         s.items.append(body)
-    def part(s,prefix,lib,name,x,y,nets,value=None,footprint=None,lcsc=None,rot=0,stub=2.54,ref=None,glob_nets=(),desc=None,labelall=True,dnp=False):
-        """nets: {pin_number: net}; net = 'NAME' | 'G:NAME' (global) | 'P:+3.3V' (power symbol) | 'NC' ; pins not listed are left open"""
+    def part(s,prefix,lib,name,x,y,nets,value=None,footprint=None,lcsc=None,rot=0,stub=2.54,ref=None,glob_nets=(),desc=None,labelall=True,dnp=False,compact=False):
+        """compact: horizontal passive in a dense pin column, reference hidden and value written inside the body (as on SA_S3).
+        nets: {pin_number: net}; net = 'NAME' | 'G:NAME' (global) | 'P:+3.3V' (power symbol) | 'NC' ; pins not listed are left open"""
         key=f"{lib}:{name}"
         if key not in s.libsyms: s.libsyms[key]=symbol_text(lib,name)
         ref=ref or s.nextref(prefix)
         value=value or sym_prop(lib,name,"Value") or name
         footprint=footprint if footprint is not None else (sym_prop(lib,name,"Footprint") or "")
         ds=sym_prop(lib,name,"Datasheet") or ""
-        assert rot==0, "only rotation 0 supported"
+        assert rot in (0,90,180,270), "rotation must be a multiple of 90"
         x=round(x/1.27)*1.27; y=round(y/1.27)*1.27
-        ps=sym_pins(lib,name)
+        import math
+        ca,sa=round(math.cos(math.radians(rot))),round(math.sin(math.radians(rot)))
+        ps=[dict(q,x=q['x']*ca-q['y']*sa,y=q['x']*sa+q['y']*ca,rot=(q['rot']+rot)%360) for q in sym_pins(lib,name)]   # rotated counter-clockwise
         xs=[p['x'] for p in ps]; ys=[p['y'] for p in ps]
         w=(max(xs)-min(xs)) if ps else 10; h=(max(ys)-min(ys)) if ps else 5
-        body=f'\t(symbol\n\t\t(lib_id "{key}")\n\t\t(at {f(x)} {f(y)} 0)\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp {"yes" if dnp else "no"})\n\t\t(uuid "{U()}")\n'
-        if lib=="Device" and name in ("R","C","L"):
+        body=f'\t(symbol\n\t\t(lib_id "{key}")\n\t\t(at {f(x)} {f(y)} {rot})\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp {"yes" if dnp else "no"})\n\t\t(uuid "{U()}")\n'
+        if lib=="Device" and name in ("R","C","L") and rot in (90,270) and compact:   # field angles are relative to the symbol: 90 = horizontal text
+            body+=s._prop("Reference",ref,x,y-2.54,True,angle=90)+s._prop("Value",value,x,y,size=0.9,angle=90)+s._prop("Footprint",footprint,x,y,True,"left")+s._prop("Datasheet",ds,x,y,True,"left")
+        elif lib=="Device" and name in ("R","C","L") and rot in (90,270):   # horizontal passive: reference above, value below
+            body+=s._prop("Reference",ref,x,y-2.54,angle=90)+s._prop("Value",value,x,y+2.54,angle=90)+s._prop("Footprint",footprint,x,y,True,"left")+s._prop("Datasheet",ds,x,y,True,"left")
+        elif lib=="Device" and name in ("R","C","L"):
             body+=s._prop("Reference",ref,x+1.6,y-1.4,justify="left")+s._prop("Value",value,x+1.6,y+1.4,justify="left")+s._prop("Footprint",footprint,x,y,True,"left")+s._prop("Datasheet",ds,x,y,True,"left")
         elif prefix in ("TP","#PWR0"):
-            body+=s._prop("Reference",ref,x,y-2.54)+s._prop("Value",value,x,y+2.54)
+            body+=s._prop("Reference",ref,x+1.27,y-2.54,justify="left")+s._prop("Value",value,x,y+2.54,hide=prefix=="TP")   # a test pad is named by its net label
             if prefix=="TP": body+=s._prop("Footprint",footprint,x,y,True,"left")
+        elif prefix.startswith("#"):   # flags: reference hidden
+            body+=s._prop("Reference",ref,x,y-5.08,True)+s._prop("Value",value,x,y-3.81)+s._prop("Footprint",footprint,x,y,True)+s._prop("Datasheet",ds,x,y,True)
+        elif w<6 and rot==0 and not any(int(q['rot'])%360==180 for q in ps):   # small symbol, no pins on its right (antenna, test pad...): fields to its right, clear of the graphic
+            body+=s._prop("Reference",ref,x+w/2+2.54,y-1.27,justify="left")+s._prop("Value",value,x+w/2+2.54,y+1.27,justify="left")+s._prop("Footprint",footprint,x,y,True,"left")+s._prop("Datasheet",ds,x,y,True,"left")+s._prop("Description",desc or (sym_prop(lib,name,"Description") or ""),x,y,True)
         else:
             body+=s._prop("Reference",ref,x-w/2,y-h/2-2.5,justify="left")+s._prop("Value",value,x-w/2,y+h/2+2.5,justify="left")+s._prop("Footprint",footprint,x,y,True,"left")+s._prop("Datasheet",ds,x,y,True,"left")+s._prop("Description",desc or (sym_prop(lib,name,"Description") or ""),x,y,True)
         if lcsc: body+=s._prop("LCSC",lcsc,x,y,True)
@@ -130,13 +157,15 @@ class Sheet:
         s.items.append(body)
         # nets
         seen=set()
-        used=[(x+q['x'],y-q['y'],int(q['rot'])%360) for q in ps if nets.get(q['num']) not in (None,"NC")]
+        used=[(x+q['x'],y-q['y'],int(q['rot'])%360) for q in ps if nets.get(q['num']) not in (None,"NC","~")]
         for p in ps:
             if p['num'] in seen: continue
             seen.add(p['num'])
             net=nets.get(p['num'])
             if net is None: continue
             px,py=x+p['x'],y-p['y']
+            s.pins[(ref,p['num'])]=(round(px,4),round(py,4))
+            if net=="~": continue                 # wired by the caller (Sheet.w), no stub or label
             r=int(p['rot'])%360
             dx,dy={0:(-1,0),180:(1,0),90:(0,1),270:(0,-1)}[r]
             if net=="NC":
@@ -159,10 +188,12 @@ class Sheet:
                 s.label(nm,ex,ey,lrot,glob=g or (nm in glob_nets),shape=shape)
         return ref
     def flag(s,net,x,y):
+        """power symbol with its PWR_FLAG on a short wire on the other side, so the two names do not overlap"""
         x=round(x/1.27)*1.27; y=round(y/1.27)*1.27
         s.power(net,x,y,0)
-        s.power("PWR_FLAG",x,y,0)
-    def passive(s,kind,value,x,y,net1,net2,size="0201",lcsc=None):
+        d=-2.54 if net.upper().startswith("GND") else 2.54
+        s.wire(x,y,x,y+d); s.power("PWR_FLAG",x,y+d,0 if d<0 else 180)
+    def passive(s,kind,value,x,y,net1,net2,size="0201",lcsc=None,rot=0,dnp=False,compact=False):
         """standard passive on Device:*; the LCSC number comes from the user's mapping.csv when not given"""
         lib="Device"; name={"C":"C","R":"R","L":"L"}[kind]
         fp={"C":{"0201":"Capacitor_SMD:C_0201_0603Metric","0402":"Capacitor_SMD:C_0402_1005Metric","0603":"Capacitor_SMD:C_0603_1608Metric"},
@@ -170,7 +201,7 @@ class Sheet:
             "L":{"0201":"Inductor_SMD:L_0201_0603Metric","0402":"Inductor_SMD:L_0402_1005Metric","0603":"Inductor_SMD:L_0603_1608Metric"}}[kind][size]
         lcsc=lcsc or lcsc_mapping().get((fp.split(":")[1],value))
         if not lcsc: MISSING_LCSC.add((fp.split(":")[1],value))
-        return s.part(kind,lib,name,x,y,{"1":net1,"2":net2},value=value,footprint=fp,lcsc=lcsc,stub=1.27)
+        return s.part(kind,lib,name,x,y,{"1":net1,"2":net2},value=value,footprint=fp,lcsc=lcsc,stub=1.27,rot=rot,dnp=dnp,compact=compact)
     def write(s,path):
         out=f'(kicad_sch\n\t(version 20260306)\n\t(generator "eeschema")\n\t(generator_version "10.0")\n\t(uuid "{s.uuid}")\n\t(paper "{s.paper}")\n\t(title_block\n\t\t(title "{esc(s.title)}")\n\t\t(date "2026-09-05")\n\t\t(rev "0.1")\n\t\t(company "Aightech")\n\t\t(comment 1 "generated draft: parts placed and netted by labels, layout to be tidied")\n\t)\n\t(lib_symbols\n'
         for k,t in s.libsyms.items():
@@ -191,13 +222,17 @@ def lcsc_mapping():
             for r in csv.DictReader(open(MAPPING_CSV)): _mapping[(r["Footprint"],r["Part Value"])]=r["LCSC Part"]
     return _mapping
 def write_project(dirpath,name,sheet,template_pro,template_pcb,libtables=None):
+    """an existing .kicad_pcb is never overwritten (placement and routing live there), and an existing .kicad_pro keeps its
+    board rules and net classes: only its sheet entry is refreshed"""
     os.makedirs(dirpath,exist_ok=True)
-    j=json.load(open(template_pro))
+    pro=os.path.join(dirpath,f"{name}.kicad_pro")
+    j=json.load(open(pro if os.path.exists(pro) else template_pro))
     j["meta"]["filename"]=f"{name}.kicad_pro"
     j["sheets"]=[[sheet.uuid,"Root"]]
-    for k in ("boards",): j[k]=[]
-    json.dump(j,open(os.path.join(dirpath,f"{name}.kicad_pro"),"w"),indent=2)
-    open(os.path.join(dirpath,f"{name}.kicad_pcb"),"w").write(pcb_header(template_pcb,name))
+    if not os.path.exists(pro): j["boards"]=[]
+    json.dump(j,open(pro,"w"),indent=2)
+    pcb=os.path.join(dirpath,f"{name}.kicad_pcb")
+    if not os.path.exists(pcb): open(pcb,"w").write(pcb_header(template_pcb,name))
     if libtables:
         write_libtables(dirpath,libtables)
 def pcb_header(template_pcb,name):

@@ -45,6 +45,7 @@ def button(s,x,y,net,pullup=True):
     s.part("SW","00_lcsc","TS-1088R-02026",x,y,{"1":net,"2":G},lcsc=LC["SW"])
     if pullup: s.passive("R","10k",x+15,y-10,P3,net)
 def tp(s,x,y,net,fp="TestPoint:TestPoint_Pad_1.0x1.0mm"):
+    if net.startswith("P:") and not net.startswith("P:GND"): net="G:"+net[2:]   # a supply pad gets a label: an up-arrow would point into the pad
     s.part("TP","Connector","TestPoint",x,y,{"1":net},value=net.replace("G:","").replace("P:",""),footprint=fp,stub=1.27)
 def _passive_pins(s,key):
     """the EasyEDA symbols type every pin 'unspecified'; connector pins are passive (keeps ERC meaningful)"""
@@ -164,48 +165,71 @@ def bus_idc():
 # ============ common controller blocks (power from lyeons/device V6, ESP RF from axonctrl SA_S3_RHD2132) ============
 # Sheet style follows the two reference sheets: one dashed, titled frame per function (Sheet.block), the power chain down the
 # left column with power-flow arrows, the MCU in the middle, connectors and bus parts on the right. Every block takes the
-# top-left corner of its frame.
+# top-left corner of its frame. Passives are drawn as on the references: decoupling caps hang off a rail wired to the supply
+# pin (past the label column), tied pins share a short wire, series parts sit inline and horizontal, pull-ups and RC parts are
+# wired to the pin rather than joined by labels.
 SYS="SYS"   # charger power-path output: LDO input and stack VIN (battery, or USB when plugged)
+def hang(s,x,y,kind,val,size="0201",lcsc=None,to=G,junction=True,dnp=False):
+    """vertical passive hanging from the wire point (x, y): pin 1 on the point, pin 2 to `to` (power symbol or label)"""
+    r=s.passive(kind,val,x,y+3.81,"~",to,size,lcsc,dnp=dnp)
+    if junction: s.j(x,y)
+    return r
+def inline(s,x,y,kind,val,n1="~",n2="~",size="0201",lcsc=None,dnp=False,compact=False):
+    """horizontal passive: pin 1 at (x, y), pin 2 at (x + 7.62, y)"""
+    return s.passive(kind,val,x+3.81,y,n1,n2,size,lcsc,rot=90,dnp=dnp,compact=compact)
+def rail(s,ref,pin,dx):
+    """wire from a pin straight out by dx (negative = to the left); returns the far end"""
+    x,y=s.P(ref,pin); s.w((x,y),(x+dx,y)); return (x+dx,y)
+def tie(s,ref,pa,pb,dx):
+    """join two pins of the same side with a short wire dx out from their tips; returns the joint on pin pa's row"""
+    (xa,ya),(xb,yb)=s.P(ref,pa),s.P(ref,pb)
+    s.w((xa,ya),(xa+dx,ya),(xb+dx,yb),(xb,yb)); return (xa+dx,ya)
 def usbc_block(s,fx,fy,data):
     s.block("USB-C - "+("USB 2.0 device" if data else "charge only"),fx,fy,110,62,"conn",
             ("Native USB on GPIO19/20 through 22R (as SA_S3). " if data else "The nRF54L15 has no USB: D+/D- open, firmware over SWD. ")+
-            "CC1/CC2 5.1k on the CC pins = sink (SA_S3 had them on SBU: not copied). TVS on VBUS.")
-    n={"1":G,"12":G,"13":G,"14":G,"2":VBUS,"11":VBUS,"4":"CC1","10":"CC2","3":"NC","9":"NC"}
+            "CC1/CC2 5.1k on the CC pins = sink (SA_S3 had them on SBU: not copied). 1 uF on VBUS = charger input cap. TVS on VBUS.")
+    n={"1":G,"12":G,"13":G,"14":G,"2":VBUS,"11":"~","4":"~","10":"~","3":"NC","9":"NC"}
     n.update({"6":"USB_DP","8":"USB_DP","5":"USB_DN","7":"USB_DN"} if data else {"5":"NC","6":"NC","7":"NC","8":"NC"})
-    s.part("J","00_lcsc","TYPE-C16PIN2MD",fx+30,fy+36,n,lcsc="C2765186")
-    s.passive("R","5.1k",fx+60,fy+46,"CC1",G); s.passive("R","5.1k",fx+70,fy+46,"CC2",G)
+    J=s.part("J","00_lcsc","TYPE-C16PIN2MD",fx+48,fy+35,n,lcsc="C2765186")
+    for pin in ("4","10"):                       # CC pull-downs inline, straight to GND (SA_S3 style)
+        x,y=s.P(J,pin); inline(s,x-10.16,y,"R","5.1k",compact=True); s.w((x-2.54,y),(x,y)); s.power("GND",x-10.16,y,270)
+    x,y=rail(s,J,"11",-20.32); s.power("VBUS",x,y,0); hang(s,x+2.54,y,"C","1uF","0402")
     s.part("D","00_lcsc","PGB1010402KR",fx+92,fy+54,{"2":VBUS,"1":G},lcsc="C10676",value="TVS VBUS")
-    if data: s.passive("R","22",fx+86,fy+26,"USB_DP","D+"); s.passive("R","22",fx+98,fy+26,"USB_DN","D-")
+    if data: inline(s,fx+80,fy+30,"R","22","USB_DP","D+"); inline(s,fx+80,fy+40,"R","22","USB_DN","D-")
 def charger_block(s,fx,fy):
     s.block("Battery charger - BQ25180",fx,fy,110,52,"power",
             "Linear charger + power path: IN = VBUS, SYS = LDO input and stack VIN, BAT = cell. I2C-programmed (100 mA default). "
             "TS: 10k to GND = 25 C (the pouch has no NTC; TS can also be disabled over I2C).")
-    s.part("U","00_lcsc","BQ25180YBGR",fx+30,fy+24,{"A2":VBUS,"C2":VB,"B2":SYS,"A1":"CHG_INT_N","B1":g("SCL_L"),"C1":g("SDA_L"),"D1":"TS","D2":G},lcsc="C3682423")
-    s.passive("C","1uF",fx+62,fy+38,VBUS,G,size="0402"); s.passive("C","1uF",fx+72,fy+38,VB,G,size="0402")
-    s.passive("C","10uF",fx+84,fy+38,SYS,G,size="0402"); s.passive("R","10k",fx+96,fy+38,"TS",G)
+    U=s.part("U","00_lcsc","BQ25180YBGR",fx+50,fy+28,{"A2":g("VBUS"),"C2":"~","B2":"~","A1":"CHG_INT_N","B1":g("SCL_L"),"C1":g("SDA_L"),"D1":"~","D2":G},lcsc="C3682423")
+    x,y=rail(s,U,"B2",-17.78); s.label(SYS,x,y,180); hang(s,x+2.54,y,"C","10uF","0402")
+    x,y=rail(s,U,"C2",22.86); s.power("+BATT",x,y,0); hang(s,x,y,"C","1uF","0402")
+    x,y=s.P(U,"D1"); inline(s,x,y,"R","10k",compact=True); s.power("GND",x+7.62,y,0)
 def gauge_block(s,fx,fy):
-    s.block("Battery fuel gauge - MAX17048",fx,fy,110,38,"power","ModelGauge on the cell, no sense resistor. CTG and QSTRT to GND. ALRT open drain (MCU pull-up).")
-    s.part("U","00_lcsc","MAX17048G+T10",fx+34,fy+22,{"2":VB,"3":VB,"1":G,"4":G,"6":G,"9":G,"5":"GG_ALRT_N","7":g("SCL_L"),"8":g("SDA_L")},lcsc="C2682616")
-    s.passive("C","1uF",fx+84,fy+24,VB,G,size="0402")
+    s.block("Battery fuel gauge - MAX17048",fx,fy,110,38,"power","ModelGauge on the cell, no sense resistor. VDD and CELL on BAT, CTG and QSTRT to GND. ALRT open drain (MCU pull-up).")
+    U=s.part("U","00_lcsc","MAX17048G+T10",fx+52,fy+21,{"2":"~","3":"~","1":"~","4":G,"6":G,"9":G,"5":"GG_ALRT_N","7":g("SCL_L"),"8":g("SDA_L")},lcsc="C2682616")
+    x,y=tie(s,U,"2","3",-2.54); s.j(x,y); s.w((x,y),(x-12.7,y)); s.power("+BATT",x-12.7,y,0); hang(s,x-10.16,y,"C","1uF","0402")
+    x,y=rail(s,U,"1",-2.54); s.power("GND",x,y,270)
 def battery_block(s,fx,fy):
     s.block("Battery connector",fx,fy,56,26,"power","LiPo pouch on a lead, Molex Pico-EZmate (1.55 mm high).")
     s.part("J","Connector","Conn_01x02_Pin",fx+14,fy+16,{"1":VB,"2":G},value="BATTERY",footprint="clvhd_parts:CONN-SMD_2P-P1.20_781710002",lcsc="C505023",
            desc="Molex Pico-EZmate 78171-0002 (1.2 mm pitch, 1.55 mm high); pin 1 = +BATT")
 def ldo_block(s,fx,fy,ldo):
     s.block("Voltage reg. 3V3 - "+("TPS7A0233 (200 mA)" if ldo=="TPS7A02" else "TPS74633 (1 A)"),fx,fy,110,38,"reg",
-            "From SYS. "+("Enough for the nRF54L15 and one node." if ldo=="TPS7A02" else "Wi-Fi TX peaks ~350 mA (as SA_S3)."))
+            "From SYS, EN tied to IN. "+("Enough for the nRF54L15 and one node." if ldo=="TPS7A02" else "Wi-Fi TX peaks ~350 mA (as SA_S3)."))
     if ldo=="TPS7A02":
-        s.part("U","00_lcsc","TPS7A0233PDQNR",fx+30,fy+22,{"4":SYS,"3":SYS,"1":P3,"2":G,"5":G},lcsc="C2860046")
-        s.passive("C","1uF",fx+62,fy+24,SYS,G,size="0402"); s.passive("C","1uF",fx+74,fy+24,P3,G,size="0402")
+        U=s.part("U","00_lcsc","TPS7A0233PDQNR",fx+56,fy+22,{"4":"~","3":"~","1":"~","2":"~","5":"~"},lcsc="C2860046"); cin,cout,size,ip,ep,en,gp="1uF","1uF","0402","4","5","3","2"
     else:
-        s.part("U","00_lcsc","TPS74633PQWDRVRQ1",fx+30,fy+22,{"6":SYS,"4":SYS,"1":P3,"3":G,"7":G,"2":"NC","5":"NC"},lcsc="C2876216")
-        s.passive("C","10uF",fx+62,fy+24,SYS,G,size="0402"); s.passive("C","10uF",fx+74,fy+24,P3,G,size="0402")
-    s.part("#FLG","power","PWR_FLAG",fx+94,fy+18,{"1":SYS},value="PWR_FLAG",footprint="")
+        U=s.part("U","00_lcsc","TPS74633PQWDRVRQ1",fx+56,fy+24,{"6":"~","4":"~","1":"~","3":"~","7":"~","2":"NC","5":"NC"},lcsc="C2876216"); cin,cout,size,ip,ep,en,gp="10uF","10uF","0402","6","7","4","3"
+    x,y=rail(s,U,ip,15.24); s.label(SYS,x,y,0); hang(s,x-5.08,y,"C",cin,size)
+    jx,jy=tie(s,U,ip,en,2.54); s.j(jx,jy)
+    x,y=rail(s,U,ep,2.54); s.power("GND",x,y,90)
+    x,y=rail(s,U,gp,-2.54); s.power("GND",x,y,0)
+    x,y=rail(s,U,"1",-15.24); s.power("+3.3V",x,y,0); hang(s,x,y,"C",cout,size)
 def dac_block(s,fx,fy):
     s.block("AREF DAC - MCP4728 (optional)",fx,fy,110,40,"periph","VOUTA -> 0R (not fitted) -> AREF. Fit the 0R only when the setup uses AREF as a DC reference, never with the RLD bus (bus README 3.5).")
-    s.part("U","00_lcsc","MCP4728A0T-E_UN",fx+34,fy+26,{"1":P3,"10":G,"2":g("SCL_L"),"3":g("SDA_L"),"4":G,"5":"NC","6":"DAC_A","7":"NC","8":"NC","9":"NC"},lcsc=LC["DAC"])
-    s.passive("C","100nF",fx+76,fy+26,P3,G)
-    s.part("R","Device","R",fx+94,fy+26,{"1":"DAC_A","2":g("AREF")},value="0R AREF",footprint="Resistor_SMD:R_0402_1005Metric",stub=1.27,dnp=True)
+    U=s.part("U","00_lcsc","MCP4728A0T-E_UN",fx+50,fy+25,{"1":"~","10":G,"2":g("SCL_L"),"3":g("SDA_L"),"4":G,"5":"NC","6":"~","7":"NC","8":"NC","9":"NC"},lcsc=LC["DAC"])
+    x,y=rail(s,U,"1",-22.86); s.power("+3.3V",x,y,0); hang(s,x+2.54,y,"C","100nF")
+    x,y=s.P(U,"6"); inline(s,x,y,"R","0R AREF","~",g("AREF"),"0402",dnp=True)
 def stack_block(s,fx,fy,note):
     s.block("DF40 stack joint",fx,fy,118,120,"conn",
             "Top DS = B20 (bus face): chain head only, not fitted on a mono node; 3V3 sourced, STOP_IN = bus 3V3 sense. "
@@ -214,79 +238,101 @@ def stack_block(s,fx,fy,note):
 def aux_block(s,fx,fy):
     s.block("AUX series resistors",fx,fy,58,52,"periph","The head drives cable lines shared by every node: 330R limits a conflict to ~8 mA; AUX3 (chain clock) 100R.")
     for i,(n,v) in enumerate((("AUX0","330"),("AUX1","330"),("AUX2","330"),("AUX3","100"))):
-        s.passive("R",v,fx+10+i*12,fy+34,n+"_MCU",g(n),size="0402")
+        inline(s,fx+22,fy+20+i*7.62,"R",v,n+"_MCU",g(n),"0402")
 def pull_block(s,fx,fy):
     s.block("Private I2C pull-ups, bus sense",fx,fy,58,52,"periph","10k on SDA_L/SCL_L (charger, gauge, DAC, H20). STOP_IN 1M pull-down = bus 3V3 sense. START 100k low until driven.")
     s.passive("R","10k",fx+10,fy+34,P3,g("SDA_L")); s.passive("R","10k",fx+22,fy+34,P3,g("SCL_L"))
     s.passive("R","1M",fx+34,fy+34,g("STOP_IN"),G); s.passive("R","100k",fx+46,fy+34,g("START"),G)
 def led_block13(s,fx,fy):
     s.block("RGB LED",fx,fy,56,26,"periph","WS2812E-1313 on 3V3 (data at 3.3 V, as SA_S3).")
-    s.part("D","00_lcsc","WS2812E-1313",fx+18,fy+18,{"4":P3,"2":G,"3":"LED_DI","1":"NC"},lcsc="C5446700")
-    s.passive("C","100nF",fx+46,fy+18,P3,G)
+    D=s.part("D","00_lcsc","WS2812E-1313",fx+18,fy+16,{"4":"~","2":G,"3":"LED_DI","1":"NC"},lcsc="C5446700")
+    x,y=rail(s,D,"4",15.24); s.power("+3.3V",x,y,0); hang(s,x,y,"C","100nF")
 def power_arrows(s):
     s.arrow([(62,76),(62,82)]); s.arrow([(122,108),(126,108),(126,33),(130,33)])
 # ============ CTRL_NRF54L15 ============
 def ctrl_nrf():
-    s=Sheet("CTRL_NRF54L15","CTRL_NRF54L15 - nRF54L15 controller node (Raytac AN54LV-15)")
+    s=Sheet("CTRL_NRF54L15","CTRL_NRF54L15 - nRF54L15 controller node (Raytac AN54LV-15)"); s.glob_all=True
     usbc_block(s,12,14,data=False); charger_block(s,12,82); gauge_block(s,12,140); battery_block(s,12,184); dac_block(s,12,216)
     ldo_block(s,130,14,"TPS7A02")
     s.block("MCU - Raytac AN54LV-15 (nRF54L15 BLE module)",130,58,150,116,"mcu",
-            "Pre-certified module (consigned, not stocked by JLC), as lyeons/device V6. 4.7 uH on DCC/DECD enables the DC/DC. "
+            "Pre-certified module (consigned, not stocked by JLC), as lyeons/device V6. 4.7 uH between DCC and DECD enables the DC/DC. "
             "SPIM00 on P2.01/02/04/05. TWIM and PWM on port 1, clock lines on clock pins (CLK P1.03, SCL_L P1.04, SCL P1.08). "
             "Port 2 has no interrupts: only outputs there (A0..A4, STOP_OUT, START). P1.09-P1.12 next to the radio: unused. "
             "LFCLK from the internal RC (P1.00/P1.01 used as GPIO).",chars=150)
-    s.part("U","clvhd_parts","AN54LV-15",205,120,{
-        "20":P3,**{str(k):G for k in (1,15,31,40,42,*range(44,56))},"28":"DCC","30":"DECD","9":"SWDIO","11":"SWDCLK","43":"NRESET",
+    U=s.part("U","clvhd_parts","AN54LV-15",215,110,{
+        "20":"~",**{str(k):G for k in (1,15,31,40,42,*range(44,56))},"28":"~","30":"~","9":"SWDIO","11":"SWDCLK","43":"NRESET",
         "5":g("AUX6"),"4":g("AUX7"),"7":"BTN","3":"CHG_INT_N","2":"GG_ALRT_N",
         "33":g("DRDY"),"32":g("STOP_IN"),"29":"AUX2_MCU","27":g("CLK"),"25":g("SCL_L"),"23":g("SDA_L"),"22":g("SDA"),"21":"AUX0_MCU","19":g("SCL"),
         "35":"AUX3_MCU","36":"LED_DI","34":"AUX1_MCU","38":"NC","41":"NC","39":"NC","37":"NC",
         "12":g("A0"),"17":g("SCLK"),"24":g("PICO"),"26":g("A1"),"14":g("POCI"),"10":g("CSB"),"16":g("A2"),"18":g("A3"),"8":g("A4"),"13":g("STOP_OUT"),"6":g("START")},
         footprint="clvhd_parts:Raytac_AN54LV-15",value="AN54LV-15",desc="Raytac AN54LV-15 nRF54L15 module, consigned part")
-    s.passive("L","4.7uH",142,100,"DCC","DECD",size="0603",lcsc="C114862")
-    s.passive("C","4.7uF",142,128,P3,G,size="0402",lcsc="C23733"); s.passive("C","1uF",152,128,P3,G); s.passive("C","100nF",162,128,P3,G)
+    x,y=rail(s,U,"20",-40.64); s.power("+3.3V",x,y,0)             # VDD rail past the label column, caps hanging off it (lyeons)
+    hang(s,x+20.32,y,"C","4.7uF","0402",lcsc="C23733"); hang(s,x+10.16,y,"C","1uF"); hang(s,x,y,"C","100nF",junction=True)
+    (xa,ya),(xb,yb)=s.P(U,"28"),s.P(U,"30")                        # DC/DC inductor hanging from DCC, back into DECD (lyeons)
+    xl=xa-10.16; s.w((xa,ya),(xl,ya)); hang(s,xl,ya,"L","4.7uH","0603",lcsc="C114862",to="~",junction=False)
+    s.w((xl,ya+7.62),(xa-2.54,ya+7.62),(xa-2.54,yb),(xb,yb))
     s.block("Programming pads, button",130,180,96,30,"conn","SWD (console on RTT) for a pogo clip; user button on P0.02 (internal pull-up).")
     for i,n in enumerate(("SWDIO","SWDCLK","NRESET",P3,G)): tp(s,138+i*10,198,n)
-    button(s,206,198,"BTN",pullup=False)
+    s.part("SW","00_lcsc","TS-1088R-02026",206,198,{"1":"BTN","2":G},value="USER",lcsc=LC["SW"])
     led_block13(s,232,180)
     stack_block(s,290,14,"AUX0..3 through series R; DRDY, STOP_IN, AUX7 on interrupt-capable pins.")
     aux_block(s,290,140); pull_block(s,350,140)
     power_arrows(s); s.arrow([(185,52),(185,58)])
-    s.flag("VBUS",300,205); s.flag("+BATT",315,205); s.flag("GND",330,205); s.flag("+3.3V",345,205)
+    s.flag("VBUS",300,205); s.flag("+BATT",318,205); s.flag("GND",336,205); s.flag("+3.3V",354,205)
+    s.part("#FLG","power","PWR_FLAG",372,205,{"1":SYS},value="PWR_FLAG",footprint="")
     return s
 # ============ CTRL_ESP32S3 ============
 def ctrl_esp():
-    s=Sheet("CTRL_ESP32S3","CTRL_ESP32S3 - ESP32-S3FH4R2 controller node (chip-down)")
+    s=Sheet("CTRL_ESP32S3","CTRL_ESP32S3 - ESP32-S3FH4R2 controller node (chip-down)"); s.glob_all=True
     usbc_block(s,12,14,data=True); charger_block(s,12,82); gauge_block(s,12,140); battery_block(s,12,184); dac_block(s,12,216)
     ldo_block(s,130,14,"TPS746")
-    s.block("MCU - ESP32-S3FH4R2 (chip-down)",130,58,154,138,"mcu",
-            "Core copied from axonctrl SA_S3_RHD2132 (Wi-Fi validated 2026-01). VDD3P3 (RF) through 2.2 nH + 100 nF. VDD_SPI is a supply output "
-            "(in-package flash): decoupled only. 40 MHz 2016 crystal, 10 pF load caps, no series L. GPIO33-37 free with the quad PSRAM; "
-            "GPIO45/46 straps left open.",chars=150)
-    s.part("U","00_lcsc","ESP32-S3FH4R2",190,150,{
-        "2":"VDD3P3","3":"VDD3P3","20":P3,"46":P3,"55":P3,"56":P3,"29":"VDD_SPI","57":G,"4":"CHIP_PU","5":"GPIO0","1":"LNA_IN","53":"XTAL_N","54":"XTAL_P","25":"D-","26":"D+","49":"U0TXD","50":"U0RXD",
+    s.block("MCU - ESP32-S3FH4R2 (chip-down) and RF",130,58,154,170,"mcu",
+            "Core copied from axonctrl SA_S3_RHD2132 (Wi-Fi validated 2026-01). RF: LNA_IN - 3.3 pF shunt - 2.2 nH series - 3.3 pF shunt - TI SWRA117D PCB antenna; "
+            "u.FL option: fit the 0R (not fitted) and cut the antenna feed. VDD3P3 (pins 2-3) through 2.2 nH + 100 nF. VDD_SPI is a supply output (in-package flash): "
+            "decoupled only. 40 MHz 2016 crystal with 10 pF load caps, no series L. GPIO33-37 free with the quad PSRAM; GPIO45/46 straps left open.",chars=150)
+    U=s.part("U","00_lcsc","ESP32-S3FH4R2",200,160,{
+        "2":"~","3":"~","20":"~","46":"~","55":"~","56":"~","29":"~","57":G,"4":"CHIP_PU","5":"GPIO0","1":"~","53":"~","54":"~","25":"D-","26":"D+","49":"U0TXD","50":"U0RXD",
         "17":g("SCLK"),"16":g("PICO"),"18":g("POCI"),"15":g("CSB"),"14":g("AUX7"),"9":"AUX0_MCU","10":"AUX1_MCU","11":"AUX2_MCU","12":g("A3"),"13":g("A4"),"19":g("STOP_OUT"),
         "6":g("SDA"),"7":g("SCL"),"8":g("DRDY"),"23":g("SCL_L"),"24":g("START"),"27":g("AUX6"),"43":"LED_DI","38":"BTN","39":g("A0"),"40":g("A1"),"41":g("A2"),"42":g("CLK"),"44":"CHG_INT_N","45":"AUX3_MCU",
         "47":"GG_ALRT_N","21":g("STOP_IN"),"22":g("SDA_L"),"28":"NC","30":"NC","31":"NC","32":"NC","33":"NC","34":"NC","35":"NC","36":"NC","37":"NC","48":"NC","51":"NC","52":"NC"},lcsc=LC["ESP"])
     _passive_pins(s,"00_lcsc:ESP32-S3FH4R2")   # EasyEDA types every pin unspecified
-    for i,(v,sz) in enumerate((("10uF","0402"),("100nF","0201"),("100nF","0201"),("100nF","0201"),("1uF","0201"))):
-        s.passive("C",v,138+i*9,84,P3,G,size=sz)
-    s.passive("L","2.2nH",190,84,P3,"VDD3P3",size="0402",lcsc="C91240"); s.passive("C","100nF",200,84,"VDD3P3",G)
-    s.part("Y","Device","Crystal_GND24",252,92,{"1":"XTAL_N","3":"XTAL_P","2":G,"4":G},value="40MHz",footprint="00_lcsc:CRYSTAL-SMD_4P-L2.0-W1.6-BL",lcsc="C37635335")
-    s.passive("C","10pF",266,92,"XTAL_N",G); s.passive("C","10pF",276,92,"XTAL_P",G)
-    s.passive("C","100nF",258,120,"VDD_SPI",G); s.passive("C","1uF",270,120,"VDD_SPI",G)
-    s.block("RF - TI SWRA117D PCB antenna + u.FL",130,202,96,56,"mcu","pi 3.3 pF / 2.2 nH / 3.3 pF (SA_S3). u.FL: fit the 0R (not fitted) and cut the antenna feed. Antenna on the board edge, keep-out on all layers.")
-    s.passive("C","3.3pF",140,230,"LNA_IN",G,lcsc="C76906"); s.passive("L","2.2nH",152,230,"LNA_IN","ANT",size="0402",lcsc="C91240"); s.passive("C","3.3pF",164,230,"ANT",G,lcsc="C76906")
-    s.part("AE","Device","Antenna_Shield",180,226,{"1":"ANT","2":G},value="SWRA117D",footprint="RF_Antenna:Texas_SWRA117D_2.4GHz_Left",desc="TI SWRA117D 2.4 GHz inverted-F PCB trace antenna (copper only)")
-    s.part("R","Device","R",194,230,{"1":"ANT","2":"UFL"},value="0R u.FL",footprint="Resistor_SMD:R_0201_0603Metric",stub=1.27,dnp=True)
-    s.part("RF","00_lcsc","BWIPX-1-001E",208,238,{"1":"UFL","2":G,"3":G},lcsc="C496552",dnp=True)
-    s.block("Reset, boot, debug",232,202,56,56,"conn","CHIP_PU RC (10k + 1uF) + reset; GPIO0 10k + boot; user button (BTN); UART0 pads.")
-    s.passive("R","10k",238,224,P3,"CHIP_PU"); s.passive("C","1uF",247,224,"CHIP_PU",G); s.passive("R","10k",256,224,P3,"GPIO0"); s.passive("R","10k",265,224,P3,"BTN")
-    tp(s,276,222,"U0TXD"); tp(s,283,222,"U0RXD")
-    button(s,249,240,"CHIP_PU",False); button(s,276,240,"GPIO0",False); button(s,249,250,"BTN",False)
+    # RF: LNA_IN up and left into the pi-match, antenna above it, 0R to the u.FL
+    x1,y1=s.P(U,"1"); yr=y1-27.94; A=(x1-10.16,yr); B=(x1-30.48,yr)
+    s.w((x1,y1),(x1-1.27,y1),(x1-1.27,yr),A); hang(s,*A,"C","3.3pF",lcsc="C76906")
+    s.w(A,(A[0]-5.08,yr)); inline(s,A[0]-12.7,yr,"L","2.2nH",size="0402",lcsc="C91240"); s.w((A[0]-12.7,yr),B); hang(s,*B,"C","3.3pF",lcsc="C76906")
+    s.w(B,(B[0],yr-10.16)); s.part("AE","Device","Antenna_Shield",B[0],yr-15.24,{"1":"~","2":G},value="SWRA117D",footprint="RF_Antenna:Texas_SWRA117D_2.4GHz_Left",stub=1.27,
+                                  desc="TI SWRA117D 2.4 GHz inverted-F PCB trace antenna (copper only), left feed")
+    s.w(B,(B[0]-2.54,yr)); inline(s,B[0]-10.16,yr,"R","0R u.FL","UFL","~",dnp=True)
+    s.part("RF","00_lcsc","BWIPX-1-001E",x1-3.81,yr-16.51,{"1":"UFL","2":G,"3":G},lcsc="C496552",dnp=True)
+    # VDD3P3 (pins 2-3): tied, 2.2 nH from 3V3, 100 nF on the pin side
+    jx,jy=tie(s,U,"2","3",-2.54); s.j(jx,jy); s.w((jx,jy),(x1-27.94,jy)); hang(s,x1-22.86,jy,"C","100nF")
+    inline(s,x1-35.56,jy,"L","2.2nH",size="0402",lcsc="C91240"); s.power("+3.3V",x1-35.56,jy,0)
+    # VDD3P3_RTC (pin 20), VDD3P3_CPU (pin 46), VDDA (55-56): rails past the label columns, caps hanging off them
+    x,y=rail(s,U,"20",-27.94); s.power("+3.3V",x,y,0); hang(s,x+2.54,y,"C","100nF")
+    x,y=rail(s,U,"46",22.86); s.power("+3.3V",x,y,0); hang(s,x,y,"C","100nF",junction=True)
+    jx,jy=tie(s,U,"56","55",2.54); s.j(jx,jy); yv=jy-33.02; s.w((jx,jy),(jx,yv),(jx+30.48,yv)); s.power("+3.3V",jx,yv,0); s.j(jx,yv)
+    hang(s,jx+10.16,yv,"C","10uF","0402"); hang(s,jx+20.32,yv,"C","1uF"); hang(s,jx+30.48,yv,"C","100nF",junction=False)
+    # crystal under its pins: XTAL_N (lower row) to the nearer pin, XTAL_P to the farther one, so the wires never cross
+    # crystal above its pins: XTAL_P (upper row) to the near pin, XTAL_N to the far one, so the wires never cross
+    # (the two crystal terminals are interchangeable: pin 1 takes XTAL_P here)
+    (xp,yp),(xn,yn)=s.P(U,"54"),s.P(U,"53"); yx=s.P(U,"56")[1]-12.7; xa=xp+17.78; xb=xa+7.62
+    s.w((xp,yp),(xa,yp),(xa,yx)); s.w((xn,yn),(xb,yn),(xb,yx))
+    s.part("Y","Device","Crystal_GND24",xa+3.81,yx,{"1":"~","3":"~","2":G,"4":G},value="40MHz",footprint="00_lcsc:CRYSTAL-SMD_4P-L2.0-W1.6-BL",lcsc="C37635335")
+    s.w((xa,yx),(xa-7.62,yx)); hang(s,xa-7.62,yx,"C","10pF",junction=False); s.j(xa,yx)
+    s.w((xb,yx),(xb+7.62,yx)); hang(s,xb+7.62,yx,"C","10pF",junction=False); s.j(xb,yx)
+    x,y=rail(s,U,"29",20.32); hang(s,x-10.16,y,"C","100nF"); hang(s,x,y,"C","1uF",junction=False)
+    s.block("Reset, boot, debug",130,232,154,46,"conn","CHIP_PU RC (10k + 1 uF) and reset button; GPIO0 (boot) and BTN (user) 10k pull-ups and buttons, as SA_S3; UART0 pads.")
+    for i,(net,cap,name) in enumerate((("CHIP_PU",True,"RESET"),("GPIO0",False,"BOOT"),("BTN",False,"USER"))):
+        n=((118+i*36)*1.27,201*1.27)                      # node: pull-up from above, label to the left, cap below, button to the right
+        s.passive("R","10k",n[0],n[1]-3.81,P3,"~"); s.w(n,(n[0]-2.54,n[1])); s.label(net,n[0]-2.54,n[1],180); s.j(*n)
+        if cap: hang(s,n[0]+5.08,n[1],"C","1uF")
+        s.w(n,(n[0]+12.7,n[1])); s.part("SW","00_lcsc","TS-1088R-02026",n[0]+17.78,n[1],{"1":"~","2":G},value=name,lcsc=LC["SW"])
+    tp(s,218*1.27,248,"U0TXD"); tp(s,222*1.27,248,"U0RXD")
     stack_block(s,290,14,"AUX0..3 through series R; DRDY, START, AUX6, AUX7 on GPIO.")
     aux_block(s,290,140); pull_block(s,350,140); led_block13(s,290,198)
     power_arrows(s); s.arrow([(185,52),(185,58)])
-    s.flag("VBUS",355,205); s.flag("+BATT",370,205); s.flag("GND",385,205)   # +3.3V is driven by the TPS74633 power-output pin
+    s.flag("VBUS",352,205); s.flag("+BATT",368,205); s.flag("GND",384,205)   # +3.3V is driven by the TPS74633 power-output pin
+    s.part("#FLG","power","PWR_FLAG",400,205,{"1":SYS},value="PWR_FLAG",footprint="")
     return s
 # ============ VIB_DRV2625 ============
 def vib_drv():
