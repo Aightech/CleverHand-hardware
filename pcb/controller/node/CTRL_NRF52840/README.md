@@ -25,10 +25,8 @@ flowchart LR
     M --> LED[WS2812]
 ```
 
-- **Mono role**: drives `CSB` directly, `SDA_L`/`SCL_L` strapped to `SDA`/`SCL`
-  on the board (no bridge), `AUX4`…`AUX7` on GPIO for data-ready, start,
-  enable and interrupt by convention, `AUX0`…`AUX3` on ADC-capable pins,
-  `VIN` fed from the battery.
+- **Mono role**: drives `CSB` directly; `SDA_L`/`SCL_L`, the fuel gauge and the `AREF` DAC on the module's second I²C controller (private bus); `DRDY`, `START`, `AUX6`, `AUX7` on GPIO; `VIN` fed from the battery (separate LiPo pouch on the JST SH lead).
+- **Pin map rule (Nordic PS, pin assignments):** P0.02, P0.03, P0.09, P0.10, P0.28–P0.31, P1.01–P1.07 and P1.10–P1.15 are "low frequency I/O only" (signals up to 10 kHz). Only slow lines sit on them: `START`, `STOP_IN`, `STOP_OUT` (keep `t_enum` ≥ 50 µs on this board), `CHG_STAT`, `AUX6`, `A3`, `A4`, and `AUX0`…`AUX2` (flex decoder inputs, ≈ 6 kHz at 1 kSPS × 12, about 12 kHz at 2 kSPS: borderline). Fast lines use full-speed pins: SPI, `CLK`, `AUX3` (chain clock, P0.12), `SDA_L`/`SCL_L` (P0.05/P0.04), `A0`/`A1` (P0.00/P0.01: the 32 kHz crystal pins, no crystal fitted), `A2`, the LED. As a result the AUX lines have no analog input on this board.
 - **Head role**: drives `A0…A4`, `STOP_OUT`, runs enumeration with `SCL` as
   GPIO clock (any pin can be TWI on nRF52). `STOP_IN` unused.
 - **Radio**: BLE 5 (2M PHY) and USB FS for the wired reference.

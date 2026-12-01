@@ -200,9 +200,12 @@ def ctrl_nrf():
     s.text("E73-2G4M08S1C: VDH tied to VCC (normal voltage mode), VBS = VBUS for USB detect. Mono node or chain head; SDA_L/SCL_L on a private 2nd I2C bus (with gauge and DAC).",20,20,1.8)
     s.part("U","00_lcsc","E73-2G4M08S1C",80,90,{
         "19":P3,"23":P3,"5":G,"21":G,"24":G,"25":"NC","27":VBUS,"29":"D-","31":"D+","26":"RESET","37":"SWDIO","39":"SWCLK","41":"NC","43":"NC",
-        "32":g("SCLK"),"34":g("PICO"),"35":g("POCI"),"36":g("CSB"),"38":g("STOP_IN"),"40":g("A0"),"42":g("A1"),"17":g("A2"),"2":g("A3"),"1":g("A4"),
-        "6":g("STOP_OUT"),"12":g("SDA"),"14":g("SCL"),"22":g("DRDY"),"16":g("AUX7"),"3":g("START"),"20":g("AUX6"),"28":"LED_DI","30":"BTN","4":"AUX0_MCU","8":"AUX1_MCU","9":"AUX2_MCU","10":"AUX3_MCU","33":g("CLK"),"15":"CHG_STAT",
-        "7":g("SDA_L"),"11":"NC","13":"NC","18":g("SCL_L")},lcsc=LC["E73"])
+        "32":g("SCLK"),"34":g("PICO"),"35":g("POCI"),"36":g("CSB"),"38":g("STOP_IN"),"40":"NC","42":"NC","11":g("A0"),"13":g("A1"),"17":g("A2"),"2":g("A3"),"1":g("A4"),
+        "6":g("STOP_OUT"),"12":g("SDA"),"14":g("SCL"),"22":g("DRDY"),"16":g("AUX7"),"3":g("START"),"10":g("AUX6"),"28":"LED_DI","30":"BTN","4":"AUX0_MCU","8":"AUX1_MCU","9":"AUX2_MCU","20":"AUX3_MCU","33":g("CLK"),"7":"CHG_STAT",
+        "15":g("SDA_L"),"18":g("SCL_L")},lcsc=LC["E73"])
+    s.text("Pin map rule (Nordic PS): P0.02/03/09/10/28-31 and P1.01-07/10-15 are 'low frequency I/O only' (< 10 kHz). On them only slow lines: "
+           "START, STOP_IN, STOP_OUT (t_enum >= 50 us), CHG_STAT, AUX6, A3/A4, AUX0..2 (decoder, <= ~6 kHz at 1 kSPS x 12). "
+           "Fast lines on full-speed pins: SPI, CLK, AUX3 (chain clock, P0.12), SDA_L/SCL_L (P0.05/P0.04), A0/A1 (P0.00/P0.01, no 32 kHz crystal), A2, LED.",20,26,1.3)
     s.passive("R","10k",220,58,P3,g("SDA_L"),size="0402"); s.passive("R","10k",232,58,P3,g("SCL_L"),size="0402")   # private I2C pull-ups
     s.passive("R","1M",310,170,g("STOP_IN"),G,size="0402")   # bus 3V3 sense pull-down (interfaces §8)
     s.passive("R","100k",322,170,g("START"),G,size="0402")   # START low until the firmware drives it (bus README §5.5)
@@ -222,9 +225,9 @@ def ctrl_esp():
     s=Sheet("CTRL_ESP32S3","CTRL_ESP32S3 - ESP32-S3FH4R2 controller node (chip-down)")
     s.text("ESP32-S3FH4R2 chip-down: 40 MHz crystal, TDK chip antenna with pi-match (values TBD at tuning), native USB on GPIO19/20. Mono node or chain head; SDA_L/SCL_L on a private 2nd I2C bus.",20,20,1.8)
     s.part("U","00_lcsc","ESP32-S3FH4R2",80,110,{
-        "2":P3,"3":P3,"20":P3,"46":P3,"55":P3,"56":P3,"29":P3,"57":G,"4":"CHIP_PU","5":"GPIO0","1":"LNA_IN","53":"XTAL_N","54":"XTAL_P","25":"D-","26":"D+","49":"U0TXD","50":"U0RXD",
-        "17":g("SCLK"),"16":g("PICO"),"18":g("POCI"),"15":g("CSB"),"14":g("AUX7"),"9":g("A0"),"10":g("A1"),"11":g("A2"),"12":g("A3"),"13":g("A4"),"19":g("STOP_OUT"),
-        "6":g("SDA"),"7":g("SCL"),"8":g("DRDY"),"23":g("SCL_L"),"24":g("START"),"27":g("AUX6"),"43":"LED_DI","38":"BTN","39":"AUX0_MCU","40":"AUX1_MCU","41":"AUX2_MCU","42":g("CLK"),"44":"CHG_STAT","45":"AUX3_MCU",
+        "2":P3,"3":P3,"20":P3,"46":P3,"55":P3,"56":P3,"29":"VDD_SPI","57":G,"4":"CHIP_PU","5":"GPIO0","1":"LNA_IN","53":"XTAL_N","54":"XTAL_P","25":"D-","26":"D+","49":"U0TXD","50":"U0RXD",
+        "17":g("SCLK"),"16":g("PICO"),"18":g("POCI"),"15":g("CSB"),"14":g("AUX7"),"9":"AUX0_MCU","10":"AUX1_MCU","11":"AUX2_MCU","12":g("A3"),"13":g("A4"),"19":g("STOP_OUT"),
+        "6":g("SDA"),"7":g("SCL"),"8":g("DRDY"),"23":g("SCL_L"),"24":g("START"),"27":g("AUX6"),"43":"LED_DI","38":"BTN","39":g("A0"),"40":g("A1"),"41":g("A2"),"42":g("CLK"),"44":"CHG_STAT","45":"AUX3_MCU",
         "21":g("STOP_IN"),"22":g("SDA_L"),"28":"NC","30":"NC","31":"NC","32":"NC","33":"NC","34":"NC","35":"NC","36":"NC","37":"NC","47":"NC","48":"NC","51":"NC","52":"NC"},lcsc=LC["ESP"])
     s.passive("R","1M",310,170,g("STOP_IN"),G,size="0402")   # bus 3V3 sense pull-down (interfaces §8)
     s.passive("R","100k",322,170,g("START"),G,size="0402")   # START low until the firmware drives it (bus README §5.5)
@@ -233,8 +236,12 @@ def ctrl_esp():
     s.text("CHIP_PU: 10k pull-up + 1uF (RC reset), reset button. GPIO0: 10k pull-up + boot button.",150,80,1.3)
     s.passive("R","10k",150,95,P3,"CHIP_PU"); s.passive("C","1uF",160,95,"CHIP_PU",G); button(s,175,95,"CHIP_PU",False)
     s.passive("R","10k",150,125,P3,"GPIO0"); button(s,175,125,"GPIO0",False); button(s,215,125,"BTN")
-    s.part("Y","00_lcsc","40MHZ_3225_12PF_10PPM",150,160,{"1":"XTAL_P","3":"XTAL_N","2":G,"4":G},lcsc=LC["XTAL"],value="40MHz 12pF")
-    s.passive("C","12pF",170,160,"XTAL_P",G); s.passive("C","12pF",180,160,"XTAL_N",G)
+    s.text("40 MHz crystal (CL 12 pF): load caps from CL = C1*C2/(C1+C2) + Cstray, start 15 pF, tune to +/-10 ppm in TX tone mode; "
+           "24 nH series on XTAL_P (Espressif starting value). VDD_SPI is a supply output (3.3 V from VDD3P3_RTC): decoupled only.",150,150,1.3)
+    s.part("Y","00_lcsc","40MHZ_3225_12PF_10PPM",150,160,{"1":"XTAL_PIN","3":"XTAL_N","2":G,"4":G},lcsc=LC["XTAL"],value="40MHz 12pF")
+    s.passive("L","24nH",215,180,"XTAL_P","XTAL_PIN",size="0402")   # series L between the chip pin (XTAL_P) and the crystal side (XTAL_PIN)
+    s.passive("C","15pF",170,160,"XTAL_PIN",G,size="0402"); s.passive("C","15pF",180,160,"XTAL_N",G,size="0402")
+    s.passive("C","100nF",200,160,"VDD_SPI",G,size="0402"); s.passive("C","1uF",210,160,"VDD_SPI",G,size="0402")
     s.text("RF: LNA_IN -> C -> L -> ANT with shunt C (pi-match, values TBD)",150,185,1.3)
     s.passive("C","TBD",150,200,"LNA_IN",G); s.passive("L","TBD",160,195,"LNA_IN","ANT",size="0402"); s.passive("C","TBD",170,200,"ANT",G)
     s.part("ANT","00_lcsc","ANT016008LCS2442MA1",200,200,{"4":"ANT","1":"NC","2":"NC","3":"NC","5":"NC","6":"NC"},lcsc=LC["ANT"])

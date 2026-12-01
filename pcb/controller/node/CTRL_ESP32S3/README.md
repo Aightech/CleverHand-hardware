@@ -16,7 +16,8 @@ enumeration trick to any pin.
 
 - **Radio**: Wi-Fi (TCP streaming of a full chain) and BLE 5; USB OTG FS.
 - **Power**: Wi-Fi bursts reach 300 mA, so the LDO is a 600 mA class part and
-  the battery path is sized accordingly.
+  the battery path is sized accordingly. The LiPo is a separate pouch on the JST SH lead.
+- **Schematic checklist (Espressif HW design guidelines):** `VDD_SPI` is a supply output (3.3 V from `VDD3P3_RTC` through ≈ 14 Ω) feeding the in-package flash/PSRAM: decoupled with 0.1 µF + 1 µF, not tied to the 3.3 V rail; keep `VDD3P3_RTC` above 3.0 V. GPIO33–GPIO37 are free with the FH4R2's quad in-package PSRAM. Strapping: `GPIO0` pull-up + boot button, `GPIO45`/`GPIO46` left open (internal pull-downs: 3.3 V `VDD_SPI`, SPI boot); `GPIO3` carries `DRDY` (only selects the JTAG source when an eFuse asks for it). `AUX0`…`AUX2` on ADC1 (GPIO4–GPIO6); `AUX3` (chain clock) on GPIO40. 40 MHz crystal (CL 12 pF): 15 pF load caps to start, 24 nH series on `XTAL_P`, tune to ±10 ppm in TX tone mode.
 
 ## Key parts
 
