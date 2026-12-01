@@ -1550,6 +1550,85 @@ def ctrl_options():
     s.save("ctrl_options.svg")
 
 
+# ---------------------------------------------------------------------------------------------- CTRL 20 x 20 floorplans
+def ctrl_floorplan():
+    W, H = 1300, 1060
+    s = Svg(W, H)
+    s.text(24, 34, "CTRL in 20 × 20 mm: floorplan budget (to scale, 12 px per mm)", 19, bold=True)
+    s.text(24, 54, "Top view of each face. The sensing module (16 × 11 mm) plugs under the bottom face: parts above it must stay ≤ 1.2 mm (2.0 mm DF40 gap); "
+                   "tall parts go outside its outline.", 12, DIM)
+    sc = 12.0
+    TALL, LOW, KEEP = "#c0392b", "#3f8f4f", "#bbbbbb"
+    def face(x0, y0, title, items, module=False, antenna=None, note=None, mod_at=(2, 9)):
+        s.text(x0, y0 - 10, title, 13, bold=True)
+        s.rect(x0, y0, 20 * sc, 20 * sc, "#ffffff", INK, 3, sw=1.6)
+        if module:
+            mx, my = mod_at
+            s.rect(x0 + mx * sc, y0 + my * sc, 16 * sc, 11 * sc, ROLE["sense"][1], ROLE["sense"][0], 3, op=0.5, sw=1.2, dash="5 3")
+            s.text(x0 + (mx + 8) * sc, y0 + (my + 10.3) * sc, "sensing module underneath: ≤ 1.2 mm", 9.5, ROLE["sense"][0], "middle")
+        if antenna:
+            ax, ay, aw, ah = antenna
+            s.add(f'<rect x="{x0 + ax * sc}" y="{y0 + ay * sc}" width="{aw * sc}" height="{ah * sc}" fill="url(#hatch)" stroke="{KEEP}" stroke-width="1"/>')
+            s.text(x0 + (ax + aw / 2) * sc, y0 + (ay + ah / 2) * sc + 4, "antenna keep-out", 9.5, DIM, "middle")
+        for (lab, x, y, w, h, tall) in items:
+            c = TALL if tall else LOW
+            s.rect(x0 + x * sc, y0 + y * sc, w * sc, h * sc, "#ffffff", c, 2, sw=1.4)
+            s.text(x0 + (x + w / 2) * sc, y0 + (y + h / 2) * sc + 3.5, lab, 9 if w * h < 12 else 10, c, "middle", True)
+        if note: s.text(x0, y0 + 20 * sc + 18, note, 10.5, DIM)
+    s.add('<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#cccccc" stroke-width="2"/></pattern></defs>')
+
+    # ---- nRF52840 (E73 module 18 x 13, courtyard 15 x 19.2)
+    y = 100
+    s.rect(14, y - 32, W - 28, 470, "#fafafa", "#dddddd", rx=8)
+    s.text(30, y - 10, "A · CTRL_NRF52840", 15, "#2f74c0", True)
+    face(40, y + 30, "top face", [
+        ("E73 module (18 × 13), antenna end on the left", 0.4, 0.2, 19.2, 15.0, True),
+        ("LDO", 0.4, 15.8, 3.5, 3.5, False), ("charger", 4.2, 15.8, 3.5, 3.5, False), ("gauge", 8.0, 16.5, 2.1, 2.1, False),
+        ("LED", 10.4, 16.3, 2.8, 2.5, False), ("DS (head)", 14.0, 16.4, 5.6, 2.6, False)],
+        antenna=(0.4, 0.2, 4.5, 15.0), note="top: the module fills it; DS only at a chain head")
+    face(330, y + 30, "bottom face", [
+        ("USB-C", 10.0, 0.3, 9.9, 8.4, True), ("JST SH", 4.9, 0.3, 4.8, 5.5, True), ("btn", 5.2, 6.0, 3.8, 3.0, True),
+        ("ESD", 0.3, 15.6, 3.6, 3.4, True),
+        ("DP → module", 9.2, 10.5, 5.6, 2.0, False), ("DAC", 16.0, 13.0, 3.5, 5.8, False), ("R sense", 4.6, 13.0, 3.7, 2.0, False),
+        ("0402/0201 ×26", 4.6, 15.4, 10.8, 3.6, False)],
+        module=True, mod_at=(4, 9), antenna=(0.0, 0.2, 4.5, 15.0), note="bottom: keep-out on the left, tall parts top-right, module flush right")
+    nx = 640
+    for i, (c, t) in enumerate((
+        (GOOD := K_SHARED, "fits only with both faces full; no room for a second button or test points"),
+        ("#d07a00", "antenna end on the left edge: a 4.5 mm strip without copper on both faces, and the module stays clear of it"),
+        ("#d07a00", "chain head: the bus board covers the module (≈ 2 mm tall): needs the 3.5 mm DF40 receptacle"),
+        (K_CHAIN, "≈ 594 mm² of courtyards for 800 mm² of board: < 75 % fill is hard to route"),
+        (K_SHARED, "trims that help most: DAC off the board (21 mm²), battery on solder pads instead of JST SH (27 mm²),"),
+        (K_SHARED, "  one side-push button instead of two (18 mm²), Tag-Connect pads instead of 3 test points"))):
+        s.circle(nx + 5, y + 50 + i * 22 - 4, 4, c); s.text(nx + 15, y + 50 + i * 22, t, 11, INK)
+    s.text(nx, y + 200, "Smaller nRF52840 module (needs a supplier outside JLC):", 11.5, INK, bold=True)
+    s.text(nx, y + 218, "Raytac MDBT50Q-1MV2 10.5 × 15.5 mm, Holyiot 18010 ≈ 10 × 14 mm → frees ≈ 60 mm² on the top face.", 11, INK)
+
+    # ---- ESP32-S3 chip-down
+    y = 590
+    s.rect(14, y - 32, W - 28, 470, "#fafafa", "#dddddd", rx=8)
+    s.text(30, y - 10, "B · CTRL_ESP32S3", 15, "#c0392b", True)
+    face(40, y + 30, "top face", [
+        ("π + ant", 0.4, 0.4, 4.2, 3.0, False), ("LDO", 7.4, 0.4, 3.6, 3.7, True), ("charger", 11.4, 0.4, 3.6, 3.5, True), ("ESD", 15.4, 0.4, 3.6, 3.4, True),
+        ("ESP32-S3 QFN-56", 6.0, 6.0, 7.5, 7.9, False), ("40 MHz", 0.8, 7.2, 4.4, 3.7, False), ("LED", 15.0, 6.5, 2.8, 2.5, False),
+        ("gauge", 15.3, 10.0, 2.1, 2.1, False), ("decoupling ×14", 0.8, 15.0, 12.0, 3.0, False), ("DS (head)", 14.0, 15.4, 5.6, 2.6, False)],
+        antenna=(0.0, 0.0, 6.5, 6.0), note="top: QFN, crystal, RF, the SOT-23 parts")
+    face(330, y + 30, "bottom face", [
+        ("USB-C", 10.0, 0.3, 9.9, 8.4, True), ("bat pads", 6.9, 0.6, 2.8, 2.6, False), ("btn", 6.4, 4.3, 3.4, 3.0, True),
+        ("DP → module", 9.2, 10.5, 5.6, 2.0, False), ("DAC", 16.0, 13.0, 3.5, 5.8, False), ("0402/0201 ×20", 4.6, 13.4, 10.8, 5.0, False)],
+        module=True, mod_at=(4, 9), antenna=(0.0, 0.0, 6.5, 6.0), note="bottom: keep-out top-left, USB-C top-right, battery on pads")
+    for i, (c, t) in enumerate((
+        (K_SHARED, "QFN chip-down is the smaller option: ≈ 418 mm² of courtyards"),
+        ("#d07a00", "needs 4 layers: RF ground under the QFN and the antenna feed"),
+        (K_CHAIN, "chip antenna keep-out (TDK datasheet) takes a corner of both faces"),
+        ("#d07a00", "3 buttons (boot, reset, user) do not fit: one user button, boot + reset as pads (USB boot works without them)"),
+        (K_SHARED, "trims applied here: battery on pads, one button; the DAC can still come off (21 mm²)"),
+        ("#d07a00", "chain head: the SOT-23 parts (≈ 1.45 mm) must stay outside the bus board, or use the 3.5 mm DS")), ):
+        s.circle(nx + 5, y + 50 + i * 22 - 4, 4, c); s.text(nx + 15, y + 50 + i * 22, t, 11, INK)
+    s.text(40, H - 18, "Red outline: taller than 1.2 mm (must sit outside the module outline on the bottom face, or on the top face). Green: ≤ 1.2 mm. Positions are a sketch, not a placed layout.", 11, DIM)
+    s.save("ctrl_floorplan.svg")
+
+
 if __name__ == "__main__":
     line_matrix()
     line_paths()
@@ -1565,3 +1644,4 @@ if __name__ == "__main__":
     mixed_chain()
     flex_12x1()
     ctrl_options()
+    ctrl_floorplan()
