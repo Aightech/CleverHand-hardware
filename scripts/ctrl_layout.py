@@ -34,68 +34,80 @@ FPLIBS = {"00_lcsc": "/home/adev/KICAD/kicad_libs/easyeda_library/00_lcsc.pretty
           "clvhd_stack": os.path.join(REPO, "pcb", "config_file", "clvhd_stack.pretty"),
           "clvhd_parts": os.path.join(REPO, "pcb", "config_file", "clvhd_parts.pretty")}
 MOD_W, MOD_H, MOD_DF = 16.0, 11.0, 2.5     # sensing module outline and its DF40 centre from the 16 mm edge
+# Height budget in the stack zone (DF40C 2.0 mm stacking height = 2.0 mm between boards):
+#  - bottom face over the sensing module: the module's tallest top part is the ADS1292 QFN (0.9 mm), so 0.8 mm keeps ~0.3 mm air;
+#  - top face under the bus board (chain head): the bus board's underside is flat (DP header only), 1.2 mm as in interfaces.md §3.
+MOD_MAX, BUS_MAX = 0.8, 1.2
+HEIGHTS = (("R_0201", 0.3), ("C_0201", 0.3), ("R_0402", 0.4), ("C_0402", 0.55), ("L_0402", 0.55), ("L_0603", 0.9), ("D0402", 0.5),
+           ("DSBGA", 0.5), ("TDFN", 0.75), ("X2SON", 0.4), ("WSON", 0.8), ("MSOP", 1.1), ("LED-SMD_4P-L1.3", 0.7), ("QFN-56", 0.9),
+           ("CRYSTAL", 0.55), ("TestPoint", 0.05), ("DF40", 2.0), ("TYPE-C", 3.2), ("SW-SMD", 2.5), ("CONN-SMD_2P", 1.55),
+           ("Raytac", 1.5), ("IPEX", 1.25), ("SWRA117D", 0.0))
+
+
+def height(fpid):
+    for k, h in HEIGHTS:
+        if k in fpid: return h
+    raise SystemExit(f"no height for {fpid}")
 mm, V = fl.mm, fl.V
 
 T, B = "top", "bottom"
+# Same arrangement on both boards (coherence):
+#  - DF40 pair 2.5 mm from the bottom edge, centred, turned 180 deg (module and bus-board zone = bottom 11 mm, x -8..8);
+#  - top face outside the zone: the tall parts (USB-C, radio); top face in the zone (<= 1.2 mm): DS, DAC;
+#  - bottom face in the zone (<= 0.8 mm): charger, gauge, LDO, AUX series R, pull-ups, debug pads (row along y = 1 above the DP);
+#  - bottom face outside the zone: battery plug, button; LED on the top-right strip beside the zone, visible in every setup.
 BOARDS = {
-    # ---------------------------------------------------------------- nRF54L15: 20 x 21 mm (the USB-C needs 9 mm beside the module outline)
+    # ---------------------------------------------------------------- nRF54L15: 20 x 20 mm
     "CTRL_NRF54L15": dict(
-        size=(20.0, 21.0), df=(0.0, 8.0),
-        keepout=[(3.4, -10.5, 8.6, -7.3, "module antenna: no copper on any layer (Raytac AN54LV-15)")],
+        size=(20.0, 20.0), df=(0.0, 7.5),
+        keepout=[(6.7, -9.0, 10.0, -3.8, "module antenna end (right edge): no copper on any layer (Raytac AN54LV-15)")],
         place={
-            # top, outside the bus board: radio module on the top-right edge (antenna end out), battery plug, button, power
-            "U5": (6.0, -6.0, 0, T), "J2": (0.0, -7.9, 180, T), "SW1": (-8.3, -5.6, 90, T),
-            "D2": (1.3, -2.6, 0, T), "C11": (1.3, -3.9, 0, T),
-            "U4": (-5.5, -5.8, 0, T), "C6": (-5.5, -7.0, 0, T), "C7": (-5.5, -4.5, 0, T),
-            # top, under the bus board (<= 1.2 mm): charger and gauge, DC/DC parts next to DCC/DECD, DS, DAC, AUX series R, pull-ups
-            # (the USB-C legs and pegs come through at x = -7.9 / -4.25 / -3.7: the rows keep clear of them)
-            "C1": (-8.3, 0.8, 90, T), "U1": (-6.6, 0.7, 0, T), "C3": (-4.9, 0.8, 90, T), "C2": (-3.7, 0.8, 90, T), "R3": (-6.6, 1.8, 0, T),
-            "U2": (-1.4, 0.8, 0, T), "C4": (0.3, 0.8, 90, T),
-            "L1": (7.8, 0.3, 0, T), "C8": (4.6, 0.3, 0, T), "C9": (4.6, 1.5, 0, T), "C10": (6.2, 1.5, 0, T),
-            "U3": (-5.6, 5.4, 0, T), "C5": (-5.6, 9.1, 0, T), "R4": (-2.8, 4.2, 90, T),
-            "CN1": (0.0, 8.0, 180, T),
-            "R5": (4.8, 3.3, 0, T), "R6": (4.8, 4.5, 0, T), "R7": (4.8, 5.7, 0, T), "R8": (4.8, 6.9, 0, T),
-            "R9": (7.6, 3.3, 0, T), "R10": (7.6, 4.3, 0, T), "R11": (7.6, 5.3, 0, T), "R12": (7.6, 6.3, 0, T),
-            # bottom: USB-C on the left edge (mouth out), CC resistors and TVS, DP, SWD pads over the module (flat)
-            "J1": (-6.3, -5.3, "W", B), "R1": (-0.8, -8.6, 0, B), "R2": (-0.8, -7.6, 0, B), "D1": (-0.8, -6.3, 0, B),
-            "CN2": (0.0, 8.0, 180, B),
-            "TP1": (-5.0, 1.6, 0, B), "TP2": (-2.5, 1.6, 0, B), "TP3": (0.0, 1.6, 0, B), "TP4": (2.5, 1.6, 0, B), "TP5": (5.0, 1.6, 0, B),
+            # top band: USB-C mouth on the top edge, module turned so its antenna end is on the right edge, DC/DC parts between them
+            "J1": (-4.8, 0, "N", T), "U5": (5.4, -6.4, 270, T), "D2": (9.0, 0.6, 0, T),
+            # DC/DC inductor and VDD caps: no room beside the module pads (USB-C legs on the left, battery plug and button under the
+            # module), so they sit just under the module in the bus-board zone, ~5 mm from DCC/DECD/VDD: keep these traces wide and short
+            "L1": (2.2, 0.2, 90, T), "C8": (3.9, 0.2, 90, T), "C9": (5.1, 0.2, 90, T), "C10": (6.1, 0.2, 90, T),
+            # top, bus-board zone (<= 1.2 mm): DS, DAC
+            "CN1": (0.0, 7.5, 180, T), "U3": (-5.6, 4.6, 0, T), "C5": (-5.6, 8.4, 0, T), "R4": (-2.9, 3.4, 90, T),
+            # bottom band: battery plug under the module, button under the USB-C, VDD caps and USB passives
+            "J2": (3.2, -7.4, 0, B), "SW1": (3.8, -3.2, 0, B),
+            "R1": (-8.0, -1.9, 0, B), "R2": (-6.4, -1.9, 0, B), "D1": (-4.3, -1.9, 0, B), "C1": (-1.9, -1.9, 0, B),
+            # bottom, module zone (<= 0.8 mm): pads, charger, gauge, LDO, AUX series R, pull-ups, DP
+            "TP1": (-6.0, 1.1, 0, B), "TP2": (-3.0, 1.1, 0, B), "TP3": (0.0, 1.1, 0, B), "TP4": (3.0, 1.1, 0, B), "TP5": (6.0, 1.1, 0, B),
+            "C2": (-7.3, 3.8, 90, B), "U1": (-5.6, 3.8, 0, B), "C3": (-3.9, 3.8, 90, B), "R3": (-5.6, 5.0, 0, B),
+            "U2": (-5.6, 7.0, 0, B), "C4": (-3.7, 7.0, 90, B),
+            "C6": (3.4, 3.8, 90, B), "U4": (5.0, 3.8, 0, B), "C7": (6.6, 3.8, 90, B), "C11": (8.9, 2.4, 90, B),
+            "R5": (4.0, 6.6, 90, B), "R6": (5.3, 6.6, 90, B), "R7": (6.6, 6.6, 90, B), "R8": (7.9, 6.6, 90, B),
+            "R9": (-7.4, 9.3, 0, B), "R10": (-5.6, 9.3, 0, B), "R11": (5.4, 9.3, 0, B), "R12": (7.2, 9.3, 0, B),
+            "CN2": (0.0, 7.5, 180, B),
         }),
-    # ---------------------------------------------------------------- ESP32-S3: PCB antenna along the top edge, 20 x 27.4 mm
+    # ---------------------------------------------------------------- ESP32-S3: PCB antenna along the top edge, 20 x 27.2 mm
     "CTRL_ESP32S3": dict(
-        size=(20.0, 27.4), df=(0.0, 11.2),
-        keepout=[(-10.0, -13.7, 10.0, -7.5, "TI SWRA117D antenna: no copper pour, tracks or vias on any layer")],
+        size=(20.0, 27.2), df=(0.0, 11.1),
+        keepout=[(-10.0, -13.6, 10.0, -7.4, "TI SWRA117D antenna: no copper pour, tracks or vias on any layer")],
         place={
-            # top, RF corner: left-feed antenna along the top edge, feed at the top-right; QFN turned 180 deg so LNA_IN (pin 1)
-            # and VDD3P3 (pins 2-3) face the feed; one row of 0201/0402 in the 1.7 mm band between the QFN and the antenna
-            "AE1": (6.3, -8.0, 0, T),
-            "U5": (1.6, -1.4, 180, T),
-            "C10": (0.0, -6.45, 0, T), "L2": (1.9, -6.45, 0, T), "C8": (3.85, -6.45, 0, T), "L1": (5.6, -6.45, 0, T),
-            "C9": (7.4, -6.45, 0, T), "R7": (8.9, -6.45, 0, T),
-            # crystal on the XTAL side (pins 53/54, right after the turn), VDD3P3_CPU and VDDA 100 nF decoupling, LED
-            "Y1": (7.5, -3.0, 90, T), "C16": (7.5, -5.1, 0, T), "C17": (7.5, -0.9, 0, T),
-            "C12": (6.1, 0.6, 0, T), "C15": (6.1, 1.6, 0, T), "D2": (8.8, 1.7, 0, T), "C21": (9.0, 0.3, 0, T),
-            # top-left, outside the bus board: user button, LDO, VDDA bulk (10 uF, 1 uF) and VDD3P3_RTC decoupling
-            # (the USB-C shell legs and pegs come through at x = -7.9 / -4.25 / -3.7: nothing on top over them)
-            "SW3": (-8.4, -3.05, 90, T),
-            "C14": (-2.6, -5.0, 90, T), "C11": (-2.6, -3.4, 90, T), "C13": (-3.0, -1.6, 90, T),
-            "U4": (-5.0, -3.5, 0, T), "C6": (-4.8, -1.6, 0, T), "C7": (-6.3, -0.4, 90, T),
-            # top, under the bus board (<= 1.2 mm): charger, gauge, VDD_SPI, reset RC, DAC, AUX series R, pull-ups, DS
-            "C18": (-1.6, 3.0, 0, T), "C19": (-1.6, 3.9, 0, T),
-            "C1": (0.3, 3.6, 90, T), "U1": (2.2, 3.6, 0, T), "C3": (3.9, 3.6, 90, T), "C2": (5.1, 3.6, 90, T), "R5": (2.2, 4.7, 0, T),
-            "U2": (7.0, 3.8, 0, T), "C4": (9.0, 3.8, 90, T),
-            "R8": (-3.6, 3.2, 0, T), "C20": (-3.6, 4.1, 0, T), "R9": (-5.5, 3.2, 0, T), "R10": (-5.5, 4.1, 0, T),
-            "U3": (-5.8, 8.2, 0, T), "C5": (-5.8, 12.2, 0, T), "R6": (-3.0, 7.2, 90, T),
-            "R11": (5.2, 6.4, 0, T), "R12": (5.2, 7.6, 0, T), "R13": (5.2, 8.8, 0, T), "R14": (5.2, 10.0, 0, T),
-            "R15": (7.8, 6.2, 0, T), "R16": (7.8, 7.2, 0, T), "R17": (7.8, 8.2, 0, T), "R18": (7.8, 9.2, 0, T),
-            "CN1": (0.0, 11.2, 180, T),
-            # bottom: USB-C on the left edge, CC/data resistors behind it, u.FL under the feed, battery plug, reset and boot
-            "J1": (-6.3, -2.4, "W", B),
-            "R1": (-2.05, -6.6, 90, B), "R2": (-2.05, -5.0, 90, B), "R3": (-2.05, -3.4, 90, B), "R4": (-2.05, -1.8, 90, B), "D1": (1.3, 1.5, 0, B),
-            "SW1": (1.3, -5.4, 0, B), "SW2": (1.3, -1.2, 0, B),
-            "RF1": (7.0, -5.4, 0, B), "J2": (7.4, 0.3, 270, B),
-            "CN2": (0.0, 11.2, 180, B),
-            "TP1": (-3.0, 5.5, 0, B), "TP2": (3.0, 5.5, 0, B),
+            # top band: antenna along the top edge (feed top-right), USB-C mouth on the left edge, QFN turned 180 deg so LNA_IN
+            # and VDD3P3 face the feed, pi-match beside the feed, crystal on the XTAL side
+            "AE1": (6.3, -7.9, 0, T), "J1": (0, -2.3, "W", T), "U5": (2.0, -2.4, 180, T),
+            "C8": (6.5, -5.9, 90, T), "L1": (7.7, -5.6, 90, T), "C9": (9.1, -5.9, 90, T),
+            "Y1": (7.6, -2.3, 0, T), "C16": (6.6, 0.3, 0, T), "C17": (8.6, 0.3, 0, T), "D2": (9.0, 1.7, 0, T),
+            # top, bus-board zone (<= 1.2 mm): DS, DAC
+            "CN1": (0.0, 11.1, 180, T), "U3": (-5.6, 8.4, 0, T), "C5": (-5.6, 12.2, 0, T), "R6": (-2.9, 7.2, 90, T),
+            # bottom band: decoupling under the QFN pins (as SA_S3), u.FL and its 0R under the feed, battery plug beside it,
+            # button under the receptacle (between its legs and pegs), CC resistors behind the receptacle
+            "L2": (3.6, -6.4, 0, B), "C10": (1.8, -6.4, 0, B), "C13": (5.0, -3.6, 90, B), "C14": (4.4, -1.4, 90, B), "C15": (3.7, -4.6, 90, B),
+            "C12": (4.0, 1.0, 0, B), "C11": (-0.9, -3.8, 90, B), "C18": (0.4, 1.6, 0, B), "C19": (2.2, 1.6, 0, B),
+            "RF1": (7.6, -5.1, 0, B), "R7": (5.5, -6.7, 0, B), "C21": (9.2, 3.4, 90, T), "J2": (7.35, 0.0, 270, B), "SW1": (-8.3, -2.3, 90, B),
+            "R1": (-2.0, -6.0, 90, B), "R2": (-2.0, -4.2, 90, B), "R3": (-0.4, -6.0, 90, B), "R4": (-0.4, -1.2, 90, B),
+            # bottom, module zone (<= 0.8 mm): pads, charger, gauge, LDO, AUX series R, pull-ups, reset RC, USB TVS, DP
+            "TP1": (-6.0, 3.9, 0, B), "TP2": (-3.0, 3.9, 0, B), "TP3": (0.0, 3.9, 0, B), "TP4": (3.0, 3.9, 0, B), "TP5": (6.0, 3.9, 0, B),
+            "C2": (-7.3, 6.6, 90, B), "U1": (-5.6, 6.6, 0, B), "C3": (-3.9, 6.6, 90, B), "R5": (-5.6, 7.8, 0, B),
+            "U2": (-5.6, 9.9, 0, B), "C4": (-3.7, 9.9, 90, B),
+            "C6": (2.5, 6.6, 90, B), "U4": (5.0, 6.6, 0, B), "C7": (7.3, 6.6, 90, B),
+            "R8": (-1.6, 5.9, 0, B), "C20": (0.4, 5.9, 0, B), "R9": (-1.6, 7.0, 0, B), "D1": (0.4, 7.3, 90, B), "C1": (-1.6, 8.2, 0, B),
+            "R10": (4.0, 9.7, 90, B), "R11": (5.3, 9.7, 90, B), "R12": (6.6, 9.7, 90, B), "R13": (7.9, 9.7, 90, B),
+            "R14": (-7.4, 12.9, 0, B), "R15": (-5.6, 12.9, 0, B), "R16": (5.4, 12.9, 0, B), "R17": (7.2, 12.9, 0, B),
+            "CN2": (0.0, 11.1, 180, B),
         }),
 }
 
@@ -130,19 +142,26 @@ def load_fp(fpid):
 
 def courtyard(fp):
     side = pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd
+    fp.BuildCourtyardCaches()
     c = fp.GetCourtyard(side)
-    bb = c.BBox() if c.OutlineCount() else fp.GetBoundingBox(False)
+    if c.OutlineCount():
+        bb = c.BBox()
+    else:                                                   # no courtyard in the footprint: pads and body outline, no text
+        bb = pcbnew.BOX2I()
+        for p in fp.Pads(): bb.Merge(p.GetBoundingBox())
+        for g in fp.GraphicalItems():
+            if g.GetClass() != "PCB_TEXT" and g.GetLayer() in (pcbnew.F_Fab, pcbnew.B_Fab, pcbnew.F_SilkS, pcbnew.B_SilkS): bb.Merge(g.GetBoundingBox())
     return tuple(pcbnew.ToMM(v) for v in (bb.GetLeft(), bb.GetTop(), bb.GetRight(), bb.GetBottom()))
 
 
-def face_west(fp):
-    """turn a USB-C receptacle so its mouth (the side away from the signal pads) faces -x, whatever face it is on"""
+def face_mouth(fp, d):
+    """turn a USB-C receptacle so its mouth (the side away from the signal pads) faces d ("W" = -x, "N" = -y), on either face"""
     for rot in (0, 90, 180, 270):
         fp.SetOrientationDegrees(rot)
         c = fp.GetPosition()
         ps = [q.GetPosition() for q in fp.Pads() if q.GetNumber() not in ("", "13", "14")]
         px = sum(q.x for q in ps) / len(ps) - c.x; py = sum(q.y for q in ps) / len(ps) - c.y
-        if px > abs(py):                     # signal pads east of the centre -> mouth west
+        if (d == "W" and px > abs(py)) or (d == "N" and py > abs(px)):   # signal pads opposite the mouth
             return rot
     raise SystemExit("USB-C orientation not found")
 
@@ -243,10 +262,10 @@ def build(name):
         fp.SetPosition(V(x, y))
         if side == B:
             fp.SetLayerAndFlip(pcbnew.B_Cu)
-        if rot == "W":
-            face_west(fp)
-            l, t, r, b = courtyard(fp)                 # mouth flush with the left edge (0.6 mm overhang, as mid-mount receptacles)
-            fp.Move(V(-W / 2 - 0.6 - l, 0))
+        if rot in ("W", "N"):
+            face_mouth(fp, rot)
+            l, t, r, b = courtyard(fp)                 # mouth flush with the edge (0.6 mm overhang, as mid-mount receptacles)
+            fp.Move(V(-W / 2 - 0.6 - l, 0) if rot == "W" else V(0, -H / 2 - 0.6 - t))
         else:
             fp.SetOrientationDegrees(rot)
         if c["dnp"] and hasattr(fp, "SetDNP"): fp.SetDNP(True)
@@ -288,15 +307,15 @@ def build(name):
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
     board.Save(pcb)
-    tall = {"J1", "J2", "SW1", "SW2", "SW3", "U5", "RF1", "Y1"} if name == "CTRL_ESP32S3" else {"J1", "J2", "SW1", "U5"}
-    if name == "CTRL_ESP32S3": tall -= {"U5", "Y1"}          # QFN 0.9 mm, 2016 crystal 0.5 mm
     issues = []
     for a in sorted(boxes):
         sa, (l, t, r, b) = boxes[a]
-        if l < -W / 2 - 0.7 or r > W / 2 + 0.01 or t < -H / 2 - 0.01 or b > H / 2 + 0.01:
+        if l < -W / 2 - 0.7 or r > W / 2 + 0.01 or t < -H / 2 - 0.7 or b > H / 2 + 0.01:
             issues.append(f"{a} outside the outline")
-        if a in tall and r > dfx - MOD_W / 2 and l < dfx + MOD_W / 2 and b > my0 and t < my0 + MOD_H:
-            issues.append(f"{a} (tall) over the module/bus-board outline on the {sa} face")
+        over = r > dfx - MOD_W / 2 and l < dfx + MOD_W / 2 and b > my0 and t < my0 + MOD_H
+        h, lim = height(comps[a]["fp"]), (BUS_MAX if sa == T else MOD_MAX)
+        if over and not a.startswith("CN") and h > lim:
+            issues.append(f"{a} ({h} mm) too tall for the {'bus board' if sa == T else 'sensing module'} zone ({lim} mm) on the {sa} face")
         for c in sorted(boxes):
             if c <= a: continue
             sc, (l2, t2, r2, b2) = boxes[c]

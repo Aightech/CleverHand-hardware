@@ -48,7 +48,7 @@ interfaces:
     face: B20/H20
     profile: M-full
     connectors: [DS, DP]      # DS (B20, top) populated on a chain head only; DP (H20) always
-    aux: {AUX0: GPIO, AUX1: GPIO, AUX2: GPIO, AUX3: PWM, AUX4: GPIO, AUX5: GPIO, AUX6: GPIO, AUX7: GPIO}
+    aux: {AUX0: GPIO/ADC, AUX1: GPIO, AUX2: GPIO, AUX3: PWM, AUX6: GPIO, AUX7: GPIO-IRQ}
 
 # Compatibility
 compatible_with:

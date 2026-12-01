@@ -50,7 +50,23 @@
         "silk_text_thickness": 0.1524,
         "silk_text_upright": false,
         "zones": {
-          "min_clearance": 0.0254
+          "border_display_style": 2,
+          "border_hatch_pitch": 0.5,
+          "corner_radius": 0.0,
+          "corner_smoothing": 0,
+          "fill_mode": 0,
+          "hatch_gap": 1.5,
+          "hatch_orientation": 0.0,
+          "hatch_smoothing_level": 0,
+          "hatch_smoothing_value": 0.1,
+          "hatch_thickness": 1.0,
+          "min_clearance": 0.0254,
+          "min_island_area": 10.0,
+          "min_thickness": 0.25,
+          "pad_connection": 1,
+          "remove_islands": 0,
+          "thermal_relief_gap": 0.5,
+          "thermal_relief_spoke_width": 0.5
         }
       },
       "diff_pair_dimensions": [
@@ -715,8 +731,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "COM_MOD.kicad_sch",
-        "name": "COM_MOD",
+        "filename": "CTRL_ESP32S3.kicad_sch",
+        "name": "CTRL_ESP32S3",
         "uuid": "c83c4528-97f7-431c-a266-0d1ca2cf363e"
       }
     ],
@@ -725,7 +741,7 @@
   },
   "sheets": [
     [
-      "291a47bd-390f-4861-9aae-05b5f5d91ae4",
+      "a8f53408-6eba-44fa-851b-bb499af66dd1",
       "Root"
     ]
   ],

@@ -271,7 +271,7 @@ def ctrl_nrf():
     (xa,ya),(xb,yb)=s.P(U,"28"),s.P(U,"30")                        # DC/DC inductor hanging from DCC, back into DECD (lyeons)
     xl=xa-10.16; s.w((xa,ya),(xl,ya)); hang(s,xl,ya,"L","4.7uH","0603",lcsc="C114862",to="~",junction=False)
     s.w((xl,ya+7.62),(xa-2.54,ya+7.62),(xa-2.54,yb),(xb,yb))
-    s.block("Programming pads, button",130,180,96,30,"conn","SWD (console on RTT) for a pogo clip; user button on P0.02 (internal pull-up).")
+    s.block("Reset, button, debug pads",130,180,96,30,"conn","Same set as CTRL_ESP32S3: one button, five pads. BTN on P0.02 (internal pull-up). Pads: SWDIO, SWDCLK, NRESET, 3V3, GND (SWD, console on RTT).")
     for i,n in enumerate(("SWDIO","SWDCLK","NRESET",P3,G)): tp(s,138+i*10,198,n)
     s.part("SW","00_lcsc","TS-1088R-02026",206,198,{"1":"BTN","2":G},value="USER",lcsc=LC["SW"])
     led_block13(s,232,180)
@@ -291,9 +291,9 @@ def ctrl_esp():
             "u.FL option: fit the 0R (not fitted) and cut the antenna feed. VDD3P3 (pins 2-3) through 2.2 nH + 100 nF. VDD_SPI is a supply output (in-package flash): "
             "decoupled only. 40 MHz 2016 crystal with 10 pF load caps, no series L. GPIO33-37 free with the quad PSRAM; GPIO45/46 straps left open.",chars=150)
     U=s.part("U","00_lcsc","ESP32-S3FH4R2",200,160,{
-        "2":"~","3":"~","20":"~","46":"~","55":"~","56":"~","29":"~","57":G,"4":"CHIP_PU","5":"GPIO0","1":"~","53":"~","54":"~","25":"D-","26":"D+","49":"U0TXD","50":"U0RXD",
+        "2":"~","3":"~","20":"~","46":"~","55":"~","56":"~","29":"~","57":G,"4":"CHIP_PU","5":"BTN","1":"~","53":"~","54":"~","25":"D-","26":"D+","49":"U0TXD","50":"U0RXD",
         "17":g("SCLK"),"16":g("PICO"),"18":g("POCI"),"15":g("CSB"),"14":g("AUX7"),"9":"AUX0_MCU","10":"AUX1_MCU","11":"AUX2_MCU","12":g("A3"),"13":g("A4"),"19":g("STOP_OUT"),
-        "6":g("SDA"),"7":g("SCL"),"8":g("DRDY"),"23":g("SCL_L"),"24":g("START"),"27":g("AUX6"),"43":"LED_DI","38":"BTN","39":g("A0"),"40":g("A1"),"41":g("A2"),"42":g("CLK"),"44":"CHG_INT_N","45":"AUX3_MCU",
+        "6":g("SDA"),"7":g("SCL"),"8":g("DRDY"),"23":g("SCL_L"),"24":g("START"),"27":g("AUX6"),"43":"LED_DI","38":"NC","39":g("A0"),"40":g("A1"),"41":g("A2"),"42":g("CLK"),"44":"CHG_INT_N","45":"AUX3_MCU",
         "47":"GG_ALRT_N","21":g("STOP_IN"),"22":g("SDA_L"),"28":"NC","30":"NC","31":"NC","32":"NC","33":"NC","34":"NC","35":"NC","36":"NC","37":"NC","48":"NC","51":"NC","52":"NC"},lcsc=LC["ESP"])
     _passive_pins(s,"00_lcsc:ESP32-S3FH4R2")   # EasyEDA types every pin unspecified
     # RF: LNA_IN up and left into the pi-match, antenna above it, 0R to the u.FL
@@ -321,13 +321,16 @@ def ctrl_esp():
     s.w((xa,yx),(xa-7.62,yx)); hang(s,xa-7.62,yx,"C","10pF",junction=False); s.j(xa,yx)
     s.w((xb,yx),(xb+7.62,yx)); hang(s,xb+7.62,yx,"C","10pF",junction=False); s.j(xb,yx)
     x,y=rail(s,U,"29",20.32); hang(s,x-10.16,y,"C","100nF"); hang(s,x,y,"C","1uF",junction=False)
-    s.block("Reset, boot, debug",130,232,154,46,"conn","CHIP_PU RC (10k + 1 uF) and reset button; GPIO0 (boot) and BTN (user) 10k pull-ups and buttons, as SA_S3; UART0 pads.")
-    for i,(net,cap,name) in enumerate((("CHIP_PU",True,"RESET"),("GPIO0",False,"BOOT"),("BTN",False,"USER"))):
-        n=((118+i*36)*1.27,201*1.27)                      # node: pull-up from above, label to the left, cap below, button to the right
-        s.passive("R","10k",n[0],n[1]-3.81,P3,"~"); s.w(n,(n[0]-2.54,n[1])); s.label(net,n[0]-2.54,n[1],180); s.j(*n)
-        if cap: hang(s,n[0]+5.08,n[1],"C","1uF")
-        s.w(n,(n[0]+12.7,n[1])); s.part("SW","00_lcsc","TS-1088R-02026",n[0]+17.78,n[1],{"1":"~","2":G},value=name,lcsc=LC["SW"])
-    tp(s,218*1.27,248,"U0TXD"); tp(s,222*1.27,248,"U0RXD")
+    s.block("Reset, button, debug pads",130,232,154,46,"conn",
+            "Same set as CTRL_NRF54L15: one button, five pads. BTN = GPIO0: boot strap at reset (hold to force USB download), user button afterwards (SA_S3 has only this one). "
+            "CHIP_PU: 10k + 1 uF RC power-on reset, reset by the RST pad or a USB reset. Pads: TX, RX, RST, 3V3, GND.")
+    n=(118*1.27,201*1.27)                                  # CHIP_PU: pull-up from above, label to the left, cap below, reset pad to the right
+    s.passive("R","10k",n[0],n[1]-3.81,P3,"~"); s.w(n,(n[0]-2.54,n[1])); s.label("CHIP_PU",n[0]-2.54,n[1],180); s.j(*n)
+    s.w(n,(n[0]+5.08,n[1])); hang(s,n[0]+5.08,n[1],"C","1uF",junction=False)
+    n=(154*1.27,201*1.27)                                  # BTN on GPIO0: pull-up, button to GND
+    s.passive("R","10k",n[0],n[1]-3.81,P3,"~"); s.w(n,(n[0]-2.54,n[1])); s.label("BTN",n[0]-2.54,n[1],180); s.j(*n)
+    s.w(n,(n[0]+12.7,n[1])); s.part("SW","00_lcsc","TS-1088R-02026",n[0]+17.78,n[1],{"1":"~","2":G},value="BOOT/USER",lcsc=LC["SW"])
+    for i,net in enumerate(("U0TXD","U0RXD","CHIP_PU",P3,G)): tp(s,(190+i*6)*1.27,248,net)
     stack_block(s,290,14,"AUX0..3 through series R; DRDY, START, AUX6, AUX7 on GPIO.")
     aux_block(s,290,140); pull_block(s,350,140); led_block13(s,290,198)
     power_arrows(s); s.arrow([(185,52),(185,58)])
