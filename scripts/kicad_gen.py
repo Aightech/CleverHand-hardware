@@ -148,8 +148,12 @@ class Sheet:
             body+=s._prop("Reference",ref,x,y-5.08,True)+s._prop("Value",value,x,y-3.81)+s._prop("Footprint",footprint,x,y,True)+s._prop("Datasheet",ds,x,y,True)
         elif w<6 and rot==0 and not any(int(q['rot'])%360==180 for q in ps):   # small symbol, no pins on its right (antenna, test pad...): fields to its right, clear of the graphic
             body+=s._prop("Reference",ref,x+w/2+2.54,y-1.27,justify="left")+s._prop("Value",value,x+w/2+2.54,y+1.27,justify="left")+s._prop("Footprint",footprint,x,y,True,"left")+s._prop("Datasheet",ds,x,y,True,"left")+s._prop("Description",desc or (sym_prop(lib,name,"Description") or ""),x,y,True)
-        else:
-            body+=s._prop("Reference",ref,x-w/2,y-h/2-2.5,justify="left")+s._prop("Value",value,x-w/2,y+h/2+2.5,justify="left")+s._prop("Footprint",footprint,x,y,True,"left")+s._prop("Datasheet",ds,x,y,True,"left")+s._prop("Description",desc or (sym_prop(lib,name,"Description") or ""),x,y,True)
+        else:   # fields above the top pin row and below the bottom one (symbols are not always centred on their origin)
+            def edge(f,sgn):   # top/bottom pin row; a side pin sits inside the body outline, a top/bottom pin tip outside it
+                q=f(ps,key=lambda q:y-q['y']); side=int(q['rot'])%180==0
+                return y-q['y']+sgn*(2.54 if side else 0)
+            yt=edge(min,-1) if ps else y-h/2; yb=edge(max,1) if ps else y+h/2
+            body+=s._prop("Reference",ref,x-w/2,yt-2.5,justify="left")+s._prop("Value",value,x-w/2,yb+2.5,justify="left")+s._prop("Footprint",footprint,x,y,True,"left")+s._prop("Datasheet",ds,x,y,True,"left")+s._prop("Description",desc or (sym_prop(lib,name,"Description") or ""),x,y,True)
         if lcsc: body+=s._prop("LCSC",lcsc,x,y,True)
         for p in ps:
             body+=f'\t\t(pin "{esc(p["num"])}"\n\t\t\t(uuid "{U()}")\n\t\t)\n'

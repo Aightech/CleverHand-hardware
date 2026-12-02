@@ -41,7 +41,7 @@ MOD_MAX, BUS_MAX = 0.8, 1.2
 HEIGHTS = (("R_0201", 0.3), ("C_0201", 0.3), ("R_0402", 0.4), ("C_0402", 0.55), ("L_0402", 0.55), ("L_0603", 0.9), ("D0402", 0.5),
            ("DSBGA", 0.5), ("TDFN", 0.75), ("X2SON", 0.4), ("WSON", 0.8), ("MSOP", 1.1), ("LED-SMD_4P-L1.3", 0.7), ("QFN-56", 0.9),
            ("CRYSTAL", 0.55), ("TestPoint", 0.05), ("DF40", 2.0), ("TYPE-C", 3.2), ("SW-SMD", 2.5), ("CONN-SMD_2P", 1.55),
-           ("Raytac", 1.5), ("IPEX", 1.25), ("SWRA117D", 0.0))
+           ("Raytac", 1.5), ("IPEX", 1.25), ("SWRA117D", 0.0), ("XIAO", 3.5), ("SolderJumper", 0.05))
 
 
 def height(fpid):
@@ -109,6 +109,23 @@ BOARDS = {
             "R10": (4.0, 10.0, 90, B), "R11": (5.3, 10.0, 90, B), "R12": (6.6, 10.0, 90, B), "R13": (7.9, 10.0, 90, B),
             "R14": (-7.4, 12.9, 0, B), "R15": (-5.6, 12.9, 0, B), "R16": (5.4, 12.9, 0, B), "R17": (7.2, 12.9, 0, B),
             "CN2": (0.0, 11.1, 180, B),
+        }),
+    # ---------------------------------------------------------------- XIAO shield: mono node, 20.2 x 22.5 mm (XIAO 17.8 x 21 + castellation pads)
+    "CTRL_XIAO": dict(
+        size=(20.2, 22.5), df=(0.0, -8.75), df_rot=0, head=False, overhang=1.3,
+        vias=[(-6.5, -10.4), (6.5, -10.4), (-2.5, 6.6), (2.5, 6.6), (-3.6, 2.0), (0.6, 2.0)],   # GND stitching (tented, under the XIAO)
+        # the XIAO nRF52840 / ESP32-C6 chip antenna sits at the end away from the USB-C: no copper under it on the shield, and the
+        # stack (module below) at the USB end instead
+        keepout=[(-10.1, 7.5, 10.1, 11.25, "under the XIAO's far end (onboard chip antenna on the nRF52840 / ESP32-C6): no copper on any layer")],
+        place={
+            # top: the XIAO, soldered by its castellations, USB-C over the top edge; its underside BAT pads land on the shield's
+            "U1": (-8.915, 10.25, 0, T),
+            # bottom, module zone (<= 0.8 mm): DP at the USB end, bus passives, 3V3 decoupling, VIN jumper
+            "CN1": (0.0, -8.75, 0, B),
+            "R1": (-6.0, -4.6, 0, B), "R2": (-6.0, -3.6, 0, B), "R3": (-6.0, -2.6, 0, B),
+            "C1": (5.6, -4.4, 90, B), "C2": (6.8, -4.4, 90, B), "JP1": (0.0, -4.0, 0, B),
+            # bottom, outside the module zone: battery plug, lead over the right edge (as on CTRL_ESP32S3)
+            "J1": (6.4, 3.6, 270, B),
         }),
 }
 
@@ -290,12 +307,15 @@ def build(name):
     gnd = net("GND")
     for layer in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
         gnd_zone(board, gnd, layer, W, H)
+    for vx, vy in cfg.get("vias", ()):              # GND stitching vias (0.4/0.3 mm, as the rules)
+        v = pcbnew.PCB_VIA(board); v.SetPosition(V(vx, vy)); v.SetWidth(mm(0.4)); v.SetDrill(mm(0.3)); v.SetNet(gnd); board.Add(v)
     for x0, y0, x1, y1, why in cfg["keepout"]:
         rule_area(board, x0, y0, x1, y1, why)
         fl.text(board, "KEEP-OUT", ((x0 + x1) / 2, (y0 + y1) / 2), pcbnew.Dwgs_User, 0.8)
 
     # ---- reference outlines: module under the bottom face, bus board over the top face (chain head)
-    my0 = dfy - (MOD_H - MOD_DF)          # turned 180 deg: the DF40 is near the bottom edge of the module outline
+    dfrot = cfg.get("df_rot", 180)
+    my0 = dfy - (MOD_H - MOD_DF) if dfrot == 180 else dfy - MOD_DF   # 180: DF40 near the module's bottom edge; 0: near its top edge
     fl.rect(board, (dfx - MOD_W / 2, my0), (dfx + MOD_W / 2, my0 + MOD_H), pcbnew.B_Fab, 0.12)
     fl.text(board, "sensing module below: flat parts only", (dfx, my0 + 1.2), pcbnew.B_Fab, 0.7, mirror=True)
     fl.rect(board, (dfx - MOD_W / 2, my0), (dfx + MOD_W / 2, my0 + MOD_H), pcbnew.Dwgs_User, 0.12)
@@ -311,11 +331,12 @@ def build(name):
     issues = []
     for a in sorted(boxes):
         sa, (l, t, r, b) = boxes[a]
-        if l < -W / 2 - 0.7 or r > W / 2 + 0.01 or t < -H / 2 - 0.7 or b > H / 2 + 0.01:
+        ov = cfg.get("overhang", 0.7)                 # receptacle mouths (and a XIAO's USB-C) may pass the top or left edge
+        if l < -W / 2 - ov or r > W / 2 + 0.01 or t < -H / 2 - ov or b > H / 2 + 0.01:
             issues.append(f"{a} outside the outline")
         over = r > dfx - MOD_W / 2 and l < dfx + MOD_W / 2 and b > my0 and t < my0 + MOD_H
         h, lim = height(comps[a]["fp"]), (BUS_MAX if sa == T else MOD_MAX)
-        if over and not a.startswith("CN") and h > lim:
+        if over and not a.startswith("CN") and h > lim and (sa == B or cfg.get("head", True)):   # no bus board above a mono-only shield
             issues.append(f"{a} ({h} mm) too tall for the {'bus board' if sa == T else 'sensing module'} zone ({lim} mm) on the {sa} face")
         for c in sorted(boxes):
             if c <= a: continue

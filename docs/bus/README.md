@@ -72,7 +72,7 @@ Roles:
 
 | Role | Board(s) | Responsibility |
 | --- | --- | --- |
-| **Controller** | v3: `CTRL_NRF54L15`, `CTRL_ESP32S3`; v2: `S_TEENSY4`, `S_PICO`, `S_XIAO`, `MONO_CTRL` | Bus master: enumeration, address, SPI/I²C master, chain ADC clock, synchronous start, `AREF` |
+| **Controller** | v3: `CTRL_NRF54L15`, `CTRL_ESP32S3`, `CTRL_XIAO` (mono only); v2: `S_TEENSY4`, `S_PICO`, `S_XIAO`, `MONO_CTRL` | Bus master: enumeration, address, SPI/I²C master, chain ADC clock, synchronous start, `AREF` |
 | **Communication module (COM)** | v3: `COM_MOD_PIC` (A), `COM_MOD_PAK` (B); v2: `COM_MOD` | Per-node: counts its position, decodes the address into CSB, gates the local I²C segment **[v3]**, forwards the chained lines |
 | **Submodule (HMI board)** | `EMG_DAQ_*`, `IMU_*`, `VIB_*`, `FES_*`, … | Consumer of `CSB`, SPI, local I²C, `CLK`/`START`/`DRDY`, `AREF` and power. Never touches the address or chained lines |
 
@@ -81,7 +81,7 @@ A v3 node is a stack: a passive **bus board** (cable connectors) on top, the mas
 ![Node stacking](../img/node_stacking.svg)
 
 **Mono configuration.** A controller with the stack interface on its underside
-(`MONO_CTRL` in v2; `CTRL_NRF54L15`, `CTRL_ESP32S3` in v3) sits directly on the submodules with no COM
+(`MONO_CTRL` in v2; `CTRL_NRF54L15`, `CTRL_ESP32S3`, `CTRL_XIAO` in v3) sits directly on the submodules with no COM
 module and no bus: it drives `CSB` and the local I²C (its private I²C bus, §5.2) itself. The submodules cannot
 tell the difference.
 

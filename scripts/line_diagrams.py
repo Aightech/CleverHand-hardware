@@ -1629,6 +1629,59 @@ def ctrl_floorplan():
     s.save("ctrl_floorplan.svg")
 
 
+# ---------------------------------------------------------------------------------------------- XIAO shield options
+def xiao_options():
+    """CTRL_XIAO: a XIAO module (11 GPIO) on the DF40 stack; which lines it can drive, and the resulting board"""
+    W, H = 1320, 720
+    s = Svg(W, H)
+    s.text(24, 34, "CTRL_XIAO: a XIAO shield on the DF40 stack. The XIAO has 11 GPIO (D0..D10); a full v3 controller drives ~25 lines.", 18, bold=True)
+    s.text(24, 56, "The XIAO brings its own USB-C, charger, LDO, LED and button: the shield is only the stack joint, bus passives and pin routing.", 12, DIM)
+    sc = 9.0
+    GOOD, MEH, BAD = K_SHARED, "#d07a00", K_CHAIN
+    def board(x0, y0, w, h, title, xiao_at, zone_at, ds):
+        s.text(x0, y0 - 10, title, 13, bold=True)
+        s.rect(x0, y0, w * sc, h * sc, "#ffffff", INK, 4, sw=1.6)
+        zx, zy = zone_at
+        s.rect(x0 + zx * sc, y0 + zy * sc, 16 * sc, 11 * sc, ROLE["sense"][1], ROLE["sense"][0], 3, op=0.5, sw=1.2, dash="5 3")
+        s.text(x0 + (zx + 8) * sc, y0 + (zy + 10) * sc, "module below" + (" / bus board above" if ds else ""), 9.5, ROLE["sense"][0], "middle")
+        xx, xy = xiao_at
+        s.rect(x0 + xx * sc, y0 + xy * sc, 17.8 * sc, 21 * sc, "#eef3fb", "#2f74c0", 3, op=0.85, sw=1.4)
+        s.text(x0 + (xx + 8.9) * sc, y0 + (xy + 10.5) * sc, "XIAO 21 x 17.8", 11, "#2f74c0", "middle", True)
+        s.rect(x0 + (xx + 5.4) * sc, y0 + (xy - 1.2) * sc, 7 * sc, 3 * sc, "#cccccc", INK, 2, sw=1)
+        s.text(x0 + w * sc / 2, y0 + h * sc + 18, f"{w:g} x {h:g} mm", 12, INK, "middle", True)
+    cols = [
+        ("A · mono shield (recommended)", GOOD, (20.0, 23.0), (1.1, 1.0), (2.0, 11.5), False, [
+            "XIAO on top, right over the stack: board = XIAO outline",
+            "H20 only (DP underneath, no DS): mono node on any HMI stack",
+            "D8/D9/D10 SPI, D1 CSB, D0 DRDY, D3 START, D2 CLK",
+            "D4/D5 SDA_L/SCL_L (node-local I2C), D6/D7 AUX6/AUX7",
+            "AUX0..AUX3 not driven: no FLEX_ADS12 decoder",
+            "parts: DF40 DP, 3 resistors, VIN jumper (3V3 | 5V)"]),
+        ("B · mono + I2C expander", MEH, (20.0, 23.0), (1.1, 1.0), (2.0, 11.5), False, [
+            "same board as A, plus a TCA6416A on SDA_L/SCL_L",
+            "expander: AUX0..AUX3 (flex decoder), AUX6/AUX7",
+            "frees D6/D7 for UART or a 2nd I2C",
+            "decoder through I2C: ~50 us per module switch,",
+            "  12 modules -> < ~1 kSPS on FLEX_ADS12",
+            "parts: A + expander (needs an LCSC import)"]),
+        ("C · chain head", BAD, (20.0, 34.0), (1.1, 1.0), (2.0, 22.5), True, [
+            "bus board must plug on top: XIAO beside the stack",
+            "board ~20 x 34 mm",
+            "A0..A4, STOP_OUT/IN, AUX0..3, AUX6/7 through a 16-bit",
+            "  expander: node addressing at I2C speed",
+            "  (~50 us per node switch): slow chains only",
+            "CTRL_NRF54L15 / CTRL_ESP32S3 already do this properly"]),
+    ]
+    for i, (title, c, size, xiao_at, zone_at, ds, notes) in enumerate(cols):
+        x0 = 40 + i * 430
+        board(x0, 100, size[0], size[1], title, xiao_at, zone_at, ds)
+        for k, n in enumerate(notes):
+            s.circle(x0 + 5, 100 + size[1] * sc + 52 + k * 20 - 4, 4, c if k < 3 else DIM)
+            s.text(x0 + 15, 100 + size[1] * sc + 52 + k * 20, n, 11, INK)
+    s.text(40, H - 20, "Blue: XIAO (USB-C at the top). Dashed: the 16 x 11 mm sensing module underneath (and the bus board above, for a chain head).", 11, DIM)
+    s.save("xiao_options.svg")
+
+
 if __name__ == "__main__":
     line_matrix()
     line_paths()

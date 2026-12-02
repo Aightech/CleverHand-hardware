@@ -337,6 +337,34 @@ def ctrl_esp():
     s.flag("VBUS",352,205); s.flag("+BATT",368,205); s.flag("GND",384,205)   # +3.3V is driven by the TPS74633 power-output pin
     s.part("#FLG","power","PWR_FLAG",400,205,{"1":SYS},value="PWR_FLAG",footprint="")
     return s
+# ============ CTRL_XIAO ============
+def ctrl_xiao():
+    """mono-node shield for any 14-pin Seeed XIAO (docs/img/xiao_options.svg, option A): the XIAO brings USB-C, charger, LDO,
+    LED and button; the shield is the H20 stack joint, the bus passives of the CTRL boards and the battery plug"""
+    s=Sheet("CTRL_XIAO","CTRL_XIAO - shield for a Seeed XIAO module (mono node)"); s.glob_all=True
+    s.block("XIAO module (any 14-pin XIAO, castellated SMD)",12,14,150,96,"mcu",
+            "11 GPIO for 11 H20 lines: SPI on the XIAO SPI pins (D8 SCK, D9 MISO, D10 MOSI), I2C on its I2C pins (D4 SDA, D5 SCL) = node-local bus, "
+            "D0 DRDY (interrupt), D1 CSB, D2 CLK (PWM), D3 START, D6/D7 AUX6/AUX7. AUX0..AUX3 not driven: no FLEX_ADS12 decoder, no chain head (no B20 face). "
+            "3V3 from the XIAO's LDO feeds the stack. BAT+/BAT- = the XIAO's underside battery pads (nRF52840, ESP32-S3, ESP32-C3 share the position; "
+            "BAT- on the USB side per Seeed's ESP32-S3 wiki: check on the module before plugging a battery).",chars=160)
+    U=s.part("U","clvhd_parts","XIAO",70,66,{"1":g("DRDY"),"2":g("CSB"),"3":g("CLK"),"4":g("START"),"5":g("SDA_L"),"6":g("SCL_L"),"7":g("AUX6"),
+        "8":g("AUX7"),"9":g("SCLK"),"10":g("POCI"),"11":g("PICO"),"12":"~","13":"~","14":"NC","15":VB,"16":G},
+        footprint="clvhd_parts:XIAO-SMD-BAT",value="XIAO",desc="Seeed Studio XIAO (nRF52840, ESP32-S3, ESP32-C3 ...), soldered by its castellations")
+    x,y=rail(s,U,"13",2.54); s.power("GND",x,y,90)
+    x,y=rail(s,U,"12",35.56); s.power("+3.3V",x,y,0)                # past the label column, caps hanging off it
+    hang(s,x-10.16,y,"C","10uF","0402"); hang(s,x,y,"C","100nF",junction=True)
+    s.block("Bus passives (as on the CTRL boards)",168,14,110,46,"periph","10k pull-ups on the node-local I2C (SDA_L/SCL_L, H20). START 100k low until the XIAO drives it (bus README 5.5).")
+    s.passive("R","10k",182,40,P3,g("SDA_L")); s.passive("R","10k",194,40,P3,g("SCL_L")); s.passive("R","100k",206,40,g("START"),G)
+    s.block("VIN select",168,66,110,44,"power","Stack VIN (haptic drivers): battery by default (bridged 1-2, like SYS on the CTRL boards), or 3V3 (cut 1-2, bridge 2-3). "
+            "The XIAO's 5V pin is USB only: not connected.")
+    s.part("JP","Jumper","SolderJumper_3_Bridged12",200,92,{"1":VB,"2":g("VIN"),"3":P3},value="VIN BATT|3V3",
+           footprint="Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm_NumberLabels",desc="VIN source: 1-2 battery (default), 2-3 3V3")
+    battery_block(s,12,116)
+    s.block("DF40 stack joint (H20 only)",168,116,110,80,"conn",
+            "Bottom DP = H20 (HMI face): mono node only, no top DS. AUX0..AUX3 and AREF open (no XIAO pin, no DAC: a module keeps its own RLD). Same H20 map as CTRL_NRF54L15 / CTRL_ESP32S3.")
+    df40_dp(s,210,160,face(H20,{"VIN":g("VIN"),"AUX0":"NC","AUX1":"NC","AUX2":"NC","AUX3":"NC","AREF":"NC"}))
+    s.flag("+BATT",30,180); s.flag("GND",48,180)   # +3.3V is driven by the XIAO's 3V3 power-output pin
+    return s
 # ============ VIB_DRV2625 ============
 def vib_drv():
     s=Sheet("VIB_DRV2625","VIB_DRV2625 - haptic submodule (H-i2c profile)")
@@ -414,6 +442,7 @@ BOARDS=[("pcb/hmi/communication/COM_MOD_PIC",com_mod_pic,"../../../config_file")
         ("pcb/hmi/communication/BUS_IDC",bus_idc,"../../../config_file"),
         ("pcb/controller/node/CTRL_NRF54L15",ctrl_nrf,"../../../config_file"),
         ("pcb/controller/node/CTRL_ESP32S3",ctrl_esp,"../../../config_file"),
+        ("pcb/controller/node/CTRL_XIAO",ctrl_xiao,"../../../config_file"),
         ("pcb/hmi/submodule/feedback/VIB_DRV2625",vib_drv,"../../../../config_file"),
         ("pcb/tool/adapter/ADPT_V2",adpt_v2,"../../../config_file"),
         ("pcb/tool/carrier/FLEX_ADS12",flex_ads12,"../../../config_file")]
