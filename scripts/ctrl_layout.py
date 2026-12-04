@@ -56,7 +56,7 @@ T, B = "top", "bottom"
 #  - DF40 pair 2.5 mm from the bottom edge, centred, turned 180 deg (module and bus-board zone = bottom 11 mm, x -8..8);
 #  - top face outside the zone: the tall parts (USB-C, radio); top face in the zone (<= 1.2 mm): DS, DAC;
 #  - bottom face in the zone (<= 0.8 mm): charger, gauge, LDO, AUX series R, pull-ups; the five debug pads in a row 6.4 mm above
-#    the DF40 centre at x = -6, -3, 0, 3, 6 on both boards (one pogo jig for both);
+#    the DF40 centre at x = -6, -3, 0, 3, 6 (CTRL_ESP32S3 is now laid out by hand, with its pads under the USB-C);
 #  - bottom face outside the zone: battery plug, button; LED on the top-right strip beside the zone, visible in every setup.
 BOARDS = {
     # ---------------------------------------------------------------- nRF54L15: 20 x 20 mm
