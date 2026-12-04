@@ -1,7 +1,8 @@
 """Draft placement of the two controller boards (docs/v3_iteration.md A5, A6): outline, stackup, rules, part positions, nets,
 GND planes and keep-outs. No tracks. Re-running discards manual edits of the PCB.
 
-usage: python3 scripts/ctrl_layout.py [CTRL_NRF54L15] [CTRL_ESP32S3]
+usage: python3 scripts/ctrl_layout.py [--force] [CTRL_NRF54L15] [CTRL_ESP32S3] [CTRL_XIAO]
+(boards listed in boards.HANDEDITED are skipped unless --force: the script rebuilds the PCB from scratch)
 
 Board rules copied from the two proven references (lyeons/device V6, axonctrl SA_S3_RHD2132, both 4-layer 0.8 mm):
   - stackup F.Cu signal / In1.Cu GND / In2.Cu GND / B.Cu signal, 0.8 mm; GND poured on all four layers;
@@ -360,5 +361,9 @@ def build(name):
 
 
 if __name__ == "__main__":
-    for n in (sys.argv[1:] or BOARDS):
+    import boards
+    names = [a for a in sys.argv[1:] if not a.startswith("--")] or list(BOARDS)
+    for n in names:
+        if n in boards.HANDEDITED and "--force" not in sys.argv:   # this script rebuilds the PCB from scratch
+            print("hand-edited, skip", n, "-", boards.HANDEDITED[n], "(--force to rebuild anyway)"); continue
         build(n)

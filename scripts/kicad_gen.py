@@ -46,12 +46,17 @@ def symbol_text(lib,name):
 def sym_pins(lib,name): return pins(libparsed(lib)[name])
 def sym_prop(lib,name,p): return prop(libparsed(lib)[name],p)
 def U(): return str(uuid.uuid4())
+UUID_NS=uuid.UUID("6f1c6c3e-2a51-4c55-9a43-63c1e0d2b6a1")   # fixed namespace: stable UUIDs for sheets and symbols
+def stable_uuid(*key):
+    """the same project + reference always gives the same symbol UUID, so regenerating a sheet keeps every PCB footprint
+    linked to its symbol (KiCad links a footprint to '/<symbol uuid>'; random UUIDs made Update PCB drop and re-add them all)"""
+    return str(uuid.uuid5(UUID_NS,":".join(key)))
 def f(v): return ("%.4f"%v).rstrip("0").rstrip(".") if isinstance(v,float) else str(v)
 def esc(s): return s.replace('\\','\\\\').replace('"','\\"').replace('\n','\\n')
 
 class Sheet:
     def __init__(s,project,title,paper="A3",uuid=None):
-        s.project=project; s.title=title; s.paper=paper; s.uuid=uuid or U()
+        s.project=project; s.title=title; s.paper=paper; s.uuid=uuid or stable_uuid("sheet",project)
         s.libsyms={}; s.items=[]; s.refcount={}; s.pins={}
         s.glob_all=False   # True: every net label is a global label (no local labels drawn above the wire next to global-label boxes)
     def nextref(s,prefix):
@@ -134,7 +139,7 @@ class Sheet:
         ps=[dict(q,x=q['x']*ca-q['y']*sa,y=q['x']*sa+q['y']*ca,rot=(q['rot']+rot)%360) for q in sym_pins(lib,name)]   # rotated counter-clockwise
         xs=[p['x'] for p in ps]; ys=[p['y'] for p in ps]
         w=(max(xs)-min(xs)) if ps else 10; h=(max(ys)-min(ys)) if ps else 5
-        body=f'\t(symbol\n\t\t(lib_id "{key}")\n\t\t(at {f(x)} {f(y)} {rot})\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp {"yes" if dnp else "no"})\n\t\t(uuid "{U()}")\n'
+        body=f'\t(symbol\n\t\t(lib_id "{key}")\n\t\t(at {f(x)} {f(y)} {rot})\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp {"yes" if dnp else "no"})\n\t\t(uuid "{stable_uuid(s.project,ref)}")\n'
         if lib=="Device" and name in ("R","C","L") and rot in (90,270) and compact:   # field angles are relative to the symbol: 90 = horizontal text
             body+=s._prop("Reference",ref,x,y-2.54,True,angle=90)+s._prop("Value",value,x,y,size=0.9,angle=90)+s._prop("Footprint",footprint,x,y,True,"left")+s._prop("Datasheet",ds,x,y,True,"left")
         elif lib=="Device" and name in ("R","C","L") and rot in (90,270):   # horizontal passive: reference above, value below

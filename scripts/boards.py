@@ -1,5 +1,5 @@
 """Generates the v3 draft KiCad projects (schematic with all parts placed and netted by labels).
-Usage: python3 scripts/boards.py [--overwrite] [BOARD ...]
+Usage: python3 scripts/boards.py [--overwrite] [--force] [BOARD ...]  (--force also regenerates the boards listed in HANDEDITED)
 Symbols come from ~/KICAD/kicad_libs/easyeda_library/00_lcsc (downloaded with easyeda2kicad, see docs/v3_parts.md)
 and from pcb/config_file/clvhd_stack.* (renumbered DF40 header footprint). Re-running with --overwrite discards manual edits;
 COM_MOD_PAK and EMG_DAQ_ADS1292 are hand-edited and are patched by scripts/sch_patch.py instead."""
@@ -436,6 +436,8 @@ def flex_ads12():
     s.flag("+3.3V",20,285); s.flag("GND",30,285)
     return s
 
+# Boards edited by hand in KiCad since generation: never regenerated (that would discard the edits), unless --force is given.
+HANDEDITED={"CTRL_ESP32S3":"schematic and layout edited in KiCad (2026-12-04: DAC test pins J3-J6, own 20 x 20 mm placement)"}
 BOARDS=[("pcb/hmi/communication/COM_MOD_PIC",com_mod_pic,"../../../config_file"),
         ("pcb/hmi/communication/COM_MOD_PAK",com_mod_pak,"../../../config_file"),
         ("pcb/hmi/communication/BUS_FPC",bus_fpc,"../../../config_file"),
@@ -454,6 +456,8 @@ if __name__=="__main__":
         full=os.path.join(REPO,d)
         if os.path.exists(os.path.join(full,name+".kicad_sch")) and "--overwrite" not in sys.argv:
             print("exists, skip",name); continue
+        if name in HANDEDITED and "--force" not in sys.argv:
+            print("hand-edited, skip",name,"-",HANDEDITED[name],"(--force to regenerate anyway)"); continue
         sh=fn()
         write_project(full,name,sh,TPRO,TPCB,libtables=rel)
         sh.write(os.path.join(full,name+".kicad_sch"))
