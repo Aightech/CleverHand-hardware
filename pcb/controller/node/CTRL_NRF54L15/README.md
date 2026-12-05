@@ -48,7 +48,9 @@ flowchart LR
 
 ## Schematic layout
 
-The sheet follows the two reference sheets (lyeons/device V6, SA_S3_RHD2132): one dashed, titled frame per function (teal = power, dark red = regulators, green = MCU/RF, black = connectors and programming, blue = peripherals), the power chain down the left column (USB-C → charger → gauge → battery, red power-flow arrows to the LDO and the MCU), the MCU in the middle, the stack joint and bus parts on the right.
+The shared blocks (USB-C without its data parts, charger, gauge, battery, AREF DAC with its test pins J3–J6, LED, AUX series resistors, pull-ups, stack joint, power flags, arrows) are copied from the hand-edited CTRL_ESP32S3 sheet, the style master since 2026-12-04 (`scripts/sch_transplant.py`), so both sheets share their drawing. The nRF-only blocks (TPS7A0233 regulator, AN54LV-15, debug pads and button) are drawn in the same frames and style. Regenerate with `python3 scripts/boards.py --overwrite CTRL_NRF54L15` after editing the ESP sheet.
+
+The DAC test pins J3–J6 (1.27 mm through-hole, as on the ESP board) are parked just off the right edge of the placement draft: no courtyard-clean spot is free on both faces of the 20 × 20 board. Place them by hand (pads only: a fitted header breaks the stack heights).
 
 ## PCB placement draft
 

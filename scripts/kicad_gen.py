@@ -93,7 +93,7 @@ class Sheet:
         s.items.append(f'\t(text_box "{esc(title)}"\n\t\t(exclude_from_sim no)\n\t\t(at {f(x)} {f(y)} 0)\n\t\t(size {f(w)} {f(h)})\n\t\t(margins 0.9525 0.9525 0.9525 0.9525)\n\t\t(stroke\n\t\t\t(width 0.3)\n\t\t\t(type dash)\n\t\t\t(color {r} {g_} {b} 1)\n\t\t)\n\t\t(fill\n\t\t\t(type none)\n\t\t)\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1.27 1.27)\n\t\t\t\t(thickness 0.254)\n\t\t\t\t(bold yes)\n\t\t\t)\n\t\t\t(justify left top)\n\t\t)\n\t\t(uuid "{U()}")\n\t)\n')
         if note:
             import textwrap
-            n="\n".join(textwrap.wrap(note,chars or max(20,int((w-3)/0.9))))
+            n="\n".join(l for par in note.split("\n") for l in (textwrap.wrap(par,chars or max(20,int((w-3)/0.9))) or [""]))   # keeps manual line breaks
             s.items.append(f'\t(text "{esc(n)}"\n\t\t(exclude_from_sim no)\n\t\t(at {f(x+1.27)} {f(y+3.81)} 0)\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1 1)\n\t\t\t\t(italic yes)\n\t\t\t\t(color 0 132 132 1)\n\t\t\t)\n\t\t\t(justify left top)\n\t\t)\n\t\t(uuid "{U()}")\n\t)\n')
     def arrow(s,pts,color=(132,0,0)):
         """power-flow arrow (thick polyline + head) between blocks, as on the reference sheets"""
@@ -196,6 +196,27 @@ class Sheet:
                 shape="input"
                 s.label(nm,ex,ey,lrot,glob=g or (nm in glob_nets),shape=shape)
         return ref
+    def annotate(s):
+        """renumber every symbol per prefix, top to bottom then left to right (as KiCad's annotator), power and flag
+        symbols included, then give each symbol its stable UUID; returns {old reference: new reference}"""
+        import re as _re
+        syms=[]
+        for i,it in enumerate(s.items):
+            if not it.lstrip().startswith("(symbol"): continue
+            ref=_re.search(r'\(property "Reference" "([^"]+)"',it).group(1)
+            at=_re.search(r'\n\t\t\(at ([-\d.]+) ([-\d.]+)',it)
+            syms.append((i,ref,float(at.group(1)),float(at.group(2))))
+        def prefix(r): return _re.match(r"#?[A-Za-z_]+",r).group(0) if not r.startswith("#PWR") else "#PWR0"
+        count={}; mapping={}
+        for i,ref,x,y in sorted(syms,key=lambda t:(prefix(t[1]),round(t[3],2),round(t[2],2))):
+            p=prefix(ref); count[p]=count.get(p,0)+1
+            new=f"{p}{count[p]:02d}" if p in ("#PWR0","#FLG0") else f"{p}{count[p]}"
+            it=s.items[i]
+            it=_re.sub(r'(\(property "Reference" ")[^"]+"',lambda m:m.group(1)+new+'"',it,count=1)
+            it=_re.sub(r'(\(reference ")[^"]+"',lambda m:m.group(1)+new+'"',it)
+            it=_re.sub(r'(\n\t\t\(uuid ")[^"]+"',lambda m:m.group(1)+stable_uuid(s.project,new)+'"',it,count=1)
+            s.items[i]=it; mapping[ref]=new
+        return mapping
     def flag(s,net,x,y):
         """power symbol with its PWR_FLAG on a short wire on the other side, so the two names do not overlap"""
         x=round(x/1.27)*1.27; y=round(y/1.27)*1.27

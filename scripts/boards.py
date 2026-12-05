@@ -251,35 +251,64 @@ def power_arrows(s):
     s.arrow([(62,76),(62,82)]); s.arrow([(122,108),(126,108),(126,33),(130,33)])
 # ============ CTRL_NRF54L15 ============
 def ctrl_nrf():
+    """Shared blocks (charger, gauge, battery, DAC with its test pins, LED, AUX series R, pull-ups, stack joint, power flags,
+    arrows, USB-C without its data parts) are copied from the hand-edited CTRL_ESP32S3 sheet, the style master since
+    2026-12-04 (scripts/sch_transplant.py). The nRF-only blocks (regulator, MCU, debug pads) are drawn in the same style and
+    frames."""
+    import sch_transplant as tp_
+    src=os.path.join(REPO,"pcb/controller/node/CTRL_ESP32S3/CTRL_ESP32S3.kicad_sch")
     s=Sheet("CTRL_NRF54L15","CTRL_NRF54L15 - nRF54L15 controller node (Raytac AN54LV-15)"); s.glob_all=True
-    usbc_block(s,12,14,data=False); charger_block(s,12,82); gauge_block(s,12,140); battery_block(s,12,184); dac_block(s,12,216)
-    ldo_block(s,130,14,"TPS7A02")
-    s.block("MCU - Raytac AN54LV-15 (nRF54L15 BLE module)",130,58,150,116,"mcu",
-            "Pre-certified module (consigned, not stocked by JLC), as lyeons/device V6. 4.7 uH between DCC and DECD enables the DC/DC. "
-            "SPIM00 on P2.01/02/04/05. TWIM and PWM on port 1, clock lines on clock pins (CLK P1.03, SCL_L P1.04, SCL P1.08). "
-            "Port 2 has no interrupts: only outputs there (A0..A4, STOP_OUT, START). P1.09-P1.12 next to the radio: unused. "
+    F=tp_.frames(src)
+    shared=[t for t in F if t.startswith(("USB-C","Battery charger","Battery fuel gauge","Battery connector","AREF DAC","RGB LED",
+                                          "AUX series","Private I2C","DF40 stack"))]
+    flags=(140,24,46,16)                                                    # power-flag cluster above the stack joint
+    def keep(kind,x,y,blk):
+        if kind=="polyline" and "(color 132 0 0 1)" in blk: return True     # power-flow arrows
+        return any(tp_.in_rect(F[t],x,y) for t in shared) or tp_.in_rect(flags,x,y)
+    usb=F[[t for t in shared if t.startswith("USB-C")][0]]
+    tp_.transplant(s,src,keep,drop={"R3","R4"},drop_labels={"USB_DN","USB_DP","D+","D-"},rename={
+        "USB-C - USB 2.0 device":"USB-C - charge only",
+        "Native USB on GPIO19/20 through 22R. \\n":"No USB on the nRF54L15: D+/D- open,\\nfirmware over SWD. "})
+    J=(52.07,43.18)                                                         # receptacle in the copied USB block: data pins open
+    tp_.no_connect_at(s,[(J[0]-11.43,J[1]-3.81+2.54*k) for k in range(4)])
+    # ---- regulator, in the ESP frame: TPS7A0233 (200 mA)
+    fx,fy,fw,fh=F[[t for t in F if t.startswith("Voltage reg")][0]]
+    s.block("Voltage reg. 3V3 - TPS7A0233 (200 mA)",fx,fy,fw,fh,"reg","From SYS, EN tied to IN.\nEnough for the nRF54L15 and one node.")
+    U=s.part("U","00_lcsc","TPS7A0233PDQNR",100.33,30.48,{"4":"~","3":"~","1":"~","2":"~","5":"~"},lcsc="C2860046")
+    x,y=rail(s,U,"4",3.81); hang(s,x,y,"C","1uF","0402",to="~"); s.power("GND",x,y+7.62,0); s.w((x,y),(x+3.81,y)); s.label(SYS,x+3.81,y,0)
+    jx,jy=tie(s,U,"4","3",2.54); s.j(jx,jy)
+    x,y=rail(s,U,"5",2.54); s.power("GND",x,y,90)
+    s.power("GND",*s.P(U,"2"),0)
+    x,y=rail(s,U,"1",-7.62); s.power("+3.3V",x,y,0); hang(s,x,y,"C","1uF","0402",to="~"); s.power("GND",x,y+7.62,0)   # GND right at the cap pins (ESP style)
+    # ---- MCU, in the ESP MCU frame
+    fx,fy,fw,fh=F[[t for t in F if t.startswith("MCU")][0]]
+    s.block("MCU - Raytac AN54LV-15 (nRF54L15 BLE module)",fx,fy,fw,fh,"mcu",
+            "Pre-certified module (consigned, not stocked by JLC), as lyeons/device V6. 4.7 uH between DCC and DECD = DC/DC.\n"
+            "SPIM00 on P2.01/02/04/05. TWIM and PWM on port 1, clock lines on clock pins (CLK P1.03, SCL_L P1.04, SCL P1.08).\n"
+            "Port 2 has no interrupts: only outputs there (A0..A4, STOP_OUT, START). P1.09-P1.12 next to the radio: unused.\n"
             "LFCLK from the internal RC (P1.00/P1.01 used as GPIO).",chars=150)
-    U=s.part("U","clvhd_parts","AN54LV-15",215,110,{
+    U=s.part("U","clvhd_parts","AN54LV-15",140.97,110.49,{
         "20":"~",**{str(k):G for k in (1,15,31,40,42,*range(44,56))},"28":"~","30":"~","9":"SWDIO","11":"SWDCLK","43":"NRESET",
         "5":g("AUX6"),"4":g("AUX7"),"7":"BTN","3":"CHG_INT_N","2":"GG_ALRT_N",
         "33":g("DRDY"),"32":g("STOP_IN"),"29":"AUX2_MCU","27":g("CLK"),"25":g("SCL_L"),"23":g("SDA_L"),"22":g("SDA"),"21":"AUX0_MCU","19":g("SCL"),
         "35":"AUX3_MCU","36":"LED_DI","34":"AUX1_MCU","38":"NC","41":"NC","39":"NC","37":"NC",
         "12":g("A0"),"17":g("SCLK"),"24":g("PICO"),"26":g("A1"),"14":g("POCI"),"10":g("CSB"),"16":g("A2"),"18":g("A3"),"8":g("A4"),"13":g("STOP_OUT"),"6":g("START")},
         footprint="clvhd_parts:Raytac_AN54LV-15",value="AN54LV-15",desc="Raytac AN54LV-15 nRF54L15 module, consigned part")
-    x,y=rail(s,U,"20",-40.64); s.power("+3.3V",x,y,0)             # VDD rail past the label column, caps hanging off it (lyeons)
-    hang(s,x+20.32,y,"C","4.7uF","0402",lcsc="C23733"); hang(s,x+10.16,y,"C","1uF"); hang(s,x,y,"C","100nF",junction=True)
-    (xa,ya),(xb,yb)=s.P(U,"28"),s.P(U,"30")                        # DC/DC inductor hanging from DCC, back into DECD (lyeons)
-    xl=xa-10.16; s.w((xa,ya),(xl,ya)); hang(s,xl,ya,"L","4.7uH","0603",lcsc="C114862",to="~",junction=False)
+    x,y=rail(s,U,"20",-27.94); s.power("+3.3V",x,y,0)                 # VDD caps close together, past the label column (ESP style)
+    hang(s,x+12.7,y,"C","4.7uF","0402",lcsc="C23733"); hang(s,x+6.35,y,"C","1uF"); hang(s,x,y,"C","100nF",junction=True)
+    (xa,ya),(xb,yb)=s.P(U,"28"),s.P(U,"30")                            # DC/DC inductor hanging from DCC, back into DECD (lyeons)
+    xl=xa-7.62; s.w((xa,ya),(xl,ya)); hang(s,xl,ya,"L","4.7uH","0603",lcsc="C114862",to="~",junction=False)
     s.w((xl,ya+7.62),(xa-2.54,ya+7.62),(xa-2.54,yb),(xb,yb))
-    s.block("Reset, button, debug pads",130,180,96,30,"conn","Same set as CTRL_ESP32S3: one button, five pads. BTN on P0.02 (internal pull-up). Pads: SWDIO, SWDCLK, NRESET, 3V3, GND (SWD, console on RTT).")
-    for i,n in enumerate(("SWDIO","SWDCLK","NRESET",P3,G)): tp(s,138+i*10,198,n)
-    s.part("SW","00_lcsc","TS-1088R-02026",206,198,{"1":"BTN","2":G},value="USER",lcsc=LC["SW"])
-    led_block13(s,232,180)
-    stack_block(s,290,14,"AUX0..3 through series R; DRDY, STOP_IN, AUX7 on interrupt-capable pins.")
-    aux_block(s,290,140); pull_block(s,350,140)
-    power_arrows(s); s.arrow([(185,52),(185,58)])
-    s.flag("VBUS",300,205); s.flag("+BATT",318,205); s.flag("GND",336,205); s.flag("+3.3V",354,205)
-    s.part("#FLG","power","PWR_FLAG",372,205,{"1":SYS},value="PWR_FLAG",footprint="")
+    # ---- debug pads and button, in the ESP frame, same pad positions and labels as there
+    fx,fy,fw,fh=F[[t for t in F if t.startswith("Reset, button")][0]]
+    s.block("Reset, button, debug pads",fx,fy,fw,fh,"conn","One button, five pads (same order as CTRL_ESP32S3). BTN on P0.02 (internal pull-up).\n"
+            "Pads: SWDIO, SWDCLK, NRESET, 3V3, GND (SWD; console on RTT).",chars=110)
+    SW=s.part("SW","00_lcsc","TS-1088R-02026",158.75,203.2,{"1":"~","2":"~"},value="USER",lcsc=LC["SW"])
+    x,y=rail(s,SW,"2",1.27); s.power("GND",x,y,0)
+    s.w((153.67,203.2),(151.13,203.2)); s.label("BTN",151.13,203.2,180)
+    for i,n in enumerate(("SWDIO","SWDCLK","NRESET",P3,G)): tp(s,171.45+i*7.62,195.58,n)
+    s.flag("+3.3V",189.23,29.21)                                      # the TPS7A0233 pins are untyped: flag the 3V3 rail
+    s.annotate()
     return s
 # ============ CTRL_ESP32S3 ============
 def ctrl_esp():
