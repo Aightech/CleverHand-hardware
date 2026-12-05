@@ -75,8 +75,8 @@ class Sheet:
     def P(s,ref,num):
         """sheet position of a placed pin (its connection point)"""
         return s.pins[(ref,num)]
-    def label(s,name,x,y,rot=0,glob=False,shape="passive"):
-        glob=glob or s.glob_all
+    def label(s,name,x,y,rot=0,glob=False,shape="passive",local=False):
+        glob=(glob or s.glob_all) and not local     # local=True: a local label even on an all-global sheet
         just={0:"left bottom",90:"left bottom",180:"right bottom",270:"right bottom"}[rot]
         if glob:
             s.items.append(f'\t(global_label "{esc(name)}"\n\t\t(shape {shape})\n\t\t(at {f(x)} {f(y)} {rot})\n\t\t(fields_autoplaced yes)\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1.27 1.27)\n\t\t\t)\n\t\t\t(justify {just.split()[0]})\n\t\t)\n\t\t(uuid "{U()}")\n\t\t(property "Intersheetrefs" "${{INTERSHEET_REFS}}"\n\t\t\t(at {f(x)} {f(y)} 0)\n\t\t\t(hide yes)\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t)\n\t\t\t\t(justify left)\n\t\t\t)\n\t\t)\n\t)\n')
@@ -125,7 +125,7 @@ class Sheet:
         s.items.append(body)
     def part(s,prefix,lib,name,x,y,nets,value=None,footprint=None,lcsc=None,rot=0,stub=2.54,ref=None,glob_nets=(),desc=None,labelall=True,dnp=False,compact=False):
         """compact: horizontal passive in a dense pin column, reference hidden and value written inside the body (as on SA_S3).
-        nets: {pin_number: net}; net = 'NAME' | 'G:NAME' (global) | 'P:+3.3V' (power symbol) | 'NC' ; pins not listed are left open"""
+        nets: {pin_number: net}; net = 'NAME' | 'G:NAME' (global) | 'L:NAME' (local, even on an all-global sheet) | 'P:+3.3V' (power symbol) | 'NC' ; pins not listed are left open"""
         key=f"{lib}:{name}"
         if key not in s.libsyms: s.libsyms[key]=symbol_text(lib,name)
         ref=ref or s.nextref(prefix)
@@ -191,10 +191,10 @@ class Sheet:
                     s.power(pw,ex,ey,rr,vpos=(ex+dx*6.35,ey))
                 else: s.power(pw,ex,ey,0)
             else:
-                g=net.startswith("G:"); nm=net[2:] if g else net
+                g=net.startswith("G:"); loc=net.startswith("L:"); nm=net[2:] if (g or loc) else net   # L:NAME = local label
                 lrot={(-1,0):180,(1,0):0,(0,1):270,(0,-1):90}[(dx,dy)]
                 shape="input"
-                s.label(nm,ex,ey,lrot,glob=g or (nm in glob_nets),shape=shape)
+                s.label(nm,ex,ey,lrot,glob=g or (nm in glob_nets),shape=shape,local=loc)
         return ref
     def annotate(s):
         """renumber every symbol per prefix, top to bottom then left to right (as KiCad's annotator), power and flag

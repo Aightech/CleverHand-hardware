@@ -1682,6 +1682,56 @@ def xiao_options():
     s.save("xiao_options.svg")
 
 
+# ---------------------------------------------------------------------------------------------- nRF USB options
+def nrf_usb_options():
+    """CTRL_NRF54L15 has no USB on its MCU: what a bridge on the USB-C data lines can add"""
+    W, H = 1320, 640
+    MEH, BAD = "#d07a00", K_CHAIN
+    s = Svg(W, H)
+    s.text(24, 34, "CTRL_NRF54L15: flashing and console over its USB-C (the nRF54L15 has no USB)", 18, bold=True)
+    s.text(24, 56, "Today: USB-C charges only, firmware and logs go through the SWD pads with an external probe (J-Link, nRF DK, Pico debugprobe).", 12, DIM)
+    def box(x, y, w, h, t, c, sub=None):
+        s.rect(x, y, w, h, "#ffffff", c, 6, sw=1.6); s.text(x + w / 2, y + 22, t, 12.5, c, "middle", True)
+        if sub: s.text(x + w / 2, y + 40, sub, 10.5, DIM, "middle")
+    def arrow(x1, y1, x2, y2, t=None, c=INK):
+        s.line(x1, y1, x2, y2, c, 2); s.arrow(x2, y2, x2 - x1, y2 - y1, c)
+        if t: s.text((x1 + x2) / 2, (y1 + y2) / 2 - 6, t, 10.5, c, "middle")
+    cols = [
+        ("A · USB-UART bridge CH343P (recommended)", K_SHARED, [
+            "3 x 3 mm QFN-16, no crystal, ~0.5 $, LCSC C2846043 (symbol in lyeons lib)",
+            "console over USB (CDC serial), any baud up to 1 Mbit/s",
+            "flashing over USB: MCUboot serial recovery / mcumgr (SMP)",
+            "DTR/RTS -> NRESET + BTN (2 transistors, as ESP boards):",
+            "  the host enters the bootloader by itself, no button press",
+            "MCUboot goes in once over SWD; SWD pads stay for debug",
+            "powered from VBUS only: zero drain on battery",
+            "~25 mm2 (QFN + 4 caps + 2 R + dual transistor)"]),
+        ("B · same with FT231XQ", MEH, [
+            "4 x 4 mm QFN-20, ~2 $, in the LCSC library",
+            "same function as A, FTDI drivers everywhere",
+            "larger and dearer; no gain for this board"]),
+        ("C · on-board debug probe", BAD, [
+            "a small MCU running CMSIS-DAP (RP2040, SAMD11, CH32V)",
+            "full SWD flashing of a blank chip + CDC console",
+            "RP2040 + flash + crystal ~60 mm2: does not fit 20 x 20",
+            "its own firmware to flash first"]),
+    ]
+    for i, (title, c, notes) in enumerate(cols):
+        x0 = 30 + i * 430
+        s.text(x0, 100, title, 13.5, c, bold=True)
+        box(x0, 120, 90, 60, "USB-C", INK, "D+/D-")
+        box(x0 + 140, 120, 110, 60, "bridge" if i < 2 else "probe MCU", c, "CH343P" if i == 0 else ("FT231XQ" if i == 1 else "CMSIS-DAP"))
+        box(x0 + 290, 120, 100, 60, "nRF54L15", "#2f74c0", "AN54LV-15")
+        arrow(x0 + 90, 150, x0 + 140, 150)
+        arrow(x0 + 250, 140, x0 + 290, 140, "TX/RX" if i < 2 else "SWD", c)
+        arrow(x0 + 250, 165, x0 + 290, 165, "RST/BTN" if i < 2 else "UART", c)
+        for k, n in enumerate(notes):
+            s.circle(x0 + 5, 214 + k * 20 - 4, 4, c if k < 3 else DIM); s.text(x0 + 15, 214 + k * 20, n, 11, INK)
+    s.text(30, H - 50, "nRF side for A/B: UART on P1.10 (TX) / P1.11 (RX), the free pins next to the radio, through 1 k series resistors (slow edges, and no", 11, DIM)
+    s.text(30, H - 32, "back-feeding the unpowered bridge on battery). DTR/RTS drive NRESET and BTN (P0.02) through a dual NPN, as on ESP32 dev boards.", 11, DIM)
+    s.save("nrf_usb_options.svg")
+
+
 if __name__ == "__main__":
     line_matrix()
     line_paths()

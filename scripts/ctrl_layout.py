@@ -43,7 +43,7 @@ HEIGHTS = (("R_0201", 0.3), ("C_0201", 0.3), ("R_0402", 0.4), ("C_0402", 0.55), 
            ("DSBGA", 0.5), ("TDFN", 0.75), ("X2SON", 0.4), ("WSON", 0.8), ("MSOP", 1.1), ("LED-SMD_4P-L1.3", 0.7), ("QFN-56", 0.9),
            ("CRYSTAL", 0.55), ("TestPoint", 0.05), ("DF40", 2.0), ("TYPE-C", 3.2), ("SW-SMD", 2.5), ("CONN-SMD_2P", 1.55),
            ("Raytac", 1.5), ("IPEX", 1.25), ("SWRA117D", 0.0), ("XIAO", 3.5), ("SolderJumper", 0.05),
-           ("PinHeader_1x01", 0.0))   # 1-pin headers used as test points: pads only, not fitted
+           ("PinHeader_1x01", 0.0), ("SOT-363", 1.0), ("TQFN-16", 0.75))   # 1-pin headers used as test points: pads only, not fitted
 
 
 def height(fpid):
@@ -66,23 +66,28 @@ BOARDS = {
         keepout=[(6.7, -9.0, 10.0, -3.8, "module antenna end (right edge): no copper on any layer (Raytac AN54LV-15)")],
         place={
             # top band: USB-C mouth on the top edge, module turned so its antenna end is on the right edge, DC/DC parts between them
-            "J1": (-4.8, 0, "N", T), "U3": (5.4, -6.4, 270, T), "D2": (9.0, 0.6, 0, T),
+            "J1": (-4.8, 0, "N", T), "U4": (5.4, -6.4, 270, T), "D2": (9.0, 0.6, 0, T),
             # DC/DC inductor and VDD caps: no room beside the module pads (USB-C legs on the left, battery plug and button under the
             # module), so they sit just under the module in the bus-board zone, ~5 mm from DCC/DECD/VDD: keep these traces wide and short
-            "L1": (2.2, 0.2, 90, T), "C8": (3.9, 0.2, 90, T), "C7": (5.1, 0.2, 90, T), "C6": (6.1, 0.2, 90, T),
+            "L1": (2.2, 0.2, 90, T), "C11": (3.9, 0.2, 90, T), "C10": (5.1, 0.2, 90, T), "C9": (6.1, 0.2, 90, T),
             # top, bus-board zone (<= 1.2 mm): DS, DAC
-            "CN1": (0.0, 7.5, 180, T), "U5": (-5.6, 4.6, 0, T), "C11": (-5.6, 8.4, 0, T), "R12": (-2.9, 3.4, 90, T),
+            "CN1": (0.0, 7.5, 180, T), "U6": (-5.6, 4.6, 0, T), "C14": (-5.6, 8.4, 0, T), "R16": (-2.9, 3.4, 90, T),
             # bottom band: battery plug under the module, button under the USB-C, VDD caps and USB passives
             "J2": (3.2, -7.4, 0, B), "SW1": (3.8, -3.2, 0, B),
             "R1": (-8.0, -1.9, 0, B), "R2": (-6.4, -1.9, 0, B), "D1": (-4.3, -1.9, 0, B), "C3": (-1.9, -1.9, 0, B),
             # bottom, module zone (<= 0.8 mm): pads, charger, gauge, LDO, AUX series R, pull-ups, DP
             "TP1": (-6.0, 1.1, 0, B), "TP2": (-3.0, 1.1, 0, B), "TP3": (0.0, 1.1, 0, B), "TP4": (3.0, 1.1, 0, B), "TP5": (6.0, 1.1, 0, B),
-            "C5": (-7.3, 3.8, 90, B), "U2": (-5.6, 3.8, 0, B), "C4": (-3.9, 3.8, 90, B), "R3": (-5.6, 5.0, 0, B),
-            "U4": (-5.6, 7.0, 0, B), "C9": (-3.7, 7.0, 90, B),
-            "C2": (3.4, 3.8, 90, B), "U1": (5.0, 3.8, 0, B), "C1": (6.6, 3.8, 90, B), "C10": (8.9, 2.4, 90, B),
-            "R4": (4.0, 6.6, 90, B), "R5": (5.3, 6.6, 90, B), "R6": (6.6, 6.6, 90, B), "R7": (7.9, 6.6, 90, B),
-            "R9": (-7.4, 9.3, 0, B), "R8": (-5.6, 9.3, 0, B), "R11": (5.4, 9.3, 0, B), "R10": (7.2, 9.3, 0, B),
+            "C8": (-7.3, 3.8, 90, B), "U3": (-5.6, 3.8, 0, B), "C7": (-3.9, 3.8, 90, B), "R5": (-5.6, 5.0, 0, B),
+            "U5": (-5.6, 7.0, 0, B), "C12": (-3.7, 7.0, 90, B),
+            "C2": (3.4, 3.8, 90, B), "U1": (5.0, 3.8, 0, B), "C1": (6.6, 3.8, 90, B), "C13": (8.9, 2.4, 90, B),
+            "R8": (4.0, 6.6, 90, B), "R9": (5.3, 6.6, 90, B), "R10": (6.6, 6.6, 90, B), "R11": (7.9, 6.6, 90, B),
+            "R13": (-7.4, 9.3, 0, B), "R12": (-5.6, 9.3, 0, B), "R15": (5.4, 9.3, 0, B), "R14": (7.2, 9.3, 0, B),
             "CN2": (0.0, 7.5, 180, B),
+            # USB-UART bridge (CH343P 0.75 mm, dual NPN SOT-363 ~1 mm: both fit the 1.2 mm bus-board zone on top), between the
+            # module and the DS, close to the USB-C data pins and to the nRF UART pins (P1.10/P1.11)
+            "U2": (0.5, 3.6, 0, T), "C5": (3.0, 3.0, 90, T), "C6": (3.9, 3.0, 90, T), "C4": (4.8, 3.0, 90, T),
+            "R3": (2.9, 4.9, 90, T), "R4": (4.1, 4.9, 90, T),
+            "Q1": (6.6, 3.6, 0, T), "R6": (5.6, 5.5, 0, T), "R7": (7.4, 5.5, 0, T),
             # DAC test pins (1.27 mm through-hole, added on CTRL_ESP32S3): parked off the right edge until their spot is chosen
             # (no courtyard-clean spot free on both faces of the 20 x 20 board); pads only, a fitted header breaks the stack heights
             "J3": (12.5, -3.0, 0, B), "J4": (12.5, -0.5, 0, B), "J5": (12.5, 2.0, 0, B), "J6": (12.5, 4.5, 0, B),

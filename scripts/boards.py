@@ -266,11 +266,11 @@ def ctrl_nrf():
         if kind=="polyline" and "(color 132 0 0 1)" in blk: return True     # power-flow arrows
         return any(tp_.in_rect(F[t],x,y) for t in shared) or tp_.in_rect(flags,x,y)
     usb=F[[t for t in shared if t.startswith("USB-C")][0]]
-    tp_.transplant(s,src,keep,drop={"R3","R4"},drop_labels={"USB_DN","USB_DP","D+","D-"},rename={
-        "USB-C - USB 2.0 device":"USB-C - charge only",
-        "Native USB on GPIO19/20 through 22R. \\n":"No USB on the nRF54L15: D+/D- open,\\nfirmware over SWD. "})
-    J=(52.07,43.18)                                                         # receptacle in the copied USB block: data pins open
-    tp_.no_connect_at(s,[(J[0]-11.43,J[1]-3.81+2.54*k) for k in range(4)])
+    tp_.transplant(s,src,keep,drop={"R3","R4"},drop_labels={"D+","D-"},rename={
+        "USB-C - USB 2.0 device":"USB-C - USB-UART bridge",
+        "Native USB on GPIO19/20 through 22R. \\n":"D+/D- straight to the CH343P bridge (no series R).\\n"})
+    J=(52.07,43.18)                                                         # receptacle in the copied USB block: rejoin DN1/DP2 (pins 7, 8)
+    for k in (2,3): s.w((33.02,J[1]-3.81+2.54*k),(J[0]-11.43,J[1]-3.81+2.54*k))   # with the USB_DN/USB_DP labels the 22R used to sit on
     # ---- regulator, in the ESP frame: TPS7A0233 (200 mA)
     fx,fy,fw,fh=F[[t for t in F if t.startswith("Voltage reg")][0]]
     s.block("Voltage reg. 3V3 - TPS7A0233 (200 mA)",fx,fy,fw,fh,"reg","From SYS, EN tied to IN.\nEnough for the nRF54L15 and one node.")
@@ -291,7 +291,7 @@ def ctrl_nrf():
         "20":"~",**{str(k):G for k in (1,15,31,40,42,*range(44,56))},"28":"~","30":"~","9":"SWDIO","11":"SWDCLK","43":"NRESET",
         "5":g("AUX6"),"4":g("AUX7"),"7":"BTN","3":"CHG_INT_N","2":"GG_ALRT_N",
         "33":g("DRDY"),"32":g("STOP_IN"),"29":"AUX2_MCU","27":g("CLK"),"25":g("SCL_L"),"23":g("SDA_L"),"22":g("SDA"),"21":"AUX0_MCU","19":g("SCL"),
-        "35":"AUX3_MCU","36":"LED_DI","34":"AUX1_MCU","38":"NC","41":"NC","39":"NC","37":"NC",
+        "35":"AUX3_MCU","36":"LED_DI","34":"AUX1_MCU","38":"NC","41":g("UART_TX"),"39":g("UART_RX"),"37":"NC",
         "12":g("A0"),"17":g("SCLK"),"24":g("PICO"),"26":g("A1"),"14":g("POCI"),"10":g("CSB"),"16":g("A2"),"18":g("A3"),"8":g("A4"),"13":g("STOP_OUT"),"6":g("START")},
         footprint="clvhd_parts:Raytac_AN54LV-15",value="AN54LV-15",desc="Raytac AN54LV-15 nRF54L15 module, consigned part")
     x,y=rail(s,U,"20",-27.94); s.power("+3.3V",x,y,0)                 # VDD caps close together, past the label column (ESP style)
@@ -307,6 +307,25 @@ def ctrl_nrf():
     x,y=rail(s,SW,"2",1.27); s.power("GND",x,y,0)
     s.w((153.67,203.2),(151.13,203.2)); s.label("BTN",151.13,203.2,180)
     for i,n in enumerate(("SWDIO","SWDCLK","NRESET",P3,G)): tp(s,171.45+i*7.62,195.58,n)
+    # ---- USB-UART bridge (flashing through MCUboot serial recovery / mcumgr, console over USB)
+    s.block("USB-UART bridge - CH343P",262,14,112,64,"periph",
+            "USB console and flashing (MCUboot serial recovery / mcumgr; MCUboot itself goes in once over SWD).\n"
+            "Datasheet scheme 7.4: VDD5 = USB VBUS, V3 0.1 uF, VIO = board 3V3 (2 uA, no back-feed when USB is absent).\n"
+            "UD+/UD- straight to the connector, VBUS pin to VBUS. UART on P1.10 (TX) / P1.11 (RX) through 330R: those pins sit\n"
+            "next to the radio (lyeons V6 notes: < 1 MHz with 330R).",chars=150)
+    CH=s.part("U","00_lcsc","CH343P",312.42,50.8,{"1":P3,"2":G,"3":VBUS,"4":"~","5":"~","6":"~","7":"L:USB_DP","8":"L:USB_DN",
+        "9":VBUS,"10":"NC","11":"NC","12":g("CH_DTR"),"13":g("CH_RTS"),"14":"NC","15":"NC","16":"NC","17":G},lcsc="C2846043")
+    x,y=s.P(CH,"4"); inline(s,x-7.62,y,"R","330",g("UART_RX"),"~","0402",compact=True)   # CH343 TXD -> nRF RX
+    x,y=s.P(CH,"5"); inline(s,x-7.62,y,"R","330",g("UART_TX"),"~","0402",compact=True)   # nRF TX -> CH343 RXD
+    s.passive("C","100nF",340,66,VBUS,G); s.passive("C","100nF",350,66,P3,G)
+    x,y=rail(s,CH,"6",-22.86); hang(s,x,y,"C","100nF",junction=False)   # V3: regulator output, 0.1 uF (rail past the label column)
+    s.block("Auto-reset (DTR/RTS)",262,84,112,54,"periph",
+            "As on ESP32 dev boards: DTR low + RTS high -> NRESET low (reset); RTS low + DTR high -> BTN low (MCUboot serial recovery\n"
+            "at boot); both idle high -> nothing. Dual NPN MBT3904DW1T1G, onsemi style 1 pinout (Q_A: E4 B5 C3, Q_B: E1 B2 C6):\n"
+            "check against the package drawing before layout.",chars=150)
+    inline(s,276.86,107.95,"R","10k",g("CH_DTR"),g("QA_B"),"0201"); inline(s,276.86,118.11,"R","10k",g("CH_RTS"),g("QB_B"),"0201")
+    s.part("Q","00_lcsc","MBT3904DW1T1G",325.12,114.3,{"4":g("CH_RTS"),"5":g("QA_B"),"3":g("NRESET"),"1":g("CH_DTR"),"2":g("QB_B"),"6":g("BTN")},
+           lcsc="C110150",desc="dual NPN (SOT-363): Q_A resets the nRF, Q_B holds BTN for MCUboot serial recovery")
     s.flag("+3.3V",189.23,29.21)                                      # the TPS7A0233 pins are untyped: flag the 3V3 rail
     s.annotate()
     return s

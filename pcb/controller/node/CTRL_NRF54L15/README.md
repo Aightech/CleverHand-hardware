@@ -12,7 +12,8 @@ flowchart LR
     M -->|CSB, CLK, START| H[H20, HMI face - bottom DP]
     M <-->|SPI, I²C, AUX0…AUX3| H
     M <-->|SPI, I²C| B
-    USB[USB-C, charge only] --> CHG[BQ25180 charger + power path]
+    USB[USB-C] --> CHG[BQ25180 charger + power path]
+    USB <-->|D+/D-| BR[CH343P USB-UART] <-->|UART P1.10/P1.11, DTR/RTS auto-reset| M
     BAT[LiPo pouch, Pico-EZmate] <--> CHG
     CHG -->|SYS| LDO[TPS7A0233 3V3] --> M
     CHG -->|SYS = VIN| H
@@ -26,7 +27,7 @@ flowchart LR
 - **Head role**: drives `A0…A4`, `STOP_OUT`, runs enumeration with `SCL` as GPIO clock. `STOP_IN` reads the bus 3V3 (1 MΩ pull-down).
 - **Pin map rule (nRF54L15 PS, lyeons V6_NOTES):** SPIM00 only on its dedicated pins (P2.01 SCK, P2.02 SDO, P2.04 SDI, P2.05 CS). TWIM and PWM on port 1 only, every clock line on a clock pin: `CLK` P1.03 (PWM20), `SCL_L` P1.04, `SCL` P1.08. Port 2 has no GPIOTE/SENSE, so only outputs or polled lines sit there (`A0`…`A4`, `STOP_OUT`, `START`). Interrupt inputs on P0/P1: `DRDY` P1.00, `STOP_IN` P1.01, `AUX7` P0.01, button P0.02, `CHG_INT_N` P0.03, `GG_ALRT_N` P0.04. P1.09…P1.12 sit next to the radio and stay unused. P1.00/P1.01 are the 32 kHz crystal pins used as GPIO: LFCLK from the internal RC (`CONFIG_CLOCK_CONTROL_NRF_K32SRC_RC=y`).
 - **Radio**: BLE 6.0 (2M PHY), module antenna on the board edge with keep-out on all layers.
-- **USB**: charge only (the nRF54L15 has no USB): VBUS, CC1/CC2 5.1 kΩ pull-downs, TVS. Firmware and logs over SWD/RTT.
+- **USB**: the nRF54L15 has no USB, so a CH343P USB-UART bridge (WCH, 3 × 3 mm, no crystal) sits on the USB-C data lines: USB console (CDC serial) and flashing through MCUboot serial recovery / mcumgr. MCUboot goes in once over the SWD pads, which stay for debugging. Datasheet scheme 7.4: VDD5 = USB VBUS, V3 0.1 µF, VIO = board 3V3 (2 µA and no back-feed when USB is absent, so no battery drain); UD+/UD− straight to the connector (no series resistors, per the datasheet). UART on P1.10 (TX) / P1.11 (RX) through 330 Ω (radio-adjacent pins, < 1 MHz with 330 Ω per lyeons V6 notes). Auto-reset as on ESP32 dev boards: DTR/RTS drive NRESET and BTN (P0.02, MCUboot serial-recovery button) through a dual NPN (MBT3904DW1T1G; onsemi style 1 pinout, check it against the package drawing). CC1/CC2 5.1 kΩ pull-downs and the VBUS TVS as before.
 - **Power**: lyeons V6 block. BQ25180 (I²C-programmed charge current, power path), TS tied to 10 kΩ (the pouch has no NTC), MAX17048 ModelGauge (no sense resistor), TPS7A0233 200 mA LDO.
 
 ## Key parts
@@ -38,7 +39,9 @@ flowchart LR
 | Charger | BQ25180YBGR (DSBGA-8, 1.6 × 0.9 mm) | C3682423 | power path, I²C |
 | Fuel gauge | MAX17048G+T10 (TDFN-8 2 × 2) | C2682616 | no sense resistor |
 | 3V3 LDO | TPS7A0233PDQNR (1 × 1 mm) | C2860046 | 200 mA, enough for the nRF + one node |
-| USB-C | TYPE-C16PIN2MD (6-pin, as SA_S3) | C2765186 | charge only |
+| USB-C | TYPE-C16PIN2MD (6-pin, as SA_S3) | C2765186 | charging + USB-UART bridge |
+| USB-UART bridge | CH343P (QFN-16 3 × 3) | C2846043 | console + MCUboot serial flashing |
+| Auto-reset | MBT3904DW1T1G dual NPN (SOT-363) + 2 × 10 kΩ | C110150 | DTR/RTS → NRESET / BTN |
 | VBUS TVS | PGB1010402KR | C10676 | |
 | Battery connector | Molex Pico-EZmate 78171-0002 | C505023 | 1.55 mm high, pouch on a lead |
 | AREF DAC | MCP4728A0T-E/UN | C627341 | optional, trim undecided |

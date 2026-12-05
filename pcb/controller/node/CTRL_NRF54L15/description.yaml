@@ -21,7 +21,7 @@ image: /images/CTRL_NRF54L15_LDtop.png
 location: CleverHand-hardware/pcb/controller/node
 
 # Hardware intent
-description: nRF54L15 controller (Raytac AN54LV-15) in node form factor: BLE 6.0, USB-C charge only, LiPo charger and fuel gauge, master footprint of the DF40 stack joint. Works as a mono node directly on HMI boards or as chain head under a bus board.
+description: nRF54L15 controller (Raytac AN54LV-15) in node form factor: BLE 6.0, USB-C with a CH343P USB-UART bridge (console and MCUboot serial flashing, DTR/RTS auto-reset), LiPo charger and fuel gauge, master footprint of the DF40 stack joint. Works as a mono node directly on HMI boards or as chain head under a bus board.
 
 intended_use:
   - Research
