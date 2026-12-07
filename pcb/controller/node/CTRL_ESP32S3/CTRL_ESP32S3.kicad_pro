@@ -60,13 +60,13 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.0254,
+          "min_clearance": 0.15,
           "min_island_area": 10.0,
-          "min_thickness": 0.25,
-          "pad_connection": 1,
+          "min_thickness": 0.1,
+          "pad_connection": 3,
           "remove_islands": 0,
-          "thermal_relief_gap": 0.5,
-          "thermal_relief_spoke_width": 0.5
+          "thermal_relief_gap": 0.15,
+          "thermal_relief_spoke_width": 0.2
         }
       },
       "diff_pair_dimensions": [
@@ -214,6 +214,7 @@
       ],
       "track_widths": [
         0.0,
+        0.1,
         0.127,
         0.15,
         0.2,
@@ -736,13 +737,13 @@
         "uuid": "c83c4528-97f7-431c-a266-0d1ca2cf363e"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#PWR51,C22,J3-6",
     "variants": []
   },
   "sheets": [
     [
-      "a5315632-7f5c-4543-8d2d-0be94fe7de9b",
-      "Root"
+      "c83c4528-97f7-431c-a266-0d1ca2cf363e",
+      "CTRL_ESP32S3"
     ]
   ],
   "text_variables": {},
