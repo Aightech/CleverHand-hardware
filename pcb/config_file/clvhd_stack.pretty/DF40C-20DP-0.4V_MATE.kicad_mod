@@ -48,4 +48,9 @@
 	(fp_line (start -2.76 -0.92) (end 2.76 -0.92) (layer F.CrtYd) (width 0.05))
 	(fp_line (start 2.76 -0.92) (end 2.76 0.93) (layer F.CrtYd) (width 0.05))
 	(fp_line (start 2.76 0.93) (end -2.76 0.93) (layer F.CrtYd) (width 0.05))
+  (model "../clvhd_stack.3dshapes/DF40C-20DP-0.4V.wrl"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
 )
