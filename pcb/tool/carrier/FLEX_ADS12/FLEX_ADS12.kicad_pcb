@@ -49,22 +49,28 @@
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
 			)
-			(layer "In1.Cu"
+			(layer "dielectric 2"
 				(type "copper")
 				(thickness 0.035)
+				(material "FR4")
+				(epsilon_r 4.5)
+				(loss_tangent 0.02)
 			)
-			(layer "dielectric 2"
+			(layer "dielectric 3"
 				(type "core")
 				(thickness 0.44)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
 			)
-			(layer "In2.Cu"
+			(layer "dielectric 4"
 				(type "copper")
 				(thickness 0.035)
+				(material "FR4")
+				(epsilon_r 4.5)
+				(loss_tangent 0.02)
 			)
-			(layer "dielectric 3"
+			(layer "dielectric 5"
 				(type "prepreg")
 				(thickness 0.1)
 				(material "FR4")
@@ -192,18 +198,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "7ddc6b47-0c12-4d8e-952d-1a6f39f554d7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C1525"
 			(at 0 0 90)
 			(layer "F.Fab")
@@ -212,12 +206,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/45b7577b-aada-4b40-9eb8-9a476d82642d")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -279,6 +281,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3.3V")
+			(pintype "passive")
 			(uuid "8ee67f30-59ad-43c5-af1a-df861d2f83c0")
 		)
 		(pad "2" smd roundrect
@@ -287,10 +290,98 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "6be8cd60-0646-41dd-ab70-453762572015")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "00_custom-footprints:insert_1.2mm"
+		(layer "F.Cu")
+		(uuid "30091910-6ba9-40fd-8dbb-a60d2756e90a")
+		(at 2.045 -6.125)
+		(property "Reference" "REF**"
+			(at 0 -0.05 0)
+			(unlocked yes)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7b81a4ed-9c97-4673-98a4-39b440e29637")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "insert_1.2mm"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9b59f724-8e67-4f7a-8754-288c216fb844")
+			(effects
+				(font
+					(size 1 0.2)
+					(thickness 0.05)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "643db82d-493a-4514-ab8f-40d9566d5678")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "032b721b-20f6-4708-bf4a-227e5c04542d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field4" "${REFERENCE}"
+			(at 0 -0.05 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7f35893-da39-410f-9f3f-aaaf4b40e645")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 3 3)
+			(layers "F.Cu" "F.Mask")
+			(solder_mask_margin -0.5)
+			(uuid "3d260248-0a65-4d34-b27d-bbca74649f3e")
+		)
+		(embedded_fonts no)
+		(model "../step/insert_2mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -352,18 +443,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "01e7622e-ce09-457b-9dd0-ca7d94955627")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C1525"
 			(at 0 0 90)
 			(layer "F.Fab")
@@ -372,12 +451,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/11637820-5646-4764-9e11-e5ccb510d016")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -439,6 +526,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3.3V")
+			(pintype "passive")
 			(uuid "7d2b7325-8101-40f2-bcfe-846e5549a4f0")
 		)
 		(pad "2" smd roundrect
@@ -447,6 +535,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "7267544b-e9d7-4511-b43e-34b299ba5533")
 		)
 		(embedded_fonts no)
@@ -512,18 +601,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "7b871d6c-4bac-43ba-b909-febcba24a2fd")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C1525"
 			(at 0 0 90)
 			(layer "F.Fab")
@@ -532,12 +609,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/cdb57139-ac54-4e2c-9496-3dfb51e5ceb8")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -599,6 +684,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3.3V")
+			(pintype "passive")
 			(uuid "61ab96fc-5711-4709-9f36-0c5784db44cb")
 		)
 		(pad "2" smd roundrect
@@ -607,6 +693,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "a7aad2ad-0e05-4cae-93f0-dde4160965f3")
 		)
 		(embedded_fonts no)
@@ -680,12 +767,21 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
 		(path "/9e02fd0c-6795-48f8-a029-f56321c74c7b")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "16" "15" "14" "13" "12" "11" "10"
+					"9"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -788,6 +884,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DEC_A")
+			(pinfunction "A_1")
+			(pintype "unspecified")
 			(uuid "5894429f-0936-4e85-a226-a39619d11620")
 		)
 		(pad "2" smd oval
@@ -795,6 +893,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DEC_B")
+			(pinfunction "B_2")
+			(pintype "unspecified")
 			(uuid "1985d090-532a-4f4d-b76f-b72b5b7f0599")
 		)
 		(pad "3" smd oval
@@ -802,6 +902,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DEC_C")
+			(pinfunction "C_3")
+			(pintype "unspecified")
 			(uuid "fe37ec2f-ac9e-4cf6-a1d9-746ccecb09f2")
 		)
 		(pad "4" smd oval
@@ -809,6 +911,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CSB")
+			(pinfunction "#G2A_4")
+			(pintype "unspecified")
 			(uuid "a00996ec-db33-4810-9728-93785647404c")
 		)
 		(pad "5" smd oval
@@ -816,6 +920,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
+			(pinfunction "#G2B_5")
+			(pintype "unspecified")
 			(uuid "be64de75-6227-469d-a979-644b79322d6d")
 		)
 		(pad "6" smd oval
@@ -823,6 +929,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DEC_SEL")
+			(pinfunction "G1_6")
+			(pintype "unspecified")
 			(uuid "e699af7e-6c51-447a-b660-febcd0e7405a")
 		)
 		(pad "7" smd oval
@@ -830,6 +938,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U2-Y7-Pad7)")
+			(pinfunction "Y7_7")
+			(pintype "unspecified+no_connect")
 			(uuid "74acf4af-c0a0-4d6c-bc03-1131b031dc44")
 		)
 		(pad "8" smd oval
@@ -837,6 +947,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
+			(pinfunction "GND_8")
+			(pintype "unspecified")
 			(uuid "0ea10489-5875-4b38-befd-3a5d0807f707")
 		)
 		(pad "9" smd oval
@@ -844,6 +956,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U2-Y6-Pad9)")
+			(pinfunction "Y6_9")
+			(pintype "unspecified+no_connect")
 			(uuid "e7835534-7b14-4387-a7d4-b0ee67dfb866")
 		)
 		(pad "10" smd oval
@@ -851,6 +965,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U2-Y5-Pad10)")
+			(pinfunction "Y5_10")
+			(pintype "unspecified+no_connect")
 			(uuid "f79e7273-fb41-447c-b7fe-5452a05756db")
 		)
 		(pad "11" smd oval
@@ -858,6 +974,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U2-Y4-Pad11)")
+			(pinfunction "Y4_11")
+			(pintype "unspecified+no_connect")
 			(uuid "14b7560d-44a0-4c86-9601-611dad9d03f6")
 		)
 		(pad "12" smd oval
@@ -865,6 +983,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CS12")
+			(pinfunction "Y3_12")
+			(pintype "unspecified")
 			(uuid "d4fa4a4c-e178-4303-89d8-fb908a579232")
 		)
 		(pad "13" smd oval
@@ -872,6 +992,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CS11")
+			(pinfunction "Y2_13")
+			(pintype "unspecified")
 			(uuid "770936ce-7ccf-4ee2-84a8-2c2e43f87479")
 		)
 		(pad "14" smd oval
@@ -879,6 +1001,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CS10")
+			(pinfunction "Y1_14")
+			(pintype "unspecified")
 			(uuid "f7aa13fe-9788-4104-b7c6-fa5158bdeaf0")
 		)
 		(pad "15" smd oval
@@ -886,6 +1010,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CS9")
+			(pinfunction "Y0_15")
+			(pintype "unspecified")
 			(uuid "ad67e698-bd38-4b7e-b62e-181b51951fa1")
 		)
 		(pad "16" smd oval
@@ -893,6 +1019,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "+3.3V")
+			(pinfunction "VCC_16")
+			(pintype "unspecified")
 			(uuid "9c978054-c97e-4ab6-b37f-ec1b42d8ef30")
 		)
 		(embedded_fonts no)
@@ -958,21 +1086,16 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "6a8160ec-e84c-4793-99d1-689a1f2d5b02")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
+		(property ki_fp_filters "R_*")
+		(path "/29d0af00-bd43-4f44-bec7-ac9d3c3bb749")
+		(sheetname "/")
+		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
-		(path "/29d0af00-bd43-4f44-bec7-ac9d3c3bb749")
-		(sheetname "FLEX_ADS12")
-		(sheetfile "FLEX_ADS12.kicad_sch")
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1034,6 +1157,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/CTRL_AREF")
+			(pintype "passive")
 			(uuid "053ef05a-0628-4966-8509-3237d4167908")
 		)
 		(pad "2" smd roundrect
@@ -1042,6 +1166,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "AREF_RLD")
+			(pintype "passive")
 			(uuid "a1c81295-9c6b-4933-bdf8-72f51b25825a")
 		)
 		(embedded_fonts no)
@@ -1113,12 +1238,19 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
 		(path "/eafc3151-8fb1-47e2-923c-32c384da1da0")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "4" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1219,6 +1351,8 @@
 			(size 1.2 1.1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "+3.3V")
+			(pinfunction "Tri-state_1")
+			(pintype "input")
 			(uuid "d9965e6e-5b40-4b98-8675-dbcb32fee48e")
 		)
 		(pad "2" smd rect
@@ -1226,6 +1360,8 @@
 			(size 1.2 1.1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
+			(pinfunction "Gnd_2")
+			(pintype "power_in")
 			(uuid "c10d73e7-fe73-4518-bb58-24b4bd70a857")
 		)
 		(pad "3" smd rect
@@ -1233,6 +1369,8 @@
 			(size 1.2 1.1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/OSC_OUT")
+			(pinfunction "Output_3")
+			(pintype "output")
 			(uuid "2bcc315b-5031-4103-98fb-78f483bd2050")
 		)
 		(pad "4" smd rect
@@ -1240,6 +1378,8 @@
 			(size 1.2 1.1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "+3.3V")
+			(pinfunction "Vdd_4")
+			(pintype "power_in")
 			(uuid "32a7a5a0-5342-4855-81e5-3640a26a3000")
 		)
 		(embedded_fonts no)
@@ -1313,12 +1453,21 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
 		(path "/20513a6d-9509-460e-8698-7ba43459ff6f")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "16" "15" "14" "13" "12" "11" "10"
+					"9"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1421,6 +1570,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DEC_A")
+			(pinfunction "A_1")
+			(pintype "unspecified")
 			(uuid "d49b9f56-f73e-4876-b62b-2d784198b0c8")
 		)
 		(pad "2" smd oval
@@ -1428,6 +1579,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DEC_B")
+			(pinfunction "B_2")
+			(pintype "unspecified")
 			(uuid "69d70cda-6698-4284-bf3a-195a5301dbc4")
 		)
 		(pad "3" smd oval
@@ -1435,6 +1588,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DEC_C")
+			(pinfunction "C_3")
+			(pintype "unspecified")
 			(uuid "bc8898a6-17b7-4c24-94e1-4ccef599b06b")
 		)
 		(pad "4" smd oval
@@ -1442,6 +1597,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CSB")
+			(pinfunction "#G2A_4")
+			(pintype "unspecified")
 			(uuid "8ccd0606-4ef5-402d-b0c6-5d5a42e9dbb8")
 		)
 		(pad "5" smd oval
@@ -1449,6 +1606,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DEC_SEL")
+			(pinfunction "#G2B_5")
+			(pintype "unspecified")
 			(uuid "44a4bc41-bd58-4a47-89f3-9486ebd6ab7f")
 		)
 		(pad "6" smd oval
@@ -1456,6 +1615,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "+3.3V")
+			(pinfunction "G1_6")
+			(pintype "unspecified")
 			(uuid "4d8a60ce-e346-481f-bbf2-c09a7585381d")
 		)
 		(pad "7" smd oval
@@ -1463,6 +1624,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CS8")
+			(pinfunction "Y7_7")
+			(pintype "unspecified")
 			(uuid "850d0c0f-ad72-44e0-a3c1-13da61fadc5f")
 		)
 		(pad "8" smd oval
@@ -1470,6 +1633,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
+			(pinfunction "GND_8")
+			(pintype "unspecified")
 			(uuid "7c85fc3d-cdb5-4ac5-999e-4f6cc40b7916")
 		)
 		(pad "9" smd oval
@@ -1477,6 +1642,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CS7")
+			(pinfunction "Y6_9")
+			(pintype "unspecified")
 			(uuid "2ffcb238-96c4-46b4-ae4e-b61356292fd7")
 		)
 		(pad "10" smd oval
@@ -1484,6 +1651,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CS6")
+			(pinfunction "Y5_10")
+			(pintype "unspecified")
 			(uuid "fc7c5d60-a445-4fea-9b5c-725f2b8b098c")
 		)
 		(pad "11" smd oval
@@ -1491,6 +1660,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CS5")
+			(pinfunction "Y4_11")
+			(pintype "unspecified")
 			(uuid "5bd3a0a9-a076-4c32-8dd5-178e76c3b775")
 		)
 		(pad "12" smd oval
@@ -1498,6 +1669,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CS4")
+			(pinfunction "Y3_12")
+			(pintype "unspecified")
 			(uuid "d1bdad16-dc36-4e79-9e3c-efe15e634bb5")
 		)
 		(pad "13" smd oval
@@ -1505,6 +1678,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CS3")
+			(pinfunction "Y2_13")
+			(pintype "unspecified")
 			(uuid "6e484446-a3c3-4b37-b3c0-73b54e9a4332")
 		)
 		(pad "14" smd oval
@@ -1512,6 +1687,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CS2")
+			(pinfunction "Y1_14")
+			(pintype "unspecified")
 			(uuid "85a95349-12c5-4bcd-81d3-cfc36812bf20")
 		)
 		(pad "15" smd oval
@@ -1519,6 +1696,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CS1")
+			(pinfunction "Y0_15")
+			(pintype "unspecified")
 			(uuid "c29b3442-7c8c-470d-8dfc-f142a0505a83")
 		)
 		(pad "16" smd oval
@@ -1526,6 +1705,8 @@
 			(size 0.34 1.73)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "+3.3V")
+			(pinfunction "VCC_16")
+			(pintype "unspecified")
 			(uuid "c5e5e91b-2d74-4f85-a5bf-7a6d884d5e9d")
 		)
 		(embedded_fonts no)
@@ -1589,17 +1770,6 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C597932"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c218f666-3c0b-4156-98f3-696112b27fce")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "LCSC" "C597932"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -1608,12 +1778,21 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
 		(path "/00faf687-1fa0-47a3-891c-3d27aa8f2088")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "20" "19" "18" "17" "16"
+					"15" "14" "13" "12" "11"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1754,6 +1933,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "dacd0571-08df-4e55-9701-163cfa97a20e")
 		)
 		(pad "2" smd rect
@@ -1761,6 +1942,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/CTRL_CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "1d89945a-d531-4e58-b839-d7ce07cb4b0b")
 		)
 		(pad "3" smd rect
@@ -1768,6 +1951,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "CSB")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "5ad8cc18-5565-4cce-82ea-34f5cc772ec8")
 		)
 		(pad "4" smd rect
@@ -1775,6 +1960,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "666bb647-bc0b-494e-89e8-194b5a27773e")
 		)
 		(pad "5" smd rect
@@ -1782,6 +1969,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "cd4b8f57-7e54-469f-a591-cbf3b05b89ce")
 		)
 		(pad "6" smd rect
@@ -1789,6 +1978,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "f52fffec-fb1f-459a-aee6-9ee758f3d3dc")
 		)
 		(pad "7" smd rect
@@ -1796,6 +1987,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DRDY1")
+			(pinfunction "7_7")
+			(pintype "passive")
 			(uuid "1dc29247-4c72-4927-acd0-85616fbbac05")
 		)
 		(pad "8" smd rect
@@ -1803,6 +1996,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "b23ae02a-7717-4c10-ba85-13aba472d310")
 		)
 		(pad "9" smd rect
@@ -1810,6 +2005,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "e6b986e7-5e55-4b15-8b83-2ab73aac2ce5")
 		)
 		(pad "10" smd rect
@@ -1817,6 +2014,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/CTRL_AREF")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "f4a19d24-e7ea-4d5f-a087-e7460d723fbc")
 		)
 		(pad "11" smd rect
@@ -1824,6 +2023,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN1-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
 			(uuid "75e7a7c5-1d40-42af-a349-b15b3570b970")
 		)
 		(pad "12" smd rect
@@ -1831,6 +2032,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN1-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
 			(uuid "8aa33239-1b4d-438f-aee9-0fdd95d1fd02")
 		)
 		(pad "13" smd rect
@@ -1838,6 +2041,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DEC_A")
+			(pinfunction "13_13")
+			(pintype "passive")
 			(uuid "91e9e145-a0d2-4df4-943a-8fb195926fa4")
 		)
 		(pad "14" smd rect
@@ -1845,6 +2050,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DEC_B")
+			(pinfunction "14_14")
+			(pintype "passive")
 			(uuid "9cbdf8bf-d375-4bf0-aa22-61360c392631")
 		)
 		(pad "15" smd rect
@@ -1852,6 +2059,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DEC_C")
+			(pinfunction "15_15")
+			(pintype "passive")
 			(uuid "34976482-44d3-44de-9c36-f7f2725b9972")
 		)
 		(pad "16" smd rect
@@ -1859,6 +2068,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "449c0123-88ad-43eb-b950-18ce343f96b0")
 		)
 		(pad "17" smd rect
@@ -1866,6 +2077,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN1-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
 			(uuid "95aa00ef-1c0d-4b06-a96d-896722f062de")
 		)
 		(pad "18" smd rect
@@ -1873,6 +2086,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "DEC_SEL")
+			(pinfunction "18_18")
+			(pintype "passive")
 			(uuid "6501d3fb-7883-40f4-bbfe-6ccdd79d4044")
 		)
 		(pad "19" smd rect
@@ -1880,6 +2095,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN1-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
 			(uuid "af05f775-d2fe-473e-aed7-cf1ff189722b")
 		)
 		(pad "20" smd rect
@@ -1887,6 +2104,8 @@
 			(size 0.2 0.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(CN1-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
 			(uuid "8d6d7ec0-dda1-44ef-8f90-fb8c208a805f")
 		)
 		(embedded_fonts no)
@@ -1952,21 +2171,16 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "a059617a-eb9c-4f77-b529-c6dd5d303d0b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
+		(property ki_fp_filters "R_*")
+		(path "/782326bf-7323-4e49-bfae-083383a3e8cd")
+		(sheetname "/")
+		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
-		(path "/782326bf-7323-4e49-bfae-083383a3e8cd")
-		(sheetname "FLEX_ADS12")
-		(sheetfile "FLEX_ADS12.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2028,6 +2242,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3.3V")
+			(pintype "passive")
 			(uuid "08e02014-dea1-4c03-9ea9-3b17110cb95e")
 		)
 		(pad "2" smd roundrect
@@ -2036,6 +2251,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "CSB")
+			(pintype "passive")
 			(uuid "9db0cde9-69ea-4e4a-acf7-549d3f896d07")
 		)
 		(embedded_fonts no)
@@ -2101,18 +2317,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "27c8022a-830b-4d9c-8361-d19b1a4645d7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C1525"
 			(at 0 0 90)
 			(layer "F.Fab")
@@ -2121,12 +2325,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/bca1a047-c0bb-4235-bb01-d5470658a8a1")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2188,6 +2400,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3.3V")
+			(pintype "passive")
 			(uuid "9e6b2f1f-fc70-4234-8f15-14690adb9a1d")
 		)
 		(pad "2" smd roundrect
@@ -2196,6 +2409,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "4a969f82-2f92-465a-a585-e5d61646d7d9")
 		)
 		(embedded_fonts no)
@@ -2261,21 +2475,16 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "ce02fb9f-c762-4931-985f-06c998041f9a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
+		(property ki_fp_filters "R_*")
+		(path "/93dd1d5a-9d1f-4a0a-9b8a-0c7d10644c70")
+		(sheetname "/")
+		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
-		(path "/93dd1d5a-9d1f-4a0a-9b8a-0c7d10644c70")
-		(sheetname "FLEX_ADS12")
-		(sheetfile "FLEX_ADS12.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2337,6 +2546,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/OSC_OUT")
+			(pintype "passive")
 			(uuid "aeb984e9-e95c-457b-84de-48ab546a6d21")
 		)
 		(pad "2" smd roundrect
@@ -2345,6 +2555,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "CLK")
+			(pintype "passive")
 			(uuid "a2c328be-52d1-4dc4-88f4-0cb0c0fc77c8")
 		)
 		(embedded_fonts no)
@@ -2410,21 +2621,16 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "8c58fca3-3fb2-4aca-935f-507d838e6cd6")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
+		(property ki_fp_filters "R_*")
+		(path "/dbddad09-5a3b-42c6-9f02-95320ac8e775")
+		(sheetname "/")
+		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
 			)
 		)
-		(path "/dbddad09-5a3b-42c6-9f02-95320ac8e775")
-		(sheetname "FLEX_ADS12")
-		(sheetfile "FLEX_ADS12.kicad_sch")
 		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2486,6 +2692,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/CTRL_CLK")
+			(pintype "passive")
 			(uuid "04eb72a5-b32f-445a-ab32-882b2404e82a")
 		)
 		(pad "2" smd roundrect
@@ -2494,10 +2701,933 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "CLK")
+			(pintype "passive")
 			(uuid "b8ee6bad-f862-4e50-8954-345d30598f96")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Connector_PinHeader_1.27mm:PinHeader_2x09_P1.27mm_Vertical_SMD"
+		(layer "F.Cu")
+		(uuid "ea75d088-4c04-4954-a93a-3b372d436c7f")
+		(at 4.315 -15.585)
+		(descr "surface-mounted straight pin header, 2x09, 1.27mm pitch, double rows")
+		(tags "Surface mounted pin header SMD 2x09 1.27mm double row")
+		(property "Reference" "J1"
+			(at 0 -6.825 0)
+			(layer "F.SilkS")
+			(uuid "06b05678-8277-4559-b41b-a4c24aaeb78e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "IDC 2x9 1.27"
+			(at 0 6.825 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3b73b8a1-c0bb-44df-a3f0-92aba830cbc9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "19a16fa3-9091-43b6-9424-0bf857635ac6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, double row, 02x09, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c116ff65-5e4c-4648-af78-12f484ee845b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property ki_fp_filters "Connector*:*_2x??_*")
+		(path "/cf120834-4c46-4d1f-b216-1cecc30fef94")
+		(sheetname "/")
+		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "5" "7" "9" "11" "13" "15" "17" "2" "4" "6" "8" "10" "12"
+					"14" "16" "18"
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -3.09 -5.76)
+			(end -1.815 -5.76)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "18c15596-75ac-46fa-b15c-13b04ab6e8dd")
+		)
+		(fp_line
+			(start -1.815 -5.825)
+			(end -1.815 -5.76)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "50f98b0f-76d9-408c-89bb-9d70e0b06956")
+		)
+		(fp_line
+			(start -1.815 -5.825)
+			(end 1.815 -5.825)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "254ba8ef-785c-43a2-8384-9f65a72ac6e9")
+		)
+		(fp_line
+			(start -1.815 5.76)
+			(end -1.815 5.825)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a376ee84-2edd-4c6f-9e53-9e6a4c0a86be")
+		)
+		(fp_line
+			(start -1.815 5.825)
+			(end 1.815 5.825)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "aa228972-f0e3-46d5-be72-e1b1fa437548")
+		)
+		(fp_line
+			(start 1.815 -5.825)
+			(end 1.815 -5.76)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "61d1f7f8-c7f7-4941-a47f-4505df94a862")
+		)
+		(fp_line
+			(start 1.815 5.76)
+			(end 1.815 5.825)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a6ac3a95-d561-447f-be32-8342603a4dcb")
+		)
+		(fp_rect
+			(start -4.29 -6.22)
+			(end 4.29 6.22)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "9e2e9248-801e-4d61-a9f0-37d8d735efb7")
+		)
+		(fp_line
+			(start -2.75 -5.28)
+			(end -2.75 -4.88)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "3c526aaa-8193-4fc3-843f-7800467c7c45")
+		)
+		(fp_line
+			(start -2.75 -4.88)
+			(end -1.705 -4.88)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "2e7a8913-cc0b-4e93-b6de-6104e0375fff")
+		)
+		(fp_line
+			(start -2.75 -4.01)
+			(end -2.75 -3.61)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ef23583e-8b7e-4acb-b547-4f03d5e0a7c5")
+		)
+		(fp_line
+			(start -2.75 -3.61)
+			(end -1.705 -3.61)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "e08b250c-0a19-4aaa-95ce-528a4e7e674c")
+		)
+		(fp_line
+			(start -2.75 -2.74)
+			(end -2.75 -2.34)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "244e2513-a5ca-441a-a529-737eb5112f9b")
+		)
+		(fp_line
+			(start -2.75 -2.34)
+			(end -1.705 -2.34)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "454f84c4-261f-4d36-8b86-3d4518b4936c")
+		)
+		(fp_line
+			(start -2.75 -1.47)
+			(end -2.75 -1.07)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "a7f7efb2-3b74-4431-8a15-b83c18c3a249")
+		)
+		(fp_line
+			(start -2.75 -1.07)
+			(end -1.705 -1.07)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "a3823e62-ff2c-46a0-aebb-eade4601ad2c")
+		)
+		(fp_line
+			(start -2.75 -0.2)
+			(end -2.75 0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "7b57219b-d84b-45e2-bb40-bfdc08617794")
+		)
+		(fp_line
+			(start -2.75 0.2)
+			(end -1.705 0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "87f0b40d-09e9-4090-b04b-d916bc9035a9")
+		)
+		(fp_line
+			(start -2.75 1.07)
+			(end -2.75 1.47)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "b3c6d928-837b-4a67-a587-7027ac9222a5")
+		)
+		(fp_line
+			(start -2.75 1.47)
+			(end -1.705 1.47)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "23e4cc58-73d7-4f1b-8593-b1e6edbbbcff")
+		)
+		(fp_line
+			(start -2.75 2.34)
+			(end -2.75 2.74)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "de376f28-d642-4ccd-81f8-960a2c86ec3e")
+		)
+		(fp_line
+			(start -2.75 2.74)
+			(end -1.705 2.74)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "c731c15c-50e1-431e-8c2f-c663c5926cee")
+		)
+		(fp_line
+			(start -2.75 3.61)
+			(end -2.75 4.01)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "f6eba605-114c-4268-a5e4-f37e4adc3718")
+		)
+		(fp_line
+			(start -2.75 4.01)
+			(end -1.705 4.01)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "4a6dd388-0d50-49fc-983b-b4007b3cc8b9")
+		)
+		(fp_line
+			(start -2.75 4.88)
+			(end -2.75 5.28)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "28e26982-c74a-4ccf-8205-e57e3a32d7b7")
+		)
+		(fp_line
+			(start -2.75 5.28)
+			(end -1.705 5.28)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "2017480a-b3fd-4161-b171-8e02e02e0e91")
+		)
+		(fp_line
+			(start -1.705 -5.28)
+			(end -2.75 -5.28)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "9880285f-e75c-4676-a3ef-a8ee89da6928")
+		)
+		(fp_line
+			(start -1.705 -5.28)
+			(end -1.27 -5.715)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d8a20f0c-edc1-453e-aaa5-ccc9a9bc9c6c")
+		)
+		(fp_line
+			(start -1.705 -4.01)
+			(end -2.75 -4.01)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "533c057b-271c-4282-b8b8-c00af8d0b9c5")
+		)
+		(fp_line
+			(start -1.705 -2.74)
+			(end -2.75 -2.74)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "d4035fc0-8041-4862-b097-1398636534a9")
+		)
+		(fp_line
+			(start -1.705 -1.47)
+			(end -2.75 -1.47)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "f0cc1a01-448f-45d8-9ee3-d9c71115613a")
+		)
+		(fp_line
+			(start -1.705 -0.2)
+			(end -2.75 -0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5471e5d1-e701-4138-9643-b09734e8cd64")
+		)
+		(fp_line
+			(start -1.705 1.07)
+			(end -2.75 1.07)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "42a03e74-e2b4-431f-92dc-7fc9c16ae34c")
+		)
+		(fp_line
+			(start -1.705 2.34)
+			(end -2.75 2.34)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "043b2130-360d-4b5a-9a4c-ba7d322b3966")
+		)
+		(fp_line
+			(start -1.705 3.61)
+			(end -2.75 3.61)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5cf7bee2-211c-4678-96d9-fcf4bbd6fe67")
+		)
+		(fp_line
+			(start -1.705 4.88)
+			(end -2.75 4.88)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "dbc8567a-69d1-4169-b3d4-4c36f78b0b9f")
+		)
+		(fp_line
+			(start -1.705 5.715)
+			(end -1.705 -5.28)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6239734e-30db-4f5a-b147-d98a07a38c09")
+		)
+		(fp_line
+			(start -1.27 -5.715)
+			(end 1.705 -5.715)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "a70befb1-3ac5-4b63-9f1e-d6b2a490edc0")
+		)
+		(fp_line
+			(start 1.705 -5.715)
+			(end 1.705 5.715)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "53d5ce7c-3a09-4b07-b4f3-d90355321604")
+		)
+		(fp_line
+			(start 1.705 -5.28)
+			(end 2.75 -5.28)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "fcf4da19-ea99-4c31-9ddc-81171de09465")
+		)
+		(fp_line
+			(start 1.705 -4.01)
+			(end 2.75 -4.01)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "84ff5fdd-5457-459b-a66e-462aa4d30a94")
+		)
+		(fp_line
+			(start 1.705 -2.74)
+			(end 2.75 -2.74)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "73b13013-153d-4356-bee1-de4bfeb59bd1")
+		)
+		(fp_line
+			(start 1.705 -1.47)
+			(end 2.75 -1.47)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "b3b6c89d-c4ec-47d3-8255-9b6a1b7d12d3")
+		)
+		(fp_line
+			(start 1.705 -0.2)
+			(end 2.75 -0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "58e40aae-0859-4d9c-b99c-ac8ecae788a9")
+		)
+		(fp_line
+			(start 1.705 1.07)
+			(end 2.75 1.07)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "fedee603-731d-4c64-9265-e14ddd3cbc99")
+		)
+		(fp_line
+			(start 1.705 2.34)
+			(end 2.75 2.34)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "7391252a-c1e9-4c06-a50e-d8c6456c7632")
+		)
+		(fp_line
+			(start 1.705 3.61)
+			(end 2.75 3.61)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "cb1e5456-0842-41fd-983b-a7019e5998ef")
+		)
+		(fp_line
+			(start 1.705 4.88)
+			(end 2.75 4.88)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "08f80547-34ab-49a8-baa8-e156a3517bcf")
+		)
+		(fp_line
+			(start 1.705 5.715)
+			(end -1.705 5.715)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "cc41175f-963c-40ab-8c52-65124828304e")
+		)
+		(fp_line
+			(start 2.75 -5.28)
+			(end 2.75 -4.88)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "952d41bc-4a1e-4dd0-b259-286536adddbb")
+		)
+		(fp_line
+			(start 2.75 -4.88)
+			(end 1.705 -4.88)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "66bcf929-36b4-4e4e-bf71-bcc2bc673ba5")
+		)
+		(fp_line
+			(start 2.75 -4.01)
+			(end 2.75 -3.61)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "12771ab3-304f-4af8-818f-858a2e7820f4")
+		)
+		(fp_line
+			(start 2.75 -3.61)
+			(end 1.705 -3.61)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "b6b89dcf-47a7-4c84-a5bc-2ad31b26a4f0")
+		)
+		(fp_line
+			(start 2.75 -2.74)
+			(end 2.75 -2.34)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "cc174b5a-93aa-4fa6-b1f2-2122489e2fc8")
+		)
+		(fp_line
+			(start 2.75 -2.34)
+			(end 1.705 -2.34)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "445762ca-9867-4982-9e87-27e36069c59e")
+		)
+		(fp_line
+			(start 2.75 -1.47)
+			(end 2.75 -1.07)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "eb711372-fbe2-4252-9a00-3baf4d02548f")
+		)
+		(fp_line
+			(start 2.75 -1.07)
+			(end 1.705 -1.07)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "7ab4f967-1938-49d7-bac7-84fd61b4fa9e")
+		)
+		(fp_line
+			(start 2.75 -0.2)
+			(end 2.75 0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "59a65424-ecb5-416d-a05e-783729f05cfa")
+		)
+		(fp_line
+			(start 2.75 0.2)
+			(end 1.705 0.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "22a2526f-abe9-4a06-9a07-d72d5c7fb98c")
+		)
+		(fp_line
+			(start 2.75 1.07)
+			(end 2.75 1.47)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "50d9d227-40be-4955-b217-ad25b600dda1")
+		)
+		(fp_line
+			(start 2.75 1.47)
+			(end 1.705 1.47)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "80857f04-5c16-4e8d-af86-17c9807f2b11")
+		)
+		(fp_line
+			(start 2.75 2.34)
+			(end 2.75 2.74)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "745bc731-f8e1-4237-8ec7-1589d67d7099")
+		)
+		(fp_line
+			(start 2.75 2.74)
+			(end 1.705 2.74)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "39edac27-fcaa-436c-b3b0-dc0815efa6d6")
+		)
+		(fp_line
+			(start 2.75 3.61)
+			(end 2.75 4.01)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "57c5ba4c-7720-4ba5-bc70-b9b5dc6bcc7a")
+		)
+		(fp_line
+			(start 2.75 4.01)
+			(end 1.705 4.01)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5a226ad5-5fe6-4d30-8109-ad30045464dd")
+		)
+		(fp_line
+			(start 2.75 4.88)
+			(end 2.75 5.28)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6143e2bb-3130-4df7-a318-bed421363f36")
+		)
+		(fp_line
+			(start 2.75 5.28)
+			(end 1.705 5.28)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "4e743949-32d9-4e98-8d0d-59a8ee84008a")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "8441c3a9-2fac-4e55-a8da-569443cdf219")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" smd rect
+			(at -1.95 -5.08)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_1-Pad1)")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
+			(uuid "f49fd526-233a-43f3-9b6e-e5d5710f3532")
+		)
+		(pad "2" smd rect
+			(at 1.95 -5.08)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_2-Pad2)")
+			(pinfunction "Pin_2_2")
+			(pintype "passive")
+			(uuid "8e0bf4e2-fbf9-4ad2-bf62-4bd1470571e0")
+		)
+		(pad "3" smd rect
+			(at -1.95 -3.81)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_3-Pad3)")
+			(pinfunction "Pin_3_3")
+			(pintype "passive")
+			(uuid "ef4997fb-794b-4465-9699-9ab5aba95606")
+		)
+		(pad "4" smd rect
+			(at 1.95 -3.81)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_4-Pad4)")
+			(pinfunction "Pin_4_4")
+			(pintype "passive")
+			(uuid "c8268bda-1f4c-45ac-b39d-b48eab39beda")
+		)
+		(pad "5" smd rect
+			(at -1.95 -2.54)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_5-Pad5)")
+			(pinfunction "Pin_5_5")
+			(pintype "passive")
+			(uuid "a31c8c2e-632b-45b7-ab21-4d8d79ff847f")
+		)
+		(pad "6" smd rect
+			(at 1.95 -2.54)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_6-Pad6)")
+			(pinfunction "Pin_6_6")
+			(pintype "passive")
+			(uuid "b617729b-62d2-4c2c-8624-4514b1a19f34")
+		)
+		(pad "7" smd rect
+			(at -1.95 -1.27)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_7-Pad7)")
+			(pinfunction "Pin_7_7")
+			(pintype "passive")
+			(uuid "d2b92f25-7966-4207-b907-5a8dd9cc9078")
+		)
+		(pad "8" smd rect
+			(at 1.95 -1.27)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_8-Pad8)")
+			(pinfunction "Pin_8_8")
+			(pintype "passive")
+			(uuid "0d573911-85be-4c63-8981-86ddfda03206")
+		)
+		(pad "9" smd rect
+			(at -1.95 0)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_9-Pad9)")
+			(pinfunction "Pin_9_9")
+			(pintype "passive")
+			(uuid "63ea7710-c877-4f6a-a0f2-74ff3a3f1c73")
+		)
+		(pad "10" smd rect
+			(at 1.95 0)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_10-Pad10)")
+			(pinfunction "Pin_10_10")
+			(pintype "passive")
+			(uuid "45a39a7a-f983-49da-8b9d-5dd92feebd2b")
+		)
+		(pad "11" smd rect
+			(at -1.95 1.27)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_11-Pad11)")
+			(pinfunction "Pin_11_11")
+			(pintype "passive")
+			(uuid "47e9b535-afa7-496a-91cb-95becc8827bc")
+		)
+		(pad "12" smd rect
+			(at 1.95 1.27)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_12-Pad12)")
+			(pinfunction "Pin_12_12")
+			(pintype "passive")
+			(uuid "616caad8-7cdb-41d2-ad53-49f4fa342ddc")
+		)
+		(pad "13" smd rect
+			(at -1.95 2.54)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_13-Pad13)")
+			(pinfunction "Pin_13_13")
+			(pintype "passive")
+			(uuid "5a89df50-44f0-4f5e-a454-914ba855af25")
+		)
+		(pad "14" smd rect
+			(at 1.95 2.54)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_14-Pad14)")
+			(pinfunction "Pin_14_14")
+			(pintype "passive")
+			(uuid "0bf1880d-5767-4843-8d0b-41c896dd9aac")
+		)
+		(pad "15" smd rect
+			(at -1.95 3.81)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_15-Pad15)")
+			(pinfunction "Pin_15_15")
+			(pintype "passive")
+			(uuid "f5748449-8ce8-4411-8e29-e8a89cf74122")
+		)
+		(pad "16" smd rect
+			(at 1.95 3.81)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_16-Pad16)")
+			(pinfunction "Pin_16_16")
+			(pintype "passive")
+			(uuid "fab5c8c3-896c-44df-85a5-54ce1ff631c6")
+		)
+		(pad "17" smd rect
+			(at -1.95 5.08)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_17-Pad17)")
+			(pinfunction "Pin_17_17")
+			(pintype "passive")
+			(uuid "975cf58b-7681-4f75-b2e5-38700e6e17a8")
+		)
+		(pad "18" smd rect
+			(at 1.95 5.08)
+			(size 2.4 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J1-Pin_18-Pad18)")
+			(pinfunction "Pin_18_18")
+			(pintype "passive")
+			(uuid "cec821de-8b28-49b3-8868-ca7fc08f1914")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.27mm.3dshapes/PinHeader_2x09_P1.27mm_Vertical_SMD.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2559,18 +3689,6 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "1bce4d67-910d-49b2-8cc5-ea7319d66329")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(property "LCSC" "C15525"
 			(at 0 0 90)
 			(layer "F.Fab")
@@ -2579,12 +3697,20 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
+		(property ki_fp_filters "C_*")
 		(path "/fdf34f63-8997-4314-86da-71229209a5ba")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2646,6 +3772,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "+3.3V")
+			(pintype "passive")
 			(uuid "0e7ba305-5f5a-423d-9e7c-533b9fad9d60")
 		)
 		(pad "2" smd roundrect
@@ -2654,6 +3781,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
+			(pintype "passive")
 			(uuid "eb447b9c-1683-4315-8bf4-fcd7927751ba")
 		)
 		(embedded_fonts no)
@@ -2668,6 +3796,422 @@
 				(xyz 0 0 0)
 			)
 		)
+	)
+	(footprint "clvhd_stack:DF40C-20DP-0.4V_MATE"
+		(layer "F.Cu")
+		(uuid "f70a31d1-5d7a-4f2b-bf42-3f339a3d7dba")
+		(at 2.565 0.025 -90)
+		(descr "Hirose DF40C-20DP-0.4V(51) header, LCSC land pattern, pads renumbered as the mirror of the LCSC DF40C(2.0)-20DS receptacle so that pin n mates pin n (CleverHand stack, bottom face)")
+		(tags "DF40 mezzanine header cleverhand stack")
+		(property "Reference" "CN2"
+			(at 0 -5.355 -90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e39952f5-3888-411c-a77d-045ba1167b3d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "DF40C-20DP-0.4V"
+			(at 0 5.355 -90)
+			(layer "F.Fab")
+			(uuid "ff97e997-1df3-4630-adf8-c77e4ae9c8bd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C424637.pdf"
+			(at 0 0 -90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c413a0e-e698-4d46-b3b9-f02cc4c158e5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Hirose DF40 header, bottom face; clvhd_stack symbol/footprint with pads renumbered to mate pin n with DS pin n"
+			(at 0 0 -90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c1f3d4d6-c730-4339-afa6-0cf1d43e6f57")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C424637"
+			(at 0 0 -90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "86ca5a6c-39b0-4178-8a2c-26e1d47b0c22")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/8214412f-6ee0-43e7-b8f9-983624a8ec21")
+		(sheetname "/")
+		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "23" "21" "24" "22" "20"
+					"19" "18" "17" "16" "15" "14" "13" "12" "11"
+				)
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -2.8 0.95)
+			(end -2.61 0.95)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "2c3f15c5-c5f9-4736-b10e-57697e09e0a5")
+		)
+		(fp_line
+			(start 2.61 0.95)
+			(end 2.8 0.95)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "0caf1d9e-0377-43dd-84a9-f540adb78802")
+		)
+		(fp_line
+			(start 2.8 0.95)
+			(end 2.8 -0.95)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "e5f777de-ef1b-452d-88ce-53e5d14f64a4")
+		)
+		(fp_line
+			(start -2.8 -0.95)
+			(end -2.8 0.95)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d04426e4-5d26-4321-ae00-ac23033b865d")
+		)
+		(fp_line
+			(start -2.61 -0.95)
+			(end -2.8 -0.95)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a0164d18-768e-4f51-8fd4-cf6fbd9c44fe")
+		)
+		(fp_line
+			(start 2.8 -0.95)
+			(end 2.61 -0.95)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "a7dd1216-31b0-4f59-a10f-5715dc688454")
+		)
+		(fp_circle
+			(center -2.76 1.48)
+			(end -2.73 1.48)
+			(stroke
+				(width 0.06)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "efae4485-e119-4abc-b55c-d803dbc890c0")
+		)
+		(fp_circle
+			(center 1.8 -1.9)
+			(end 1.85 -1.9)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.SilkS")
+			(uuid "31082974-ab4d-41c5-8d45-302d3edf3bba")
+		)
+		(fp_line
+			(start -2.76 0.93)
+			(end -2.76 -0.92)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "3b4f56af-da42-4e0b-bc91-4a9212957050")
+		)
+		(fp_line
+			(start 2.76 0.93)
+			(end -2.76 0.93)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "4e1085d1-bf9b-4d9f-bbc9-b933526cf1eb")
+		)
+		(fp_line
+			(start -2.76 -0.92)
+			(end 2.76 -0.92)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "9700c9b6-2209-4956-8c2f-7ce7806ab03c")
+		)
+		(fp_line
+			(start 2.76 -0.92)
+			(end 2.76 0.93)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "2904f06d-534f-4a80-9727-fc10241036a4")
+		)
+		(pad "1" smd rect
+			(at 1.8 -1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
+			(uuid "4dbf868c-8671-41d6-b154-fe55c63d882b")
+		)
+		(pad "2" smd rect
+			(at 1.4 -1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
+			(uuid "c4c30d41-5c03-4cb5-b406-8e6f7dfb1f4b")
+		)
+		(pad "3" smd rect
+			(at 1 -1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "CS1")
+			(pinfunction "3_3")
+			(pintype "passive")
+			(uuid "22a42ba1-42f4-4325-8f31-20a60c5a632b")
+		)
+		(pad "4" smd rect
+			(at 0.6 -1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
+			(uuid "d47661bb-252e-404b-85c2-fb783801c5ed")
+		)
+		(pad "5" smd rect
+			(at 0.2 -1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
+			(uuid "4e54a898-65d1-4d1c-a37a-2648baae5569")
+		)
+		(pad "6" smd rect
+			(at -0.2 -1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
+			(uuid "cc6b7eea-7212-42e1-ad21-df7d2319f1cd")
+		)
+		(pad "7" smd rect
+			(at -0.6 -1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "DRDY1")
+			(pinfunction "7_7")
+			(pintype "passive")
+			(uuid "1ffd1027-1d70-410e-b25b-c1d7f8b792bd")
+		)
+		(pad "8" smd rect
+			(at -1 -1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
+			(uuid "7e5f0be8-ebe9-4f74-bf36-648a6b88c5c4")
+		)
+		(pad "9" smd rect
+			(at -1.4 -1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
+			(uuid "de68aa8d-6924-4a89-a53b-495b670d3175")
+		)
+		(pad "10" smd rect
+			(at -1.8 -1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "AREF_RLD")
+			(pinfunction "10_10")
+			(pintype "passive")
+			(uuid "78244dd4-e565-4b8b-8452-0234c4d6efe1")
+		)
+		(pad "11" smd rect
+			(at -1.8 1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
+			(uuid "28c0dc54-e34f-4b06-baef-4aecb823050e")
+		)
+		(pad "12" smd rect
+			(at -1.4 1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
+			(uuid "e414c40b-42d9-4abf-8623-f9ace2dbb937")
+		)
+		(pad "13" smd rect
+			(at -1 1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
+			(uuid "6157bd7b-17f6-4410-90fb-bca25cd5fc4f")
+		)
+		(pad "14" smd rect
+			(at -0.6 1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
+			(uuid "1dad0906-2991-42bf-8789-2e8f7e291856")
+		)
+		(pad "15" smd rect
+			(at -0.2 1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad15)")
+			(pinfunction "15_15")
+			(pintype "passive+no_connect")
+			(uuid "998b827c-d0d0-4e55-9483-41d7ae85cb51")
+		)
+		(pad "16" smd rect
+			(at 0.2 1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
+			(uuid "246b2b92-fcc7-41b2-96a4-bcb9266f2379")
+		)
+		(pad "17" smd rect
+			(at 0.6 1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
+			(uuid "1e0b7018-ae77-4298-b035-1a6042a03c77")
+		)
+		(pad "18" smd rect
+			(at 1 1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad18)")
+			(pinfunction "18_18")
+			(pintype "passive+no_connect")
+			(uuid "458c565e-4ada-4b3c-aba6-583368a40d0b")
+		)
+		(pad "19" smd rect
+			(at 1.4 1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
+			(uuid "36fb887c-4fb8-4865-a681-29e2bf721ce5")
+		)
+		(pad "20" smd rect
+			(at 1.8 1.35 270)
+			(size 0.23 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
+			(uuid "b390f465-e52e-4789-a665-d6ff8c1a3ce3")
+		)
+		(pad "21" smd rect
+			(at -2.28 1.35 270)
+			(size 0.35 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad21)")
+			(pinfunction "21_21")
+			(pintype "passive+no_connect")
+			(uuid "3129b884-807c-40f7-9f57-d1ae611ae7c3")
+		)
+		(pad "22" smd rect
+			(at 2.28 1.35 270)
+			(size 0.35 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad22)")
+			(pinfunction "22_22")
+			(pintype "passive+no_connect")
+			(uuid "8ed50de6-c26a-4a50-88b2-80595b0f923d")
+		)
+		(pad "23" smd rect
+			(at -2.28 -1.35 270)
+			(size 0.35 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad23)")
+			(pinfunction "23_23")
+			(pintype "passive+no_connect")
+			(uuid "3e2fef2c-18d5-49c8-8559-650c48aa26c3")
+		)
+		(pad "24" smd rect
+			(at 2.28 -1.35 270)
+			(size 0.35 0.66)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(CN2-Pad24)")
+			(pinfunction "24_24")
+			(pintype "passive+no_connect")
+			(uuid "914ff040-a899-4619-b767-5ff6ab205f39")
+		)
+		(embedded_fonts no)
 	)
 	(footprint "clvhd_stack:DF40C-20DP-0.4V_MATE"
 		(layer "B.Cu")
@@ -2723,18 +4267,6 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC Part" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "b52c9f55-1b03-4dcc-b3fb-2ee88e9526e9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
 		(property "LCSC" "C424637"
 			(at 0 0 270)
 			(layer "B.Fab")
@@ -2743,13 +4275,22 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(path "/b10c97e9-2e47-439c-8843-10b0aabe604c")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "23" "21" "24" "22" "20"
+					"19" "18" "17" "16" "15" "14" "13" "12" "11"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2891,6 +4432,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "e908674e-49a8-4195-961a-7165e97d559e")
 		)
 		(pad "2" smd rect
@@ -2898,6 +4441,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "b4dd24f8-7898-492c-80df-1a09d49f0eb0")
 		)
 		(pad "3" smd rect
@@ -2905,6 +4450,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS7")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "690b40c7-3d13-4de5-9459-bc573347e836")
 		)
 		(pad "4" smd rect
@@ -2912,6 +4459,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "6e934f94-1dcf-4f90-ac32-d45865afee7c")
 		)
 		(pad "5" smd rect
@@ -2919,6 +4468,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "390d638f-70c8-419e-a75d-68d7edbc3192")
 		)
 		(pad "6" smd rect
@@ -2926,6 +4477,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "b3bf4ce7-dbae-4c9c-a071-0663a767e4fd")
 		)
 		(pad "7" smd rect
@@ -2933,6 +4486,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad7)")
+			(pinfunction "7_7")
+			(pintype "passive+no_connect")
 			(uuid "fb3517e3-407c-417f-b65a-53c67f527b88")
 		)
 		(pad "8" smd rect
@@ -2940,6 +4495,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "9a2062f9-1683-44d4-97f2-fa1105454b71")
 		)
 		(pad "9" smd rect
@@ -2947,6 +4504,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "d3ad4661-a701-4e44-aac0-8ceff8a0a202")
 		)
 		(pad "10" smd rect
@@ -2954,6 +4513,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "AREF_RLD")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "4e39fd6b-ec04-4bc2-bcd3-dd4948011cd2")
 		)
 		(pad "11" smd rect
@@ -2961,6 +4522,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
 			(uuid "5da98672-7eb9-41c5-8f26-c95b02672774")
 		)
 		(pad "12" smd rect
@@ -2968,6 +4531,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
 			(uuid "b0c298c0-ae66-41ab-b32a-6cd035095893")
 		)
 		(pad "13" smd rect
@@ -2975,6 +4540,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
 			(uuid "41ad7825-9de5-40e4-a652-86f183a4aa05")
 		)
 		(pad "14" smd rect
@@ -2982,6 +4549,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
 			(uuid "15917b98-1f04-4250-b53c-d4fb3b431db2")
 		)
 		(pad "15" smd rect
@@ -2989,6 +4558,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad15)")
+			(pinfunction "15_15")
+			(pintype "passive+no_connect")
 			(uuid "9b5c6f5a-8570-487a-b959-3f552389f28d")
 		)
 		(pad "16" smd rect
@@ -2996,6 +4567,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "68bbc3e7-cead-4093-a03b-ea13466f21b8")
 		)
 		(pad "17" smd rect
@@ -3003,6 +4576,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
 			(uuid "a1173f22-0fc4-4e20-98a4-b56202efa559")
 		)
 		(pad "18" smd rect
@@ -3010,6 +4585,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad18)")
+			(pinfunction "18_18")
+			(pintype "passive+no_connect")
 			(uuid "7a7c4410-2928-4592-bf03-b2181f2e30ac")
 		)
 		(pad "19" smd rect
@@ -3017,6 +4594,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
 			(uuid "4fe2d598-b66b-46bc-938b-b4c7f3632cbe")
 		)
 		(pad "20" smd rect
@@ -3024,6 +4603,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
 			(uuid "b7967adc-0ea2-4a09-a2dd-ca91f0383c99")
 		)
 		(pad "21" smd rect
@@ -3031,6 +4612,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad21)")
+			(pinfunction "21_21")
+			(pintype "passive+no_connect")
 			(uuid "511e8cf7-8797-43ec-b7eb-c302f2445f08")
 		)
 		(pad "22" smd rect
@@ -3038,6 +4621,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad22)")
+			(pinfunction "22_22")
+			(pintype "passive+no_connect")
 			(uuid "0571bfa7-12a0-4aee-9480-cbf3f70d5680")
 		)
 		(pad "23" smd rect
@@ -3045,6 +4630,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad23)")
+			(pinfunction "23_23")
+			(pintype "passive+no_connect")
 			(uuid "3c865ed3-b6b8-4a59-bf8f-38069defd341")
 		)
 		(pad "24" smd rect
@@ -3052,6 +4639,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN8-Pad24)")
+			(pinfunction "24_24")
+			(pintype "passive+no_connect")
 			(uuid "e32f8133-b1e5-4823-aa85-846f74788210")
 		)
 		(embedded_fonts no)
@@ -3110,18 +4699,6 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC Part" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "3da75c12-fba0-4324-9ea4-0baff3ce125f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
 		(property "LCSC" "C424637"
 			(at 0 0 270)
 			(layer "B.Fab")
@@ -3130,13 +4707,22 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(path "/a9a37ee8-6526-41e3-bc40-4d60460fe595")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "23" "21" "24" "22" "20"
+					"19" "18" "17" "16" "15" "14" "13" "12" "11"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3278,6 +4864,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "464145fd-5abe-44f1-b9dc-71c176e14733")
 		)
 		(pad "2" smd rect
@@ -3285,6 +4873,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "d6154528-de00-444a-9470-4293c4512324")
 		)
 		(pad "3" smd rect
@@ -3292,6 +4882,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS4")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "aacb0421-7932-41d4-91c6-fe90640111cc")
 		)
 		(pad "4" smd rect
@@ -3299,6 +4891,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "208cf237-68de-4173-9c7c-b5808da834cb")
 		)
 		(pad "5" smd rect
@@ -3306,6 +4900,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "25af68be-06a9-497a-8386-e82638976b1e")
 		)
 		(pad "6" smd rect
@@ -3313,6 +4909,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "e92110da-2737-460a-b45c-c9186b774137")
 		)
 		(pad "7" smd rect
@@ -3320,6 +4918,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad7)")
+			(pinfunction "7_7")
+			(pintype "passive+no_connect")
 			(uuid "0e1986ac-1df3-4755-83e9-3fa32ed797ec")
 		)
 		(pad "8" smd rect
@@ -3327,6 +4927,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "0a7642b9-d4e7-4262-bcac-6c48bbf5a4ed")
 		)
 		(pad "9" smd rect
@@ -3334,6 +4936,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "cc41cbaf-aefe-4aa9-8761-bf6534893015")
 		)
 		(pad "10" smd rect
@@ -3341,6 +4945,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "AREF_RLD")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "891474e5-bac7-4ab1-b935-f3b04a6f822c")
 		)
 		(pad "11" smd rect
@@ -3348,6 +4954,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
 			(uuid "078675e1-9f72-4729-9bb7-342a3b058240")
 		)
 		(pad "12" smd rect
@@ -3355,6 +4963,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
 			(uuid "0bf08da8-bd5b-40f4-89b9-1c90b01649c8")
 		)
 		(pad "13" smd rect
@@ -3362,6 +4972,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
 			(uuid "22d21857-0490-4f41-a4cc-b9a2d18afc9b")
 		)
 		(pad "14" smd rect
@@ -3369,6 +4981,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
 			(uuid "c6530f2a-db50-4e9f-a851-8649d90eb53d")
 		)
 		(pad "15" smd rect
@@ -3376,6 +4990,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad15)")
+			(pinfunction "15_15")
+			(pintype "passive+no_connect")
 			(uuid "6820dc3c-3430-43c7-ae5e-2500c49bdb5f")
 		)
 		(pad "16" smd rect
@@ -3383,6 +4999,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "7ee3033f-5196-4f57-96c6-8a88ca71a0c5")
 		)
 		(pad "17" smd rect
@@ -3390,6 +5008,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
 			(uuid "9d4f2862-68ba-4caa-be5c-e86d174ab278")
 		)
 		(pad "18" smd rect
@@ -3397,6 +5017,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad18)")
+			(pinfunction "18_18")
+			(pintype "passive+no_connect")
 			(uuid "47100e6d-6625-4c40-9d42-126a0539b79d")
 		)
 		(pad "19" smd rect
@@ -3404,6 +5026,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
 			(uuid "dc538851-9750-442f-a37c-88fc246ff900")
 		)
 		(pad "20" smd rect
@@ -3411,6 +5035,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
 			(uuid "e9c6617a-d773-4597-9f11-62f4e4b18051")
 		)
 		(pad "21" smd rect
@@ -3418,6 +5044,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad21)")
+			(pinfunction "21_21")
+			(pintype "passive+no_connect")
 			(uuid "465ed19b-f436-48fc-a64f-5ce4ffb0ecb5")
 		)
 		(pad "22" smd rect
@@ -3425,6 +5053,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad22)")
+			(pinfunction "22_22")
+			(pintype "passive+no_connect")
 			(uuid "69cf7944-9d84-4118-a14e-a03876307fa0")
 		)
 		(pad "23" smd rect
@@ -3432,6 +5062,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad23)")
+			(pinfunction "23_23")
+			(pintype "passive+no_connect")
 			(uuid "37bfbaff-7f0d-4674-9948-af0fecf7831f")
 		)
 		(pad "24" smd rect
@@ -3439,6 +5071,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN5-Pad24)")
+			(pinfunction "24_24")
+			(pintype "passive+no_connect")
 			(uuid "3f6d1460-b26f-4b91-94cc-c71efff2f770")
 		)
 		(embedded_fonts no)
@@ -3497,18 +5131,6 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC Part" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "0217d136-7ab2-44ca-b0ca-85a9bee9b5ef")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
 		(property "LCSC" "C424637"
 			(at 0 0 270)
 			(layer "B.Fab")
@@ -3517,13 +5139,22 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(path "/4c60d961-14f0-44d2-870d-ca664fdadcbf")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "23" "21" "24" "22" "20"
+					"19" "18" "17" "16" "15" "14" "13" "12" "11"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3665,6 +5296,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "b82b3fae-e550-4f28-b140-c90b9e78f568")
 		)
 		(pad "2" smd rect
@@ -3672,6 +5305,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "d44ba1f5-21e1-4d31-ba4f-9cb58f8e5457")
 		)
 		(pad "3" smd rect
@@ -3679,6 +5314,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS3")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "5b5b64a5-509b-4e3f-9534-862c8cb06e79")
 		)
 		(pad "4" smd rect
@@ -3686,6 +5323,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "d04fc2c7-098c-4f28-8604-9ce309827cad")
 		)
 		(pad "5" smd rect
@@ -3693,6 +5332,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "0cdd0cd5-384a-4f0a-a32d-ddd7d5a89b47")
 		)
 		(pad "6" smd rect
@@ -3700,6 +5341,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "a6a1de91-6a4a-4267-ac7b-30be52f45339")
 		)
 		(pad "7" smd rect
@@ -3707,6 +5350,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad7)")
+			(pinfunction "7_7")
+			(pintype "passive+no_connect")
 			(uuid "6ef20704-dd8f-48d8-b9ab-36cc42324894")
 		)
 		(pad "8" smd rect
@@ -3714,6 +5359,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "8a6a9b7a-0871-4347-80aa-8d03205871ea")
 		)
 		(pad "9" smd rect
@@ -3721,6 +5368,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "f00be0c8-2d63-4baa-b294-ef728dd984f1")
 		)
 		(pad "10" smd rect
@@ -3728,6 +5377,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "AREF_RLD")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "b825be95-07f7-4da3-bbde-81dc84319805")
 		)
 		(pad "11" smd rect
@@ -3735,6 +5386,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
 			(uuid "498efdc1-974b-4720-b31c-8889063107ad")
 		)
 		(pad "12" smd rect
@@ -3742,6 +5395,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
 			(uuid "457d6142-61f6-4059-9715-5be6894576d7")
 		)
 		(pad "13" smd rect
@@ -3749,6 +5404,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
 			(uuid "8fc5a8e8-fc43-4af2-b5f4-ec737dcaebdf")
 		)
 		(pad "14" smd rect
@@ -3756,6 +5413,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
 			(uuid "5dee7b5c-7275-45e5-b9cc-5b4a7d1ede8e")
 		)
 		(pad "15" smd rect
@@ -3763,6 +5422,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad15)")
+			(pinfunction "15_15")
+			(pintype "passive+no_connect")
 			(uuid "2f8cf9de-5b2c-463c-ac2f-e37fea3cb857")
 		)
 		(pad "16" smd rect
@@ -3770,6 +5431,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "546f2b0d-706a-42ed-926a-9c2e19a1dcc3")
 		)
 		(pad "17" smd rect
@@ -3777,6 +5440,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
 			(uuid "d1c9845f-a6d7-4785-8d6d-59b1d1809100")
 		)
 		(pad "18" smd rect
@@ -3784,6 +5449,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad18)")
+			(pinfunction "18_18")
+			(pintype "passive+no_connect")
 			(uuid "f2516103-032c-4e8d-96a1-e9443bf619d3")
 		)
 		(pad "19" smd rect
@@ -3791,6 +5458,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
 			(uuid "384a2d15-dcf4-4bc3-8c2f-1985472bda0b")
 		)
 		(pad "20" smd rect
@@ -3798,6 +5467,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
 			(uuid "07e00e9a-8ef4-4376-9d31-20a1b82ae694")
 		)
 		(pad "21" smd rect
@@ -3805,6 +5476,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad21)")
+			(pinfunction "21_21")
+			(pintype "passive+no_connect")
 			(uuid "c1440688-d12f-45d8-9d90-e7c6c6dfacb9")
 		)
 		(pad "22" smd rect
@@ -3812,6 +5485,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad22)")
+			(pinfunction "22_22")
+			(pintype "passive+no_connect")
 			(uuid "f1e40f96-8de2-467a-85f0-2eb9daaf8771")
 		)
 		(pad "23" smd rect
@@ -3819,6 +5494,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad23)")
+			(pinfunction "23_23")
+			(pintype "passive+no_connect")
 			(uuid "d8b7871e-4711-4bda-aa30-87ff19a00007")
 		)
 		(pad "24" smd rect
@@ -3826,6 +5503,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN4-Pad24)")
+			(pinfunction "24_24")
+			(pintype "passive+no_connect")
 			(uuid "ecf8a55f-e4a1-404d-b51d-dadd1c87327e")
 		)
 		(embedded_fonts no)
@@ -3884,18 +5563,6 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC Part" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "74921c59-3c15-4bf7-b6c2-869af5bbf7f2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
 		(property "LCSC" "C424637"
 			(at 0 0 270)
 			(layer "B.Fab")
@@ -3904,13 +5571,22 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(path "/7fd24a77-e9dd-4d42-933f-5b293b878566")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "23" "21" "24" "22" "20"
+					"19" "18" "17" "16" "15" "14" "13" "12" "11"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4052,6 +5728,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "9d9b9bd7-fd18-4c82-998c-4a7564cb7973")
 		)
 		(pad "2" smd rect
@@ -4059,6 +5737,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "9ba8abdb-d04b-437f-a9a9-452e68156f2b")
 		)
 		(pad "3" smd rect
@@ -4066,6 +5746,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS5")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "0de56135-5ac5-44e6-94c7-e0f981782cf4")
 		)
 		(pad "4" smd rect
@@ -4073,6 +5755,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "ebde4562-c1ae-4259-8e54-74c57de153c9")
 		)
 		(pad "5" smd rect
@@ -4080,6 +5764,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "d168fdca-b846-4ed2-a2bf-eec6f8b97ee6")
 		)
 		(pad "6" smd rect
@@ -4087,6 +5773,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "6e73db92-b2e2-40cf-ad8c-bc1baf757905")
 		)
 		(pad "7" smd rect
@@ -4094,6 +5782,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad7)")
+			(pinfunction "7_7")
+			(pintype "passive+no_connect")
 			(uuid "e549b303-fc66-424a-88d5-f022289545ca")
 		)
 		(pad "8" smd rect
@@ -4101,6 +5791,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "4be4e6fe-36dc-4225-bfaf-319e98e98109")
 		)
 		(pad "9" smd rect
@@ -4108,6 +5800,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "dd9792af-5bf2-4aee-a516-ea1f1634f676")
 		)
 		(pad "10" smd rect
@@ -4115,6 +5809,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "AREF_RLD")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "485f2a6c-61d6-4c57-9966-884c1953bdee")
 		)
 		(pad "11" smd rect
@@ -4122,6 +5818,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
 			(uuid "e0845fbc-2c35-46d4-952f-24bbf8ddadb8")
 		)
 		(pad "12" smd rect
@@ -4129,6 +5827,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
 			(uuid "01a38844-3b62-4e05-a76a-3fdf5561ff94")
 		)
 		(pad "13" smd rect
@@ -4136,6 +5836,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
 			(uuid "bdce0fe1-1053-41f1-9d5d-221b80914c11")
 		)
 		(pad "14" smd rect
@@ -4143,6 +5845,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
 			(uuid "acda0638-397b-4dfe-97d4-85fc0c91f32b")
 		)
 		(pad "15" smd rect
@@ -4150,6 +5854,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad15)")
+			(pinfunction "15_15")
+			(pintype "passive+no_connect")
 			(uuid "5f724ea6-4892-4200-8217-0df9401fd70b")
 		)
 		(pad "16" smd rect
@@ -4157,6 +5863,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "36ac81a5-3f77-4eed-a699-66650d4dc37c")
 		)
 		(pad "17" smd rect
@@ -4164,6 +5872,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
 			(uuid "7b662287-7ec9-4fc7-90ac-516deb1ac81d")
 		)
 		(pad "18" smd rect
@@ -4171,6 +5881,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad18)")
+			(pinfunction "18_18")
+			(pintype "passive+no_connect")
 			(uuid "cee90951-437b-4937-96c3-7ac740057907")
 		)
 		(pad "19" smd rect
@@ -4178,6 +5890,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
 			(uuid "a9b83a2a-e54c-486e-a11a-ed2aa2eef3d3")
 		)
 		(pad "20" smd rect
@@ -4185,6 +5899,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
 			(uuid "86a96f8c-99ef-4e4a-9f84-80488b95901a")
 		)
 		(pad "21" smd rect
@@ -4192,6 +5908,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad21)")
+			(pinfunction "21_21")
+			(pintype "passive+no_connect")
 			(uuid "abbf4e28-e531-407c-a33b-3e4164463bb9")
 		)
 		(pad "22" smd rect
@@ -4199,6 +5917,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad22)")
+			(pinfunction "22_22")
+			(pintype "passive+no_connect")
 			(uuid "8ce04afd-4b70-4ee9-b213-049c62d30dac")
 		)
 		(pad "23" smd rect
@@ -4206,6 +5926,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad23)")
+			(pinfunction "23_23")
+			(pintype "passive+no_connect")
 			(uuid "e2cc3eb0-7368-42c0-81e6-e8e430442921")
 		)
 		(pad "24" smd rect
@@ -4213,6 +5935,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN6-Pad24)")
+			(pinfunction "24_24")
+			(pintype "passive+no_connect")
 			(uuid "49d81f64-6da7-4603-9ad3-3dbdb505272f")
 		)
 		(embedded_fonts no)
@@ -4271,18 +5995,6 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC Part" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "667e4b91-95e3-4a57-9028-741c06ef77fc")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
 		(property "LCSC" "C424637"
 			(at 0 0 270)
 			(layer "B.Fab")
@@ -4291,13 +6003,22 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(path "/1c7cf2c6-5828-4b32-be07-a80e6dc678b1")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "23" "21" "24" "22" "20"
+					"19" "18" "17" "16" "15" "14" "13" "12" "11"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4439,6 +6160,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "c620a230-0aa0-4e90-96e0-ddaac9c6ceb3")
 		)
 		(pad "2" smd rect
@@ -4446,6 +6169,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "5c10edde-f9a3-4767-8e8a-447056a07943")
 		)
 		(pad "3" smd rect
@@ -4453,6 +6178,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS10")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "c3ac9b4e-43fa-48b4-88ed-465a28ec5f21")
 		)
 		(pad "4" smd rect
@@ -4460,6 +6187,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "18c69b76-6a71-4ee1-988f-ea1771de65cf")
 		)
 		(pad "5" smd rect
@@ -4467,6 +6196,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "fcaa0850-07f5-48c2-b0a3-0bb192cb43a0")
 		)
 		(pad "6" smd rect
@@ -4474,6 +6205,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "9f527308-6a87-492d-af28-ea07db4b8e55")
 		)
 		(pad "7" smd rect
@@ -4481,6 +6214,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad7)")
+			(pinfunction "7_7")
+			(pintype "passive+no_connect")
 			(uuid "0476bda4-1543-4913-aaf3-c8f8f83bbf4d")
 		)
 		(pad "8" smd rect
@@ -4488,6 +6223,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "62cc5fff-5137-4e35-9125-7ff37c421a3e")
 		)
 		(pad "9" smd rect
@@ -4495,6 +6232,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "ec9cf6eb-d3b3-41ca-b297-d0d733d3bd10")
 		)
 		(pad "10" smd rect
@@ -4502,6 +6241,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "AREF_RLD")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "a0282acb-dbf4-4da9-ba41-8a8e4742a278")
 		)
 		(pad "11" smd rect
@@ -4509,6 +6250,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
 			(uuid "82336f5f-26f4-4437-acb7-22ac15a66866")
 		)
 		(pad "12" smd rect
@@ -4516,6 +6259,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
 			(uuid "6c2ec1c1-cc7d-45e6-b570-09bf024800f1")
 		)
 		(pad "13" smd rect
@@ -4523,6 +6268,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
 			(uuid "95ad1bcb-3366-4417-8d98-1fc135aec088")
 		)
 		(pad "14" smd rect
@@ -4530,6 +6277,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
 			(uuid "af52a4aa-a7dc-4792-adaf-3ff1cfe34b11")
 		)
 		(pad "15" smd rect
@@ -4537,6 +6286,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad15)")
+			(pinfunction "15_15")
+			(pintype "passive+no_connect")
 			(uuid "922e46bd-b633-429b-8d48-7937cb28ce9d")
 		)
 		(pad "16" smd rect
@@ -4544,6 +6295,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "6d64d75a-c4c2-4b54-acee-5af41f4206fa")
 		)
 		(pad "17" smd rect
@@ -4551,6 +6304,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
 			(uuid "c5066460-eb10-4b37-9c2a-86d67e026b19")
 		)
 		(pad "18" smd rect
@@ -4558,6 +6313,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad18)")
+			(pinfunction "18_18")
+			(pintype "passive+no_connect")
 			(uuid "f6e314f2-4218-4cc1-9bf3-daab7f7a16c2")
 		)
 		(pad "19" smd rect
@@ -4565,6 +6322,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
 			(uuid "5b831247-3de8-4fab-9ba2-9b120a2adf2f")
 		)
 		(pad "20" smd rect
@@ -4572,6 +6331,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
 			(uuid "b78a3bd5-0340-4ae8-8a66-4af297caab18")
 		)
 		(pad "21" smd rect
@@ -4579,6 +6340,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad21)")
+			(pinfunction "21_21")
+			(pintype "passive+no_connect")
 			(uuid "927610c5-3b0a-43be-9cb3-1a20312c0306")
 		)
 		(pad "22" smd rect
@@ -4586,6 +6349,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad22)")
+			(pinfunction "22_22")
+			(pintype "passive+no_connect")
 			(uuid "1c44d3e0-08dd-48a3-b4d4-7f16e05a21fb")
 		)
 		(pad "23" smd rect
@@ -4593,6 +6358,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad23)")
+			(pinfunction "23_23")
+			(pintype "passive+no_connect")
 			(uuid "a9026cd6-dd94-4751-8142-c8572d95bef6")
 		)
 		(pad "24" smd rect
@@ -4600,6 +6367,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN11-Pad24)")
+			(pinfunction "24_24")
+			(pintype "passive+no_connect")
 			(uuid "03422169-25fe-46c8-a6d6-043e99fecf89")
 		)
 		(embedded_fonts no)
@@ -4658,18 +6427,6 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC Part" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "edef6768-65c1-4c9e-9ba3-caeb52c552d5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
 		(property "LCSC" "C424637"
 			(at 0 0 270)
 			(layer "B.Fab")
@@ -4678,13 +6435,22 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(path "/d53d652e-563f-4f2b-8581-a71cded32d4f")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "23" "21" "24" "22" "20"
+					"19" "18" "17" "16" "15" "14" "13" "12" "11"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4826,6 +6592,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "639311a3-4d84-415a-bd9d-ea557c24d871")
 		)
 		(pad "2" smd rect
@@ -4833,6 +6601,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "7eb08f33-ee8d-4cd2-9367-dfdf1c64a600")
 		)
 		(pad "3" smd rect
@@ -4840,6 +6610,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS9")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "2ab2e18e-5f70-464b-8835-78a912236840")
 		)
 		(pad "4" smd rect
@@ -4847,6 +6619,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "caf799a3-cd2b-4306-8850-4d52f7005f59")
 		)
 		(pad "5" smd rect
@@ -4854,6 +6628,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "388109e5-2e9e-4f49-9fe0-e9802ed20734")
 		)
 		(pad "6" smd rect
@@ -4861,6 +6637,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "b7e15c2f-811e-43db-bcce-a49e620094c3")
 		)
 		(pad "7" smd rect
@@ -4868,6 +6646,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad7)")
+			(pinfunction "7_7")
+			(pintype "passive+no_connect")
 			(uuid "9db4ceb2-f013-4f85-9799-c9e20ceeea45")
 		)
 		(pad "8" smd rect
@@ -4875,6 +6655,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "2b2c2f13-d4d1-4e86-bc61-59edfb6ec0c0")
 		)
 		(pad "9" smd rect
@@ -4882,6 +6664,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "94ce9c4f-1200-4c2f-8849-9983e342572f")
 		)
 		(pad "10" smd rect
@@ -4889,6 +6673,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "AREF_RLD")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "6990955f-2161-4f0d-af6b-fab9d6768cc7")
 		)
 		(pad "11" smd rect
@@ -4896,6 +6682,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
 			(uuid "bb000c50-7b63-4b7b-af9e-c47ff6355c38")
 		)
 		(pad "12" smd rect
@@ -4903,6 +6691,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
 			(uuid "cb0125c0-54e6-4138-abe7-d0c58689d1ff")
 		)
 		(pad "13" smd rect
@@ -4910,6 +6700,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
 			(uuid "8fcd6954-ee64-4925-8d18-dea219fc8031")
 		)
 		(pad "14" smd rect
@@ -4917,6 +6709,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
 			(uuid "36a6ea93-e918-46fb-86d3-51ee787e3b07")
 		)
 		(pad "15" smd rect
@@ -4924,6 +6718,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad15)")
+			(pinfunction "15_15")
+			(pintype "passive+no_connect")
 			(uuid "e8f9cd52-93d0-4f5c-8634-ff9bf1d48001")
 		)
 		(pad "16" smd rect
@@ -4931,6 +6727,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "d65f1e70-2184-4190-9b43-d0cb4897b721")
 		)
 		(pad "17" smd rect
@@ -4938,6 +6736,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
 			(uuid "e019dc37-57d1-4a42-b41e-ba82f103dad5")
 		)
 		(pad "18" smd rect
@@ -4945,6 +6745,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad18)")
+			(pinfunction "18_18")
+			(pintype "passive+no_connect")
 			(uuid "d7c0b754-8931-473f-9720-36205d1937e3")
 		)
 		(pad "19" smd rect
@@ -4952,6 +6754,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
 			(uuid "55aa6094-653d-4cd6-ac29-f28692ba7d54")
 		)
 		(pad "20" smd rect
@@ -4959,6 +6763,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
 			(uuid "10142a50-b3d4-4466-b9eb-aed4b5cbbd92")
 		)
 		(pad "21" smd rect
@@ -4966,6 +6772,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad21)")
+			(pinfunction "21_21")
+			(pintype "passive+no_connect")
 			(uuid "37c18395-80a1-49fe-bbc8-2e56d6d8a8ad")
 		)
 		(pad "22" smd rect
@@ -4973,6 +6781,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad22)")
+			(pinfunction "22_22")
+			(pintype "passive+no_connect")
 			(uuid "bbad002a-233d-4e9a-adde-a213b6091f15")
 		)
 		(pad "23" smd rect
@@ -4980,6 +6790,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad23)")
+			(pinfunction "23_23")
+			(pintype "passive+no_connect")
 			(uuid "abf1e73b-272c-4e40-a533-273ebb0d409e")
 		)
 		(pad "24" smd rect
@@ -4987,6 +6799,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN10-Pad24)")
+			(pinfunction "24_24")
+			(pintype "passive+no_connect")
 			(uuid "ecc7e36d-352d-4647-8058-f7e9ae72f6a7")
 		)
 		(embedded_fonts no)
@@ -5045,18 +6859,6 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC Part" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "33d99a5d-79c6-4600-95d7-987e8c6aa3df")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
 		(property "LCSC" "C424637"
 			(at 0 0 270)
 			(layer "B.Fab")
@@ -5065,13 +6867,22 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(path "/5d52e9e7-1860-4120-825a-397d435e12bf")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "23" "21" "24" "22" "20"
+					"19" "18" "17" "16" "15" "14" "13" "12" "11"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5213,6 +7024,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "72bb6f7d-5314-4f55-a42a-12308df37fad")
 		)
 		(pad "2" smd rect
@@ -5220,6 +7033,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "42335beb-5607-4b1e-96af-013fa6a0f4e4")
 		)
 		(pad "3" smd rect
@@ -5227,6 +7042,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS6")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "926f8dc5-029b-4bec-85a3-54dcc75546a8")
 		)
 		(pad "4" smd rect
@@ -5234,6 +7051,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "ec508d88-a78d-496d-b1a7-bee7d2e7319a")
 		)
 		(pad "5" smd rect
@@ -5241,6 +7060,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "da0ece8b-fe41-405f-bde3-a416ebe80246")
 		)
 		(pad "6" smd rect
@@ -5248,6 +7069,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "8ee0f6af-db2f-4d98-a596-34aeaef65c02")
 		)
 		(pad "7" smd rect
@@ -5255,6 +7078,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad7)")
+			(pinfunction "7_7")
+			(pintype "passive+no_connect")
 			(uuid "579bb88e-125c-42d7-bc83-2983a751a560")
 		)
 		(pad "8" smd rect
@@ -5262,6 +7087,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "3c436c05-3010-4871-b17b-8d84f9ee197d")
 		)
 		(pad "9" smd rect
@@ -5269,6 +7096,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "05f60e49-1315-44a6-815d-c27ecbaf2ef1")
 		)
 		(pad "10" smd rect
@@ -5276,6 +7105,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "AREF_RLD")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "ecef8bcd-2f55-47a1-8477-f6685c9039b8")
 		)
 		(pad "11" smd rect
@@ -5283,6 +7114,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
 			(uuid "3ec49293-6b8f-4a32-a9d3-080a301ee68b")
 		)
 		(pad "12" smd rect
@@ -5290,6 +7123,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
 			(uuid "52862b1f-3545-4f3e-920c-4dfba4950d98")
 		)
 		(pad "13" smd rect
@@ -5297,6 +7132,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
 			(uuid "ae2ad582-7ded-43e9-a033-6f975e5608ca")
 		)
 		(pad "14" smd rect
@@ -5304,6 +7141,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
 			(uuid "eb970aa3-690a-4b06-aa54-bab928a1115d")
 		)
 		(pad "15" smd rect
@@ -5311,6 +7150,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad15)")
+			(pinfunction "15_15")
+			(pintype "passive+no_connect")
 			(uuid "fa93e390-2bf9-46a2-a1a6-f6a304b90be5")
 		)
 		(pad "16" smd rect
@@ -5318,6 +7159,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "26000c69-1a94-4391-9e9f-0c12eb5fe777")
 		)
 		(pad "17" smd rect
@@ -5325,6 +7168,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
 			(uuid "acdfb4f2-2c08-4e6a-b149-af2c953bf124")
 		)
 		(pad "18" smd rect
@@ -5332,6 +7177,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad18)")
+			(pinfunction "18_18")
+			(pintype "passive+no_connect")
 			(uuid "57be6a47-4f05-47f2-a205-0d22292dea99")
 		)
 		(pad "19" smd rect
@@ -5339,6 +7186,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
 			(uuid "45dff6af-8b05-484f-8cc0-065a0f37ead3")
 		)
 		(pad "20" smd rect
@@ -5346,6 +7195,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
 			(uuid "6159bf45-b31e-4d5e-b4ea-48db32fb00f7")
 		)
 		(pad "21" smd rect
@@ -5353,6 +7204,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad21)")
+			(pinfunction "21_21")
+			(pintype "passive+no_connect")
 			(uuid "f62eea40-7a87-4e37-87ae-dba11575ee2b")
 		)
 		(pad "22" smd rect
@@ -5360,6 +7213,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad22)")
+			(pinfunction "22_22")
+			(pintype "passive+no_connect")
 			(uuid "1874a2fb-1bd9-4c32-9bc7-4315d9f51000")
 		)
 		(pad "23" smd rect
@@ -5367,6 +7222,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad23)")
+			(pinfunction "23_23")
+			(pintype "passive+no_connect")
 			(uuid "a34791ae-a9de-4730-a8c1-5e9cf0e7ba97")
 		)
 		(pad "24" smd rect
@@ -5374,6 +7231,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN7-Pad24)")
+			(pinfunction "24_24")
+			(pintype "passive+no_connect")
 			(uuid "e5a11380-52ab-4804-80f2-00bb7348e368")
 		)
 		(embedded_fonts no)
@@ -5432,18 +7291,6 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC Part" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "d3d5c310-5a96-44df-91e7-51ef924aa3d4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
 		(property "LCSC" "C424637"
 			(at 0 0 270)
 			(layer "B.Fab")
@@ -5452,13 +7299,22 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(path "/af110696-5113-48ba-9a63-a86f06f9e42e")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "23" "21" "24" "22" "20"
+					"19" "18" "17" "16" "15" "14" "13" "12" "11"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5600,6 +7456,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "9463135c-ab38-4fab-8a30-1a79b2029689")
 		)
 		(pad "2" smd rect
@@ -5607,6 +7465,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "3a8dae6d-d772-4c23-af09-a59dd7a8ee8d")
 		)
 		(pad "3" smd rect
@@ -5614,6 +7474,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS8")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "f4de3257-d7a1-42e0-b645-bb1654a1ca1e")
 		)
 		(pad "4" smd rect
@@ -5621,6 +7483,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "209e0a23-de63-4f9c-a215-e9c92dfbfb98")
 		)
 		(pad "5" smd rect
@@ -5628,6 +7492,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "6b4fbd34-1b50-47b4-83d4-d2867e443763")
 		)
 		(pad "6" smd rect
@@ -5635,6 +7501,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "1f982557-8291-4ea7-9e5e-851810ed750a")
 		)
 		(pad "7" smd rect
@@ -5642,6 +7510,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad7)")
+			(pinfunction "7_7")
+			(pintype "passive+no_connect")
 			(uuid "f157f380-c6d4-48df-bd1a-cc17841ebbe0")
 		)
 		(pad "8" smd rect
@@ -5649,6 +7519,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "98312dcf-4541-4f5c-b2de-b49e57f372f1")
 		)
 		(pad "9" smd rect
@@ -5656,6 +7528,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "cc7ed8ac-696d-45c0-ad67-54c1f8b3d4f0")
 		)
 		(pad "10" smd rect
@@ -5663,6 +7537,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "AREF_RLD")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "be092664-0d92-46be-82c7-2d7913122933")
 		)
 		(pad "11" smd rect
@@ -5670,6 +7546,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
 			(uuid "9476e933-aa7c-4c76-87ae-8b0e28187b2a")
 		)
 		(pad "12" smd rect
@@ -5677,6 +7555,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
 			(uuid "51d7c51d-78f3-4e31-ba7f-3635ec9d9635")
 		)
 		(pad "13" smd rect
@@ -5684,6 +7564,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
 			(uuid "01b95bce-7c88-4e39-94f7-4d3c4585b347")
 		)
 		(pad "14" smd rect
@@ -5691,6 +7573,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
 			(uuid "435ab14d-d45e-45c6-bc88-f5d4f27f6a8f")
 		)
 		(pad "15" smd rect
@@ -5698,6 +7582,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad15)")
+			(pinfunction "15_15")
+			(pintype "passive+no_connect")
 			(uuid "a5f7cea1-5ac7-487a-83ba-e6249dc94e38")
 		)
 		(pad "16" smd rect
@@ -5705,6 +7591,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "b21bcfa7-f22a-42c6-b01b-7f7870652f8c")
 		)
 		(pad "17" smd rect
@@ -5712,6 +7600,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
 			(uuid "f4623fb4-8123-4a8e-a6fa-5db2a54cb664")
 		)
 		(pad "18" smd rect
@@ -5719,6 +7609,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad18)")
+			(pinfunction "18_18")
+			(pintype "passive+no_connect")
 			(uuid "9b8f1041-4f7a-4946-80d5-fbb4ea30eaab")
 		)
 		(pad "19" smd rect
@@ -5726,6 +7618,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
 			(uuid "e67ab41c-89f4-4de9-b560-4f53001fab17")
 		)
 		(pad "20" smd rect
@@ -5733,6 +7627,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
 			(uuid "829f671d-9620-4001-8703-3c91d7764962")
 		)
 		(pad "21" smd rect
@@ -5740,6 +7636,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad21)")
+			(pinfunction "21_21")
+			(pintype "passive+no_connect")
 			(uuid "e8d5df9c-9e0e-4d0a-9715-bf03da7e068e")
 		)
 		(pad "22" smd rect
@@ -5747,6 +7645,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad22)")
+			(pinfunction "22_22")
+			(pintype "passive+no_connect")
 			(uuid "8004c45e-8dff-4d66-85a0-c51320bf25d7")
 		)
 		(pad "23" smd rect
@@ -5754,6 +7654,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad23)")
+			(pinfunction "23_23")
+			(pintype "passive+no_connect")
 			(uuid "d92c1ce3-7e91-4cd4-8886-c1bae6c7a92f")
 		)
 		(pad "24" smd rect
@@ -5761,6 +7663,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN9-Pad24)")
+			(pinfunction "24_24")
+			(pintype "passive+no_connect")
 			(uuid "54a28ced-5cbf-46aa-979c-96d2f22c7bb4")
 		)
 		(embedded_fonts no)
@@ -5819,18 +7723,6 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC Part" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "7f2e9dd9-6f52-49f0-bd1d-22972b7504f8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
 		(property "LCSC" "C424637"
 			(at 0 0 270)
 			(layer "B.Fab")
@@ -5839,13 +7731,22 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(path "/d7d7abb5-3d4a-416c-b37f-f0109a53c5b1")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "23" "21" "24" "22" "20"
+					"19" "18" "17" "16" "15" "14" "13" "12" "11"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5987,6 +7888,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "5f2e0603-3a18-4bb4-9bef-659de109e762")
 		)
 		(pad "2" smd rect
@@ -5994,6 +7897,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "2cf768cc-3859-418c-9ccf-674519a20af7")
 		)
 		(pad "3" smd rect
@@ -6001,6 +7906,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS12")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "f46211a3-a3aa-4971-8305-eb3a3df8629b")
 		)
 		(pad "4" smd rect
@@ -6008,6 +7915,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "ee9d7c09-6b21-4c0d-af29-38ab662d4e47")
 		)
 		(pad "5" smd rect
@@ -6015,6 +7924,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "738c2715-3bb0-43c4-b3e9-9d96168f5296")
 		)
 		(pad "6" smd rect
@@ -6022,6 +7933,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "fd8f64ff-0ee9-410d-9d34-ff90486d4d16")
 		)
 		(pad "7" smd rect
@@ -6029,6 +7942,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad7)")
+			(pinfunction "7_7")
+			(pintype "passive+no_connect")
 			(uuid "b545ead2-eb88-415c-993e-74cb4a1de307")
 		)
 		(pad "8" smd rect
@@ -6036,6 +7951,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "390eeacb-58cc-4b14-9f68-0350a2a9ff52")
 		)
 		(pad "9" smd rect
@@ -6043,6 +7960,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "d444573b-b407-49f6-8e9f-282743a5ebd5")
 		)
 		(pad "10" smd rect
@@ -6050,6 +7969,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "AREF_RLD")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "940e6a1b-b733-4758-bff3-f17949ce204c")
 		)
 		(pad "11" smd rect
@@ -6057,6 +7978,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
 			(uuid "e855ad5f-f48f-4773-bb48-a2e737617daf")
 		)
 		(pad "12" smd rect
@@ -6064,6 +7987,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
 			(uuid "16f32c35-bd8d-4bb9-9f94-dd58169a8c8c")
 		)
 		(pad "13" smd rect
@@ -6071,6 +7996,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
 			(uuid "54a88632-f54c-4fdf-bbcc-4412456d3d06")
 		)
 		(pad "14" smd rect
@@ -6078,6 +8005,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
 			(uuid "baa5f097-769f-4e51-a881-e1f00e10c8a9")
 		)
 		(pad "15" smd rect
@@ -6085,6 +8014,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad15)")
+			(pinfunction "15_15")
+			(pintype "passive+no_connect")
 			(uuid "31c3c18c-feb5-4518-8715-e2330cdfc97a")
 		)
 		(pad "16" smd rect
@@ -6092,6 +8023,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "0f09bf05-31a4-4d9d-a48b-04e5862fda37")
 		)
 		(pad "17" smd rect
@@ -6099,6 +8032,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
 			(uuid "1b800f12-f78a-4035-be5b-8d3a69be6c51")
 		)
 		(pad "18" smd rect
@@ -6106,6 +8041,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad18)")
+			(pinfunction "18_18")
+			(pintype "passive+no_connect")
 			(uuid "a2927fd4-ded4-4575-9fa3-c52f1d10710a")
 		)
 		(pad "19" smd rect
@@ -6113,6 +8050,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
 			(uuid "e5b75e41-c3b4-41c7-850b-38e45f3fbf03")
 		)
 		(pad "20" smd rect
@@ -6120,6 +8059,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
 			(uuid "fe418305-df26-450d-950c-da1b60996ba3")
 		)
 		(pad "21" smd rect
@@ -6127,6 +8068,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad21)")
+			(pinfunction "21_21")
+			(pintype "passive+no_connect")
 			(uuid "9a4033fd-ed12-452f-af81-c9bbc8eea224")
 		)
 		(pad "22" smd rect
@@ -6134,6 +8077,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad22)")
+			(pinfunction "22_22")
+			(pintype "passive+no_connect")
 			(uuid "4b46aaba-ebd7-44b7-ba84-7a3d2844b41b")
 		)
 		(pad "23" smd rect
@@ -6141,6 +8086,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad23)")
+			(pinfunction "23_23")
+			(pintype "passive+no_connect")
 			(uuid "00993f2e-7f53-4047-b04b-96c51dae0725")
 		)
 		(pad "24" smd rect
@@ -6148,6 +8095,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN13-Pad24)")
+			(pinfunction "24_24")
+			(pintype "passive+no_connect")
 			(uuid "e48c66f1-c6b9-40d0-83f9-6341b5b52d71")
 		)
 		(embedded_fonts no)
@@ -6206,18 +8155,6 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC Part" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "650ac5fd-19fc-42ea-9c22-824fb0a28cb2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
 		(property "LCSC" "C424637"
 			(at 0 0 270)
 			(layer "B.Fab")
@@ -6226,13 +8163,22 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(path "/d90b7330-21cd-4517-ad75-08360885c93e")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "23" "21" "24" "22" "20"
+					"19" "18" "17" "16" "15" "14" "13" "12" "11"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6374,6 +8320,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "8d559565-3332-4b42-b52f-5bbbc881630a")
 		)
 		(pad "2" smd rect
@@ -6381,6 +8329,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "a1f0ba1a-d598-469e-8e43-ecb0c8fd27c4")
 		)
 		(pad "3" smd rect
@@ -6388,6 +8338,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS11")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "24cd7147-aa78-4aa2-a745-e4a2c3b12fec")
 		)
 		(pad "4" smd rect
@@ -6395,6 +8347,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "6431d158-972b-48f7-ac7c-c95d87b14f76")
 		)
 		(pad "5" smd rect
@@ -6402,6 +8356,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "a60c852e-2575-4bb5-822b-15b5d7bd053d")
 		)
 		(pad "6" smd rect
@@ -6409,6 +8365,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "f53209ec-63aa-4105-a0fb-6fa7765cf21c")
 		)
 		(pad "7" smd rect
@@ -6416,6 +8374,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad7)")
+			(pinfunction "7_7")
+			(pintype "passive+no_connect")
 			(uuid "18c01eba-9126-4b7f-a589-4ca1e88e5149")
 		)
 		(pad "8" smd rect
@@ -6423,6 +8383,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "52a3a552-70c7-4c51-878b-17013f4cc543")
 		)
 		(pad "9" smd rect
@@ -6430,6 +8392,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "3cf15277-c8a2-4e30-81ff-ccfaa04b8f5c")
 		)
 		(pad "10" smd rect
@@ -6437,6 +8401,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "AREF_RLD")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "b4e9374e-76f7-43a1-9439-c40023e2cd58")
 		)
 		(pad "11" smd rect
@@ -6444,6 +8410,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
 			(uuid "cf27e7eb-1be6-47f9-ad99-720a1937c029")
 		)
 		(pad "12" smd rect
@@ -6451,6 +8419,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
 			(uuid "7a0791fc-1490-45a8-abc7-ac0511f9bf24")
 		)
 		(pad "13" smd rect
@@ -6458,6 +8428,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
 			(uuid "71348667-6cee-4152-928f-cfebf53b5f7d")
 		)
 		(pad "14" smd rect
@@ -6465,6 +8437,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
 			(uuid "1d1894f0-0185-49a9-ba33-44ac2c6bcf0a")
 		)
 		(pad "15" smd rect
@@ -6472,6 +8446,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad15)")
+			(pinfunction "15_15")
+			(pintype "passive+no_connect")
 			(uuid "462d2241-e53e-48c8-8452-05dc8f902224")
 		)
 		(pad "16" smd rect
@@ -6479,6 +8455,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "a6dba533-1166-4773-888e-bf8dc3462867")
 		)
 		(pad "17" smd rect
@@ -6486,6 +8464,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
 			(uuid "2dee27cc-df93-4e1a-aeef-6ef1c7436544")
 		)
 		(pad "18" smd rect
@@ -6493,6 +8473,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad18)")
+			(pinfunction "18_18")
+			(pintype "passive+no_connect")
 			(uuid "59d7c18b-efcf-4301-a50c-578b1c29013c")
 		)
 		(pad "19" smd rect
@@ -6500,6 +8482,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
 			(uuid "75d5849f-fc9a-4ea4-bcbe-59bebb086f08")
 		)
 		(pad "20" smd rect
@@ -6507,6 +8491,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
 			(uuid "820a9c9a-ba35-4785-be0c-586dda6859a9")
 		)
 		(pad "21" smd rect
@@ -6514,6 +8500,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad21)")
+			(pinfunction "21_21")
+			(pintype "passive+no_connect")
 			(uuid "747364cf-6d52-4ec2-9eb3-1e8b2496fe77")
 		)
 		(pad "22" smd rect
@@ -6521,6 +8509,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad22)")
+			(pinfunction "22_22")
+			(pintype "passive+no_connect")
 			(uuid "1330a6eb-4881-46db-bcda-e2aa50ea0e51")
 		)
 		(pad "23" smd rect
@@ -6528,6 +8518,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad23)")
+			(pinfunction "23_23")
+			(pintype "passive+no_connect")
 			(uuid "e9b3ffce-aab6-4305-883f-44157a478f92")
 		)
 		(pad "24" smd rect
@@ -6535,6 +8527,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN12-Pad24)")
+			(pinfunction "24_24")
+			(pintype "passive+no_connect")
 			(uuid "66a64cc2-4d5c-4f09-93a8-14c63a96f852")
 		)
 		(embedded_fonts no)
@@ -6593,18 +8587,6 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC Part" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "2b30d50c-afb6-4f09-9769-a4f59c15034d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
 		(property "LCSC" "C424637"
 			(at 0 0 270)
 			(layer "B.Fab")
@@ -6613,13 +8595,22 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(path "/c739516a-76ab-4d23-ba90-b0962b50fffa")
-		(sheetname "FLEX_ADS12")
+		(sheetname "/")
 		(sheetfile "FLEX_ADS12.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "23" "21" "24" "22" "20"
+					"19" "18" "17" "16" "15" "14" "13" "12" "11"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6761,6 +8752,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "START")
+			(pinfunction "1_1")
+			(pintype "passive")
 			(uuid "672fea38-3cea-4485-9a79-4d113075fcd7")
 		)
 		(pad "2" smd rect
@@ -6768,6 +8761,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CLK")
+			(pinfunction "2_2")
+			(pintype "passive")
 			(uuid "54d04b58-5bf1-4acc-84eb-c26fe953343f")
 		)
 		(pad "3" smd rect
@@ -6775,6 +8770,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "CS2")
+			(pinfunction "3_3")
+			(pintype "passive")
 			(uuid "b9bab56d-e244-4e4c-ad3a-346bad204ced")
 		)
 		(pad "4" smd rect
@@ -6782,6 +8779,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "PICO")
+			(pinfunction "4_4")
+			(pintype "passive")
 			(uuid "ef7a3b59-2eac-4939-bb3b-924523c10f0b")
 		)
 		(pad "5" smd rect
@@ -6789,6 +8788,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "SCLK")
+			(pinfunction "5_5")
+			(pintype "passive")
 			(uuid "fef60d88-202a-42bc-bea2-8a5de7bff877")
 		)
 		(pad "6" smd rect
@@ -6796,6 +8797,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "POCI")
+			(pinfunction "6_6")
+			(pintype "passive")
 			(uuid "b932374e-00d0-4020-9caf-629e5d4e1a94")
 		)
 		(pad "7" smd rect
@@ -6803,6 +8806,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad7)")
+			(pinfunction "7_7")
+			(pintype "passive+no_connect")
 			(uuid "dcb29a34-48fd-4c78-a24a-1011953158b2")
 		)
 		(pad "8" smd rect
@@ -6810,6 +8815,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "8_8")
+			(pintype "passive")
 			(uuid "f73fa37d-dd43-4164-a64a-d5b692e7034d")
 		)
 		(pad "9" smd rect
@@ -6817,6 +8824,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "+3.3V")
+			(pinfunction "9_9")
+			(pintype "passive")
 			(uuid "0f5231c7-3acc-4265-87e9-c723b0f5c5fb")
 		)
 		(pad "10" smd rect
@@ -6824,6 +8833,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "AREF_RLD")
+			(pinfunction "10_10")
+			(pintype "passive")
 			(uuid "7e462ff0-719b-476c-96e4-06e0bd96c7bc")
 		)
 		(pad "11" smd rect
@@ -6831,6 +8842,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad11)")
+			(pinfunction "11_11")
+			(pintype "passive+no_connect")
 			(uuid "c34ab5f8-764e-4bfa-9bd5-b0f1935fc063")
 		)
 		(pad "12" smd rect
@@ -6838,6 +8851,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad12)")
+			(pinfunction "12_12")
+			(pintype "passive+no_connect")
 			(uuid "ddf2e947-21e9-48cf-a1e4-5f648fd72e37")
 		)
 		(pad "13" smd rect
@@ -6845,6 +8860,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad13)")
+			(pinfunction "13_13")
+			(pintype "passive+no_connect")
 			(uuid "7c8479d2-e238-47f5-a245-7d6af0bada3c")
 		)
 		(pad "14" smd rect
@@ -6852,6 +8869,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad14)")
+			(pinfunction "14_14")
+			(pintype "passive+no_connect")
 			(uuid "2fc276e0-dfce-4ea9-a564-5a6299585d92")
 		)
 		(pad "15" smd rect
@@ -6859,6 +8878,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad15)")
+			(pinfunction "15_15")
+			(pintype "passive+no_connect")
 			(uuid "c689a8d6-f32b-43c9-95d8-4547f1f40f24")
 		)
 		(pad "16" smd rect
@@ -6866,6 +8887,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
+			(pinfunction "16_16")
+			(pintype "passive")
 			(uuid "76944378-8451-4969-9efb-0247a3ec2192")
 		)
 		(pad "17" smd rect
@@ -6873,6 +8896,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad17)")
+			(pinfunction "17_17")
+			(pintype "passive+no_connect")
 			(uuid "56b55a83-2f7c-4f6e-ad9c-37f4d2987dbe")
 		)
 		(pad "18" smd rect
@@ -6880,6 +8905,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad18)")
+			(pinfunction "18_18")
+			(pintype "passive+no_connect")
 			(uuid "0aa55e48-b5ef-41ea-863a-d1b298b4195c")
 		)
 		(pad "19" smd rect
@@ -6887,6 +8914,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad19)")
+			(pinfunction "19_19")
+			(pintype "passive+no_connect")
 			(uuid "3c9c7018-17d3-4b85-82fa-27d5cabad049")
 		)
 		(pad "20" smd rect
@@ -6894,6 +8923,8 @@
 			(size 0.23 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad20)")
+			(pinfunction "20_20")
+			(pintype "passive+no_connect")
 			(uuid "d0da8ce9-6b8f-414c-b8b0-22dee3d26d87")
 		)
 		(pad "21" smd rect
@@ -6901,6 +8932,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad21)")
+			(pinfunction "21_21")
+			(pintype "passive+no_connect")
 			(uuid "774c6d34-f986-4246-896e-2614ccfcedd3")
 		)
 		(pad "22" smd rect
@@ -6908,6 +8941,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad22)")
+			(pinfunction "22_22")
+			(pintype "passive+no_connect")
 			(uuid "c5bcc07c-9ed9-47e7-9879-e98fb37b67a6")
 		)
 		(pad "23" smd rect
@@ -6915,6 +8950,8 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad23)")
+			(pinfunction "23_23")
+			(pintype "passive+no_connect")
 			(uuid "3bbedc54-4edb-424a-b687-9208df3a0ec8")
 		)
 		(pad "24" smd rect
@@ -6922,396 +8959,23 @@
 			(size 0.35 0.66)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(CN3-Pad24)")
+			(pinfunction "24_24")
+			(pintype "passive+no_connect")
 			(uuid "7b1c9c64-11fb-4a93-86b7-1a00f51f7ef9")
 		)
 		(embedded_fonts no)
 	)
-	(footprint "clvhd_stack:DF40C-20DP-0.4V_MATE"
-		(layer "B.Cu")
-		(uuid "f70a31d1-5d7a-4f2b-bf42-3f339a3d7dba")
-		(at 2.52 0 90)
-		(descr "Hirose DF40C-20DP-0.4V(51) header, LCSC land pattern, pads renumbered as the mirror of the LCSC DF40C(2.0)-20DS receptacle so that pin n mates pin n (CleverHand stack, bottom face)")
-		(tags "DF40 mezzanine header cleverhand stack")
-		(property "Reference" "CN2"
-			(at 0 5.355 270)
-			(layer "B.SilkS")
-			(uuid "1e4a3452-19a5-456e-bcdb-0feca46f9e2a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
+	(gr_circle
+		(center 2.045 5.875)
+		(end 3.095 5.875)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Value" "DF40C-20DP-0.4V"
-			(at 0 -5.355 270)
-			(layer "B.Fab")
-			(uuid "cee8ced4-81f6-498b-bb13-6a187dbd65ee")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C424637.pdf"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "5e25164d-2b5f-4f3b-b599-1e5fd5c63fdf")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" "Hirose DF40 header, bottom face; clvhd_stack symbol/footprint with pads renumbered to mate pin n with DS pin n"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "8eb118e2-6d14-4106-b66c-098041010ad0")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "LCSC Part" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "7f26f62c-7078-417d-a645-e90e6bcc1ed7")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "LCSC" "C424637"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "86ca5a6c-39b0-4178-8a2c-26e1d47b0c22")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(path "/8214412f-6ee0-43e7-b8f9-983624a8ec21")
-		(sheetname "FLEX_ADS12")
-		(sheetfile "FLEX_ADS12.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start 2.8 -0.95)
-			(end 2.8 0.95)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "e5f777de-ef1b-452d-88ce-53e5d14f64a4")
-		)
-		(fp_line
-			(start 2.61 -0.95)
-			(end 2.8 -0.95)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "0caf1d9e-0377-43dd-84a9-f540adb78802")
-		)
-		(fp_line
-			(start -2.8 -0.95)
-			(end -2.61 -0.95)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "2c3f15c5-c5f9-4736-b10e-57697e09e0a5")
-		)
-		(fp_line
-			(start 2.8 0.95)
-			(end 2.61 0.95)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "a7dd1216-31b0-4f59-a10f-5715dc688454")
-		)
-		(fp_line
-			(start -2.61 0.95)
-			(end -2.8 0.95)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "a0164d18-768e-4f51-8fd4-cf6fbd9c44fe")
-		)
-		(fp_line
-			(start -2.8 0.95)
-			(end -2.8 -0.95)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "d04426e4-5d26-4321-ae00-ac23033b865d")
-		)
-		(fp_circle
-			(center -2.76 -1.48)
-			(end -2.73 -1.48)
-			(stroke
-				(width 0.06)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.SilkS")
-			(uuid "efae4485-e119-4abc-b55c-d803dbc890c0")
-		)
-		(fp_circle
-			(center 1.8 1.9)
-			(end 1.85 1.9)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.SilkS")
-			(uuid "31082974-ab4d-41c5-8d45-302d3edf3bba")
-		)
-		(fp_line
-			(start 2.76 -0.93)
-			(end -2.76 -0.93)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "4e1085d1-bf9b-4d9f-bbc9-b933526cf1eb")
-		)
-		(fp_line
-			(start -2.76 -0.93)
-			(end -2.76 0.92)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "3b4f56af-da42-4e0b-bc91-4a9212957050")
-		)
-		(fp_line
-			(start 2.76 0.92)
-			(end 2.76 -0.93)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "2904f06d-534f-4a80-9727-fc10241036a4")
-		)
-		(fp_line
-			(start -2.76 0.92)
-			(end 2.76 0.92)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "9700c9b6-2209-4956-8c2f-7ce7806ab03c")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 270)
-			(layer "B.Fab")
-			(uuid "b01905de-7ebc-4df7-9c64-5faf2152bc7f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(pad "1" smd rect
-			(at 1.8 1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "START")
-			(uuid "4dbf868c-8671-41d6-b154-fe55c63d882b")
-		)
-		(pad "2" smd rect
-			(at 1.4 1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "CLK")
-			(uuid "c4c30d41-5c03-4cb5-b406-8e6f7dfb1f4b")
-		)
-		(pad "3" smd rect
-			(at 1 1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "CS1")
-			(uuid "22a42ba1-42f4-4325-8f31-20a60c5a632b")
-		)
-		(pad "4" smd rect
-			(at 0.6 1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "PICO")
-			(uuid "d47661bb-252e-404b-85c2-fb783801c5ed")
-		)
-		(pad "5" smd rect
-			(at 0.2 1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "SCLK")
-			(uuid "4e54a898-65d1-4d1c-a37a-2648baae5569")
-		)
-		(pad "6" smd rect
-			(at -0.2 1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "POCI")
-			(uuid "cc6b7eea-7212-42e1-ad21-df7d2319f1cd")
-		)
-		(pad "7" smd rect
-			(at -0.6 1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "DRDY1")
-			(uuid "1ffd1027-1d70-410e-b25b-c1d7f8b792bd")
-		)
-		(pad "8" smd rect
-			(at -1 1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "GND")
-			(uuid "7e5f0be8-ebe9-4f74-bf36-648a6b88c5c4")
-		)
-		(pad "9" smd rect
-			(at -1.4 1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "+3.3V")
-			(uuid "de68aa8d-6924-4a89-a53b-495b670d3175")
-		)
-		(pad "10" smd rect
-			(at -1.8 1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "AREF_RLD")
-			(uuid "78244dd4-e565-4b8b-8452-0234c4d6efe1")
-		)
-		(pad "11" smd rect
-			(at -1.8 -1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad11)")
-			(uuid "28c0dc54-e34f-4b06-baef-4aecb823050e")
-		)
-		(pad "12" smd rect
-			(at -1.4 -1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad12)")
-			(uuid "e414c40b-42d9-4abf-8623-f9ace2dbb937")
-		)
-		(pad "13" smd rect
-			(at -1 -1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad13)")
-			(uuid "6157bd7b-17f6-4410-90fb-bca25cd5fc4f")
-		)
-		(pad "14" smd rect
-			(at -0.6 -1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad14)")
-			(uuid "1dad0906-2991-42bf-8789-2e8f7e291856")
-		)
-		(pad "15" smd rect
-			(at -0.2 -1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad15)")
-			(uuid "998b827c-d0d0-4e55-9483-41d7ae85cb51")
-		)
-		(pad "16" smd rect
-			(at 0.2 -1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "GND")
-			(uuid "246b2b92-fcc7-41b2-96a4-bcb9266f2379")
-		)
-		(pad "17" smd rect
-			(at 0.6 -1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad17)")
-			(uuid "1e0b7018-ae77-4298-b035-1a6042a03c77")
-		)
-		(pad "18" smd rect
-			(at 1 -1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad18)")
-			(uuid "458c565e-4ada-4b3c-aba6-583368a40d0b")
-		)
-		(pad "19" smd rect
-			(at 1.4 -1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad19)")
-			(uuid "36fb887c-4fb8-4865-a681-29e2bf721ce5")
-		)
-		(pad "20" smd rect
-			(at 1.8 -1.35 90)
-			(size 0.23 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad20)")
-			(uuid "b390f465-e52e-4789-a665-d6ff8c1a3ce3")
-		)
-		(pad "21" smd rect
-			(at -2.28 -1.35 90)
-			(size 0.35 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad21)")
-			(uuid "3129b884-807c-40f7-9f57-d1ae611ae7c3")
-		)
-		(pad "22" smd rect
-			(at 2.28 -1.35 90)
-			(size 0.35 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad22)")
-			(uuid "8ed50de6-c26a-4a50-88b2-80595b0f923d")
-		)
-		(pad "23" smd rect
-			(at -2.28 1.35 90)
-			(size 0.35 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad23)")
-			(uuid "3e2fef2c-18d5-49c8-8559-650c48aa26c3")
-		)
-		(pad "24" smd rect
-			(at 2.28 1.35 90)
-			(size 0.35 0.66)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(CN2-Pad24)")
-			(uuid "914ff040-a899-4619-b767-5ff6ab205f39")
-		)
-		(embedded_fonts no)
+		(fill yes)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "3529d251-2afd-4c1b-bfe5-6da878b059e5")
 	)
 	(gr_line
 		(start -24 3.6)
@@ -7355,45 +9019,45 @@
 		(uuid "f2944be5-7ddb-4be4-bfae-15692e15c5fa")
 	)
 	(gr_circle
-		(center 4.4775 -3.42)
-		(end 4.8275 -3.42)
+		(center 4.4775 3.57)
+		(end 4.8275 3.57)
 		(stroke
 			(width 0.3)
 			(type default)
 		)
 		(fill no)
-		(layer "B.SilkS")
+		(layer "F.SilkS")
 		(uuid "41cf2e99-49b5-4c22-bef7-d54780286569")
 	)
 	(gr_line
-		(start 6.12 -1.999999)
-		(end 5.32 -0.799999)
+		(start 6.12 -1.85)
+		(end 6.12 2.149999)
 		(stroke
 			(width 0.2)
 			(type default)
 		)
-		(layer "B.SilkS")
+		(layer "F.SilkS")
+		(uuid "15d908ad-b671-4392-a533-aaec42d609d1")
+	)
+	(gr_line
+		(start 6.12 2.149999)
+		(end 5.32 0.949999)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
 		(uuid "58de4e25-74da-4cb6-b588-e16622460dd4")
 	)
 	(gr_line
-		(start 6.12 -1.999999)
-		(end 6.92 -0.799999)
+		(start 6.12 2.149999)
+		(end 6.92 0.949999)
 		(stroke
 			(width 0.2)
 			(type default)
 		)
-		(layer "B.SilkS")
+		(layer "F.SilkS")
 		(uuid "6f280149-331d-4beb-a035-a508c52f69e2")
-	)
-	(gr_line
-		(start 6.12 2)
-		(end 6.12 -1.999999)
-		(stroke
-			(width 0.2)
-			(type default)
-		)
-		(layer "B.SilkS")
-		(uuid "15d908ad-b671-4392-a533-aaec42d609d1")
 	)
 	(gr_circle
 		(center 17.4775 -3.42)
@@ -8001,15 +9665,15 @@
 		(uuid "871e2b46-34dc-4804-bf4a-c844eada7191")
 	)
 	(gr_rect
-		(start -1.48 -4.5)
-		(end 6.52 4.5)
+		(start 0.015 -7.525)
+		(end 8.015 7.975)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(fill no)
 		(layer "Cmts.User")
-		(uuid "e70af89d-659b-4e8e-9896-fd60a3420491")
+		(uuid "874b8ed8-d67f-4d83-ba8d-c7acd2323919")
 	)
 	(gr_rect
 		(start 11.52 -4.5)
@@ -8197,7 +9861,7 @@
 	)
 	(gr_line
 		(start -2 -14)
-		(end -2 -10)
+		(end -2 10.775)
 		(stroke
 			(width 0.1)
 			(type default)
@@ -8206,79 +9870,64 @@
 		(uuid "06706ad0-58a0-480f-8904-5dd8358028b1")
 	)
 	(gr_line
-		(start -2 10)
-		(end -2 14)
+		(start 0.015 -22.025)
+		(end 9.115 -22.025)
 		(stroke
-			(width 0.1)
+			(width 0.0381)
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "4fe995d1-e5c6-47f5-806e-5e8c409655f1")
-	)
-	(gr_arc
-		(start -2 10)
-		(mid -1.56066 8.93934)
-		(end -0.5 8.5)
-		(stroke
-			(width 0.1)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "8d1923b2-1e3f-40d5-80c1-a4691d52ff29")
-	)
-	(gr_arc
-		(start -2 14)
-		(mid -2.292893 14.707106)
-		(end -3 15)
-		(stroke
-			(width 0.1)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "f2f62991-5e59-4511-b369-4938a80b0e4a")
-	)
-	(gr_arc
-		(start -0.5 -8.5)
-		(mid -1.56066 -8.93934)
-		(end -2 -10)
-		(stroke
-			(width 0.1)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "e84417e2-2e81-45e3-9220-0d0dd482459d")
+		(uuid "66912162-f8fe-4406-bbcc-5073e6c3b315")
 	)
 	(gr_line
-		(start -0.5 -8.5)
-		(end 154.5 -8.5)
+		(start 0.015 7.975)
+		(end 0.015 -22.025)
 		(stroke
-			(width 0.1)
+			(width 0.0381)
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "2cabe084-ebc3-4ae2-a802-bffca4fb6b5f")
+		(uuid "90592bd1-7307-4e42-8ef2-5f0351bd84a8")
 	)
-	(gr_circle
-		(center 2 -6)
-		(end 3.05 -6)
+	(gr_line
+		(start 0.015 7.975)
+		(end 4.215 7.975)
 		(stroke
-			(width 0.1)
+			(width 0.0381)
 			(type default)
 		)
-		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "fcfa68d9-e504-4ccf-bbd2-f875386e1610")
+		(uuid "51de5cec-4591-485c-bc0b-7c45c36fbe8a")
 	)
-	(gr_circle
-		(center 2 6)
-		(end 3.05 6)
+	(gr_line
+		(start 4.215 7.975)
+		(end 4.215 10.775)
 		(stroke
-			(width 0.1)
+			(width 0.0381)
 			(type default)
 		)
-		(fill no)
 		(layer "Edge.Cuts")
-		(uuid "3529d251-2afd-4c1b-bfe5-6da878b059e5")
+		(uuid "0d587482-629c-468b-9e18-b23376914c7b")
+	)
+	(gr_line
+		(start 4.215 10.775)
+		(end -1.985 10.775)
+		(stroke
+			(width 0.0381)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "6d5b395f-c6d3-4020-814c-6c3a4ea47e68")
+	)
+	(gr_line
+		(start 9.115 -22.025)
+		(end 9.115 10.775)
+		(stroke
+			(width 0.0381)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "9e935d5e-49df-4808-b9c9-3430d0237dd1")
 	)
 	(gr_circle
 		(center 15 -6)
@@ -8522,6 +10171,16 @@
 		(layer "Edge.Cuts")
 		(uuid "7d3ef277-c0e5-48bc-8b9f-81f71515648e")
 	)
+	(gr_line
+		(start 152 15)
+		(end -3 15)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "7a9b4109-d1a7-4c1e-9cee-347c2e974caa")
+	)
 	(gr_arc
 		(start 154.5 -8.5)
 		(mid 155.207106 -8.207106)
@@ -8532,16 +10191,6 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "e6092bc5-0f47-4a8b-8ced-b6c22ca027f0")
-	)
-	(gr_line
-		(start 154.5 8.5)
-		(end -0.5 8.5)
-		(stroke
-			(width 0.1)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "7a9b4109-d1a7-4c1e-9cee-347c2e974caa")
 	)
 	(gr_line
 		(start 155.5 -7.5)
@@ -8938,6 +10587,246 @@
 				)
 			)
 		)
+	)
+	(segment
+		(start 4.500686 -1.375)
+		(end 7.16 1.284314)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "+3.3V")
+		(uuid "1796cac5-2038-4e50-8d7e-6d24b36f2d3a")
+	)
+	(segment
+		(start 7.16 1.284314)
+		(end 7.16 3.15)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "+3.3V")
+		(uuid "20609776-e607-4ee6-a28c-a57905b8c6b3")
+	)
+	(segment
+		(start 3.915 -1.375)
+		(end 4.500686 -1.375)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "+3.3V")
+		(uuid "57a60f02-cf05-4963-8309-e7e70f26e79a")
+	)
+	(segment
+		(start 4.335 -0.975)
+		(end 6.76 1.45)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "72d4640d-f3e8-4d1a-972a-36e9e6df9166")
+	)
+	(segment
+		(start 6.76 1.45)
+		(end 6.76 3.15)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "ab48d057-15ff-4daa-a4ef-c2676cd924cc")
+	)
+	(segment
+		(start 3.915 -0.975)
+		(end 4.335 -0.975)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "e5366ace-e3da-47f8-ad98-31025b389c1f")
+	)
+	(segment
+		(start 3.915 -1.775)
+		(end 4.510808 -1.775)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "AREF_RLD")
+		(uuid "1b419d01-3802-4fad-957a-4d502fe304a1")
+	)
+	(segment
+		(start 4.510808 -1.775)
+		(end 7.46 1.174192)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "AREF_RLD")
+		(uuid "4476a608-8e22-490d-a371-a35980576d0a")
+	)
+	(segment
+		(start 7.46 1.174192)
+		(end 7.46 3.15)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "AREF_RLD")
+		(uuid "fb29ea0c-5c57-4228-bfc8-2177b5ff1700")
+	)
+	(segment
+		(start 4.502352 1.025)
+		(end 5.46 1.982648)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "CS1")
+		(uuid "2b0cb6b9-c92b-4788-a27d-4dac4487fa4d")
+	)
+	(segment
+		(start 5.46 1.982648)
+		(end 5.46 3.15)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "CS1")
+		(uuid "3b719f1e-c55b-4cf4-9063-20f0eeeaab6f")
+	)
+	(segment
+		(start 3.915 1.025)
+		(end 4.502352 1.025)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "CS1")
+		(uuid "b691f165-aced-4d8f-a2cb-076e6a34607f")
+	)
+	(segment
+		(start 4.623528 1.825)
+		(end 4.979999 2.181471)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "START")
+		(uuid "5c78cd58-0aae-431f-b38f-1b190a7fe332")
+	)
+	(segment
+		(start 3.915 1.825)
+		(end 4.623528 1.825)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "START")
+		(uuid "789f6e01-257c-4fe8-ae6f-68b81edd8082")
+	)
+	(segment
+		(start 4.979999 2.181471)
+		(end 4.979999 3.15)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "START")
+		(uuid "ba51e80c-2347-4960-ae09-9584372a33b1")
+	)
+	(segment
+		(start 5.7 1.883236)
+		(end 5.7 3.15)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "PICO")
+		(uuid "26a86cdd-5ceb-4bce-bd5b-13187239ed82")
+	)
+	(segment
+		(start 3.915 0.625)
+		(end 4.441764 0.625)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "PICO")
+		(uuid "97b0c004-c73a-4df9-94d5-c082ecc8e63c")
+	)
+	(segment
+		(start 4.441764 0.625)
+		(end 5.7 1.883236)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "PICO")
+		(uuid "f5e34938-592d-49fe-8975-f269280261f1")
+	)
+	(segment
+		(start 5.940001 1.783825)
+		(end 5.940001 3.15)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "SCLK")
+		(uuid "099c9fe5-44bd-4083-84c2-939966ac91e0")
+	)
+	(segment
+		(start 3.915 0.225)
+		(end 4.381176 0.225)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "SCLK")
+		(uuid "8c54035c-6254-4d81-b9bf-e54ef330e39d")
+	)
+	(segment
+		(start 4.381176 0.225)
+		(end 5.940001 1.783825)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "SCLK")
+		(uuid "ce1a2af4-ee8b-42fa-8701-e5aeb1a9918a")
+	)
+	(segment
+		(start 6.180001 1.684413)
+		(end 6.180001 3.15)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "POCI")
+		(uuid "0dbdbcbf-2722-42ce-944d-ef92247cc527")
+	)
+	(segment
+		(start 3.915 -0.175)
+		(end 4.320588 -0.175)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "POCI")
+		(uuid "b4866c95-ca2b-44c2-9d9c-d71edfbd7acb")
+	)
+	(segment
+		(start 4.320588 -0.175)
+		(end 6.180001 1.684413)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "POCI")
+		(uuid "db72c2c8-3e10-4ec0-887a-5af8307abee7")
+	)
+	(segment
+		(start 4.26 -0.575)
+		(end 6.420002 1.585002)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "DRDY1")
+		(uuid "872166bd-7d4d-43a3-a3ba-ade26e3229c4")
+	)
+	(segment
+		(start 6.420002 1.585002)
+		(end 6.420002 3.15)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "DRDY1")
+		(uuid "8ed5c759-b318-4ff3-8b72-4876eefcbc8c")
+	)
+	(segment
+		(start 3.915 -0.575)
+		(end 4.26 -0.575)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "DRDY1")
+		(uuid "f0be5619-542c-457e-aedb-b4b4a3077739")
+	)
+	(segment
+		(start 3.915 1.425)
+		(end 4.56294 1.425)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "CLK")
+		(uuid "72c8d1fb-0794-470a-b5dd-e393001e16ff")
+	)
+	(segment
+		(start 4.56294 1.425)
+		(end 5.22 2.08206)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "CLK")
+		(uuid "94a28a1a-9c00-495c-8d38-80c1b23cdc71")
+	)
+	(segment
+		(start 5.22 2.08206)
+		(end 5.22 3.15)
+		(width 0.15)
+		(layer "F.Cu")
+		(net "CLK")
+		(uuid "98b9b78a-c7a5-4828-ae2a-60d9aaa00e18")
 	)
 	(embedded_fonts no)
 )
