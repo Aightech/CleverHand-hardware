@@ -480,7 +480,8 @@ def flex_ads12():
 
 # Boards edited by hand in KiCad since generation: never regenerated (that would discard the edits), unless --force is given.
 HANDEDITED={"CTRL_ESP32S3":"schematic and layout edited in KiCad (2026-12-04: DAC test pins J3-J6, own 20 x 20 mm placement)",
-            "CTRL_NRF54L15":"schematic and layout edited in KiCad (2026-12-05: own bridge layout; auto-reset and VIO cap then removed in the file)"}
+            "CTRL_NRF54L15":"schematic and layout edited in KiCad (2026-12-05: own bridge layout; auto-reset and VIO cap then removed in the file)",
+            "FLEX_ADS12":"hierarchical schematic (module sub-sheet x12: DF40, ribbon IDC, LED, inserts) and comb layout edited since 2026-12-07"}
 BOARDS=[("pcb/hmi/communication/COM_MOD_PIC",com_mod_pic,"../../../config_file"),
         ("pcb/hmi/communication/COM_MOD_PAK",com_mod_pak,"../../../config_file"),
         ("pcb/hmi/communication/BUS_FPC",bus_fpc,"../../../config_file"),

@@ -1,6 +1,8 @@
 """Draft layout of the flex carrier FLEX_ADS12 (docs/v3_iteration.md A9): board outline, part positions, nets.
 
-usage: python3 scripts/flex_layout.py
+usage: python3 scripts/flex_layout.py --force
+HAND-EDITED since 2026-12-07 (comb outline, IDC + LED per module, soldered inserts, hierarchical schematic): this script
+no longer matches the board and refuses to run without --force, which would discard the layout.
 Reads pcb/tool/carrier/FLEX_ADS12/FLEX_ADS12.kicad_sch (netlist through kicad-cli), writes FLEX_ADS12.kicad_pcb
 with every footprint placed and netted (ratsnest only, no tracks), the Edge.Cuts outline, the outlines of the
 sensing modules and of the CTRL on Dwgs.User, stiffener outlines on Cmts.User, and a pin-1 dot plus an orientation
@@ -210,6 +212,8 @@ def dot(board, at, layer, r=0.35):
 
 
 def main():
+    if "--force" not in sys.argv:
+        sys.exit("FLEX_ADS12 is hand-edited (see boards.HANDEDITED): not regenerated; --force discards the layout")
     comps, pads = netlist()
     dnp = dnp_refs()
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

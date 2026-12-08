@@ -21,7 +21,7 @@ image: /images/FLEX_ADS12_LDtop.png
 location: CleverHand-hardware/pcb/tool/carrier
 
 # Hardware intent
-description: Flex carrier, 12 x 1 forearm bracelet, for up to 12 EMG_DAQ_ADS1292 sensing modules and one MCU module (CTRL); one flex strip, 197.5 x 30 mm, modules turned 90 deg at a 13 mm pitch, fixed length. Replaces the bus for a dense array - one chip-select per module from two 74HC138, one oscillator for every ADC clock, START to all, DRDY from module 1, AREF as the shared right-leg-drive bus.
+description: Flex carrier, 12 x 1 forearm bracelet, for up to 12 EMG_DAQ_ADS1292 sensing modules and one MCU module (CTRL); comb outline (5.6 mm spine, one 8 x 37 mm finger per module at a 13 mm pitch, CTRL tab at the start), modules fixed by inserts soldered on pads. Replaces the bus for a dense array - one chip-select per module from two 74HC138, one oscillator for every ADC clock, START to all, DRDY from module 1, AREF as the shared right-leg-drive bus; one WS2812E LED per module chained from the CTRL AUX6, one 2x9 1.27 mm IDC per module as the ribbon option if the flex is cut, and a 2x15 1.27 mm main IDC on the CTRL tab that starts one shared 30-way ribbon to every module.
 
 intended_use:
   - Research
@@ -48,8 +48,8 @@ interfaces:
     face: H20
     profile: H-spi (towards the modules), M-full subset (from the CTRL)
     connectors: [DS x1 (CTRL, top face), DP x12 (modules, bottom face)]
-    pins: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 18]
-    aux: {AUX0: DEC_A, AUX1: DEC_B, AUX2: DEC_C, AUX3: DEC_SEL}
+    pins: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 18, 19]
+    aux: {AUX0: DEC_A, AUX1: DEC_B, AUX2: DEC_C, AUX3: DEC_SEL, AUX6: LED_D1}
     aref: rld
 
 # Compatibility
