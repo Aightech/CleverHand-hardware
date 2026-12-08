@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "clvhd_stack")(type "KiCad")(uri "${KIPRJMOD}/../../../config_file/clvhd_stack.pretty")(options "")(descr "CleverHand stack field footprints"))
+  (lib (name "clvhd_parts")(type "KiCad")(uri "${KIPRJMOD}/../../../config_file/clvhd_parts.pretty")(options "")(descr "CleverHand parts not in the LCSC library (copied from proven designs) footprints"))
+)

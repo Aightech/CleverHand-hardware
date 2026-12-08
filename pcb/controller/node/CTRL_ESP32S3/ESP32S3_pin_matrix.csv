@@ -1,0 +1,35 @@
+signal \ pin,"GPIO0 (pad 5, strap)","GPIO1 (pad 6, ADC1)","GPIO2 (pad 7, ADC1)","GPIO3 (pad 8, strap)","GPIO4 (pad 9, ADC1)","GPIO5 (pad 10, ADC1)","GPIO6 (pad 11, ADC1)","GPIO7 (pad 12, ADC1)","GPIO8 (pad 13, ADC1)","GPIO9 (pad 14, ADC1)","GPIO10 (pad 15, ADC1)","GPIO11 (pad 16, ADC2)","GPIO12 (pad 17, ADC2)","GPIO13 (pad 18, ADC2)","GPIO14 (pad 19, ADC2)","GPIO15 (pad 21, XTAL_32K_P)","GPIO16 (pad 22, XTAL_32K_N)","GPIO17 (pad 23, ADC2)","GPIO18 (pad 24, ADC2)","GPIO19 (pad 25, USB D-)","GPIO20 (pad 26, USB D+)",GPIO21 (pad 27),"GPIO26 (pad 28, PSRAM CS)","GPIO27 (pad 30, flash)","GPIO28 (pad 31, flash)","GPIO29 (pad 32, flash)","GPIO30 (pad 33, flash)","GPIO31 (pad 34, flash)","GPIO32 (pad 35, flash)",GPIO33 (pad 38),GPIO34 (pad 39),GPIO35 (pad 40),GPIO36 (pad 41),GPIO37 (pad 42),GPIO38 (pad 43),"GPIO39 (pad 44, MTCK)","GPIO40 (pad 45, MTDO)","GPIO41 (pad 47, MTDI)","GPIO42 (pad 48, MTMS)","GPIO43 (pad 49, U0TXD)","GPIO44 (pad 50, U0RXD)","GPIO45 (pad 51, strap)","GPIO46 (pad 52, strap)","GPIO47 (pad 37, SPICLK_P)","GPIO48 (pad 36, SPICLK_N)"
+BTN,G*,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,R,R,Y,R,R,R,R,R,R,R,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,R,Y,Y,Y
+D-,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,G*,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R
+D+,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,G*,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R
+U0TXD,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,R,R,Y,R,R,R,R,R,R,R,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,G*,Y,Y,Y,Y,Y
+U0RXD,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,R,R,Y,R,R,R,R,R,R,R,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,G*,Y,Y,Y,Y
+CSB,Y,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G*,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+SCLK,Y,G,G,G*,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+PICO,Y,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G*,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+POCI,Y,G,G*,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+DRDY,Y,G,G,G,G,G*,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+START,R,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G*,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+CLK,Y,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G*,G,Y,Y,Y,Y,G,G
+A0,Y,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G*,G,G,G,Y,Y,Y,Y,G,G
+A1,Y,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G*,G,G,G,G,G,Y,Y,Y,Y,G,G
+A2,Y,G*,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+A3,Y,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G*,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+A4,Y,G,G,G,G*,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+STOP_OUT,Y,G,G,G,G,G,G*,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+STOP_IN,R,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G*,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+SDA,Y,G,G,G,G,G,G,G,G,G,G,G,G,G*,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,R,Y,G,G
+SCL,Y,G,G,G,G,G,G,G,G,G,G,G*,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,R,Y,G,G
+AUX0_MCU,R,G,G,G,G,G,G,G,G,G*,G,Y,Y,Y,Y,Y,Y,Y,Y,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R
+AUX1_MCU,R,G,G,G,G,G,G,G,G,G,G*,Y,Y,Y,Y,Y,Y,Y,Y,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R
+AUX2_MCU,R,G,G,G,G,G,G,G,G*,G,G,Y,Y,Y,Y,Y,Y,Y,Y,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R
+AUX3_MCU,Y,G,G,G,G,G,G,G,G,G,G,G,G,G,G*,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+AUX6,Y,G,G,G,G,G,G,G*,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+AUX7,Y,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G*,G,G,Y,Y,Y,Y,G,G
+SDA_L,Y,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G*,G,G,G,G,G,G,G,G,Y,Y,R,Y,G,G
+SCL_L,Y,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G*,G,G,G,G,Y,Y,R,Y,G,G
+CHG_INT_N,Y,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G*,G,G,R,R,G,R,R,R,R,R,R,R,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,R,Y,Y,Y
+GG_ALRT_N,Y,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,R,R,G*,R,R,R,R,R,R,R,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,R,Y,Y,Y
+LED_DI,Y,G,G,G,G,G,G,G,G,G,G,G,G*,G,G,G,G,G,G,R,R,G,R,R,R,R,R,R,R,G,G,G,G,G,G,G,G,G,G,Y,Y,Y,Y,G,G
+
+"G = compatible, Y = possible but better avoided, R = not possible, * = current assignment; reasons in ESP32S3_pin_matrix.xlsx"

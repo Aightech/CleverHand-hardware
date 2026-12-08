@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="840" viewBox="0 0 1100 840" font-family="Helvetica, Arial, sans-serif">
+<rect width="1100" height="840" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">Bus board: cable conductors to the B20 face</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">FPC bus board, one row per conductor. The cable keeps the v2 18-way order; the stack renames the four AUX lines. The OUT connector is pin-reversed so a plain FFC links OUT to the next IN.</text>
+<rect x="220.0" y="82.0" width="650.0" height="634.0" rx="10" fill="#f7ebc6" fill-opacity="0.35" stroke="#b8860b" stroke-width="1.2"/>
+<text x="234.0" y="100.0" font-size="12" fill="#8a6d00" text-anchor="start" font-weight="bold">bus board</text>
+<text x="40.0" y="100.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">cable IN</text>
+<text x="1050.0" y="100.0" font-size="13" fill="#222" text-anchor="end" font-weight="bold">cable OUT</text>
+<text x="555.0" y="100.0" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">B20 (to the master)</text>
+<rect x="40.0" y="116.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="48.0" y="132.0" font-size="10" fill="#666" text-anchor="start">1</text>
+<text x="70.0" y="132.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">AUX1</text>
+<rect x="900.0" y="116.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="1042.0" y="132.0" font-size="10" fill="#666" text-anchor="end">18</text>
+<text x="908.0" y="132.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">AUX1</text>
+<line x1="190.0" y1="128.0" x2="900.0" y2="128.0" stroke="#5a6f8f" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="116.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="488.0" y="132.0" font-size="10" fill="#666" text-anchor="start">B20-16</text>
+<text x="622.0" y="132.0" font-size="11.5" fill="#5a6f8f" text-anchor="end" font-weight="bold">AUX0</text>
+<text x="472.0" y="123.0" font-size="9.5" fill="#5a6f8f" text-anchor="end">AUX1 → AUX0</text>
+<rect x="40.0" y="148.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="48.0" y="164.0" font-size="10" fill="#666" text-anchor="start">2</text>
+<text x="70.0" y="164.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">3V3</text>
+<rect x="900.0" y="148.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="1042.0" y="164.0" font-size="10" fill="#666" text-anchor="end">17</text>
+<text x="908.0" y="164.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">3V3</text>
+<polyline points="190.0,160.0 436.0,160.0 436.0,143.0 670.0,143.0 670.0,160.0 830.0,160.0" fill="none" stroke="#777777" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="860.0" y1="160.0" x2="900.0" y2="160.0" stroke="#777777" stroke-width="2.4" stroke-linecap="butt"/>
+<circle cx="436.0" cy="160.0" r="3.5" fill="#777777" stroke="none" stroke-width="1.6"/>
+<rect x="830.0" y="153.0" width="30.0" height="14.0" rx="2" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.6"/>
+<text x="845.0" y="164.0" font-size="9" fill="#777777" text-anchor="middle" font-weight="bold">JP1</text>
+<line x1="436.0" y1="160.0" x2="480.0" y2="160.0" stroke="#777777" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="444.0" y="153.0" width="30.0" height="14.0" rx="2" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.6"/>
+<text x="459.0" y="164.0" font-size="9" fill="#777777" text-anchor="middle" font-weight="bold">JP2</text>
+<rect x="480.0" y="148.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="488.0" y="164.0" font-size="10" fill="#666" text-anchor="start">B20-2</text>
+<text x="622.0" y="164.0" font-size="11.5" fill="#777777" text-anchor="end" font-weight="bold">3V3</text>
+<rect x="40.0" y="180.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="48.0" y="196.0" font-size="10" fill="#666" text-anchor="start">3</text>
+<text x="70.0" y="196.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">GND</text>
+<rect x="900.0" y="180.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="1042.0" y="196.0" font-size="10" fill="#666" text-anchor="end">16</text>
+<text x="908.0" y="196.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">GND</text>
+<line x1="190.0" y1="192.0" x2="900.0" y2="192.0" stroke="#777777" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="180.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="488.0" y="196.0" font-size="10" fill="#666" text-anchor="start">B20-1</text>
+<text x="622.0" y="196.0" font-size="11.5" fill="#777777" text-anchor="end" font-weight="bold">GND</text>
+<rect x="40.0" y="212.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="48.0" y="228.0" font-size="10" fill="#666" text-anchor="start">4</text>
+<text x="70.0" y="228.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">AUX3</text>
+<rect x="900.0" y="212.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="1042.0" y="228.0" font-size="10" fill="#666" text-anchor="end">15</text>
+<text x="908.0" y="228.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">AUX3</text>
+<line x1="190.0" y1="224.0" x2="900.0" y2="224.0" stroke="#5a6f8f" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="212.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="488.0" y="228.0" font-size="10" fill="#666" text-anchor="start">B20-18</text>
+<text x="622.0" y="228.0" font-size="11.5" fill="#5a6f8f" text-anchor="end" font-weight="bold">AUX2</text>
+<text x="472.0" y="219.0" font-size="9.5" fill="#5a6f8f" text-anchor="end">AUX3 → AUX2</text>
+<rect x="40.0" y="244.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="48.0" y="260.0" font-size="10" fill="#666" text-anchor="start">5</text>
+<text x="70.0" y="260.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A0</text>
+<rect x="900.0" y="244.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="1042.0" y="260.0" font-size="10" fill="#666" text-anchor="end">14</text>
+<text x="908.0" y="260.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A0</text>
+<line x1="190.0" y1="256.0" x2="900.0" y2="256.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="244.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="488.0" y="260.0" font-size="10" fill="#666" text-anchor="start">B20-3</text>
+<text x="622.0" y="260.0" font-size="11.5" fill="#7a4fb0" text-anchor="end" font-weight="bold">A0</text>
+<rect x="40.0" y="276.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="48.0" y="292.0" font-size="10" fill="#666" text-anchor="start">6</text>
+<text x="70.0" y="292.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A1</text>
+<rect x="900.0" y="276.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="1042.0" y="292.0" font-size="10" fill="#666" text-anchor="end">13</text>
+<text x="908.0" y="292.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A1</text>
+<line x1="190.0" y1="288.0" x2="900.0" y2="288.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="276.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="488.0" y="292.0" font-size="10" fill="#666" text-anchor="start">B20-4</text>
+<text x="622.0" y="292.0" font-size="11.5" fill="#7a4fb0" text-anchor="end" font-weight="bold">A1</text>
+<rect x="40.0" y="308.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="48.0" y="324.0" font-size="10" fill="#666" text-anchor="start">7</text>
+<text x="70.0" y="324.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A2</text>
+<rect x="900.0" y="308.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="1042.0" y="324.0" font-size="10" fill="#666" text-anchor="end">12</text>
+<text x="908.0" y="324.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A2</text>
+<line x1="190.0" y1="320.0" x2="900.0" y2="320.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="308.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="488.0" y="324.0" font-size="10" fill="#666" text-anchor="start">B20-5</text>
+<text x="622.0" y="324.0" font-size="11.5" fill="#7a4fb0" text-anchor="end" font-weight="bold">A2</text>
+<rect x="40.0" y="340.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="48.0" y="356.0" font-size="10" fill="#666" text-anchor="start">8</text>
+<text x="70.0" y="356.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A3</text>
+<rect x="900.0" y="340.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="1042.0" y="356.0" font-size="10" fill="#666" text-anchor="end">11</text>
+<text x="908.0" y="356.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A3</text>
+<line x1="190.0" y1="352.0" x2="900.0" y2="352.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="340.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="488.0" y="356.0" font-size="10" fill="#666" text-anchor="start">B20-6</text>
+<text x="622.0" y="356.0" font-size="11.5" fill="#7a4fb0" text-anchor="end" font-weight="bold">A3</text>
+<rect x="40.0" y="372.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="48.0" y="388.0" font-size="10" fill="#666" text-anchor="start">9</text>
+<text x="70.0" y="388.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A4</text>
+<rect x="900.0" y="372.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="1042.0" y="388.0" font-size="10" fill="#666" text-anchor="end">10</text>
+<text x="908.0" y="388.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A4</text>
+<line x1="190.0" y1="384.0" x2="900.0" y2="384.0" stroke="#7a4fb0" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="372.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="488.0" y="388.0" font-size="10" fill="#666" text-anchor="start">B20-7</text>
+<text x="622.0" y="388.0" font-size="11.5" fill="#7a4fb0" text-anchor="end" font-weight="bold">A4</text>
+<rect x="40.0" y="404.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="48.0" y="420.0" font-size="10" fill="#666" text-anchor="start">10</text>
+<text x="70.0" y="420.0" font-size="11.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">POCI</text>
+<rect x="900.0" y="404.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="1042.0" y="420.0" font-size="10" fill="#666" text-anchor="end">9</text>
+<text x="908.0" y="420.0" font-size="11.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">POCI</text>
+<line x1="190.0" y1="416.0" x2="900.0" y2="416.0" stroke="#3f8f4f" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="404.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="488.0" y="420.0" font-size="10" fill="#666" text-anchor="start">B20-14</text>
+<text x="622.0" y="420.0" font-size="11.5" fill="#3f8f4f" text-anchor="end" font-weight="bold">POCI</text>
+<rect x="40.0" y="436.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="48.0" y="452.0" font-size="10" fill="#666" text-anchor="start">11</text>
+<text x="70.0" y="452.0" font-size="11.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">PICO</text>
+<rect x="900.0" y="436.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="1042.0" y="452.0" font-size="10" fill="#666" text-anchor="end">8</text>
+<text x="908.0" y="452.0" font-size="11.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">PICO</text>
+<line x1="190.0" y1="448.0" x2="900.0" y2="448.0" stroke="#3f8f4f" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="436.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="488.0" y="452.0" font-size="10" fill="#666" text-anchor="start">B20-13</text>
+<text x="622.0" y="452.0" font-size="11.5" fill="#3f8f4f" text-anchor="end" font-weight="bold">PICO</text>
+<rect x="40.0" y="468.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="48.0" y="484.0" font-size="10" fill="#666" text-anchor="start">12</text>
+<text x="70.0" y="484.0" font-size="11.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">SCLK</text>
+<rect x="900.0" y="468.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="1042.0" y="484.0" font-size="10" fill="#666" text-anchor="end">7</text>
+<text x="908.0" y="484.0" font-size="11.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">SCLK</text>
+<line x1="190.0" y1="480.0" x2="900.0" y2="480.0" stroke="#3f8f4f" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="468.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="488.0" y="484.0" font-size="10" fill="#666" text-anchor="start">B20-12</text>
+<text x="622.0" y="484.0" font-size="11.5" fill="#3f8f4f" text-anchor="end" font-weight="bold">SCLK</text>
+<rect x="40.0" y="500.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.8"/>
+<text x="48.0" y="516.0" font-size="10" fill="#666" text-anchor="start">13</text>
+<text x="70.0" y="516.0" font-size="11.5" fill="#c0392b" text-anchor="start" font-weight="bold">STOP</text>
+<rect x="900.0" y="500.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.8"/>
+<text x="1042.0" y="516.0" font-size="10" fill="#666" text-anchor="end">6</text>
+<text x="908.0" y="516.0" font-size="11.5" fill="#c0392b" text-anchor="start" font-weight="bold">STOP</text>
+<line x1="190.0" y1="512.0" x2="480.0" y2="512.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="480.0,512.0 475.0,515.0 475.0,509.0" fill="#c0392b"/>
+<line x1="630.0" y1="512.0" x2="900.0" y2="512.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="900.0,512.0 895.0,515.0 895.0,509.0" fill="#c0392b"/>
+<rect x="480.0" y="500.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.8"/>
+<text x="555.0" y="516.0" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="bold">B20-8 IN · B20-9 OUT</text>
+<rect x="40.0" y="532.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="48.0" y="548.0" font-size="10" fill="#666" text-anchor="start">14</text>
+<text x="70.0" y="548.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">IO2</text>
+<rect x="900.0" y="532.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="1042.0" y="548.0" font-size="10" fill="#666" text-anchor="end">5</text>
+<text x="908.0" y="548.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">IO2</text>
+<line x1="190.0" y1="544.0" x2="900.0" y2="544.0" stroke="#5a6f8f" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="532.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="488.0" y="548.0" font-size="10" fill="#666" text-anchor="start">B20-19</text>
+<text x="622.0" y="548.0" font-size="11.5" fill="#5a6f8f" text-anchor="end" font-weight="bold">AUX3</text>
+<text x="472.0" y="539.0" font-size="9.5" fill="#5a6f8f" text-anchor="end">IO2 → AUX3</text>
+<rect x="40.0" y="564.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.8"/>
+<text x="48.0" y="580.0" font-size="10" fill="#666" text-anchor="start">15</text>
+<text x="70.0" y="580.0" font-size="11.5" fill="#2f74c0" text-anchor="start" font-weight="bold">SDA</text>
+<rect x="900.0" y="564.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.8"/>
+<text x="1042.0" y="580.0" font-size="10" fill="#666" text-anchor="end">4</text>
+<text x="908.0" y="580.0" font-size="11.5" fill="#2f74c0" text-anchor="start" font-weight="bold">SDA</text>
+<line x1="190.0" y1="576.0" x2="900.0" y2="576.0" stroke="#2f74c0" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="564.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.8"/>
+<text x="488.0" y="580.0" font-size="10" fill="#666" text-anchor="start">B20-10</text>
+<text x="622.0" y="580.0" font-size="11.5" fill="#2f74c0" text-anchor="end" font-weight="bold">SDA</text>
+<rect x="40.0" y="596.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.8"/>
+<text x="48.0" y="612.0" font-size="10" fill="#666" text-anchor="start">16</text>
+<text x="70.0" y="612.0" font-size="11.5" fill="#2f74c0" text-anchor="start" font-weight="bold">SCL</text>
+<rect x="900.0" y="596.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.8"/>
+<text x="1042.0" y="612.0" font-size="10" fill="#666" text-anchor="end">3</text>
+<text x="908.0" y="612.0" font-size="11.5" fill="#2f74c0" text-anchor="start" font-weight="bold">SCL</text>
+<line x1="190.0" y1="608.0" x2="900.0" y2="608.0" stroke="#2f74c0" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="596.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.8"/>
+<text x="488.0" y="612.0" font-size="10" fill="#666" text-anchor="start">B20-11</text>
+<text x="622.0" y="612.0" font-size="11.5" fill="#2f74c0" text-anchor="end" font-weight="bold">SCL</text>
+<rect x="40.0" y="628.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="48.0" y="644.0" font-size="10" fill="#666" text-anchor="start">17</text>
+<text x="70.0" y="644.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">AUX2</text>
+<rect x="900.0" y="628.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="1042.0" y="644.0" font-size="10" fill="#666" text-anchor="end">2</text>
+<text x="908.0" y="644.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">AUX2</text>
+<line x1="190.0" y1="640.0" x2="900.0" y2="640.0" stroke="#5a6f8f" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="628.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="488.0" y="644.0" font-size="10" fill="#666" text-anchor="start">B20-17</text>
+<text x="622.0" y="644.0" font-size="11.5" fill="#5a6f8f" text-anchor="end" font-weight="bold">AUX1</text>
+<text x="472.0" y="635.0" font-size="9.5" fill="#5a6f8f" text-anchor="end">AUX2 → AUX1</text>
+<rect x="40.0" y="660.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#b03a7a" stroke-width="1.8"/>
+<text x="48.0" y="676.0" font-size="10" fill="#666" text-anchor="start">18</text>
+<text x="70.0" y="676.0" font-size="11.5" fill="#b03a7a" text-anchor="start" font-weight="bold">extRef</text>
+<rect x="900.0" y="660.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#b03a7a" stroke-width="1.8"/>
+<text x="1042.0" y="676.0" font-size="10" fill="#666" text-anchor="end">1</text>
+<text x="908.0" y="676.0" font-size="11.5" fill="#b03a7a" text-anchor="start" font-weight="bold">extRef</text>
+<line x1="190.0" y1="672.0" x2="900.0" y2="672.0" stroke="#b03a7a" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="480.0" y="660.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#b03a7a" stroke-width="1.8"/>
+<text x="488.0" y="676.0" font-size="10" fill="#666" text-anchor="start">B20-15</text>
+<text x="622.0" y="676.0" font-size="11.5" fill="#b03a7a" text-anchor="end" font-weight="bold">AREF</text>
+<text x="472.0" y="667.0" font-size="9.5" fill="#5a6f8f" text-anchor="end">extRef → AREF</text>
+<rect x="480.0" y="712.0" width="150.0" height="24.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="488.0" y="728.0" font-size="10" fill="#666" text-anchor="start">B20-20</text>
+<text x="622.0" y="728.0" font-size="11.5" fill="#777777" text-anchor="end" font-weight="bold">VIN</text>
+<line x1="630.0" y1="724.0" x2="690.0" y2="724.0" stroke="#777777" stroke-width="2" stroke-linecap="butt"/>
+<circle cx="696.0" cy="724.0" r="6" fill="#fff" stroke="#777777" stroke-width="2"/>
+<circle cx="716.0" cy="724.0" r="6" fill="#fff" stroke="#777777" stroke-width="2"/>
+<text x="730.0" y="728.0" font-size="10.5" fill="#777777" text-anchor="start">W5/W6 wire pads</text>
+<text x="468.0" y="728.0" font-size="10.5" fill="#777777" text-anchor="end">VIN has no cable conductor and is never strapped onto an AUX line: wire pads only</text>
+<text x="24.0" y="768.0" font-size="11" fill="#666" text-anchor="start">STOP has no copper IN → OUT: the master rebuilds it (B20-8 in, B20-9 out). GND also on the shield tabs 19, 20.</text>
+<text x="24.0" y="786.0" font-size="11" fill="#666" text-anchor="start">3V3: JP1 links IN → OUT (cut it to take the cable out of the power path), JP2 taps the cable to the stack; W1/W2 3V3 and W3/W4 GND wire pads for the bypass.</text>
+<text x="24.0" y="804.0" font-size="11" fill="#666" text-anchor="start">IDC bus board: one 2×9 connector crimped mid-ribbon, same conductor order, no OUT connector and no JP1; STOP leaves the ribbon and uses a 2-pin link to the neighbour.</text>
+</svg>

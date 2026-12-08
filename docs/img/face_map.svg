@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="770" viewBox="0 0 1040 770" font-family="Helvetica, Arial, sans-serif">
+<rect width="1040" height="770" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">What the master does between its two faces</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">B20 (top receptacle, from the bus board) on the left, H20 (bottom header, to the HMI boards) on the right. Shown for a COM; the CTRL differences are listed below.</text>
+<text x="40.0" y="94.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">B20 — bus face</text>
+<text x="1000.0" y="94.0" font-size="13" fill="#222" text-anchor="end" font-weight="bold">H20 — HMI face</text>
+<rect x="190.0" y="80.0" width="660.0" height="610.0" rx="10" fill="#f6f6f6" fill-opacity="1.0" stroke="#dddddd" stroke-width="1.2"/>
+<text x="520.0" y="94.0" font-size="12" fill="#666" text-anchor="middle" font-weight="bold">master (COM)</text>
+<path d="M170.0,120.0 C520.0,120.0 520.0,316.0 870.0,316.0" fill="none" stroke="#777777" stroke-width="2"/>
+<path d="M170.0,120.0 C520.0,120.0 520.0,540.0 870.0,540.0" fill="none" stroke="#777777" stroke-width="2"/>
+<path d="M170.0,148.0 C520.0,148.0 520.0,344.0 870.0,344.0" fill="none" stroke="#777777" stroke-width="2"/>
+<path d="M170.0,428.0 C520.0,428.0 520.0,232.0 870.0,232.0" fill="none" stroke="#3f8f4f" stroke-width="2"/>
+<path d="M170.0,456.0 C520.0,456.0 520.0,204.0 870.0,204.0" fill="none" stroke="#3f8f4f" stroke-width="2"/>
+<path d="M170.0,484.0 C520.0,484.0 520.0,260.0 870.0,260.0" fill="none" stroke="#3f8f4f" stroke-width="2"/>
+<path d="M170.0,512.0 C520.0,512.0 520.0,372.0 870.0,372.0" fill="none" stroke="#b03a7a" stroke-width="2"/>
+<path d="M170.0,540.0 C520.0,540.0 520.0,456.0 870.0,456.0" fill="none" stroke="#5a6f8f" stroke-width="2"/>
+<path d="M170.0,568.0 C520.0,568.0 520.0,484.0 870.0,484.0" fill="none" stroke="#5a6f8f" stroke-width="2"/>
+<path d="M170.0,596.0 C520.0,596.0 520.0,512.0 870.0,512.0" fill="none" stroke="#5a6f8f" stroke-width="2"/>
+<path d="M170.0,624.0 C520.0,624.0 520.0,596.0 870.0,596.0" fill="none" stroke="#5a6f8f" stroke-width="2"/>
+<path d="M170.0,652.0 C520.0,652.0 520.0,568.0 870.0,568.0" fill="none" stroke="#777777" stroke-width="2"/>
+<rect x="240.0" y="170.0" width="150.0" height="124.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="2"/>
+<text x="315.0" y="236.0" font-size="11.5" fill="#7a4fb0" text-anchor="middle" font-weight="bold">address decoder</text>
+<line x1="170.0" y1="176.0" x2="240.0" y2="176.0" stroke="#7a4fb0" stroke-width="2" stroke-linecap="butt"/>
+<line x1="170.0" y1="204.0" x2="240.0" y2="204.0" stroke="#7a4fb0" stroke-width="2" stroke-linecap="butt"/>
+<line x1="170.0" y1="232.0" x2="240.0" y2="232.0" stroke="#7a4fb0" stroke-width="2" stroke-linecap="butt"/>
+<line x1="170.0" y1="260.0" x2="240.0" y2="260.0" stroke="#7a4fb0" stroke-width="2" stroke-linecap="butt"/>
+<line x1="170.0" y1="288.0" x2="240.0" y2="288.0" stroke="#7a4fb0" stroke-width="2" stroke-linecap="butt"/>
+<path d="M390.0,232.0 C630.0,232.0 630.0,176.0 870.0,176.0" fill="none" stroke="#7a4fb0" stroke-width="2.4"/>
+<rect x="396.0" y="209.0" width="82.4" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
+<text x="398.0" y="218.0" font-size="10" fill="#7a4fb0" text-anchor="start">CSB = (A == n)</text>
+<rect x="240.0" y="308.0" width="150.0" height="44.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="2"/>
+<text x="315.0" y="334.0" font-size="11.5" fill="#c0392b" text-anchor="middle" font-weight="bold">STOP: count, latch n</text>
+<line x1="170.0" y1="316.0" x2="240.0" y2="316.0" stroke="#c0392b" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="240.0,316.0 235.0,319.0 235.0,313.0" fill="#c0392b"/>
+<line x1="240.0" y1="344.0" x2="170.0" y2="344.0" stroke="#c0392b" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="170.0,344.0 175.0,341.0 175.0,347.0" fill="#c0392b"/>
+<rect x="240.0" y="364.0" width="150.0" height="44.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="2"/>
+<text x="315.0" y="390.0" font-size="11.5" fill="#2f74c0" text-anchor="middle" font-weight="bold">PCA9306, EN = ¬CSB</text>
+<line x1="170.0" y1="372.0" x2="240.0" y2="372.0" stroke="#2f74c0" stroke-width="2" stroke-linecap="butt"/>
+<line x1="170.0" y1="400.0" x2="240.0" y2="400.0" stroke="#2f74c0" stroke-width="2" stroke-linecap="butt"/>
+<path d="M390.0,372.0 C630.0,372.0 630.0,400.0 870.0,400.0" fill="none" stroke="#2f74c0" stroke-width="2"/>
+<path d="M390.0,400.0 C630.0,400.0 630.0,428.0 870.0,428.0" fill="none" stroke="#2f74c0" stroke-width="2"/>
+<circle cx="210.0" cy="372.0" r="4.5" fill="#fff" stroke="#2f74c0" stroke-width="2"/>
+<circle cx="210.0" cy="400.0" r="4.5" fill="#fff" stroke="#2f74c0" stroke-width="2"/>
+<text x="210.0" y="360.0" font-size="10" fill="#2f74c0" text-anchor="middle">client 0x08 + n</text>
+<polygon points="810,114 816,120 810,126 804,120" fill="#16927f"/>
+<line x1="816.0" y1="120.0" x2="870.0" y2="120.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="611.2" y="115.0" width="188.8" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
+<text x="798.0" y="124.0" font-size="10" fill="#16927f" text-anchor="end">GPIO, raised on general call 0x0A</text>
+<polygon points="810,142 816,148 810,154 804,148" fill="#d07a00"/>
+<line x1="816.0" y1="148.0" x2="870.0" y2="148.0" stroke="#d07a00" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="616.8" y="143.0" width="183.2" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
+<text x="798.0" y="152.0" font-size="10" fill="#d07a00" text-anchor="end">AUX3 jumper (COM) · timer (CTRL)</text>
+<line x1="810.0" y1="288.0" x2="870.0" y2="288.0" stroke="#16927f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="810.0,288.0 815.0,285.0 815.0,291.0" fill="#16927f"/>
+<rect x="616.8" y="283.0" width="183.2" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
+<text x="798.0" y="292.0" font-size="10" fill="#16927f" text-anchor="end">read by the master (opt. → AUX0)</text>
+<polygon points="810,618 816,624 810,630 804,624" fill="#5a6f8f"/>
+<line x1="816.0" y1="624.0" x2="870.0" y2="624.0" stroke="#5a6f8f" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="773.6" y="619.0" width="26.4" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
+<text x="798.0" y="628.0" font-size="10" fill="#5a6f8f" text-anchor="end">GPIO</text>
+<polygon points="810,646 816,652 810,658 804,652" fill="#5a6f8f"/>
+<line x1="816.0" y1="652.0" x2="870.0" y2="652.0" stroke="#5a6f8f" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="773.6" y="647.0" width="26.4" height="13.0" rx="2" fill="#ffffff" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
+<text x="798.0" y="656.0" font-size="10" fill="#5a6f8f" text-anchor="end">GPIO</text>
+<path d="M170.0,624.0 C487.0,624.0 487.0,148.0 804.0,148.0" fill="none" stroke="#d07a00" stroke-width="1.6" stroke-dasharray="4 3"/>
+<rect x="40.0" y="109.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="48.0" y="124.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">GND</text>
+<text x="162.0" y="124.0" font-size="10" fill="#666" text-anchor="end">1</text>
+<rect x="40.0" y="137.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="48.0" y="152.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">3V3</text>
+<text x="162.0" y="152.0" font-size="10" fill="#666" text-anchor="end">2</text>
+<rect x="40.0" y="165.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="48.0" y="180.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A0</text>
+<text x="162.0" y="180.0" font-size="10" fill="#666" text-anchor="end">3</text>
+<rect x="40.0" y="193.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="48.0" y="208.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A1</text>
+<text x="162.0" y="208.0" font-size="10" fill="#666" text-anchor="end">4</text>
+<rect x="40.0" y="221.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="48.0" y="236.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A2</text>
+<text x="162.0" y="236.0" font-size="10" fill="#666" text-anchor="end">5</text>
+<rect x="40.0" y="249.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="48.0" y="264.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A3</text>
+<text x="162.0" y="264.0" font-size="10" fill="#666" text-anchor="end">6</text>
+<rect x="40.0" y="277.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="48.0" y="292.0" font-size="11.5" fill="#7a4fb0" text-anchor="start" font-weight="bold">A4</text>
+<text x="162.0" y="292.0" font-size="10" fill="#666" text-anchor="end">7</text>
+<rect x="40.0" y="305.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.8"/>
+<text x="48.0" y="320.0" font-size="11.5" fill="#c0392b" text-anchor="start" font-weight="bold">STOP_IN</text>
+<text x="162.0" y="320.0" font-size="10" fill="#666" text-anchor="end">8</text>
+<rect x="40.0" y="333.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.8"/>
+<text x="48.0" y="348.0" font-size="11.5" fill="#c0392b" text-anchor="start" font-weight="bold">STOP_OUT</text>
+<text x="162.0" y="348.0" font-size="10" fill="#666" text-anchor="end">9</text>
+<rect x="40.0" y="361.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.8"/>
+<text x="48.0" y="376.0" font-size="11.5" fill="#2f74c0" text-anchor="start" font-weight="bold">SDA</text>
+<text x="162.0" y="376.0" font-size="10" fill="#666" text-anchor="end">10</text>
+<rect x="40.0" y="389.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.8"/>
+<text x="48.0" y="404.0" font-size="11.5" fill="#2f74c0" text-anchor="start" font-weight="bold">SCL</text>
+<text x="162.0" y="404.0" font-size="10" fill="#666" text-anchor="end">11</text>
+<rect x="40.0" y="417.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="48.0" y="432.0" font-size="11.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">SCLK</text>
+<text x="162.0" y="432.0" font-size="10" fill="#666" text-anchor="end">12</text>
+<rect x="40.0" y="445.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="48.0" y="460.0" font-size="11.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">PICO</text>
+<text x="162.0" y="460.0" font-size="10" fill="#666" text-anchor="end">13</text>
+<rect x="40.0" y="473.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="48.0" y="488.0" font-size="11.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">POCI</text>
+<text x="162.0" y="488.0" font-size="10" fill="#666" text-anchor="end">14</text>
+<rect x="40.0" y="501.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#b03a7a" stroke-width="1.8"/>
+<text x="48.0" y="516.0" font-size="11.5" fill="#b03a7a" text-anchor="start" font-weight="bold">AREF</text>
+<text x="162.0" y="516.0" font-size="10" fill="#666" text-anchor="end">15</text>
+<rect x="40.0" y="529.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="48.0" y="544.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">AUX0</text>
+<text x="162.0" y="544.0" font-size="10" fill="#666" text-anchor="end">16</text>
+<rect x="40.0" y="557.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="48.0" y="572.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">AUX1</text>
+<text x="162.0" y="572.0" font-size="10" fill="#666" text-anchor="end">17</text>
+<rect x="40.0" y="585.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="48.0" y="600.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">AUX2</text>
+<text x="162.0" y="600.0" font-size="10" fill="#666" text-anchor="end">18</text>
+<rect x="40.0" y="613.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="48.0" y="628.0" font-size="11.5" fill="#5a6f8f" text-anchor="start" font-weight="bold">AUX3</text>
+<text x="162.0" y="628.0" font-size="10" fill="#666" text-anchor="end">19</text>
+<rect x="40.0" y="641.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="48.0" y="656.0" font-size="11.5" fill="#777777" text-anchor="start" font-weight="bold">VIN</text>
+<text x="162.0" y="656.0" font-size="10" fill="#666" text-anchor="end">20</text>
+<rect x="870.0" y="109.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#16927f" stroke-width="1.8"/>
+<text x="878.0" y="124.0" font-size="10" fill="#666" text-anchor="start">1</text>
+<text x="992.0" y="124.0" font-size="11.5" fill="#16927f" text-anchor="end" font-weight="bold">START</text>
+<rect x="870.0" y="137.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#d07a00" stroke-width="1.8"/>
+<text x="878.0" y="152.0" font-size="10" fill="#666" text-anchor="start">2</text>
+<text x="992.0" y="152.0" font-size="11.5" fill="#d07a00" text-anchor="end" font-weight="bold">CLK</text>
+<rect x="870.0" y="165.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#7a4fb0" stroke-width="1.8"/>
+<text x="878.0" y="180.0" font-size="10" fill="#666" text-anchor="start">3</text>
+<text x="992.0" y="180.0" font-size="11.5" fill="#7a4fb0" text-anchor="end" font-weight="bold">CSB</text>
+<rect x="870.0" y="193.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="878.0" y="208.0" font-size="10" fill="#666" text-anchor="start">4</text>
+<text x="992.0" y="208.0" font-size="11.5" fill="#3f8f4f" text-anchor="end" font-weight="bold">PICO</text>
+<rect x="870.0" y="221.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="878.0" y="236.0" font-size="10" fill="#666" text-anchor="start">5</text>
+<text x="992.0" y="236.0" font-size="11.5" fill="#3f8f4f" text-anchor="end" font-weight="bold">SCLK</text>
+<rect x="870.0" y="249.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.8"/>
+<text x="878.0" y="264.0" font-size="10" fill="#666" text-anchor="start">6</text>
+<text x="992.0" y="264.0" font-size="11.5" fill="#3f8f4f" text-anchor="end" font-weight="bold">POCI</text>
+<rect x="870.0" y="277.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#16927f" stroke-width="1.8"/>
+<text x="878.0" y="292.0" font-size="10" fill="#666" text-anchor="start">7</text>
+<text x="992.0" y="292.0" font-size="11.5" fill="#16927f" text-anchor="end" font-weight="bold">DRDY</text>
+<rect x="870.0" y="305.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="878.0" y="320.0" font-size="10" fill="#666" text-anchor="start">8</text>
+<text x="992.0" y="320.0" font-size="11.5" fill="#777777" text-anchor="end" font-weight="bold">GND</text>
+<rect x="870.0" y="333.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="878.0" y="348.0" font-size="10" fill="#666" text-anchor="start">9</text>
+<text x="992.0" y="348.0" font-size="11.5" fill="#777777" text-anchor="end" font-weight="bold">3V3</text>
+<rect x="870.0" y="361.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#b03a7a" stroke-width="1.8"/>
+<text x="878.0" y="376.0" font-size="10" fill="#666" text-anchor="start">10</text>
+<text x="992.0" y="376.0" font-size="11.5" fill="#b03a7a" text-anchor="end" font-weight="bold">AREF</text>
+<rect x="870.0" y="389.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.8"/>
+<text x="878.0" y="404.0" font-size="10" fill="#666" text-anchor="start">11</text>
+<text x="992.0" y="404.0" font-size="11.5" fill="#2f74c0" text-anchor="end" font-weight="bold">SDA_L</text>
+<rect x="870.0" y="417.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.8"/>
+<text x="878.0" y="432.0" font-size="10" fill="#666" text-anchor="start">12</text>
+<text x="992.0" y="432.0" font-size="11.5" fill="#2f74c0" text-anchor="end" font-weight="bold">SCL_L</text>
+<rect x="870.0" y="445.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="878.0" y="460.0" font-size="10" fill="#666" text-anchor="start">13</text>
+<text x="992.0" y="460.0" font-size="11.5" fill="#5a6f8f" text-anchor="end" font-weight="bold">AUX0</text>
+<rect x="870.0" y="473.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="878.0" y="488.0" font-size="10" fill="#666" text-anchor="start">14</text>
+<text x="992.0" y="488.0" font-size="11.5" fill="#5a6f8f" text-anchor="end" font-weight="bold">AUX1</text>
+<rect x="870.0" y="501.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="878.0" y="516.0" font-size="10" fill="#666" text-anchor="start">15</text>
+<text x="992.0" y="516.0" font-size="11.5" fill="#5a6f8f" text-anchor="end" font-weight="bold">AUX2</text>
+<rect x="870.0" y="529.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="878.0" y="544.0" font-size="10" fill="#666" text-anchor="start">16</text>
+<text x="992.0" y="544.0" font-size="11.5" fill="#777777" text-anchor="end" font-weight="bold">GND</text>
+<rect x="870.0" y="557.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#777777" stroke-width="1.8"/>
+<text x="878.0" y="572.0" font-size="10" fill="#666" text-anchor="start">17</text>
+<text x="992.0" y="572.0" font-size="11.5" fill="#777777" text-anchor="end" font-weight="bold">VIN</text>
+<rect x="870.0" y="585.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="878.0" y="600.0" font-size="10" fill="#666" text-anchor="start">18</text>
+<text x="992.0" y="600.0" font-size="11.5" fill="#5a6f8f" text-anchor="end" font-weight="bold">AUX3</text>
+<rect x="870.0" y="613.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="878.0" y="628.0" font-size="10" fill="#666" text-anchor="start">19</text>
+<text x="992.0" y="628.0" font-size="11.5" fill="#5a6f8f" text-anchor="end" font-weight="bold">AUX6</text>
+<rect x="870.0" y="641.0" width="130.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#5a6f8f" stroke-width="1.8"/>
+<text x="878.0" y="656.0" font-size="10" fill="#666" text-anchor="start">20</text>
+<text x="992.0" y="656.0" font-size="11.5" fill="#5a6f8f" text-anchor="end" font-weight="bold">AUX7</text>
+<text x="24.0" y="702.0" font-size="11" fill="#666" text-anchor="start">Plain curves: copper pass-through (GND reaches two H20 pins). Boxes: logic on the master. Diamonds: lines that start on the master. Dashed: COM jumper AUX3 → CLK (open by default).</text>
+<text x="24.0" y="720.0" font-size="11" fill="#666" text-anchor="start">On a CTRL: A0…A4 and STOP_OUT are outputs (STOP_IN read as the bus 3V3 sense), SDA_L/SCL_L come from its second, private I²C bus, and CSB, CLK come from its GPIO / timer.</text>
+</svg>
