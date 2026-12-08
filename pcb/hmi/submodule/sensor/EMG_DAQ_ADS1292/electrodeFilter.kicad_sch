@@ -1279,7 +1279,7 @@
 		)
 		(uuid "0d6f186e-9382-437c-b888-1fb082a3490a")
 	)
-	(label "GNDA"
+	(label "GND"
 		(at 165.1 119.38 0)
 		(effects
 			(font
@@ -1289,7 +1289,7 @@
 		)
 		(uuid "62483deb-dbaa-4871-bb94-c89320cd62a7")
 	)
-	(label "GNDA"
+	(label "GND"
 		(at 167.64 90.17 180)
 		(effects
 			(font

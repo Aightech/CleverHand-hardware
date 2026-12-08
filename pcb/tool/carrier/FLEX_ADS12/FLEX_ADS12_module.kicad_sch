@@ -2649,19 +2649,19 @@
 		)
 		(uuid "d24b84a2-1166-4444-a33e-ab3d7b9e9e9a")
 	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 119.38 45.72 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0b60f58a-7a5f-44cf-b532-a92634d75d8c")
-		(property "Reference" "#PWR213"
-			(at 119.38 52.07 0)
+	(global_label "VLED"
+		(shape input)
+		(at 119.38 45.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "246d7940-0ea7-448a-8dc9-986e0eeb17eb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2669,101 +2669,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 125.73 45.72 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 119.38 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 119.38 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 119.38 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e6069e6d-5133-4f0d-ad41-5df2660d4d06")
-		)
-		(instances
-			(project "FLEX_ADS12"
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e/0412f6a2-b886-546a-b350-aa27be383679"
-					(reference "#PWR213")
-					(unit 1)
-				)
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e/042b19d9-974a-51d2-8c18-d495b5ced574"
-					(reference "#PWR413")
-					(unit 1)
-				)
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e/18ef12bf-6162-594a-8471-bd3a704ef9fd"
-					(reference "#PWR1213")
-					(unit 1)
-				)
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e/4bfe2acb-134f-5ddd-a9a3-e1d9bc6145ae"
-					(reference "#PWR313")
-					(unit 1)
-				)
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e/5a46b542-77b4-5363-b611-9847d74531a9"
-					(reference "#PWR813")
-					(unit 1)
-				)
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e/61c40e57-d86d-595d-b694-90ba76c4f2dc"
-					(reference "#PWR1313")
-					(unit 1)
-				)
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e/6d4d5c65-590f-53d0-ad23-f8d00ce4fb8b"
-					(reference "#PWR613")
-					(unit 1)
-				)
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e/7d2b4607-704d-5e1b-88f7-6869d55bbd53"
-					(reference "#PWR513")
-					(unit 1)
-				)
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e/8a32e3e5-b67d-5985-986a-5ed9d421860c"
-					(reference "#PWR1113")
-					(unit 1)
-				)
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e/b7e93da4-c80c-508d-a679-219a91529a23"
-					(reference "#PWR1013")
-					(unit 1)
-				)
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e/ce37611a-fa02-54cf-bc33-39982d3369ee"
-					(reference "#PWR913")
-					(unit 1)
-				)
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e/d364d345-1734-57b8-adb6-48c00e9fd55d"
-					(reference "#PWR713")
-					(unit 1)
-				)
+				(justify left)
 			)
 		)
 	)

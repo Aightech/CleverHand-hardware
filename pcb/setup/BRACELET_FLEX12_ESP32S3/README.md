@@ -1,6 +1,6 @@
 # BRACELET_FLEX12_ESP32S3 — flex bracelet, 12 × ADS1292 + ESP32-S3
 
-> **Status (2026-12-08):** draft setup, boards released but not yet ordered. The open points before the order are listed under [Before ordering](#before-ordering).
+> **Status (2026-12-08):** boards reviewed and released (`FLEX_ADS12-v0.2`, `CTRL_ESP32S3-v0.2`, `EMG_DAQ_ADS1292-v1.1`), ready to order; see [Before ordering](#before-ordering).
 
 Forearm bracelet of 12 EMG sensing modules (24 channels) on the `FLEX_ADS12` flex carrier, read by one `CTRL_ESP32S3` plugged on the carrier's tab. This is the "flex array" of the [v3 target setups](../../../docs/v3_iteration.md#target-setups-2026-11).
 
@@ -14,11 +14,12 @@ Without the IDC headers and the module test pins:
 
 | Board | Release | Qty | Mates on | Assembly options for this setup |
 | --- | --- | :-: | --- | --- |
-| [`FLEX_ADS12`](../../tool/carrier/FLEX_ADS12) | `FLEX_ADS12-v0.1` | 1 | — | `R2` fitted (oscillator on `CLK`), `R3`, `R4` DNP (as released) |
-| [`CTRL_ESP32S3`](../../controller/node/CTRL_ESP32S3) | `CTRL_ESP32S3-v0.1` | 1 | its `CN2` (bottom, H20) on the flex `CN1` (top of the tab) | as released |
-| [`EMG_DAQ_ADS1292`](../../hmi/submodule/sensor/EMG_DAQ_ADS1292) | `EMG_DAQ_ADS1292-v1.0` | 12 | its `CN1` (top, H20) on the flex `CN2`…`CN13` (bottom face) | **external clock: fit `R24` + `R14`, remove `R4`** (not the v1.0 default); RLD: own RLD per module (`R10` fitted, `R23` open, default) or shared RLD (`R23` on all, `R10` on module 1 only) |
+| [`FLEX_ADS12`](../../tool/carrier/FLEX_ADS12) | `FLEX_ADS12-v0.2` | 1 | — | `R2` fitted (oscillator on `CLK`), `R3`, `R4` DNP, `JP1` 1–2 (LEDs on `+3.3V`) (as released) |
+| [`CTRL_ESP32S3`](../../controller/node/CTRL_ESP32S3) | `CTRL_ESP32S3-v0.2` | 1 | its `CN2` (bottom, H20) on the flex `CN1` (top of the tab) | as released |
+| [`EMG_DAQ_ADS1292`](../../hmi/submodule/sensor/EMG_DAQ_ADS1292) | `EMG_DAQ_ADS1292-v1.1` | 12 | its `CN1` (top, H20) on the flex `CN2`…`CN13` (bottom face) | **first order: default BOM (internal clock, `R4` fitted)**; switch to the external clock by hand after the first tests (remove `R4`, fit `R24`, 0201 10k C106225; `R14` is already fitted); RLD: own RLD per module (`R10` fitted, `R23` open, default) or shared RLD (`R23` on all, `R10` on module 1 only) |
 
-The module option matters: only module 1's `DRDY` reaches the CTRL, so the 12 ADCs must run from the flex oscillator. With the v1.0 default (`R4`, internal clock) each module drifts on its own oscillator and the reads of modules 2–12 tear (see [synchronous sampling](../../../docs/v3_iteration.md#target-setups-2026-11)).
+**Clock plan (decided 2026-12-08).** Only module 1's `DRDY` reaches the CTRL, so for synchronous sampling the 12 ADCs must run from the flex oscillator (the `_extclk` BOM of the module release: `R24` fitted, `R4` removed). The first order keeps the default internal clock so that every module can first be tested on its own: the modules then run at the same nominal rate but drift apart (each internal oscillator has its own tolerance), and reads of modules 2–12 timed on module 1's `DRDY` can occasionally tear (see [synchronous sampling](../../../docs/v3_iteration.md#target-setups-2026-11)). Once the modules work, rework them to the external clock (remove `R4`, fit `R24`) and switch the firmware settings (step 5). The flex oscillator stays fitted in both cases: with `CLK_EN` = 0 the modules' `CLK` pins are inputs and do not fight it.
+
 
 ## 3D model
 
@@ -63,7 +64,7 @@ DF40 pad *k* mates pad *k* at every joint. On the flex `CN1` (CTRL side):
 | 9 | `+3.3V` | `+3.3V`, modules, decoders, oscillator, LEDs | 19 | `AUX6` (GPIO40) | `LED_D1`, LED chain in |
 | 10 | `AREF` | off (`R4` DNP) | 20 | `AUX7` (GPIO41) | — |
 
-The GPIO numbers are the ones of the routed schematic and PCB of `CTRL_ESP32S3-v0.1` (checked on the netlist 2026-12-08); the pin map in the CTRL README is older and differs.
+The GPIO numbers are the ones of the routed schematic and PCB of `CTRL_ESP32S3-v0.2` (checked on the netlist 2026-12-08); the CTRL README uses the same map.
 
 Module *k* gets `CS`*k* from the decoders: `DEC_SEL` = 0 enables `U1` (`Y0`…`Y6` → `CS1`…`CS7`), `DEC_SEL` = 1 enables `U2` (`Y0`…`Y4` → `CS8`…`CS12`), both only while `CSB` is low.
 
@@ -78,13 +79,13 @@ Module *k* gets `CS`*k* from the decoders: `DEC_SEL` = 0 enables `U1` (`Y0`…`Y
 2. **Select a module** by writing `DEC_SEL` and `DEC_C B A` while `CSB` is high, then pulling `CSB` low (an ESP-IDF `pre_cb` on the SPI transaction can write the address). Never change the address while `CSB` is low: the decoder outputs glitch.
 3. **Power-up.** Wait ≥ 200 ms (ADS1292 power-on reset, 2¹⁸ clock periods at 2 MHz is 131 ms). `PWDN`/`RESET` is tied high on the module, so reset each module with the `RESET` opcode (0x06), then `SDATAC` (0x11): the ADS1292 powers up in continuous-read mode. Keep 4 clock periods (2 µs) between the bytes of a command.
 4. **Enumerate.** For *k* = 1…12, read `ID` (`RREG` 0x20 0x00) and expect 0x73 (ADS1292R). An empty slot reads a floating `POCI`: treat any other value as absent.
-5. **Configure each present module** (one module at a time: the decoder selects one): `CONFIG2` with `PDB_REFBUF` = 1 and `CLK_EN` = 0, `LOFF_STAT.CLK_DIV` = 1 (external 2 MHz class clock), `CONFIG1` data rate, `CH1SET`/`CH2SET` gain and mux, `RLD_SENS` (own RLD on every module, or the leader / follower split of the shared RLD), `RESP` off, `GPIO` = 0x00 (both GPIOs as outputs, they are not connected).
-6. **Start.** Send `RDATAC` (0x10) to every module, then raise `START`: all modules convert in step on the shared clock, and module 1's `DRDY` marks every sample.
+5. **Configure each present module** (one module at a time: the decoder selects one): `CONFIG2` with `PDB_REFBUF` = 1 and `CLK_EN` = 0, `CLK_EN` = 0 in every build (the shared `CLK` line is driven by the flex oscillator), `LOFF_STAT.CLK_DIV` = 0 with the internal 512 kHz clock (first order) or 1 with the external 2.048 MHz clock (after the rework), `CONFIG1` data rate, `CH1SET`/`CH2SET` gain and mux, `RLD_SENS` (own RLD on every module, or the leader / follower split of the shared RLD), `RESP` off, `GPIO` = 0x00 (both GPIOs as outputs, they are not connected).
+6. **Start.** Send `RDATAC` (0x10) to every module, then raise `START`: all modules convert in step on the shared clock, and module 1's `DRDY` marks every sample. With the internal clock (first order) the modules start together but drift apart: only module 1's `DRDY` is wired, so expect a slowly varying lag and occasional torn reads on modules 2–12 (re-sync by toggling `START` now and then).
 7. **Read.** On each `DRDY` falling edge, read 9 bytes (24-bit status + 2 × 24-bit channels) from every present module in turn, `CSB` high between modules. 12 × 72 bits at 4 MHz `SCLK` is about 220 µs plus about 2 µs per module of address set-up: fits 1 kSPS (period about 1 ms), tight at 2 kSPS. Keep `SCLK` ≤ 4 MHz: each SPI line carries about 0.7 m of flex copper and 12 loads. Check the status header (top nibble 0xC) and the lead-off bits.
-8. **Rates.** With the 2.000 MHz oscillator of the v0.1 BOM every data rate is 0.977 × nominal (500 SPS → 488.3 SPS); a 2.048 MHz part gives the nominal rates.
+8. **Rates.** The flex oscillator is 2.048 MHz (v0.2 BOM), so with the external clock every data rate is nominal (500 SPS exactly). With the internal clock (first order) each module runs at its own oscillator's rate, within its tolerance.
 9. **Stream.** 24 channels × 24 bits × 1 kSPS ≈ 0.6 Mbit/s: Wi-Fi (TCP or UDP) or USB; BLE only at reduced rate or resolution.
 10. **Fallback.** If module 1 is absent there is no `DRDY`: run the reads from a timer synchronised to the data rate, or move a populated module to slot 1.
-11. **LEDs.** WS2812 protocol on GPIO40, 12 LEDs, module order. Keep the brightness low (≤ 10 %): the LEDs run from `+3.3V` (below the WS2812E's 3.7 V rating) and share the supply of the ADCs.
+11. **LEDs.** WS2812 protocol on GPIO40, 12 LEDs, module order. **Current rule:** either one LED on at a time (up to full brightness) or all LEDs at ≤ 10 % on every colour channel, never several bright LEDs at once (≤ 50 mA in total; enforce it in the LED driver, not in the callers). The LEDs run from the `+3.3V` of the ADCs, through one DF40 contact and thin flex tracks, and below the WS2812E's 3.7 V rating (see the FLEX_ADS12 README). With the flex's `VLED` option on an external supply (`JP1` 2–3, `TP1`/`TP2`), the LEDs leave the ADC supply and the rule can relax to what that supply carries.
 12. **Power.** As for the CTRL alone: set the BQ25180 charge current (default 10 mA) and service or disable its I²C watchdog; enable pull-ups on `CHG_INT_N` (GPIO17) and `GG_ALRT_N` (GPIO21).
 
 ## Assembly
@@ -96,8 +97,11 @@ Module *k* gets `CS`*k* from the decoders: `DEC_SEL` = 0 enables `U1` (`Y0`…`Y
 
 ## Before ordering
 
-From the 2026-12-08 review of the three boards (details in each board's release notes and README):
+Reviewed on 2026-12-08 (`FLEX_ADS12-v0.2`, `EMG_DAQ_ADS1292-v1.1`, `CTRL_ESP32S3-v0.2`): ERC 0 errors and DRC 0 violations / 0 unconnected on all three, every LCSC part in stock, the DF40 pin maps match pin for pin between the CTRL, the flex and the modules. Fixed since the first review: the module BOM parts (`R8`/`R9` 200k C270357, `R12`/`R13` 51k C473471, `R14` 0603 C21189, `C2`/`C3` C52923, `C4`/`C23` C15525, `C8`/`C9` C66943) and edge clearance, the CTRL LDO (`U6` TPS74633PQWDRBRQ1, C2846784, replacing the out-of-stock WSON-6), `R3`/`R4` 22 Ω, `R16`/`R17`, crystal caps 12 pF, the flex oscillator (2.048 MHz C41371104, `R2` 33 Ω) and the `VLED` LED supply option.
 
-- **Modules:** order the 12 with the external-clock option (`R24` fitted, `R4` removed). Fix the BOM: `C2`, `C3`, `C4`, `C23` have no LCSC part (the 10 µF on `C4`/`C23` are the LDO output capacitors), `R8`/`R9` (200k) and `R12`/`R13` (50k) carry a 100k part (C270364), `R14` is a 0603 footprint with a 0201 part, `C8`/`C9` (C161470) are out of stock.
-- **CTRL:** `U4` (TPS74633, C2876216) is out of stock at JLC and LCSC; `R3`/`R4` carry a 0 Ω part (C106227) for 22 Ω; `R16`, `R17` have no LCSC part. Order with the JLC04081H-3313 stackup.
-- **Flex:** `Y1` (C2599577) is 2.000 MHz, the 2.048 MHz part is C2599580 (low stock); `R2` 0 Ω drives about 100–150 pF of `CLK` line, a 22–33 Ω gives damping; the WS2812E LEDs are rated from 3.7 V and run at 3.3 V; IDC headers and inserts have no LCSC part (hand-fit); specify the stiffeners (drawn on `Cmts.User`) and two-sided assembly.
+When ordering:
+
+- **Modules (×12):** default BOM / CPL of `EMG_DAQ_ADS1292-v1.1` (internal clock, see the clock plan above).
+- **CTRL:** order with the JLC04081H-3313 stackup; parts on both faces (two-sided assembly). `AE1` (trace antenna), `J3`…`J6` and `TP1`…`TP5` have no LCSC part on purpose (copper only): JLC lists them as unmatched.
+- **Flex:** specify the stiffeners (drawn on `Cmts.User`) and two-sided assembly; IDC headers and inserts are hand-fitted ([connectors to buy](../../tool/carrier/FLEX_ADS12/README.md#connectors-to-buy-hand-fitted)). The WS2812E LEDs are rated from 3.7 V and run at 3.3 V by default (expect weak blue/green; see the LED current rule), or from an external 3.7–4.4 V on the `VLED` pads (`JP1` 2–3).
+- **All:** check the part rotations in JLC's placement preview, in particular the CTRL `U6` and `U1` (both on the back) and the flex `Y1`.

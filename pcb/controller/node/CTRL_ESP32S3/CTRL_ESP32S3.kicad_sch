@@ -2801,7 +2801,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "00_lcsc:TPS74633PQWDRVRQ1"
+		(symbol "00_lcsc:TPS74633PQWDRBRQ1"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2817,8 +2817,8 @@
 					)
 				)
 			)
-			(property "Value" "TPS74633PQWDRVRQ1"
-				(at 0 -7.62 0)
+			(property "Value" "TPS74633PQWDRBRQ1"
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2827,8 +2827,8 @@
 					)
 				)
 			)
-			(property "Footprint" "00_lcsc:WSON-6_L2.0-W2.0-P0.65-TL-EP"
-				(at 0 -10.16 0)
+			(property "Footprint" "00_lcsc:WSON-8_L3.0-W3.0-P0.65-TL-EP"
+				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2838,8 +2838,8 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
-				(at 0 0 0)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/C2846784.pdf"
+				(at 0 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2860,8 +2860,8 @@
 					)
 				)
 			)
-			(property "LCSC Part" "C2876216"
-				(at 0 -12.7 0)
+			(property "Manufacturer" "TI(德州仪器)"
+				(at 0 -17.78 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2871,10 +2871,43 @@
 					)
 				)
 			)
-			(symbol "TPS74633PQWDRVRQ1_0_1"
+			(property "MPN" "TPS74633PQWDRBRQ1"
+				(at 0 -20.32 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC Part" "C2846784"
+				(at 0 -22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Linear Voltage Regulators (LDO)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TPS74633PQWDRBRQ1_0_1"
 				(rectangle
-					(start -7.62 7.62)
-					(end 5.08 -5.08)
+					(start -6.35 7.62)
+					(end 6.35 -7.62)
 					(stroke
 						(width 0)
 						(type default)
@@ -2884,7 +2917,7 @@
 					)
 				)
 				(circle
-					(center -6.35 6.35)
+					(center -5.08 3.81)
 					(radius 0.38)
 					(stroke
 						(width 0)
@@ -2894,8 +2927,8 @@
 						(type none)
 					)
 				)
-				(pin power_out line
-					(at -10.16 2.54 0)
+				(pin unspecified line
+					(at -8.89 2.54 0)
 					(length 2.54)
 					(name "OUT"
 						(effects
@@ -2912,8 +2945,8 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at -10.16 0 0)
+				(pin unspecified line
+					(at -8.89 0 0)
 					(length 2.54)
 					(name "NC"
 						(effects
@@ -2930,10 +2963,10 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at -10.16 -2.54 0)
+				(pin unspecified line
+					(at -8.89 -2.54 0)
 					(length 2.54)
-					(name "GND"
+					(name "NC"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2948,10 +2981,10 @@
 						)
 					)
 				)
-				(pin input line
-					(at 7.62 -2.54 180)
+				(pin unspecified line
+					(at -8.89 -5.08 0)
 					(length 2.54)
-					(name "EN"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2966,10 +2999,10 @@
 						)
 					)
 				)
-				(pin output line
-					(at 7.62 0 180)
+				(pin unspecified line
+					(at 8.89 -5.08 180)
 					(length 2.54)
-					(name "PG"
+					(name "EN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2984,10 +3017,10 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 7.62 2.54 180)
+				(pin unspecified line
+					(at 8.89 -2.54 180)
 					(length 2.54)
-					(name "IN"
+					(name "PG"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3002,8 +3035,44 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 7.62 5.08 180)
+				(pin unspecified line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 8.89 5.08 180)
 					(length 2.54)
 					(name "EP"
 						(effects
@@ -3012,7 +3081,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "9"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -6624,7 +6693,7 @@
 	(text_box "Battery charger - BQ25180"
 		(exclude_from_sim no)
 		(at 14.54 82 0)
-		(size 55.31 32.3)
+		(size 55.31 32.935)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0.3)
@@ -6871,6 +6940,18 @@
 		(uuid "2a8d1c40-2823-41a1-9889-135352243af3")
 	)
 	(junction
+		(at 25.4 54.61)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3c1fe8eb-e0b1-4930-894e-46c33b44271c")
+	)
+	(junction
+		(at 21.59 104.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4363ffe4-67d5-4abf-9b0e-db484e73a1d9")
+	)
+	(junction
 		(at 171.45 97.79)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6889,10 +6970,10 @@
 		(uuid "68d2bf0d-5b94-4d7c-b432-3321e461e930")
 	)
 	(junction
-		(at 86.36 29.21)
+		(at 21.59 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "68e4d14e-6a56-411f-b4c4-5c48cad394ce")
+		(uuid "740bc7a2-744e-49ca-9e34-7d458241ce6e")
 	)
 	(junction
 		(at 88.9 135.89)
@@ -6925,6 +7006,12 @@
 		(uuid "a64045a2-e3c7-4321-be32-7d679a643628")
 	)
 	(junction
+		(at 88.9 29.21)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "abb56eea-a8a4-48c8-8373-6761d7a91170")
+	)
+	(junction
 		(at 113.03 29.21)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6941,12 +7028,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c4cd9c1e-79e7-4787-9c3e-d34ea0968fd2")
-	)
-	(junction
-		(at 21.59 101.6)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cbadbbcc-97fa-4bd4-bca4-abb8f267fb1f")
 	)
 	(junction
 		(at 175.26 113.03)
@@ -7025,6 +7106,10 @@
 		(uuid "758a2159-ee47-447e-a555-1f16c20009ec")
 	)
 	(no_connect
+		(at 90.17 34.29)
+		(uuid "8410e152-e21f-4b22-b288-eb958f53bc58")
+	)
+	(no_connect
 		(at 40.64 49.53)
 		(uuid "87d32dbd-3f93-4780-ab53-d1774e863027")
 	)
@@ -7047,6 +7132,10 @@
 	(no_connect
 		(at 157.48 135.89)
 		(uuid "c725f215-d57d-406c-801e-ccaa8cd40415")
+	)
+	(no_connect
+		(at 107.95 34.29)
+		(uuid "ca319c5e-9409-4703-92f2-f0f3f31fbff3")
 	)
 	(no_connect
 		(at 157.48 153.67)
@@ -7119,16 +7208,6 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 29.21) (xy 109.22 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "087babec-75cd-4467-a0f6-04223b8f5f09")
-	)
-	(wire
-		(pts
 			(xy 111.76 92.71) (xy 111.76 90.17)
 		)
 		(stroke
@@ -7187,6 +7266,16 @@
 			(type default)
 		)
 		(uuid "10f671be-d783-42fb-9b88-2c85568a3501")
+	)
+	(wire
+		(pts
+			(xy 109.22 29.21) (xy 109.22 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "122d7b8e-c17e-4ea7-943b-f4702a04d3c6")
 	)
 	(wire
 		(pts
@@ -7772,6 +7861,16 @@
 	)
 	(wire
 		(pts
+			(xy 21.59 104.14) (xy 21.59 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "589de883-14ba-4bee-a28d-d884ccd4936b")
+	)
+	(wire
+		(pts
 			(xy 222.25 78.74) (xy 219.71 78.74)
 		)
 		(stroke
@@ -7812,16 +7911,6 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 34.29) (xy 107.95 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5cd0fab7-45c5-4625-9dbb-aff305a58d89")
-	)
-	(wire
-		(pts
 			(xy 157.48 128.27) (xy 160.02 128.27)
 		)
 		(stroke
@@ -7832,7 +7921,7 @@
 	)
 	(wire
 		(pts
-			(xy 26.67 101.6) (xy 20.32 101.6)
+			(xy 21.59 101.6) (xy 20.32 101.6)
 		)
 		(stroke
 			(width 0)
@@ -8051,6 +8140,16 @@
 			(type default)
 		)
 		(uuid "770f82e8-5d2f-432a-82cd-ac6864103e30")
+	)
+	(wire
+		(pts
+			(xy 20.32 104.14) (xy 21.59 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "773ce1cb-51c3-46d6-82b4-e060e20fe4ad")
 	)
 	(wire
 		(pts
@@ -8545,6 +8644,16 @@
 	)
 	(wire
 		(pts
+			(xy 21.59 101.6) (xy 26.67 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b96004e2-c5ab-4fe8-a7c9-af0a5c5490b2")
+	)
+	(wire
+		(pts
 			(xy 38.1 35.56) (xy 38.1 36.83)
 		)
 		(stroke
@@ -8606,6 +8715,16 @@
 	)
 	(wire
 		(pts
+			(xy 109.22 36.83) (xy 107.95 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcbbca85-7676-45c3-8316-165e01eebe01")
+	)
+	(wire
+		(pts
 			(xy 157.48 105.41) (xy 160.02 105.41)
 		)
 		(stroke
@@ -8633,6 +8752,16 @@
 			(type default)
 		)
 		(uuid "bec139a8-8902-491a-9745-5e920bdce505")
+	)
+	(wire
+		(pts
+			(xy 88.9 29.21) (xy 86.36 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf0839b3-74bb-4b6d-9358-411e8e4e30eb")
 	)
 	(wire
 		(pts
@@ -8767,7 +8896,7 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 29.21) (xy 86.36 29.21)
+			(xy 90.17 29.21) (xy 88.9 29.21)
 		)
 		(stroke
 			(width 0)
@@ -8827,6 +8956,16 @@
 	)
 	(wire
 		(pts
+			(xy 20.32 104.14) (xy 20.32 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd12a317-c6c5-4e10-a423-8386f24e62b7")
+	)
+	(wire
+		(pts
 			(xy 114.3 133.35) (xy 111.76 133.35)
 		)
 		(stroke
@@ -8854,6 +8993,16 @@
 			(type default)
 		)
 		(uuid "df5726b2-aadc-4821-9498-87ae08bc92f5")
+	)
+	(wire
+		(pts
+			(xy 88.9 24.13) (xy 88.9 29.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2443636-f7ba-4ad3-90f2-9a310ecd4d98")
 	)
 	(wire
 		(pts
@@ -9015,6 +9164,16 @@
 			(type default)
 		)
 		(uuid "f36311c1-33f0-4ec8-8b4e-67b60704e79c")
+	)
+	(wire
+		(pts
+			(xy 49.53 93.98) (xy 49.53 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4c1d2ab-d54a-493a-845f-14d1b93ba064")
 	)
 	(polyline
 		(pts
@@ -12011,6 +12170,18 @@
 				)
 			)
 		)
+		(property "LCSC" "C270364"
+			(at 238.76 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "1"
 			(uuid "9c2e2e30-fe79-43b4-b619-a94e61aa94ad")
 		)
@@ -12021,6 +12192,83 @@
 			(project "CTRL_ESP32S3"
 				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
 					(reference "R17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_01x01_Pin")
+		(at 15.24 105.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "0ef36e55-0143-405c-9caf-9e65092836b9")
+		(property "Reference" "J9"
+			(at 16.51 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x01_Pin"
+			(at 15.875 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Wire:SolderWirePad_1x01_SMD_1.5x3mm"
+			(at 15.24 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 15.24 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated"
+			(at 15.24 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "893ca1dd-2db0-4f75-89e1-f192925a0b46")
+		)
+		(instances
+			(project "CTRL_ESP32S3"
+				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
+					(reference "J9")
 					(unit 1)
 				)
 			)
@@ -12172,6 +12420,140 @@
 			(project "CTRL_ESP32S3"
 				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
 					(reference "#PWR078")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "00_lcsc:TPS74633PQWDRBRQ1")
+		(at 99.06 31.75 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "16df19d4-6a74-4858-90bd-16772d7dc4b7")
+		(property "Reference" "U6"
+			(at 99.06 20.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TPS74633PQWDRBRQ1"
+			(at 101.6 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "00_lcsc:WSON-8_L3.0-W3.0-P0.65-TL-EP"
+			(at 99.06 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2846784.pdf"
+			(at 99.06 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 99.06 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TI(德州仪器)"
+			(at 99.06 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS74633PQWDRBRQ1"
+			(at 99.06 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C2846784"
+			(at 99.06 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "6"
+			(uuid "5c8bcf5d-31cb-4931-84b5-2a7d819aa90a")
+		)
+		(pin "1"
+			(uuid "d6b6da99-89fd-4512-87e5-6b417130ad6c")
+		)
+		(pin "4"
+			(uuid "8bfeeb12-5f91-4f78-a3b1-42d6ea810107")
+		)
+		(pin "5"
+			(uuid "49de6d30-b575-49fa-a8a6-4f0b83ea9ff8")
+		)
+		(pin "3"
+			(uuid "22f95fe7-162a-43d3-af29-6f0da9c0171a")
+		)
+		(pin "2"
+			(uuid "9b0f1b81-f2fc-43ed-b81e-0014cdb8a5e7")
+		)
+		(pin "9"
+			(uuid "a3cbb0de-6915-4c0b-807e-e999d3246abf")
+		)
+		(pin "8"
+			(uuid "4a507d45-9688-4bc8-a003-7bd1a6e2bb6a")
+		)
+		(pin "7"
+			(uuid "70e6dc2e-b025-4238-ba69-06533b18e87f")
+		)
+		(instances
+			(project "CTRL_ESP32S3"
+				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
+					(reference "U6")
 					(unit 1)
 				)
 			)
@@ -12979,80 +13361,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 90.17 34.29 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "22d323eb-93f8-4486-a10e-add35c844539")
-		(property "Reference" "#PWR031"
-			(at 90.17 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.26 1.26)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 90.424 38.354 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.26 1.26)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 90.17 34.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 90.17 34.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 90.17 34.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8bcccc35-a21d-4749-b679-6005c1725b44")
-		)
-		(instances
-			(project "CTRL_ESP32S3"
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
-					(reference "#PWR031")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 66.04 102.87 0)
 		(unit 1)
@@ -13748,7 +14056,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 21.59 105.41 0)
+		(at 21.59 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13758,7 +14066,7 @@
 		(dnp no)
 		(uuid "33a052e0-34b1-4260-997e-bf7cec805192")
 		(property "Reference" "C2"
-			(at 19.05 104.902 0)
+			(at 19.05 107.442 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13769,7 +14077,7 @@
 			)
 		)
 		(property "Value" "10uF"
-			(at 21.082 107.442 0)
+			(at 21.082 109.982 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13780,7 +14088,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 21.59 105.41 0)
+			(at 21.59 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13792,7 +14100,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 21.59 105.41 0)
+			(at 21.59 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13804,7 +14112,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 21.59 105.41 0)
+			(at 21.59 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13814,7 +14122,7 @@
 			)
 		)
 		(property "LCSC" "C15525"
-			(at 21.59 105.41 0)
+			(at 21.59 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14739,7 +15047,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 21.59 109.22 0)
+		(at 21.59 111.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14749,7 +15057,7 @@
 		(dnp no)
 		(uuid "4b759978-2f1d-4e03-a6a6-98dcd82b8f35")
 		(property "Reference" "#PWR013"
-			(at 21.59 115.57 0)
+			(at 21.59 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14760,7 +15068,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 25.146 111.506 0)
+			(at 25.146 114.046 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14770,7 +15078,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 21.59 109.22 0)
+			(at 21.59 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14780,7 +15088,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 21.59 109.22 0)
+			(at 21.59 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14790,7 +15098,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 21.59 109.22 0)
+			(at 21.59 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14806,6 +15114,83 @@
 			(project "CTRL_ESP32S3"
 				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
 					(reference "#PWR013")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 208.28 201.93 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4d40a163-d1a6-4fc6-b0d4-b052b6076345")
+		(property "Reference" "#PWR080"
+			(at 208.28 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 208.28 205.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 208.28 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 208.28 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 208.28 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2493bf3f-6b0c-4ad4-8eed-430d1048c68b")
+		)
+		(instances
+			(project "CTRL_ESP32S3"
+				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
+					(reference "#PWR080")
 					(unit 1)
 				)
 			)
@@ -14876,7 +15261,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C106227"
+		(property "LCSC" "C270355"
 			(at 27.94 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -15801,6 +16186,83 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:Conn_01x01_Pin")
+		(at 20.32 54.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "62aa61bf-099e-4e2d-9432-fab49219eb57")
+		(property "Reference" "J7"
+			(at 18.034 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x01_Pin"
+			(at 20.955 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Wire:SolderWirePad_1x01_SMD_1.5x3mm"
+			(at 20.32 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 20.32 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated"
+			(at 20.32 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "abd5cd7e-63f7-49d2-9690-bbda049e3c40")
+		)
+		(instances
+			(project "CTRL_ESP32S3"
+				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 182.88 93.98 0)
 		(unit 1)
@@ -15822,7 +16284,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10pF"
+		(property "Value" "12pF"
 			(at 182.88 96.266 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15867,7 +16329,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C76921"
+		(property "LCSC" "C85890"
 			(at 182.88 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -16286,6 +16748,83 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:Conn_01x01_Pin")
+		(at 54.61 93.98 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "6ce1182f-a39d-45e3-8244-b4e73d1050a3")
+		(property "Reference" "J8"
+			(at 56.896 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x01_Pin"
+			(at 53.975 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Wire:SolderWirePad_1x01_SMD_1x2mm"
+			(at 54.61 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 54.61 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated"
+			(at 54.61 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8c3cf177-9e18-4360-ab27-f3c40f205c3e")
+		)
+		(instances
+			(project "CTRL_ESP32S3"
+				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 35.56 57.15 0)
 		(unit 1)
@@ -16354,115 +16893,6 @@
 			(project "CTRL_ESP32S3"
 				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
 					(reference "#PWR03")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "00_lcsc:TPS74633PQWDRVRQ1")
-		(at 100.33 31.75 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "725dcce2-2d66-424d-88a2-45ec1c9ae466")
-		(property "Reference" "U4"
-			(at 92.456 20.828 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.26 1.26)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TPS74633PQWDRVRQ1"
-			(at 92.71 22.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.26 1.26)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "00_lcsc:WSON-6_L2.0-W2.0-P0.65-TL-EP"
-			(at 100.33 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" ""
-			(at 100.33 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" ""
-			(at 100.33 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C2876216"
-			(at 100.33 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a220c575-3b99-436d-8f1c-956e3d317c94")
-		)
-		(pin "2"
-			(uuid "cfcaf339-86db-4e49-9bc6-ece687f4f5fe")
-		)
-		(pin "3"
-			(uuid "18966bab-1f23-4254-9c21-9fca6e23b9b7")
-		)
-		(pin "4"
-			(uuid "30e8abab-f072-4024-9072-9fdf8ebd1779")
-		)
-		(pin "5"
-			(uuid "68ffb7d8-e4c7-4443-a652-5d57dd04b082")
-		)
-		(pin "6"
-			(uuid "217d6eeb-b0df-4ebf-b09c-8e3dec7cbc56")
-		)
-		(pin "7"
-			(uuid "02d07190-6a9d-457d-866e-39829038300a")
-		)
-		(instances
-			(project "CTRL_ESP32S3"
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
-					(reference "U4")
 					(unit 1)
 				)
 			)
@@ -17691,6 +18121,80 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 90.17 36.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "89a6c777-a6ee-4771-9059-218249e58d85")
+		(property "Reference" "#PWR031"
+			(at 90.17 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.26 1.26)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 90.424 40.894 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.26 1.26)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 90.17 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 90.17 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 90.17 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d29b54df-c664-4f10-94c1-43849a02e955")
+		)
+		(instances
+			(project "CTRL_ESP32S3"
+				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
+					(reference "#PWR031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3.3V")
 		(at 110.49 193.04 0)
 		(unit 1)
@@ -17759,80 +18263,6 @@
 			(project "CTRL_ESP32S3"
 				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
 					(reference "#PWR071")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 86.36 29.21 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "89ca2446-5a91-4631-852a-a4bcd1dfa8f2")
-		(property "Reference" "#PWR032"
-			(at 86.36 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.26 1.26)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 86.36 25.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.26 1.26)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 86.36 29.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 86.36 29.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 86.36 29.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d82424dd-52a3-4215-a403-db4352917d17")
-		)
-		(instances
-			(project "CTRL_ESP32S3"
-				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
-					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -19153,7 +19583,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10pF"
+		(property "Value" "12pF"
 			(at 176.53 103.886 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19198,7 +19628,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C76921"
+		(property "LCSC" "C85890"
 			(at 176.53 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -19624,7 +20054,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 22.098 52.578 0)
+			(at 23.368 51.308 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20296,7 +20726,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C106227"
+		(property "LCSC" "C270355"
 			(at 27.94 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -22668,6 +23098,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3.3V")
+		(at 208.28 201.93 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f1c62bf0-3c88-4dc8-a572-3f95f2f9a4a1")
+		(property "Reference" "#PWR081"
+			(at 208.28 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 208.28 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 208.28 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 208.28 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 208.28 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aff0c9c4-50e7-4abd-9627-bd86bc618cad")
+		)
+		(instances
+			(project "CTRL_ESP32S3"
+				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
+					(reference "#PWR081")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+BATT")
 		(at 21.59 134.62 0)
 		(unit 1)
@@ -23192,6 +23699,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3.3V")
+		(at 88.9 24.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f796098c-0d98-4626-8afb-ad22708827dc")
+		(property "Reference" "#PWR079"
+			(at 88.9 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 88.9 20.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 88.9 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 88.9 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "387a13cc-5a4b-4a13-bde5-a75d9d62cfbb")
+		)
+		(instances
+			(project "CTRL_ESP32S3"
+				(path "/c83c4528-97f7-431c-a266-0d1ca2cf363e"
+					(reference "#PWR079")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 26.67 139.7 0)
 		(unit 1)
@@ -23330,6 +23914,18 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C473482"
+			(at 238.76 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "1"
