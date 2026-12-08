@@ -10,7 +10,7 @@
 	(title_block
 		(title "CTRL ESP32S3")
 		(date "2026-12-08")
-		(rev "0.3")
+		(rev "1.0")
 		(company "Aightech")
 	)
 	(layers
@@ -18858,7 +18858,7 @@
 		(layer "B.Fab")
 		(uuid "853776ab-e446-4dd4-8a1e-957f7da5a520")
 	)
-	(gr_text "CTRL_ESP32S3 v0.3"
+	(gr_text "CTRL_ESP32S3 v1.0"
 		(at 39.5 36.5 270)
 		(layer "B.SilkS")
 		(uuid "43cd46e3-50db-4b5d-8a4f-29ad8ce02363")
