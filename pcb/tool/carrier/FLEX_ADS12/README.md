@@ -101,3 +101,7 @@ Ribbon preparation before crimping module *k* ≥ 2 (between modules *k* − 1 a
 - Route (2 layers, bend zones without vias between the connector islands), and decide whether to narrow the spine to tabs between modules for flexibility.
 - Series resistor on `CLK` at the oscillator for twelve loads along ~30 cm.
 - Stiffener and coverlay specification with the flex supplier; confirm the 0.4 mm DF40 on a flex with the assembler.
+
+## Used in
+
+- [`BRACELET_FLEX12_ESP32S3`](../../../setup/BRACELET_FLEX12_ESP32S3): flex bracelet, 12 sensing modules + CTRL_ESP32S3 on FLEX_ADS12 (bill of boards, assembly options, 3D model, firmware sequence).

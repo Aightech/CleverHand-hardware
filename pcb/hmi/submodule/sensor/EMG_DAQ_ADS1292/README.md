@@ -52,3 +52,7 @@ Several modules sampling together must share one clock (`R24` + `R14`): a shared
 
 ## 3D Model
 [EMG_DAQ_ADS1292_3D](plots/EMG_DAQ_ADS1292_pcb.stl)
+
+## Used in
+
+- [`BRACELET_FLEX12_ESP32S3`](../../../../setup/BRACELET_FLEX12_ESP32S3): flex bracelet, 12 sensing modules + CTRL_ESP32S3 on FLEX_ADS12 (bill of boards, assembly options, 3D model, firmware sequence).
