@@ -29,10 +29,11 @@ Same block diagram as `CTRL_NRF54L15` with the ESP32-S3FH4R2 in place of the nRF
 | VBUS TVS | PGB1010402KR | C10676 | |
 | Battery connector | Molex Pico-EZmate 78171-0002 | C505023 | |
 | AREF DAC | MCP4728A0T-E/UN | C627341 | optional, trim undecided |
+| IMU | ICM-42670 6-axis (`U4`, value `ICM-42670-L`, LGA-14 2.5 × 3 mm) | C49073546 | I²C 0x69 (`AP_AD0` high, `AP_CS` high = I²C); `INT2` → GPIO44, `INT1` not connected, `FSYNC` to GND; 100 nF on `VDD` and `VDDIO` (`C23`, `C24`) |
 | LED, button | WS2812E-1313, TS-1088R-02026 × 1 on GPIO0 (boot strap at reset, user button afterwards, as SA_S3) | C5446700, C455280 | reset: CHIP_PU RC + RST pad |
-| Programming | USB (native: flashing, console and reset); TX, RX, RST (CHIP_PU), 3V3, GND pads for a test jig only | — | pads moved under the USB-C (hand layout): not at the CTRL_NRF54L15 position, so no shared pogo jig |
+| Programming | USB (native: flashing, console and reset); TX, RX, RST (CHIP_PU), 3V3, GND pads for a test jig only (since v1.1 the RX pad `TP2` is the IMU interrupt: do not drive it) | — | pads moved under the USB-C (hand layout): not at the CTRL_NRF54L15 position, so no shared pogo jig |
 
-## GPIO map (routed board, from the netlist, 2026-12-08)
+## GPIO map (routed board, from the netlist, 2026-12-09, v1.1)
 
 | GPIO | Net | GPIO | Net |
 | --- | --- | --- | --- |
@@ -40,15 +41,29 @@ Same block diagram as `CTRL_NRF54L15` with the ESP32-S3FH4R2 in place of the nRF
 | 1 / 2 / 3 | `A0` / `A1` / `A2` | 18 | `DRDY` |
 | 4 | `PICO` (MOSI) | 19 / 20 | USB D− / D+ |
 | 5 | `SCLK` | 21 | `GG_ALRT_N` (MAX17048 ALRT) |
-| 6 | `POCI` (MISO) | 34 / 38 | `SDA_L` / `SCL_L` (local I²C: charger, gauge, DAC) |
+| 6 | `POCI` (MISO) | 34 / 38 | `SDA_L` / `SCL_L` (local I²C: charger, gauge, DAC, IMU) |
 | 7 | `A3` | 35 | `START` |
 | 8 / 9 / 10 | `AUX1` / `AUX2` / `AUX0` (330 Ω series) | 36 | `CLK` |
 | 11 | `A4` | 37 | `CSB` |
 | 12 / 13 | `SCL` / `SDA` (stack I²C, `CN1`) | 39 | `AUX3` (100 Ω series) |
 | 14 | `LED_DI` (on-board WS2812E) | 40 / 41 | `AUX6` / `AUX7` |
-| 15 / 16 | `STOP_OUT` / `STOP_IN` | 43 / 44 | `U0TXD` / `U0RXD` (pads `TP1` / `TP2`) |
+| 15 / 16 | `STOP_OUT` / `STOP_IN` | 43 | `U0TXD` (pad `TP1`) |
+| | | 44 | IMU `INT2` (net `U0RXD`, pad `TP2`) |
 
-Not connected: GPIO33, GPIO45, GPIO46. `ESP32S3_pin_matrix.csv` / `.xlsx` are the original allocation study, made before the routing optimised the pin map: use this table, not the matrix's `G*` picks.
+Not connected: GPIO33, GPIO42 (MTMS), GPIO45, GPIO46. `ESP32S3_pin_matrix.csv` / `.xlsx` are the original allocation study, made before the routing optimised the pin map: use this table, not the matrix's `G*` picks.
+
+### Local I²C bus (`SDA_L` GPIO34, `SCL_L` GPIO38, 10 kΩ pull-ups `R14`/`R15`)
+
+| Address | Device |
+| --- | --- |
+| 0x36 | MAX17048 fuel gauge (`U2`) |
+| 0x60 | MCP4728 DAC (`U3`, A0 variant, default address bits 000) |
+| 0x69 | ICM-42670 IMU (`U4`, `AP_AD0` high) |
+| 0x6A | BQ25180 charger (`U1`) |
+
+No conflicts. The bus also leaves on `CN2` pins 11/12: nothing on the mating board may use these addresses. 10 kΩ is right for 100 kHz; use 4.7 kΩ or 2.2 kΩ for 400 kHz.
+
+**IMU firmware notes:** the interrupt is on IMU pin `INT2` (route the wanted source, data-ready / FIFO watermark / wake-on-motion, to INT2 in the IMU's interrupt-source registers; keep pin 9 in its default INT2 function). GPIO44 is the UART0 RX pin: move the ESP-IDF console to USB (`CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG`) and configure GPIO44 as a plain input. GPIO44 is not an RTC pin, so the IMU can wake the ESP32 from light sleep but not from deep sleep. Supply: about 0.55 mA with accel + gyro in low-noise mode, a few µA asleep (off after power-up).
 
 ## Schematic layout
 
