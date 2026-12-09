@@ -4,3 +4,6 @@
 .history/
 __pycache__/
 _autosave-*
+
+# generated panels (scripts/panel/panelize.sh)
+pcb/hmi/submodule/sensor/EMG_DAQ_ADS1292/panel/
