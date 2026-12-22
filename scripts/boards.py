@@ -478,9 +478,26 @@ def flex_ads12():
     s.flag("+3.3V",20,285); s.flag("GND",30,285)
     return s
 
+# ============ DBG_DF40 ============
+def dbg_df40():
+    """debug breakout: DS on top + DP underneath (pass-through, H20 on both, as an HMI board) and every pin on two 1x10 2.54 mm rows
+    (J1 = H20 pins 1..10, J2 = pins 11..20). Sits in-line between a master and an HMI board, or carries only one of them."""
+    s=Sheet("DBG_DF40","DBG_DF40 - DF40 debug breakout: H20 pass-through to two 1x10 2.54 mm rows")
+    s.text("Debug breakout: top DS and bottom DP both = H20, every pin passed through; every pin also on J1 (H20 1..10) and J2 (H20 11..20), 2.54 mm, rows 15.24 mm apart (breadboard).",20,20,1.8)
+    s.text("Under a bus board the same pins carry B20: the back silkscreen gives the B20 names. Passive: nothing is driven by this board. Headers are hand-soldered (not in the BOM / CPL).",20,26,1.8)
+    stack_hmi(s,110,110,note="Passive breakout: no line is tapped or driven.")
+    n=face(H20)
+    s.part("J","Connector_Generic","Conn_01x10",200,95,{str(k):n[str(k)] for k in range(1,11)},value="H20 1-10",
+           footprint="Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical",ref="J1",desc="2.54 mm row, H20 pins 1..10, hand-soldered")
+    s.part("J","Connector_Generic","Conn_01x10",240,95,{str(k-10):n[str(k)] for k in range(11,21)},value="H20 11-20",
+           footprint="Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical",ref="J2",desc="2.54 mm row, H20 pins 11..20, hand-soldered")
+    s.flag("+3.3V",20,200); s.flag("GND",30,200)
+    return s
+
 # Boards edited by hand in KiCad since generation: never regenerated (that would discard the edits), unless --force is given.
 HANDEDITED={"CTRL_ESP32S3":"schematic and layout edited in KiCad (2026-12-04: DAC test pins J3-J6, own 20 x 20 mm placement)",
             "CTRL_NRF54L15":"schematic and layout edited in KiCad (2026-12-05: own bridge layout; auto-reset and VIO cap then removed in the file)",
+            "DBG_DF40":"layout silkscreen edited by hand in KiCad (2026-12-22): scripts/dbg_layout.py would discard it",
             "FLEX_ADS12":"hierarchical schematic (module sub-sheet x12: DF40, ribbon IDC, LED, inserts) and comb layout edited since 2026-12-07"}
 BOARDS=[("pcb/hmi/communication/COM_MOD_PIC",com_mod_pic,"../../../config_file"),
         ("pcb/hmi/communication/COM_MOD_PAK",com_mod_pak,"../../../config_file"),
@@ -491,7 +508,8 @@ BOARDS=[("pcb/hmi/communication/COM_MOD_PIC",com_mod_pic,"../../../config_file")
         ("pcb/controller/node/CTRL_XIAO",ctrl_xiao,"../../../config_file"),
         ("pcb/hmi/submodule/feedback/VIB_DRV2625",vib_drv,"../../../../config_file"),
         ("pcb/tool/adapter/ADPT_V2",adpt_v2,"../../../config_file"),
-        ("pcb/tool/carrier/FLEX_ADS12",flex_ads12,"../../../config_file")]
+        ("pcb/tool/carrier/FLEX_ADS12",flex_ads12,"../../../config_file"),
+        ("pcb/tool/adapter/DBG_DF40",dbg_df40,"../../../config_file")]
 if __name__=="__main__":
     only=[a for a in sys.argv[1:] if not a.startswith("--")]
     for d,fn,rel in BOARDS:
