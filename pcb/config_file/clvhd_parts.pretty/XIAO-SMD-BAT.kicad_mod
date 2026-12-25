@@ -469,6 +469,34 @@
 			)
 		)
 	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layer "F.Cu")
+		(uuid "69ed68d6-2a38-48f4-8637-d1bb98f5d77c")
+		(hatch full 0.508)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.01)
+		(filled_areas_thickness no)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads not_allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(fill
+			(thermal_gap 0.508)
+			(thermal_bridge_width 0.508)
+		)
+		(polygon
+			(pts
+				(xy 6.735 -12.42) (xy 11.735 -12.42) (xy 11.735 -6.92) (xy 6.735 -6.92)
+			)
+		)
+	)
 	(pad "15" smd roundrect
 		(at 4.44 -10.81)
 		(size 2.5 1.1)
