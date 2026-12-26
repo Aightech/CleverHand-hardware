@@ -1,0 +1,69 @@
+#Module identity 
+id: DBG_DF40
+name: DF40 debug breakout
+sku: CH-TOOL-ADPT-DBG_DF40
+rev: 1.0
+
+# Classification
+classification:
+  category: Tools
+  family: Adapter
+  model: DBG_DF40
+  subtype: ['tool','adapter','debug','DBG_DF40']
+
+# Maturity
+readiness: DEVELOPMENT
+
+# Image
+image: plots/DBG_DF40_top.png
+
+# Location
+location: CleverHand-hardware/pcb/tool/adapter
+
+# Hardware intent
+description: Passive debug breakout of the DF40 stack joint (H20), DS on top and DP underneath passed pin-to-pin, every pin on two 1x10 2.54 mm rows (15.24 mm apart), H20 names on the front silkscreen and B20 names on the back.
+
+intended_use:
+  - Research
+  - Prototype development
+
+non_goals:
+  - Clinical diagnosis
+  - Implantable use
+  - Safety-certified medical applications
+
+# Functional summary
+capabilities:
+  type: adapter
+  channels: 
+  signal_type: 
+  sampling_rate_hz_max: 
+  resolution_bits: 
+  reference_type: 
+
+# Interfaces (see docs/bus/interfaces.md)
+interfaces:
+  stack:
+    role: hmi
+    face: H20
+    profile: debug
+    connectors: [DS, DP]       # pass-through, as an HMI board
+    pins: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]   # all on J1 / J2, none driven
+
+# Compatibility
+compatible_with:
+  - CTRL_ESP32S3 / CTRL_NRF54L15 (under the CTRL)
+  - EMG_DAQ_ADS1292 and other HMI boards (on CN2)
+  - FLEX_ADS12 slots (CN1 on a slot DP)
+
+# Documentation pointers (relative to module root)
+docs:
+  readme: README.md
+  schematic: "*.kicad_sch"
+  pcb: "*.kicad_pcb"
+
+# Ownership & traceability
+maintainer: "Alexis Devillard (aka aightech)"
+license:
+  hardware: CERN-OHL-S-2.0
+  documentation: CC-BY-4.0

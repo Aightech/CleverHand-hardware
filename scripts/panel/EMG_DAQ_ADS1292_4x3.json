@@ -1,0 +1,97 @@
+{
+  "layout": {
+    "type": "grid",
+    "rows": 3,
+    "cols": 4,
+    "hspace": "2.6mm",
+    "vspace": "2mm"
+  },
+  "source": {
+    "type": "auto",
+    "tolerance": "1mm"
+  },
+  "tabs": {
+    "type": "fixed",
+    "hcount": 1,
+    "vcount": 0,
+    "hwidth": "5mm",
+    "vwidth": "5mm",
+    "fillet": "1mm"
+  },
+  "cuts": {
+    "type": "vcuts",
+    "layer": "Edge.Cuts",
+    "offset": "-0.25mm",
+    "template": "",
+    "clearance": "0mm",
+    "endprolongation": "0mm",
+    "textprolongation": "0mm"
+  },
+  "framing": {
+    "type": "frame",
+    "width": "5mm",
+    "hspace": "2.6mm",
+    "vspace": "2mm",
+    "cuts": "none",
+    "mintotalheight": "70mm",
+    "mintotalwidth": "70mm",
+    "fillet": "1mm"
+  },
+  "tooling": {
+    "type": "3hole",
+    "hoffset": "4mm",
+    "voffset": "2.5mm",
+    "size": "2mm",
+    "soldermaskmargin": "0.5mm"
+  },
+  "fiducials": {
+    "type": "3fid",
+    "hoffset": "10mm",
+    "voffset": "3.85mm",
+    "coppersize": "1mm",
+    "opening": "2mm"
+  },
+  "text": {
+    "type": "simple",
+    "text": "CleverHand  EMG_DAQ_ADS1292 v{boardRevision}",
+    "anchor": "mt",
+    "voffset": "5mm",
+    "width": "2mm",
+    "height": "2mm",
+    "thickness": "0.3mm",
+    "layer": "F.SilkS"
+  },
+  "text2": {
+    "type": "simple",
+    "text": "panel 4 x 3, 12 pcs, V-CUT on side tabs  {date}",
+    "anchor": "mt",
+    "voffset": "9mm",
+    "width": "1.2mm",
+    "height": "1.2mm",
+    "thickness": "0.2mm",
+    "layer": "F.SilkS"
+  },
+  "text3": {
+    "type": "simple",
+    "text": "JLCJLCJLCJLC",
+    "anchor": "mb",
+    "voffset": "-5mm",
+    "width": "1.2mm",
+    "height": "1.2mm",
+    "thickness": "0.2mm",
+    "layer": "F.SilkS"
+  },
+  "text4": {
+    "type": "simple",
+    "text": "Aightech  {boardDate}",
+    "anchor": "mb",
+    "voffset": "-9mm",
+    "width": "1.2mm",
+    "height": "1.2mm",
+    "thickness": "0.2mm",
+    "layer": "F.SilkS"
+  },
+  "post": {
+    "millradius": "1mm"
+  }
+}

@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="600" viewBox="0 0 1240 600" font-family="Helvetica, Arial, sans-serif"><defs><marker id="m666666" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#666666"/></marker><marker id="m888888" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#888888"/></marker><marker id="m6c8ebf" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#6c8ebf"/></marker><marker id="md16fb0" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#d16fb0"/></marker><marker id="m82b366" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#82b366"/></marker><marker id="m1ba1e2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1ba1e2"/></marker><marker id="m222222" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#222222"/></marker><marker id="me3c800" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#e3c800"/></marker><marker id="m9673a6" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#9673a6"/></marker><marker id="md79b00" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#d79b00"/></marker><marker id="me51400" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#e51400"/></marker><marker id="m00b3a4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#00b3a4"/></marker></defs><rect width="1240" height="600" fill="#ffffff"/>
+<text x="620.0" y="34" font-size="19" text-anchor="middle" fill="#111111" font-weight="bold">DF40 stack joint — two 20-pin face maps, 0.4 mm pitch, receptacle on top, header underneath</text>
+<rect x="30" y="60" width="1180" height="360" rx="6" fill="#fafafa" stroke="#dddddd" stroke-width="1"/>
+<rect x="30" y="60" width="1180" height="30" rx="2" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="620.0" y="80" font-size="14" text-anchor="middle" fill="#111111">Face maps (top view, pin 1 top-left; pin k faces pin 21 − k across the two rows)</text>
+<text x="60" y="113" font-size="14" text-anchor="start" fill="#222222" font-weight="bold">B20 — bus face</text>
+<text x="596" y="113" font-size="11" text-anchor="end" fill="#666666">bus board ↔ master (COM or CTRL)</text>
+<rect x="60" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="2.2"/>
+<text x="85.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">GND</text>
+<text x="106" y="166" font-size="9" text-anchor="end" fill="#666666">1</text>
+<rect x="60" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#e3c800" stroke-width="2.2"/>
+<text x="85.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">VIN</text>
+<text x="106" y="218" font-size="9" text-anchor="end" fill="#666666">20</text>
+<rect x="114" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="2.2"/>
+<text x="139.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">3V3</text>
+<text x="160" y="166" font-size="9" text-anchor="end" fill="#666666">2</text>
+<rect x="114" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#6c8ebf" stroke-width="2.2"/>
+<text x="139.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">AUX3</text>
+<text x="160" y="218" font-size="9" text-anchor="end" fill="#666666">19</text>
+<rect x="168" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#9673a6" stroke-width="2.2"/>
+<text x="193.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">A0</text>
+<text x="214" y="166" font-size="9" text-anchor="end" fill="#666666">3</text>
+<rect x="168" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#6c8ebf" stroke-width="2.2"/>
+<text x="193.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">AUX2</text>
+<text x="214" y="218" font-size="9" text-anchor="end" fill="#666666">18</text>
+<rect x="222" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#9673a6" stroke-width="2.2"/>
+<text x="247.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">A1</text>
+<text x="268" y="166" font-size="9" text-anchor="end" fill="#666666">4</text>
+<rect x="222" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#6c8ebf" stroke-width="2.2"/>
+<text x="247.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">AUX1</text>
+<text x="268" y="218" font-size="9" text-anchor="end" fill="#666666">17</text>
+<rect x="276" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#9673a6" stroke-width="2.2"/>
+<text x="301.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">A2</text>
+<text x="322" y="166" font-size="9" text-anchor="end" fill="#666666">5</text>
+<rect x="276" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#6c8ebf" stroke-width="2.2"/>
+<text x="301.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">AUX0</text>
+<text x="322" y="218" font-size="9" text-anchor="end" fill="#666666">16</text>
+<rect x="330" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#9673a6" stroke-width="2.2"/>
+<text x="355.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">A3</text>
+<text x="376" y="166" font-size="9" text-anchor="end" fill="#666666">6</text>
+<rect x="330" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#e51400" stroke-width="2.2"/>
+<text x="355.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">AREF</text>
+<text x="376" y="218" font-size="9" text-anchor="end" fill="#666666">15</text>
+<rect x="384" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#9673a6" stroke-width="2.2"/>
+<text x="409.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">A4</text>
+<text x="430" y="166" font-size="9" text-anchor="end" fill="#666666">7</text>
+<rect x="384" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#d79b00" stroke-width="2.2"/>
+<text x="409.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">POCI</text>
+<text x="430" y="218" font-size="9" text-anchor="end" fill="#666666">14</text>
+<rect x="438" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#888888" stroke-width="2.2"/>
+<text x="463.0" y="150.0" font-size="9.5" text-anchor="middle" fill="#222222" font-weight="bold">STOP_IN</text>
+<text x="484" y="166" font-size="9" text-anchor="end" fill="#666666">8</text>
+<rect x="438" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#d79b00" stroke-width="2.2"/>
+<text x="463.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">PICO</text>
+<text x="484" y="218" font-size="9" text-anchor="end" fill="#666666">13</text>
+<rect x="492" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#888888" stroke-width="2.2"/>
+<text x="517.0" y="150.0" font-size="9.5" text-anchor="middle" fill="#222222" font-weight="bold">STOP_OUT</text>
+<text x="538" y="166" font-size="9" text-anchor="end" fill="#666666">9</text>
+<rect x="492" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#d79b00" stroke-width="2.2"/>
+<text x="517.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">SCLK</text>
+<text x="538" y="218" font-size="9" text-anchor="end" fill="#666666">12</text>
+<rect x="546" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#1ba1e2" stroke-width="2.2"/>
+<text x="571.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">SDA</text>
+<text x="592" y="166" font-size="9" text-anchor="end" fill="#666666">10</text>
+<rect x="546" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#1ba1e2" stroke-width="2.2"/>
+<text x="571.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">SCL</text>
+<text x="592" y="218" font-size="9" text-anchor="end" fill="#666666">11</text>
+<text x="650" y="113" font-size="14" text-anchor="start" fill="#222222" font-weight="bold">H20 — HMI face</text>
+<text x="1186" y="113" font-size="11" text-anchor="end" fill="#666666">master ↔ HMI boards, passed through</text>
+<rect x="650" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#00b3a4" stroke-width="2.2"/>
+<text x="675.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">START</text>
+<text x="696" y="166" font-size="9" text-anchor="end" fill="#666666">1</text>
+<rect x="650" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#6c8ebf" stroke-width="2.2"/>
+<text x="675.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">AUX7</text>
+<text x="696" y="218" font-size="9" text-anchor="end" fill="#666666">20</text>
+<rect x="704" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#d16fb0" stroke-width="2.2"/>
+<text x="729.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">CLK</text>
+<text x="750" y="166" font-size="9" text-anchor="end" fill="#666666">2</text>
+<rect x="704" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#6c8ebf" stroke-width="2.2"/>
+<text x="729.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">AUX6</text>
+<text x="750" y="218" font-size="9" text-anchor="end" fill="#666666">19</text>
+<rect x="758" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#d16fb0" stroke-width="2.2"/>
+<text x="783.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">CSB</text>
+<text x="804" y="166" font-size="9" text-anchor="end" fill="#666666">3</text>
+<rect x="758" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#6c8ebf" stroke-width="2.2"/>
+<text x="783.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">AUX3</text>
+<text x="804" y="218" font-size="9" text-anchor="end" fill="#666666">18</text>
+<rect x="812" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#d79b00" stroke-width="2.2"/>
+<text x="837.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">PICO</text>
+<text x="858" y="166" font-size="9" text-anchor="end" fill="#666666">4</text>
+<rect x="812" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#e3c800" stroke-width="2.2"/>
+<text x="837.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">VIN</text>
+<text x="858" y="218" font-size="9" text-anchor="end" fill="#666666">17</text>
+<rect x="866" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#d79b00" stroke-width="2.2"/>
+<text x="891.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">SCLK</text>
+<text x="912" y="166" font-size="9" text-anchor="end" fill="#666666">5</text>
+<rect x="866" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="2.2"/>
+<text x="891.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">GND</text>
+<text x="912" y="218" font-size="9" text-anchor="end" fill="#666666">16</text>
+<rect x="920" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#d79b00" stroke-width="2.2"/>
+<text x="945.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">POCI</text>
+<text x="966" y="166" font-size="9" text-anchor="end" fill="#666666">6</text>
+<rect x="920" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#6c8ebf" stroke-width="2.2"/>
+<text x="945.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">AUX2</text>
+<text x="966" y="218" font-size="9" text-anchor="end" fill="#666666">15</text>
+<rect x="974" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#00b3a4" stroke-width="2.2"/>
+<text x="999.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">DRDY</text>
+<text x="1020" y="166" font-size="9" text-anchor="end" fill="#666666">7</text>
+<rect x="974" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#6c8ebf" stroke-width="2.2"/>
+<text x="999.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">AUX1</text>
+<text x="1020" y="218" font-size="9" text-anchor="end" fill="#666666">14</text>
+<rect x="1028" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="2.2"/>
+<text x="1053.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">GND</text>
+<text x="1074" y="166" font-size="9" text-anchor="end" fill="#666666">8</text>
+<rect x="1028" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#6c8ebf" stroke-width="2.2"/>
+<text x="1053.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">AUX0</text>
+<text x="1074" y="218" font-size="9" text-anchor="end" fill="#666666">13</text>
+<rect x="1082" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#82b366" stroke-width="2.2"/>
+<text x="1107.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">3V3</text>
+<text x="1128" y="166" font-size="9" text-anchor="end" fill="#666666">9</text>
+<rect x="1082" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#1ba1e2" stroke-width="2.2"/>
+<text x="1107.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">SCL_L</text>
+<text x="1128" y="218" font-size="9" text-anchor="end" fill="#666666">12</text>
+<rect x="1136" y="125" width="50" height="46" rx="3" fill="#ffffff" stroke="#e51400" stroke-width="2.2"/>
+<text x="1161.0" y="150.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">AREF</text>
+<text x="1182" y="166" font-size="9" text-anchor="end" fill="#666666">10</text>
+<rect x="1136" y="177" width="50" height="46" rx="3" fill="#ffffff" stroke="#1ba1e2" stroke-width="2.2"/>
+<text x="1161.0" y="202.0" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">SDA_L</text>
+<text x="1182" y="218" font-size="9" text-anchor="end" fill="#666666">11</text>
+<text x="60" y="255.0" font-size="12" text-anchor="start" fill="#666666">Read only by the master: it decodes A0…A4 into CSB, bridges SDA/SCL</text>
+<text x="60" y="272.4" font-size="12" text-anchor="start" fill="#666666">to SDA_L/SCL_L (PCA9306, EN = ¬CSB), regenerates STOP_IN → STOP_OUT</text>
+<text x="60" y="289.8" font-size="12" text-anchor="start" fill="#666666">and copies power, SPI, AREF and AUX0…3 through to H20.</text>
+<text x="650" y="265" font-size="12" text-anchor="start" fill="#222222" font-weight="bold">Why this order: H20 pins 1–7 follow the ADS1292R pins 16–22</text>
+<line x1="675" y1="279" x2="675" y2="306" stroke="#00b3a4" stroke-width="2"/>
+<text x="675" y="320" font-size="10" text-anchor="middle" fill="#666666">16 START</text>
+<line x1="729" y1="279" x2="729" y2="306" stroke="#d16fb0" stroke-width="2"/>
+<text x="729" y="320" font-size="10" text-anchor="middle" fill="#666666">17 CLK</text>
+<line x1="783" y1="279" x2="783" y2="306" stroke="#d16fb0" stroke-width="2"/>
+<text x="783" y="320" font-size="10" text-anchor="middle" fill="#666666">18 CS</text>
+<line x1="837" y1="279" x2="837" y2="306" stroke="#d79b00" stroke-width="2"/>
+<text x="837" y="320" font-size="10" text-anchor="middle" fill="#666666">19 DIN</text>
+<line x1="891" y1="279" x2="891" y2="306" stroke="#d79b00" stroke-width="2"/>
+<text x="891" y="320" font-size="10" text-anchor="middle" fill="#666666">20 SCLK</text>
+<line x1="945" y1="279" x2="945" y2="306" stroke="#d79b00" stroke-width="2"/>
+<text x="945" y="320" font-size="10" text-anchor="middle" fill="#666666">21 DOUT</text>
+<line x1="999" y1="279" x2="999" y2="306" stroke="#00b3a4" stroke-width="2"/>
+<text x="999" y="320" font-size="10" text-anchor="middle" fill="#666666">22 DRDY</text>
+<rect x="650" y="328" width="374" height="22" rx="3" fill="#eeeeee" stroke="#888" stroke-width="1"/>
+<text x="837.0" y="343" font-size="11" text-anchor="middle" fill="#222222">ADS1292R QFN-32, pins 16 … 22 (straight traces, no via)</text>
+<text x="650" y="372.0" font-size="12" text-anchor="start" fill="#666666">SCLK (5) faces GND (16); DRDY (7) sits next to GND (8);</text>
+<text x="650" y="389.4" font-size="12" text-anchor="start" fill="#666666">VIN (17) sits next to its return GND (16) and faces PICO (4).</text>
+<text x="60" y="330.0" font-size="12" text-anchor="start" fill="#666666">Same X-Y on every board, pin-1 corners aligned in top view.</text>
+<text x="60" y="347.4" font-size="12" text-anchor="start" fill="#666666">Header DP uses the renumbered clvhd_stack:DF40C-20DP-0.4V_MATE</text>
+<text x="60" y="364.8" font-size="12" text-anchor="start" fill="#666666">footprint, so pin n mates pin n. Both connectors are not polarized:</text>
+<text x="60" y="382.2" font-size="12" text-anchor="start" fill="#666666">keying: a silkscreen arrow at every DF40; outlines are free.</text>
+<rect x="40" y="443" width="22" height="14" rx="2" fill="#ffffff" stroke="#82b366" stroke-width="2.2"/>
+<text x="72" y="455" font-size="12" text-anchor="start" fill="#111111">Power 3V3 / GND</text>
+<rect x="40" y="463" width="22" height="14" rx="2" fill="#ffffff" stroke="#e3c800" stroke-width="2.2"/>
+<text x="72" y="475" font-size="12" text-anchor="start" fill="#111111">VIN (battery / 5 V, actuators)</text>
+<rect x="40" y="483" width="22" height="14" rx="2" fill="#ffffff" stroke="#d79b00" stroke-width="2.2"/>
+<text x="72" y="495" font-size="12" text-anchor="start" fill="#111111">SPI SCLK PICO POCI</text>
+<rect x="40" y="503" width="22" height="14" rx="2" fill="#ffffff" stroke="#9673a6" stroke-width="2.2"/>
+<text x="72" y="515" font-size="12" text-anchor="start" fill="#111111">Address A0…A4 (bus side only)</text>
+<rect x="40" y="523" width="22" height="14" rx="2" fill="#ffffff" stroke="#1ba1e2" stroke-width="2.2"/>
+<text x="72" y="535" font-size="12" text-anchor="start" fill="#111111">I²C: shared SDA/SCL, node-local SDA_L/SCL_L</text>
+<rect x="370" y="443" width="22" height="14" rx="2" fill="#ffffff" stroke="#888888" stroke-width="2.2"/>
+<text x="402" y="455" font-size="12" text-anchor="start" fill="#111111">STOP in / out (chained)</text>
+<rect x="370" y="463" width="22" height="14" rx="2" fill="#ffffff" stroke="#e51400" stroke-width="2.2"/>
+<text x="402" y="475" font-size="12" text-anchor="start" fill="#111111">AREF: DC reference or RLD bus</text>
+<rect x="370" y="483" width="22" height="14" rx="2" fill="#ffffff" stroke="#6c8ebf" stroke-width="2.2"/>
+<text x="402" y="495" font-size="12" text-anchor="start" fill="#111111">AUX0…3 on the cable, AUX6/7 node-local</text>
+<rect x="370" y="503" width="22" height="14" rx="2" fill="#ffffff" stroke="#d16fb0" stroke-width="2.2"/>
+<text x="402" y="515" font-size="12" text-anchor="start" fill="#111111">CSB, CLK (node-local)</text>
+<rect x="370" y="523" width="22" height="14" rx="2" fill="#ffffff" stroke="#00b3a4" stroke-width="2.2"/>
+<text x="402" y="535" font-size="12" text-anchor="start" fill="#111111">DRDY, START (node-local, ADC)</text>
+<text x="720" y="451" font-size="12" text-anchor="start" fill="#111111">AUX0…AUX3 run on the bus cable; AUX6, AUX7 never leave the node.</text>
+<text x="720" y="470" font-size="12" text-anchor="start" fill="#111111">DRDY and START are node-local and dedicated to the ADC board: START may be</text>
+<text x="720" y="489" font-size="12" text-anchor="start" fill="#111111">shared by every ADC of a setup, DRDY is push-pull and never shared — a carrier</text>
+<text x="720" y="508" font-size="12" text-anchor="start" fill="#111111">board decides which module&#x27;s DRDY is connected.</text>
+<text x="720" y="527" font-size="12" text-anchor="start" fill="#111111">AREF: one owner per setup, a DC reference or the RLD bus (README §3.5).</text>
+<text x="720" y="546" font-size="12" text-anchor="start" fill="#111111">CLK: a CTRL timer, a carrier oscillator, or bus AUX3 via the COM jumper.</text>
+</svg>

@@ -41,6 +41,17 @@ capabilities:
   resolution_bits: 
   reference_type: differential
 
+# Interfaces (see docs/bus/interfaces.md)
+interfaces:
+  stack:
+    role: hmi
+    face: H20
+    profile: H-spi
+    connectors: [DS, DP]
+    pins: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 16]
+    aux: {}
+    cs_select: CSB
+
 # Compatibility
 compatible_with:
   - Cleverhand bus

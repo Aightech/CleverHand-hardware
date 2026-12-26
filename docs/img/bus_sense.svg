@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="470" viewBox="0 0 1160 470" font-family="Helvetica, Arial, sans-serif">
+<rect width="1160" height="470" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">Back-powering: how the head CTRL can tell the chain's 3V3 is on</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">Long chain, head node, JP2 cut. B20-2 (3V3) is on the CTRL side of the cut, so it cannot show the cable's 3V3.</text>
+<rect x="14.0" y="72.0" width="540.0" height="380.0" rx="8" fill="#fbeeee" fill-opacity="1.0" stroke="#e3b5b0" stroke-width="1.2"/>
+<text x="28.0" y="96.0" font-size="14" fill="#c0392b" text-anchor="start" font-weight="bold">Sensing B20-2: does not work</text>
+<text x="28.0" y="114.0" font-size="11" fill="#666" text-anchor="start">B20-2 is the stack side of JP2</text>
+<rect x="34.0" y="142.0" width="500.0" height="120.0" rx="6" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.6"/>
+<text x="42.0" y="155.0" font-size="10.5" fill="#b8860b" text-anchor="start" font-weight="bold">head bus board</text>
+<line x1="34.0" y1="182.0" x2="534.0" y2="182.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<circle cx="154.0" cy="182.0" r="3.5" fill="#222" stroke="none" stroke-width="1.6"/>
+<text x="530.0" y="174.0" font-size="10" fill="#2f74c0" text-anchor="end" font-weight="bold">3V3_IN = cable 3V3 (external supply)</text>
+<rect x="136.0" y="202.0" width="36.0" height="16.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="154.0" y="214.0" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="bold">JP2 ✂</text>
+<line x1="154.0" y1="182.0" x2="154.0" y2="202.0" stroke="#2f74c0" stroke-width="2.4" stroke-linecap="butt"/>
+<line x1="154.0" y1="218.0" x2="154.0" y2="312.0" stroke="#bbbbbb" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<rect x="34.0" y="312.0" width="500.0" height="110.0" rx="6" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="42.0" y="325.0" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="bold">head CTRL</text>
+<rect x="122.0" y="342.0" width="64.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="154.0" y="357.0" font-size="10" fill="#2f74c0" text-anchor="middle" font-weight="bold">LDO 3V3</text>
+<text x="162.0" y="294.0" font-size="10" fill="#666" text-anchor="start">B20-2 = CTRL's own 3V3</text>
+<rect x="344.0" y="372.0" width="120.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<text x="404.0" y="387.0" font-size="10" fill="#222" text-anchor="middle" font-weight="bold">GPIO (sense)</text>
+<line x1="154.0" y1="292.0" x2="344.0" y2="383.0" stroke="#c0392b" stroke-width="1.6" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<text x="48.0" y="408.0" font-size="10.5" fill="#222" text-anchor="start">Sensing B20-2 only sees the CTRL's own LDO: always on.</text>
+<rect x="606.0" y="72.0" width="540.0" height="380.0" rx="8" fill="#eef6ec" fill-opacity="1.0" stroke="#b5d6ad" stroke-width="1.2"/>
+<text x="620.0" y="96.0" font-size="14" fill="#3f8f4f" text-anchor="start" font-weight="bold">Sensing STOP_IN: works</text>
+<text x="620.0" y="114.0" font-size="11" fill="#666" text-anchor="start">100k pull-up from STOP_IN to 3V3_IN on every bus board, GPIO + 1M pull-down on the CTRL</text>
+<rect x="626.0" y="142.0" width="500.0" height="120.0" rx="6" fill="#f7ebc6" fill-opacity="1.0" stroke="#b8860b" stroke-width="1.6"/>
+<text x="634.0" y="155.0" font-size="10.5" fill="#b8860b" text-anchor="start" font-weight="bold">head bus board</text>
+<line x1="626.0" y1="182.0" x2="1126.0" y2="182.0" stroke="#2f74c0" stroke-width="3" stroke-linecap="butt"/>
+<circle cx="746.0" cy="182.0" r="3.5" fill="#222" stroke="none" stroke-width="1.6"/>
+<text x="1122.0" y="174.0" font-size="10" fill="#2f74c0" text-anchor="end" font-weight="bold">3V3_IN = cable 3V3 (external supply)</text>
+<rect x="728.0" y="202.0" width="36.0" height="16.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="746.0" y="214.0" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="bold">JP2 ✂</text>
+<line x1="746.0" y1="182.0" x2="746.0" y2="202.0" stroke="#2f74c0" stroke-width="2.4" stroke-linecap="butt"/>
+<line x1="746.0" y1="218.0" x2="746.0" y2="312.0" stroke="#bbbbbb" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="4 3"/>
+<rect x="626.0" y="312.0" width="500.0" height="110.0" rx="6" fill="#f6dcd9" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="634.0" y="325.0" font-size="10.5" fill="#c0392b" text-anchor="start" font-weight="bold">head CTRL</text>
+<rect x="714.0" y="342.0" width="64.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="746.0" y="357.0" font-size="10" fill="#2f74c0" text-anchor="middle" font-weight="bold">LDO 3V3</text>
+<text x="754.0" y="294.0" font-size="10" fill="#666" text-anchor="start">B20-2 = CTRL's own 3V3</text>
+<rect x="936.0" y="372.0" width="120.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<text x="996.0" y="387.0" font-size="10" fill="#222" text-anchor="middle" font-weight="bold">GPIO (sense)</text>
+<line x1="966.0" y1="182.0" x2="966.0" y2="204.0" stroke="#2f74c0" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="944.0" y="204.0" width="44.0" height="16.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="966.0" y="216.0" font-size="10" fill="#2f74c0" text-anchor="middle" font-weight="bold">100k</text>
+<line x1="966.0" y1="220.0" x2="966.0" y2="240.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="butt"/>
+<line x1="906.0" y1="240.0" x2="1026.0" y2="240.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="butt"/>
+<text x="902.0" y="244.0" font-size="10" fill="#c0392b" text-anchor="end" font-weight="bold">STOP_IN</text>
+<text x="1030.0" y="244.0" font-size="10" fill="#666" text-anchor="start">(unused at the head)</text>
+<polyline points="966.0,240.0 966.0,372.0" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="966.0,372.0 962.4,366.0 969.6,366.0" fill="#c0392b"/>
+<text x="974.0" y="302.0" font-size="10" fill="#c0392b" text-anchor="start" font-weight="bold">B20-8</text>
+<rect x="1076.0" y="372.0" width="40.0" height="22.0" rx="3" fill="#fff" fill-opacity="1.0" stroke="#666" stroke-width="1.6"/>
+<text x="1096.0" y="387.0" font-size="10" fill="#666" text-anchor="middle" font-weight="bold">1M</text>
+<line x1="1056.0" y1="383.0" x2="1076.0" y2="383.0" stroke="#666" stroke-width="1.6" stroke-linecap="butt"/>
+<text x="640.0" y="408.0" font-size="10.5" fill="#222" text-anchor="start">Cable 3V3 on → STOP_IN high → firmware enables the bus outputs.</text>
+</svg>

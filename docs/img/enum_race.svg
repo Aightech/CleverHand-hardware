@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="890" viewBox="0 0 980 890" font-family="Helvetica, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="980.0" height="890.0" rx="0" fill="#ffffff" fill-opacity="1.0" stroke="none"/>
+<text x="24.0" y="32.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">Enumeration: the STOP race between neighbouring nodes</text>
+<text x="24.0" y="52.0" font-size="12" fill="#666" text-anchor="start" font-weight="normal">Node k has just received the token (its STOP_IN is low). On edge n it must latch address n and pass the token on; node k+1 must still count edge n.</text>
+<rect x="14.0" y="80.0" width="952.0" height="405.0" rx="8" fill="#fbeeee" fill-opacity="1.0" stroke="#e3b5b0"/>
+<text x="28.0" y="104.0" font-size="15" fill="#c0392b" text-anchor="start" font-weight="bold">A — today: hc32l110_clvhd reads and writes on the rising edge</text>
+<line x1="300.0" y1="136.0" x2="300.0" y2="432.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="430.0" y1="136.0" x2="430.0" y2="432.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="560.0" y1="136.0" x2="560.0" y2="432.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="690.0" y1="136.0" x2="690.0" y2="432.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="820.0" y1="136.0" x2="820.0" y2="432.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="300.0" y="130.0" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">edge n (↑)</text>
+<text x="560.0" y="130.0" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">edge n+1 (↑)</text>
+<text x="430.0" y="130.0" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">↓</text>
+<text x="300.0" y="446.0" font-size="10" fill="#666" text-anchor="middle" font-weight="normal">0 µs</text>
+<text x="430.0" y="446.0" font-size="10" fill="#666" text-anchor="middle" font-weight="normal">10 µs</text>
+<text x="560.0" y="446.0" font-size="10" fill="#666" text-anchor="middle" font-weight="normal">20 µs</text>
+<text x="690.0" y="446.0" font-size="10" fill="#666" text-anchor="middle" font-weight="normal">30 µs</text>
+<text x="820.0" y="446.0" font-size="10" fill="#666" text-anchor="middle" font-weight="normal">40 µs</text>
+<polyline points="222.0,172.0 300.0,172.0 300.0,148.0 430.0,148.0 430.0,172.0 560.0,172.0 560.0,148.0 690.0,148.0 690.0,172.0 820.0,172.0 820.0,148.0 950.0,148.0" fill="none" stroke="#3a6ea5" stroke-width="2.2"/>
+<text x="50.0" y="164.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">SCL</text>
+<text x="50.0" y="179.0" font-size="11" fill="#666" text-anchor="start" font-weight="normal">controller, shared</text>
+<text x="50.0" y="214.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">node k  (ISR)</text>
+<text x="50.0" y="229.0" font-size="11" fill="#666" text-anchor="start" font-weight="normal">rising-edge IRQ</text>
+<rect x="307.8" y="197.0" width="44.2" height="26.0" rx="3" fill="#5a9e4b" fill-opacity="0.85" stroke="none"/>
+<text x="329.9" y="214.0" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">ISR</text>
+<text x="357.2" y="208.0" font-size="11" fill="#222" text-anchor="start" font-weight="normal">reads STOP_IN = low → latch n, set_address(),</text>
+<text x="357.2" y="222.0" font-size="11" fill="#222" text-anchor="start" font-weight="normal">release SDA, then STOP_OUT ← low  (≈ 3–4 µs)</text>
+<polyline points="222.0,253.0 352.0,253.0 352.0,277.0 950.0,277.0" fill="none" stroke="#d07a00" stroke-width="2.2"/>
+<text x="50.0" y="269.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">STOP_OUT k = STOP_IN k+1</text>
+<text x="50.0" y="284.0" font-size="11" fill="#666" text-anchor="start" font-weight="normal">the token for node k+1</text>
+<line x1="352.0" y1="225.0" x2="352.0" y2="251.0" stroke="#d07a00" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="50.0" y="329.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">node k+1, usual case</text>
+<text x="50.0" y="344.0" font-size="11" fill="#666" text-anchor="start" font-weight="normal">IRQ served at once</text>
+<rect x="307.8" y="312.0" width="20.8" height="26.0" rx="3" fill="#5a9e4b" fill-opacity="0.85" stroke="none"/>
+<circle cx="318.2" cy="303.0" r="5" fill="#2e8b3a"/>
+<text x="328.2" y="307.0" font-size="12" fill="#2e8b3a" text-anchor="start" font-weight="bold">reads STOP_IN high → counts edge n  ✓</text>
+<text x="50.0" y="389.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">node k+1, LED being written</text>
+<text x="50.0" y="404.0" font-size="11" fill="#666" text-anchor="start" font-weight="normal">main loop in RGB_SetColor()</text>
+<rect x="248.0" y="372.0" width="403.0" height="26.0" rx="3" fill="#c0392b" fill-opacity="0.18" stroke="none"/>
+<rect x="248.0" y="372.0" width="403.0" height="26" rx="3" fill="none" stroke="#c0392b" stroke-dasharray="5 3"/>
+<text x="254.0" y="389.0" font-size="11" fill="#c0392b" text-anchor="start" font-weight="bold">__disable_irq() while 24 bits go to the WS2812 (≈ 30 µs)</text>
+<rect x="651.0" y="372.0" width="20.8" height="26.0" rx="3" fill="#5a9e4b" fill-opacity="0.85" stroke="none"/>
+<circle cx="661.4" cy="363.0" r="5" fill="#c0392b"/>
+<text x="651.4" y="367.0" font-size="12" fill="#c0392b" text-anchor="end" font-weight="bold">ISR runs late, reads STOP_IN low → latches n too</text>
+<text x="651.4" y="417.0" font-size="11" fill="#c0392b" text-anchor="end" font-weight="bold">= duplicate address; and edge n+1 (also inside the window) is lost</text>
+<text x="28.0" y="472.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="normal">The outcome depends on which ISR runs first in two different MCUs. The controller cannot prevent it by slowing SCL down: the gap is between node k's write and node k+1's read.</text>
+<rect x="14.0" y="500.0" width="952.0" height="375.0" rx="8" fill="#eef6ec" fill-opacity="1.0" stroke="#b5d6ad"/>
+<text x="28.0" y="524.0" font-size="15" fill="#2e8b3a" text-anchor="start" font-weight="bold">B — fix: read on the rising edge, write STOP_OUT on the falling edge</text>
+<line x1="300.0" y1="556.0" x2="300.0" y2="780.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="430.0" y1="556.0" x2="430.0" y2="780.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="560.0" y1="556.0" x2="560.0" y2="780.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="690.0" y1="556.0" x2="690.0" y2="780.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="820.0" y1="556.0" x2="820.0" y2="780.0" stroke="#ddd" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="300.0" y="550.0" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">edge n (↑)</text>
+<text x="560.0" y="550.0" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">edge n+1 (↑)</text>
+<text x="430.0" y="550.0" font-size="11" fill="#666" text-anchor="middle" font-weight="normal">↓</text>
+<text x="300.0" y="794.0" font-size="10" fill="#666" text-anchor="middle" font-weight="normal">0 µs</text>
+<text x="430.0" y="794.0" font-size="10" fill="#666" text-anchor="middle" font-weight="normal">10 µs</text>
+<text x="560.0" y="794.0" font-size="10" fill="#666" text-anchor="middle" font-weight="normal">20 µs</text>
+<text x="690.0" y="794.0" font-size="10" fill="#666" text-anchor="middle" font-weight="normal">30 µs</text>
+<text x="820.0" y="794.0" font-size="10" fill="#666" text-anchor="middle" font-weight="normal">40 µs</text>
+<polyline points="222.0,592.0 300.0,592.0 300.0,568.0 430.0,568.0 430.0,592.0 560.0,592.0 560.0,568.0 690.0,568.0 690.0,592.0 820.0,592.0 820.0,568.0 950.0,568.0" fill="none" stroke="#3a6ea5" stroke-width="2.2"/>
+<text x="50.0" y="584.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">SCL</text>
+<text x="50.0" y="599.0" font-size="11" fill="#666" text-anchor="start" font-weight="normal">controller, shared</text>
+<rect x="300.0" y="564.0" width="130.0" height="216.0" rx="0" fill="#2e8b3a" fill-opacity="0.07" stroke="none"/>
+<text x="300.0" y="816.0" font-size="11" fill="#2e8b3a" text-anchor="start" font-weight="bold">shaded: SCL high time ≥ t_enum — every node reads STOP_IN inside it</text>
+<text x="50.0" y="634.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">node k  (ISR)</text>
+<text x="50.0" y="649.0" font-size="11" fill="#666" text-anchor="start" font-weight="normal">↑ IRQ reads, ↓ IRQ writes</text>
+<rect x="307.8" y="617.0" width="31.2" height="26.0" rx="3" fill="#5a9e4b" fill-opacity="0.85" stroke="none"/>
+<text x="323.4" y="634.0" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">↑</text>
+<text x="307.8" y="611.0" font-size="11" fill="#222" text-anchor="start" font-weight="normal">latch n, STOP_OUT stays high</text>
+<rect x="435.2" y="617.0" width="15.6" height="26.0" rx="3" fill="#5a9e4b" fill-opacity="0.85" stroke="none"/>
+<text x="443.0" y="634.0" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">↓</text>
+<text x="456.0" y="634.0" font-size="11" fill="#222" text-anchor="start" font-weight="normal">only now STOP_OUT ← low</text>
+<polyline points="222.0,673.0 443.0,673.0 443.0,697.0 950.0,697.0" fill="none" stroke="#d07a00" stroke-width="2.2"/>
+<text x="50.0" y="689.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">STOP_OUT k = STOP_IN k+1</text>
+<text x="50.0" y="704.0" font-size="11" fill="#666" text-anchor="start" font-weight="normal">the token for node k+1</text>
+<line x1="443.0" y1="645.0" x2="443.0" y2="671.0" stroke="#d07a00" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="50.0" y="749.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">node k+1</text>
+<text x="50.0" y="764.0" font-size="11" fill="#666" text-anchor="start" font-weight="normal">early or late, within t_enum</text>
+<rect x="307.8" y="732.0" width="18.2" height="26.0" rx="3" fill="#5a9e4b" fill-opacity="0.85" stroke="none"/>
+<rect x="393.6" y="732.0" width="18.2" height="26.0" rx="3" fill="#5a9e4b" fill-opacity="0.55" stroke="none"/>
+<circle cx="402.7" cy="723.0" r="5" fill="#2e8b3a"/>
+<text x="412.7" y="727.0" font-size="12" fill="#2e8b3a" text-anchor="start" font-weight="bold">reads STOP_IN high at any time while SCL is high → counts edge n  ✓</text>
+<text x="28.0" y="842.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="normal">Safe if every node's worst-case IRQ delay &lt; t_enum (SCL high and low time). That bound is in the controller's hands: slowing SCL always makes it safe.</text>
+<text x="28.0" y="860.0" font-size="11.5" fill="#222" text-anchor="start" font-weight="normal">With today's LED driver (IRQs off ≈ 30 µs per RGB_SetColor) that means t_enum &gt; 30 µs, or no LED refresh while enumerating.</text>
+</svg>

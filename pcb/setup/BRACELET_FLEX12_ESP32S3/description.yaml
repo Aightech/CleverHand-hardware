@@ -1,0 +1,74 @@
+#Setup identity
+id: BRACELET_FLEX12_ESP32S3
+name: Flex bracelet, 12 x ADS1292 + ESP32-S3
+sku: CH-SETUP-BRACELET_FLEX12_ESP32S3
+rev: 0.1
+
+# Classification
+classification:
+  category: Setups
+  family: Bracelet
+  model: BRACELET_FLEX12_ESP32S3
+  subtype: ['setup','bracelet','flex array','BRACELET_FLEX12_ESP32S3']
+
+# Maturity
+readiness: DRAFT
+
+# Image
+image: renders/BRACELET_FLEX12_ESP32S3.png
+
+# Location
+location: CleverHand-hardware/pcb/setup
+
+# Hardware intent
+description: Forearm bracelet of 12 EMG sensing modules (24 channels) on the FLEX_ADS12 flex carrier, read by one CTRL_ESP32S3 plugged on the carrier's tab. The flex decodes one chip-select per module (2 x 74HC138 on CSB + AUX0..AUX3), drives every ADC clock from one oscillator, shares SPI and START, returns module 1's DRDY, and chains one WS2812E LED per module from AUX6. Streams over Wi-Fi or USB.
+
+intended_use:
+  - Research
+  - Prototype development
+
+non_goals:
+  - Clinical diagnosis
+  - Implantable use
+  - Safety-certified medical applications
+
+# Bill of boards (revision = git tag of the board release)
+boards:
+  - id: FLEX_ADS12
+    rev: v0.1
+    qty: 1
+    location: pcb/tool/carrier/FLEX_ADS12
+    options: R2 fitted (oscillator on CLK), R3 and R4 DNP (CTRL CLK and AREF off the flex)
+  - id: CTRL_ESP32S3
+    rev: v0.1
+    qty: 1
+    location: pcb/controller/node/CTRL_ESP32S3
+    mates: CN2 (bottom, H20) on FLEX_ADS12 CN1
+  - id: EMG_DAQ_ADS1292
+    rev: v1.0
+    qty: 12
+    location: pcb/hmi/submodule/sensor/EMG_DAQ_ADS1292
+    mates: CN1 (top, H20) on FLEX_ADS12 CN2..CN13
+    options: external clock - fit R24 and R14, remove R4 (all 12, not the v1.0 default); RLD - R10 fitted, R23 open (own RLD per module, default) or shared RLD (R23 on all, R10 on module 1 only)
+
+# Functional summary
+capabilities:
+  type: setup
+  channels: 24
+  signal_type: EMG (12 x ADS1292R, 2 channels each)
+  sampling_rate_hz_max: 1000
+  resolution_bits: 24
+  wireless: Wi-Fi, BLE 5 (ESP32-S3)
+
+# Documentation pointers (relative to the setup root)
+docs:
+  readme: README.md
+  renders: renders/
+  step: GitHub release BRACELET_FLEX12_ESP32S3-v0.1
+  build: scripts/assembly/build_setup.sh
+
+# Ownership & traceability
+maintainer: "Alexis Devillard (aka aightech)"
+license:
+  hardware: CERN-OHL-S-2.0
+  documentation: CC-BY-4.0

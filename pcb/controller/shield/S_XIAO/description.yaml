@@ -2,7 +2,7 @@
 id: S_XIAO
 name: Shield Xiao
 sku: CH-CTRL-SHLD-S_XIAO
-rev: 0.0
+rev: 1.1
 
 # Classification
 classification:
@@ -15,13 +15,13 @@ classification:
 readiness: DEVELOPMENT
 
 # Image
-image: /images/S_XIAO_LDtop.png
+image: plots/S_XIAO_top.png
 
 # Location
 location: CleverHand-hardware/pcb/controller/shield
 
 # Hardware intent
-description: This shield is made to connect a XIAO board from seeed studio to the CleverHand bus and control the hmi modules.
+description: Shield for a Seeed XIAO ESP32-S3 that drives the v2 CleverHand bus (18-way 0.5 mm FPC, up to 31 modules), same cable as S_TEENSY4, with a LiPo plug and an on/off switch for wireless use.
 
 intended_use:
   - Research
@@ -43,7 +43,8 @@ capabilities:
 
 # Compatibility
 compatible_with:
-  - Cleverhand bus
+  - CleverHand v2 bus (18-way 0.5 mm FPC, same pinout as S_TEENSY4)
+  - Seeed XIAO ESP32-S3 and ESP32-S3 Sense (not the Plus, its battery pads are elsewhere)
 
 # Documentation pointers (relative to module root)
 docs:
