@@ -1825,9 +1825,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "500de13a-4fd7-44b4-9abb-98c91bcc81c0")
 		(property "Reference" "J3"
@@ -2218,9 +2218,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "b4dde869-2222-4a78-91b5-7da982a7f619")
 		(property "Reference" "J4"
