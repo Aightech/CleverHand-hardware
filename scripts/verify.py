@@ -116,19 +116,21 @@ def check_metadata(folder, rel):
         bad.append("no README.md")
     if not (SCHEMAS / "sku_schema.yaml").exists():
         return bad, ["SKU / readiness: docs/specs of the umbrella repository not found"]
-    fields = yaml.safe_load((SCHEMAS / "sku_schema.yaml").read_text())["fields"]
+    schema = yaml.safe_load((SCHEMAS / "sku_schema.yaml").read_text())
+    fields, no_family = schema["fields"], schema["sku"].get("without_family", [])
     levels = yaml.safe_load((SCHEMAS / "readiness_schema.yaml").read_text())["levels"]
     sku = str(d.get("sku") or "").split("-")
     if d.get("sku"):
-        if len(sku) != 4 or sku[0] != "CH":
-            bad.append(f"SKU {d['sku']} is not CH-CATEGORY-FAMILY-MODEL")
+        has_family = len(sku) < 2 or sku[1] not in no_family
+        if len(sku) != (4 if has_family else 3) or sku[0] != "CH":
+            bad.append(f"SKU {d['sku']} is not CH-CATEGORY-{'FAMILY-' if has_family else ''}MODEL")
         else:
             if sku[1] not in fields["CATEGORY"]["allowed"]:
                 bad.append(f"SKU category {sku[1]} not in sku_schema.yaml")
-            if sku[2] not in fields["FAMILY"]["allowed"]:
+            if has_family and sku[2] not in fields["FAMILY"]["allowed"]:
                 bad.append(f"SKU family {sku[2]} not in sku_schema.yaml")
-            if sku[3] != rel.name.upper():
-                bad.append(f"SKU model {sku[3]} is not {rel.name.upper()}")
+            if sku[-1] != rel.name.upper():
+                bad.append(f"SKU model {sku[-1]} is not {rel.name.upper()}")
     if d.get("readiness") and d["readiness"] not in levels:
         bad.append(f"readiness {d['readiness']} not in readiness_schema.yaml")
     elif d.get("readiness") and levels[d["readiness"]].get("qc_required", "NONE") != "NONE":
