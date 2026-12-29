@@ -7,7 +7,7 @@
 	(title_block
 		(title "Epilex v1 - Electrode Input Filter and Protection")
 		(date "2026-08-17")
-		(rev "0.1")
+		(rev "1.3")
 		(company "NeuraVance")
 		(comment 1 "${STATUS}")
 		(comment 2 "Match R and C pairs (use the arrays): mismatch converts common-mode to differential and destroys CMRR")

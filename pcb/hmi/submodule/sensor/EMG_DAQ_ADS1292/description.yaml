@@ -2,7 +2,7 @@
 id: EMG_DAQ_ADS1292
 name: Emg Daq Ads1292
 sku: CH-HMI-SUBM-EMG_DAQ_ADS1292
-rev: 0.0
+rev: 1.3
 
 # Classification
 classification:
