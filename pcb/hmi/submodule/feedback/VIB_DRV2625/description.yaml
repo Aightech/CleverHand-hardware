@@ -21,7 +21,7 @@ image: /images/VIB_DRV2625_LDtop.png
 location: CleverHand-hardware/pcb/hmi/submodule/feedback
 
 # Hardware intent
-description: Haptic feedback submodule: DRV2625 LRA/ERM driver on the node-local I2C segment, waveform library and closed-loop LRA drive, EN from the stack field. H-i2c profile.
+description: 'Haptic feedback submodule: DRV2625 LRA/ERM driver on the node-local I2C segment, waveform library and closed-loop LRA drive, EN from the stack field. H-i2c profile.'
 
 intended_use:
   - Research

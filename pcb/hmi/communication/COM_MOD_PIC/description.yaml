@@ -21,7 +21,7 @@ image: /images/COM_MOD_PIC_LDtop.png
 location: CleverHand-hardware/pcb/hmi/communication
 
 # Hardware intent
-description: v3 communication module, version A: PIC16F13145 with CLB address decoder, PCA9306 I2C bridge, STOP chain regeneration. Master footprint of the DF40 stack joint.
+description: 'v3 communication module, version A: PIC16F13145 with CLB address decoder, PCA9306 I2C bridge, STOP chain regeneration. Master footprint of the DF40 stack joint.'
 
 intended_use:
   - Research

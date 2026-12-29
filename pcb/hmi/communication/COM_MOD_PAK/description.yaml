@@ -21,7 +21,7 @@ image: /images/COM_MOD_PAK_LDtop.png
 location: CleverHand-hardware/pcb/hmi/communication
 
 # Hardware intent
-description: v3 communication module, version B: HC32L110 firmware unchanged plus SLG46826 GreenPAK address decoder on a private 2-wire link, PCA9306 I2C bridge, STOP chain regeneration. Master footprint of the DF40 stack joint.
+description: 'v3 communication module, version B: HC32L110 firmware unchanged plus SLG46826 GreenPAK address decoder on a private 2-wire link, PCA9306 I2C bridge, STOP chain regeneration. Master footprint of the DF40 stack joint.'
 
 intended_use:
   - Research

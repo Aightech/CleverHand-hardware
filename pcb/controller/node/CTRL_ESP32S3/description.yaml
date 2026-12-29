@@ -21,7 +21,7 @@ image: /images/CTRL_ESP32S3_LDtop.png
 location: CleverHand-hardware/pcb/controller/node
 
 # Hardware intent
-description: ESP32-S3 controller (chip-down ESP32-S3FH4R2) in node form factor: Wi-Fi / BLE 5, USB-C with native USB, TI SWRA117D PCB antenna (u.FL option), LiPo charger and fuel gauge, master footprint of the DF40 stack joint. Works as a mono node directly on HMI boards or as chain head under a bus board.
+description: 'ESP32-S3 controller (chip-down ESP32-S3FH4R2) in node form factor: Wi-Fi / BLE 5, USB-C with native USB, TI SWRA117D PCB antenna (u.FL option), LiPo charger and fuel gauge, master footprint of the DF40 stack joint. Works as a mono node directly on HMI boards or as chain head under a bus board.'
 
 intended_use:
   - Research
