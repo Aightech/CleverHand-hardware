@@ -1,0 +1,26 @@
+(version 1)
+
+# IEC 60601-1 Table 12 (working voltage <= 17 V): patient-zone spacing of the 25 patient connections (gamma REV7).
+# Electrode copper = nets */ELEC_* (pogo pads, R1 electrode pad). Node = nets */NODE_* (between R1 and R2, named in the schematic). Everything else = circuit.
+# All copper layers. Electrode-electrode and node-node (different patient connections of the same F-type applied part): no requirement, default clearance.
+# Targets 3.6 / 2.0 mm (Table 12 limits 3.4 / 1.7 mm). Do NOT put pad clearance overrides on these pads: overrides win over these rules and ignore nets.
+
+(rule "PATIENT electrode to circuit 3.6"
+  (constraint clearance (min 3.6mm))
+  (constraint hole_clearance (min 3.6mm))
+  (condition "A.NetName == '/*/ELEC_*' && B.NetName != '/*/ELEC_*' && B.NetName != '/*/NODE_*'"))
+
+(rule "PATIENT node to circuit 2.0"
+  (constraint clearance (min 2.0mm))
+  (constraint hole_clearance (min 2.0mm))
+  (condition "A.NetName == '/*/NODE_*' && B.NetName != '/*/ELEC_*' && B.NetName != '/*/NODE_*'"))
+
+(rule "PATIENT electrode to node 1.7"
+  (constraint clearance (min 1.7mm))
+  (condition "A.NetName == '/*/ELEC_*' && B.NetName == '/*/NODE_*'"))
+
+# JLC flex (coverlay): opening = pad + 0.1 mm per side, opening to other copper >= 0.15 mm, coverlay strips < 0.5 mm are removed (gang opening).
+# Keep the GND pour 0.25 mm from every pad so no pour is exposed inside a pad opening (no pour fingers between the 1.27 mm IDC pads).
+(rule "JLC flex: pour clear of coverlay openings"
+  (constraint clearance (min 0.25mm))
+  (condition "A.Type == 'Zone' && B.Type == 'Pad'"))

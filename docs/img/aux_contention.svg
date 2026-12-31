@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="800" viewBox="0 0 1100 800" font-family="Helvetica, Arial, sans-serif">
+<rect width="1100" height="800" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">Why a series resistor on the CTRL's AUX0…AUX3 pins</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">At the head of a chain, the CTRL's AUX pins are wired straight onto cable lines shared by every node. If any other board drives the same line the other way, two outputs fight.</text>
+<rect x="14.0" y="72.0" width="1072.0" height="250.0" rx="8" fill="#fbeeee" fill-opacity="1.0" stroke="#e3b5b0" stroke-width="1.2"/>
+<text x="28.0" y="96.0" font-size="15" fill="#c0392b" text-anchor="start" font-weight="bold">Without a resistor</text>
+<text x="28.0" y="114.0" font-size="11.5" fill="#666" text-anchor="start">the CTRL drives AUX1 high while a board in some node drives it low</text>
+<rect x="40.0" y="156.0" width="150.0" height="92.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="2"/>
+<text x="115.0" y="174.0" font-size="12" fill="#c0392b" text-anchor="middle" font-weight="bold">head CTRL</text>
+<text x="115.0" y="190.0" font-size="11" fill="#222" text-anchor="middle">GPIO driving HIGH</text>
+<text x="115.0" y="210.0" font-size="10.5" fill="#666" text-anchor="middle">≈ 30 Ω inside the pin</text>
+<text x="115.0" y="232.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">3.3 V rail</text>
+<rect x="910.0" y="156.0" width="150.0" height="92.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="2"/>
+<text x="985.0" y="174.0" font-size="12" fill="#2f74c0" text-anchor="middle" font-weight="bold">board in node k</text>
+<text x="985.0" y="190.0" font-size="11" fill="#222" text-anchor="middle">GPIO driving LOW</text>
+<text x="985.0" y="210.0" font-size="10.5" fill="#666" text-anchor="middle">≈ 30 Ω inside the pin</text>
+<text x="985.0" y="232.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">GND</text>
+<line x1="190.0" y1="202.0" x2="910.0" y2="202.0" stroke="#222" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="330.0" y="196.0" width="440.0" height="12.0" rx="6" fill="#dddddd" fill-opacity="0.6" stroke="none" stroke-width="1.2"/>
+<text x="550.0" y="226.0" font-size="11" fill="#666" text-anchor="middle">AUX1 on the cable — shared by the whole chain</text>
+<line x1="360.0" y1="172.0" x2="740.0" y2="172.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="740.0,172.0 733.0,176.2 733.0,167.8" fill="#c0392b"/>
+<text x="550.0" y="162.0" font-size="13" fill="#c0392b" text-anchor="middle" font-weight="bold">I = 3.3 V / (30 + 30 Ω) ≈ 55 mA</text>
+<text x="550.0" y="260.0" font-size="11.5" fill="#222" text-anchor="middle">Above what a GPIO is rated for (typically 10–20 mA): the pins heat and can fail,</text>
+<text x="550.0" y="276.0" font-size="11.5" fill="#222" text-anchor="middle">the 3.3 V rail sags, and the line sits near 1.65 V, so nobody reads a valid level.</text>
+<rect x="14.0" y="336.0" width="1072.0" height="250.0" rx="8" fill="#eef6ec" fill-opacity="1.0" stroke="#b5d6ad" stroke-width="1.2"/>
+<text x="28.0" y="360.0" font-size="15" fill="#3f8f4f" text-anchor="start" font-weight="bold">With 330 Ω in series at the CTRL pin</text>
+<text x="28.0" y="378.0" font-size="11.5" fill="#666" text-anchor="start">same mistake, the current is limited</text>
+<rect x="40.0" y="420.0" width="150.0" height="92.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#c0392b" stroke-width="2"/>
+<text x="115.0" y="438.0" font-size="12" fill="#c0392b" text-anchor="middle" font-weight="bold">head CTRL</text>
+<text x="115.0" y="454.0" font-size="11" fill="#222" text-anchor="middle">GPIO driving HIGH</text>
+<text x="115.0" y="474.0" font-size="10.5" fill="#666" text-anchor="middle">≈ 30 Ω inside the pin</text>
+<text x="115.0" y="496.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">3.3 V rail</text>
+<rect x="910.0" y="420.0" width="150.0" height="92.0" rx="6" fill="#fff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="2"/>
+<text x="985.0" y="438.0" font-size="12" fill="#2f74c0" text-anchor="middle" font-weight="bold">board in node k</text>
+<text x="985.0" y="454.0" font-size="11" fill="#222" text-anchor="middle">GPIO driving LOW</text>
+<text x="985.0" y="474.0" font-size="10.5" fill="#666" text-anchor="middle">≈ 30 Ω inside the pin</text>
+<text x="985.0" y="496.0" font-size="11" fill="#222" text-anchor="middle" font-weight="bold">GND</text>
+<line x1="190.0" y1="466.0" x2="250.0" y2="466.0" stroke="#222" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="250.0" y="458.0" width="44.0" height="16.0" rx="2" fill="#fff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="2"/>
+<text x="272.0" y="452.0" font-size="11" fill="#3f8f4f" text-anchor="middle" font-weight="bold">330 Ω</text>
+<line x1="294.0" y1="466.0" x2="910.0" y2="466.0" stroke="#222" stroke-width="2.4" stroke-linecap="butt"/>
+<rect x="330.0" y="460.0" width="440.0" height="12.0" rx="6" fill="#dddddd" fill-opacity="0.6" stroke="none" stroke-width="1.2"/>
+<text x="550.0" y="490.0" font-size="11" fill="#666" text-anchor="middle">AUX1 on the cable — shared by the whole chain</text>
+<line x1="360.0" y1="436.0" x2="740.0" y2="436.0" stroke="#3f8f4f" stroke-width="2.4" stroke-linecap="butt"/>
+<polygon points="740.0,436.0 733.0,440.2 733.0,431.8" fill="#3f8f4f"/>
+<text x="550.0" y="426.0" font-size="13" fill="#3f8f4f" text-anchor="middle" font-weight="bold">I = 3.3 V / (30 + 330 + 30 Ω) ≈ 8 mA</text>
+<text x="550.0" y="524.0" font-size="11.5" fill="#222" text-anchor="middle">Safe for both pins. The line sits near 0.3 V: the node wins, and the CTRL can see</text>
+<text x="550.0" y="540.0" font-size="11.5" fill="#222" text-anchor="middle">the conflict by reading its own pin back instead of being damaged by it.</text>
+<text x="24.0" y="604.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">When can it happen?</text>
+<text x="24.0" y="626.0" font-size="11.5" fill="#222" text-anchor="start">• Two boards drive the same AUX line: the rule forbids it, but AUX lines have no fixed function and each board only declares its own use.</text>
+<text x="24.0" y="644.0" font-size="11.5" fill="#222" text-anchor="start">• Power-up: before firmware runs, a board's pin may come up as an output in a default state.</text>
+<text x="24.0" y="662.0" font-size="11.5" fill="#222" text-anchor="start">• A v2 shield or an older board at the other end of the cable with something wired on that conductor.</text>
+<text x="24.0" y="696.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">The cost: slower edges</text>
+<text x="24.0" y="718.0" font-size="11.5" fill="#222" text-anchor="start">330 Ω × about 300 pF (one metre of cable and 31 node loads) ≈ 0.1 µs rise time constant: invisible for GPIO-speed signals (decoder inputs, sync, DRDY).</text>
+<text x="24.0" y="736.0" font-size="11.5" fill="#222" text-anchor="start">AUX3 carries the 512 kHz ADC clock (≈ 1 µs half-period): 0.1 µs still works, a lower 33–100 Ω keeps the edges sharper and still damps ringing on the long cable.</text>
+</svg>

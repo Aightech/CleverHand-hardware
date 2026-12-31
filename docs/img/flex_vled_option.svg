@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">
+  <rect width="1200" height="700" fill="#fff"/>
+  <text x="600" y="32" text-anchor="middle" font-size="20" font-weight="bold">FLEX_ADS12: separate LED supply (VLED) fed by +3.3V or by the power module</text>
+  <text x="600" y="56" text-anchor="middle" fill="#555">default: the 12 LEDs on +3.3V with the ADCs (JP1 1–2); option: their own supply on the back-side pads (JP1 2–3)</text>
+
+  <!-- left: geometry -->
+  <g transform="translate(30,80)">
+    <text x="0" y="0" font-size="16" font-weight="bold">Layout: one finger + spine (not to scale)</text>
+    <!-- fingers -->
+    <path d="M60,30 L60,250 L160,250 L160,30 Z" fill="#f4e3c3" stroke="#8a6d3b"/>
+    <path d="M300,30 L300,250 L400,250 L400,30 Z" fill="#f4e3c3" stroke="#8a6d3b"/>
+    <text x="110" y="60" text-anchor="middle">finger k</text>
+    <text x="350" y="60" text-anchor="middle">finger k+1</text>
+    <!-- LED -->
+    <rect x="95" y="110" width="30" height="30" fill="#fff" stroke="#333"/><text x="110" y="100" text-anchor="middle" font-size="12">LED Dk</text>
+    <circle cx="122" cy="113" r="3" fill="#c62828"/>
+    <!-- neck columns F.Cu -->
+    <g stroke="#c62828" stroke-width="2"><line x1="70" y1="150" x2="70" y2="300"/><line x1="78" y1="150" x2="78" y2="300"/><line x1="86" y1="150" x2="86" y2="300"/><line x1="140" y1="150" x2="140" y2="300"/><line x1="148" y1="150" x2="148" y2="300"/><line x1="152" y1="150" x2="152" y2="300"/></g>
+    <!-- spine -->
+    <rect x="0" y="290" width="470" height="120" fill="#f4e3c3" stroke="#8a6d3b"/>
+    <!-- widened band -->
+    <rect x="160" y="250" width="140" height="40" fill="#e3f2e3" stroke="#2e7d32" stroke-dasharray="5,3"/>
+    <rect x="0" y="250" width="60" height="40" fill="#e3f2e3" stroke="#2e7d32" stroke-dasharray="5,3"/>
+    <rect x="400" y="250" width="70" height="40" fill="#e3f2e3" stroke="#2e7d32" stroke-dasharray="5,3"/>
+    <text x="230" y="244" text-anchor="middle" fill="#2e7d32" font-size="12">slot bottoms +0.8 mm</text>
+    <!-- existing lanes -->
+    <g stroke="#1f5fa8" stroke-width="2.5"><line x1="0" y1="305" x2="470" y2="305"/><line x1="0" y1="318" x2="470" y2="318"/><line x1="0" y1="331" x2="470" y2="331"/><line x1="0" y1="344" x2="470" y2="344"/><line x1="0" y1="357" x2="470" y2="357"/><line x1="0" y1="370" x2="470" y2="370"/><line x1="0" y1="383" x2="470" y2="383"/><line x1="0" y1="396" x2="470" y2="396"/></g>
+    <text x="480" y="352" fill="#1f5fa8" font-size="12">8 bus lanes (B.Cu)</text>
+    <text x="480" y="368" fill="#1f5fa8" font-size="12">+ CS bundle: full</text>
+    <!-- VLED lane -->
+    <line x1="0" y1="272" x2="470" y2="272" stroke="#2e7d32" stroke-width="5"/>
+    <text x="480" y="268" fill="#2e7d32" font-weight="bold">VLED lane</text><text x="480" y="284" fill="#2e7d32" font-size="12">B.Cu, 0.4 mm</text>
+    <!-- VLED column up the neck -->
+    <line x1="110" y1="272" x2="110" y2="160" stroke="#2e7d32" stroke-width="4"/>
+    <line x1="110" y1="160" x2="122" y2="160" stroke="#2e7d32" stroke-width="4"/>
+    <line x1="122" y1="160" x2="122" y2="116" stroke="#2e7d32" stroke-width="4" stroke-dasharray="3,2"/>
+    <circle cx="122" cy="160" r="5" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+    <text x="170" y="185" fill="#2e7d32" font-size="12">0.3 mm B.Cu column in the free neck,</text>
+    <text x="170" y="200" fill="#2e7d32" font-size="12">via to LED pin 4 (VDD)</text>
+    <text x="0" y="440" font-size="12" fill="#555">red: existing F.Cu neck columns · blue: existing B.Cu spine lanes</text>
+    <text x="0" y="458" font-size="12" fill="#555">cost: each slot 0.8 mm shallower (necks 3.0 → 2.2 mm long)</text>
+  </g>
+
+  <!-- right: schematic -->
+  <g transform="translate(640,80)">
+    <text x="0" y="0" font-size="16" font-weight="bold">Schematic / back of the CTRL tab</text>
+    <rect x="0" y="30" width="520" height="300" rx="8" fill="#fafafa" stroke="#999"/>
+    <!-- sources -->
+    <text x="20" y="80" font-weight="bold">+3.3V</text>
+    
+    <text x="20" y="250" font-weight="bold">TP1 VLED_IN + TP2 GND</text><text x="20" y="268" font-size="12" fill="#555">1.5 mm pads, back of the CTRL tab:</text><text x="20" y="284" font-size="12" fill="#555">module output (e.g. SYS) soldered here</text><text x="330" y="275" font-weight="bold">TP3 +3.3V</text><text x="330" y="293" font-size="12" fill="#555">wire to the CTRL/module 3V3,</text><text x="330" y="309" font-size="12" fill="#555">beside the DF40 3V3 pin (0.3 A)</text>
+    <line x1="80" y1="75" x2="250" y2="75" stroke="#333" stroke-width="2"/>
+    <line x1="235" y1="155" x2="250" y2="155" stroke="#333" stroke-width="2"/>
+    <line x1="205" y1="255" x2="235" y2="255" stroke="#333" stroke-width="2"/>
+    <line x1="235" y1="255" x2="235" y2="155" stroke="#333" stroke-width="2"/>
+    
+    <!-- JP1 -->
+    <rect x="250" y="60" width="60" height="110" rx="6" fill="#fff" stroke="#b8860b" stroke-width="2"/>
+    <text x="280" y="52" text-anchor="middle" font-weight="bold">JP1</text>
+    <circle cx="280" cy="75" r="9" fill="#e0e0e0" stroke="#333"/><circle cx="280" cy="115" r="9" fill="#e0e0e0" stroke="#333"/><circle cx="280" cy="155" r="9" fill="#e0e0e0" stroke="#333"/>
+    <rect x="276" y="75" width="8" height="40" fill="#b8860b"/>
+    <text x="320" y="80" font-size="12">1</text><text x="320" y="108" font-size="12">2</text><text x="320" y="160" font-size="12">3</text>
+    <line x1="289" y1="115" x2="420" y2="115" stroke="#2e7d32" stroke-width="3"/>
+    <text x="425" y="110" fill="#2e7d32" font-weight="bold">VLED</text><text x="425" y="128" fill="#2e7d32" font-size="12">→ D1…D12 pin 4</text>
+    <text x="330" y="205" font-size="12">default: 1–2 bridged (as today)</text>
+    <text x="330" y="223" font-size="12">module: cut 1–2, bridge 2–3</text>
+    <text x="330" y="241" font-size="12">copper only, not in the BOM</text>
+    <text x="0" y="370" font-size="13">VLED ≤ 4.4 V (WS2812E data: VIH = 0.7 × VDD ≤ 3.1 V for 3.3 V logic);</text>
+    <text x="0" y="390" font-size="13">e.g. the module's SYS (3.4–4.4 V), mostly inside the LED rating (3.7–5.3 V).</text>
+    <text x="0" y="410" font-size="13">The LED current then leaves the ADC supply entirely.</text>
+  </g>
+</svg>

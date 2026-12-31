@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" font-family="Helvetica, Arial, sans-serif">
+<rect width="1180" height="760" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="19" fill="#222" text-anchor="start" font-weight="bold">Mixing v2 boards into a v3 chain</text>
+<text x="24.0" y="54.0" font-size="12" fill="#666" text-anchor="start">Same 18-way cable, so v2 boards plug in. What still works, per feature. v2 COM_MOD: HC32L110 + 74HC688, shared SDA/SCL wired straight to its submodule row, no PCA9306.</text>
+<rect x="226.0" y="80.0" width="234.0" height="40.0" rx="5" fill="#f2f2f2" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="236.0" y="97.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">v3 COM node</text>
+<text x="236.0" y="112.0" font-size="10.5" fill="#666" text-anchor="start">reference</text>
+<rect x="464.0" y="80.0" width="234.0" height="40.0" rx="5" fill="#f2f2f2" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="474.0" y="97.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">v2 COM_MOD,</text>
+<text x="474.0" y="112.0" font-size="10.5" fill="#666" text-anchor="start">current firmware</text>
+<rect x="702.0" y="80.0" width="234.0" height="40.0" rx="5" fill="#f2f2f2" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="712.0" y="97.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">v2 COM_MOD,</text>
+<text x="712.0" y="112.0" font-size="10.5" fill="#666" text-anchor="start">reflashed (C1 build)</text>
+<rect x="940.0" y="80.0" width="234.0" height="40.0" rx="5" fill="#f2f2f2" fill-opacity="1.0" stroke="none" stroke-width="1.2"/>
+<text x="950.0" y="97.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">v2 shield as head</text>
+<text x="950.0" y="112.0" font-size="10.5" fill="#666" text-anchor="start">S_XIAO / S_PICO / S_TEENSY4</text>
+<line x1="24.0" y1="172.0" x2="1156.0" y2="172.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="30.0" y="154.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">Enumeration</text>
+<circle cx="239.0" cy="150.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="250.0" y="154.0" font-size="10.5" fill="#222" text-anchor="start">✓</text>
+<circle cx="477.0" cy="150.0" r="5" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="488.0" y="147.5" font-size="10.5" fill="#222" text-anchor="start">works, but its downstream</text>
+<text x="488.0" y="160.5" font-size="10.5" fill="#222" text-anchor="start">neighbour can take its address</text>
+<circle cx="715.0" cy="150.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="726.0" y="154.0" font-size="10.5" fill="#222" text-anchor="start">✓ falling-edge rule</text>
+<circle cx="953.0" cy="150.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="964.0" y="154.0" font-size="10.5" fill="#222" text-anchor="start">✓ firmware: commit pulse</text>
+<line x1="24.0" y1="216.0" x2="1156.0" y2="216.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="30.0" y="198.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">More than 31 nodes</text>
+<circle cx="239.0" cy="194.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="250.0" y="198.0" font-size="10.5" fill="#222" text-anchor="start">inert overflow</text>
+<circle cx="477.0" cy="194.0" r="5" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="488.0" y="191.5" font-size="10.5" fill="#222" text-anchor="start">counter wraps to 0: answers</text>
+<text x="488.0" y="204.5" font-size="10.5" fill="#222" text-anchor="start">'nobody'</text>
+<circle cx="715.0" cy="194.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="726.0" y="198.0" font-size="10.5" fill="#222" text-anchor="start">✓</text>
+<circle cx="953.0" cy="194.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="964.0" y="198.0" font-size="10.5" fill="#222" text-anchor="start">✓ firmware</text>
+<line x1="24.0" y1="260.0" x2="1156.0" y2="260.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="30.0" y="242.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">I²C client address</text>
+<circle cx="239.0" cy="238.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="250.0" y="242.0" font-size="10.5" fill="#222" text-anchor="start">0x08 + n</text>
+<circle cx="477.0" cy="238.0" r="5" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="488.0" y="242.0" font-size="10.5" fill="#222" text-anchor="start">n (1…7 in the reserved range)</text>
+<circle cx="715.0" cy="238.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="726.0" y="242.0" font-size="10.5" fill="#222" text-anchor="start">0x08 + n</text>
+<circle cx="953.0" cy="238.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="964.0" y="242.0" font-size="10.5" fill="#222" text-anchor="start">—</text>
+<line x1="24.0" y1="304.0" x2="1156.0" y2="304.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="30.0" y="286.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">Re-enumeration (0x06)</text>
+<circle cx="239.0" cy="282.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="250.0" y="286.0" font-size="10.5" fill="#222" text-anchor="start">✓</text>
+<circle cx="477.0" cy="282.0" r="5" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="488.0" y="286.0" font-size="10.5" fill="#222" text-anchor="start">general call off: power-cycle</text>
+<circle cx="715.0" cy="282.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="726.0" y="286.0" font-size="10.5" fill="#222" text-anchor="start">✓</text>
+<circle cx="953.0" cy="282.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="964.0" y="286.0" font-size="10.5" fill="#222" text-anchor="start">✓ firmware</text>
+<line x1="24.0" y1="348.0" x2="1156.0" y2="348.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="30.0" y="330.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">Synchronous START (0x0A)</text>
+<circle cx="239.0" cy="326.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="250.0" y="330.0" font-size="10.5" fill="#222" text-anchor="start">✓ drives H20 START</text>
+<circle cx="477.0" cy="326.0" r="5" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="488.0" y="330.0" font-size="10.5" fill="#222" text-anchor="start">✗</text>
+<circle cx="715.0" cy="326.0" r="5" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="726.0" y="330.0" font-size="10.5" fill="#222" text-anchor="start">no START on the v2 row</text>
+<circle cx="953.0" cy="326.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="964.0" y="330.0" font-size="10.5" fill="#222" text-anchor="start">✓ firmware</text>
+<line x1="24.0" y1="392.0" x2="1156.0" y2="392.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="30.0" y="374.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">Shared ADC clock (AUX3)</text>
+<circle cx="239.0" cy="370.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="250.0" y="374.0" font-size="10.5" fill="#222" text-anchor="start">AUX3-CLK jumper</text>
+<circle cx="477.0" cy="370.0" r="5" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="488.0" y="374.0" font-size="10.5" fill="#222" text-anchor="start">IO2 not routed to the stack</text>
+<circle cx="715.0" cy="370.0" r="5" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="726.0" y="374.0" font-size="10.5" fill="#222" text-anchor="start">✗ hardware</text>
+<circle cx="953.0" cy="370.0" r="5" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="964.0" y="374.0" font-size="10.5" fill="#222" text-anchor="start">IO2 = SYNC header, no timer</text>
+<line x1="24.0" y1="436.0" x2="1156.0" y2="436.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="30.0" y="418.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">Local I²C isolation</text>
+<circle cx="239.0" cy="414.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="250.0" y="418.0" font-size="10.5" fill="#222" text-anchor="start">PCA9306</text>
+<circle cx="477.0" cy="414.0" r="5" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="488.0" y="418.0" font-size="10.5" fill="#222" text-anchor="start">submodule I²C on the shared bus</text>
+<circle cx="715.0" cy="414.0" r="5" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="726.0" y="418.0" font-size="10.5" fill="#222" text-anchor="start">✗ hardware</text>
+<circle cx="953.0" cy="414.0" r="5" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="964.0" y="418.0" font-size="10.5" fill="#222" text-anchor="start">shield DAC on the shared bus</text>
+<line x1="24.0" y1="480.0" x2="1156.0" y2="480.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="30.0" y="462.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">Bus 3V3 sense / bypass</text>
+<circle cx="239.0" cy="458.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="250.0" y="462.0" font-size="10.5" fill="#222" text-anchor="start">bus board</text>
+<circle cx="477.0" cy="458.0" r="5" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="488.0" y="462.0" font-size="10.5" fill="#222" text-anchor="start">own FPCs, 3V3 straight through</text>
+<circle cx="715.0" cy="458.0" r="5" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="726.0" y="462.0" font-size="10.5" fill="#222" text-anchor="start">same</text>
+<circle cx="953.0" cy="458.0" r="5" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="964.0" y="462.0" font-size="10.5" fill="#222" text-anchor="start">no sense: back-powering possible</text>
+<line x1="24.0" y1="524.0" x2="1156.0" y2="524.0" stroke="#e4e4e4" stroke-width="1" stroke-linecap="butt"/>
+<text x="30.0" y="506.0" font-size="12.5" fill="#222" text-anchor="start" font-weight="bold">HMI boards</text>
+<circle cx="239.0" cy="502.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="250.0" y="506.0" font-size="10.5" fill="#222" text-anchor="start">DF40 H20</text>
+<circle cx="477.0" cy="502.0" r="5" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="488.0" y="506.0" font-size="10.5" fill="#222" text-anchor="start">v2 1.27 mm row only</text>
+<circle cx="715.0" cy="502.0" r="5" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="726.0" y="506.0" font-size="10.5" fill="#222" text-anchor="start">same</text>
+<circle cx="953.0" cy="502.0" r="5" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="964.0" y="506.0" font-size="10.5" fill="#222" text-anchor="start">—</text>
+<text x="24.0" y="548.0" font-size="14" fill="#222" text-anchor="start" font-weight="bold">What it means for a mixed chain</text>
+<text x="24.0" y="570.0" font-size="11.5" fill="#222" text-anchor="start">• The controller has to know which nodes are v2 (address n, no general call) — it cannot tell from enumeration alone.</text>
+<text x="24.0" y="588.0" font-size="11.5" fill="#222" text-anchor="start">• A v2 node's submodule I²C devices sit on the shared bus all the time: they see enumeration and general calls, and must not share an address with any</text>
+<text x="24.0" y="606.0" font-size="11.5" fill="#222" text-anchor="start">  COM (0x09…0x27) or with another v2 node's devices. The A0…A4 = 0 rule (§5.2) does not protect them.</text>
+<text x="24.0" y="624.0" font-size="11.5" fill="#222" text-anchor="start">• No shared clock and no START: a v2 node samples on its own clock, so its data cannot be aligned sample by sample with the v3 nodes.</text>
+</svg>

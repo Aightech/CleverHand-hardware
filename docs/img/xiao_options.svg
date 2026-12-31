@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="720" viewBox="0 0 1320 720" font-family="Helvetica, Arial, sans-serif">
+<rect width="1320" height="720" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="18" fill="#222" text-anchor="start" font-weight="bold">CTRL_XIAO: a XIAO shield on the DF40 stack. The XIAO has 11 GPIO (D0..D10); a full v3 controller drives ~25 lines.</text>
+<text x="24.0" y="56.0" font-size="12" fill="#666" text-anchor="start">The XIAO brings its own USB-C, charger, LDO, LED and button: the shield is only the stack joint, bus passives and pin routing.</text>
+<text x="40.0" y="90.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">A · mono shield (recommended)</text>
+<rect x="40.0" y="100.0" width="180.0" height="207.0" rx="4" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<rect x="58.0" y="203.5" width="144.0" height="99.0" rx="3" fill="#dcefdf" fill-opacity="0.5" stroke="#3f8f4f" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="130.0" y="293.5" font-size="9.5" fill="#3f8f4f" text-anchor="middle">module below</text>
+<rect x="49.9" y="109.0" width="160.2" height="189.0" rx="3" fill="#eef3fb" fill-opacity="0.85" stroke="#2f74c0" stroke-width="1.4"/>
+<text x="130.0" y="203.5" font-size="11" fill="#2f74c0" text-anchor="middle" font-weight="bold">XIAO 21 x 17.8</text>
+<rect x="98.5" y="98.2" width="63.0" height="27.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="130.0" y="325.0" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">20 x 23 mm</text>
+<circle cx="45.0" cy="355.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="55.0" y="359.0" font-size="11" fill="#222" text-anchor="start">XIAO on top, right over the stack: board = XIAO outline</text>
+<circle cx="45.0" cy="375.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="55.0" y="379.0" font-size="11" fill="#222" text-anchor="start">H20 only (DP underneath, no DS): mono node on any HMI stack</text>
+<circle cx="45.0" cy="395.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="55.0" y="399.0" font-size="11" fill="#222" text-anchor="start">D8/D9/D10 SPI, D1 CSB, D0 DRDY, D3 START, D2 CLK</text>
+<circle cx="45.0" cy="415.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="55.0" y="419.0" font-size="11" fill="#222" text-anchor="start">D4/D5 SDA_L/SCL_L (node-local I2C), D6/D7 AUX6/AUX7</text>
+<circle cx="45.0" cy="435.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="55.0" y="439.0" font-size="11" fill="#222" text-anchor="start">AUX0..AUX3 not driven: no FLEX_ADS12 decoder</text>
+<circle cx="45.0" cy="455.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="55.0" y="459.0" font-size="11" fill="#222" text-anchor="start">parts: DF40 DP, 3 resistors, VIN jumper (3V3 | 5V)</text>
+<text x="470.0" y="90.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">B · mono + I2C expander</text>
+<rect x="470.0" y="100.0" width="180.0" height="207.0" rx="4" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<rect x="488.0" y="203.5" width="144.0" height="99.0" rx="3" fill="#dcefdf" fill-opacity="0.5" stroke="#3f8f4f" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="560.0" y="293.5" font-size="9.5" fill="#3f8f4f" text-anchor="middle">module below</text>
+<rect x="479.9" y="109.0" width="160.2" height="189.0" rx="3" fill="#eef3fb" fill-opacity="0.85" stroke="#2f74c0" stroke-width="1.4"/>
+<text x="560.0" y="203.5" font-size="11" fill="#2f74c0" text-anchor="middle" font-weight="bold">XIAO 21 x 17.8</text>
+<rect x="528.5" y="98.2" width="63.0" height="27.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="560.0" y="325.0" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">20 x 23 mm</text>
+<circle cx="475.0" cy="355.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="485.0" y="359.0" font-size="11" fill="#222" text-anchor="start">same board as A, plus a TCA6416A on SDA_L/SCL_L</text>
+<circle cx="475.0" cy="375.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="485.0" y="379.0" font-size="11" fill="#222" text-anchor="start">expander: AUX0..AUX3 (flex decoder), AUX6/AUX7</text>
+<circle cx="475.0" cy="395.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="485.0" y="399.0" font-size="11" fill="#222" text-anchor="start">frees D6/D7 for UART or a 2nd I2C</text>
+<circle cx="475.0" cy="415.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="485.0" y="419.0" font-size="11" fill="#222" text-anchor="start">decoder through I2C: ~50 us per module switch,</text>
+<circle cx="475.0" cy="435.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="485.0" y="439.0" font-size="11" fill="#222" text-anchor="start">  12 modules -&gt; &lt; ~1 kSPS on FLEX_ADS12</text>
+<circle cx="475.0" cy="455.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="485.0" y="459.0" font-size="11" fill="#222" text-anchor="start">parts: A + expander (needs an LCSC import)</text>
+<text x="900.0" y="90.0" font-size="13" fill="#222" text-anchor="start" font-weight="bold">C · chain head</text>
+<rect x="900.0" y="100.0" width="180.0" height="306.0" rx="4" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<rect x="918.0" y="302.5" width="144.0" height="99.0" rx="3" fill="#dcefdf" fill-opacity="0.5" stroke="#3f8f4f" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="990.0" y="392.5" font-size="9.5" fill="#3f8f4f" text-anchor="middle">module below / bus board above</text>
+<rect x="909.9" y="109.0" width="160.2" height="189.0" rx="3" fill="#eef3fb" fill-opacity="0.85" stroke="#2f74c0" stroke-width="1.4"/>
+<text x="990.0" y="203.5" font-size="11" fill="#2f74c0" text-anchor="middle" font-weight="bold">XIAO 21 x 17.8</text>
+<rect x="958.5" y="98.2" width="63.0" height="27.0" rx="2" fill="#cccccc" fill-opacity="1.0" stroke="#222" stroke-width="1"/>
+<text x="990.0" y="424.0" font-size="12" fill="#222" text-anchor="middle" font-weight="bold">20 x 34 mm</text>
+<circle cx="905.0" cy="454.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="915.0" y="458.0" font-size="11" fill="#222" text-anchor="start">bus board must plug on top: XIAO beside the stack</text>
+<circle cx="905.0" cy="474.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="915.0" y="478.0" font-size="11" fill="#222" text-anchor="start">board ~20 x 34 mm</text>
+<circle cx="905.0" cy="494.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="915.0" y="498.0" font-size="11" fill="#222" text-anchor="start">A0..A4, STOP_OUT/IN, AUX0..3, AUX6/7 through a 16-bit</text>
+<circle cx="905.0" cy="514.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="915.0" y="518.0" font-size="11" fill="#222" text-anchor="start">  expander: node addressing at I2C speed</text>
+<circle cx="905.0" cy="534.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="915.0" y="538.0" font-size="11" fill="#222" text-anchor="start">  (~50 us per node switch): slow chains only</text>
+<circle cx="905.0" cy="554.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="915.0" y="558.0" font-size="11" fill="#222" text-anchor="start">CTRL_NRF54L15 / CTRL_ESP32S3 already do this properly</text>
+<text x="40.0" y="700.0" font-size="11" fill="#666" text-anchor="start">Blue: XIAO (USB-C at the top). Dashed: the 16 x 11 mm sensing module underneath (and the bus board above, for a chain head).</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b22222"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+  </defs>
+  <text x="600" y="34" text-anchor="middle" font-size="20" font-weight="bold">External power module on the CTRL: two ways to split the job</text>
+  <text x="600" y="58" text-anchor="middle" fill="#555">USB 5 V (VBUS) exists only on the CTRL's USB-C, so the extra pads go on the CTRL; I²C, SYS and 3V3 already cross the top DF40 (B20 face)</text>
+
+  <!-- ===== Option A ===== -->
+  <g transform="translate(30,85)">
+    <rect x="0" y="0" width="555" height="530" rx="10" fill="#fafafa" stroke="#999"/>
+    <text x="20" y="30" font-size="17" font-weight="bold">A · module regulates 3V3</text>
+    <text x="20" y="50" fill="#555" font-weight="bold">3 pads: VBUS, 3V3, GND</text>
+    <!-- power module -->
+    <rect x="150" y="55" width="255" height="120" rx="6" fill="#e8f1fb" stroke="#1f5fa8" stroke-width="2"/>
+    <text x="277" y="80" text-anchor="middle" font-weight="bold">power module (stacked on top DF40)</text>
+    <text x="277" y="103" text-anchor="middle">charger + gauge + battery</text>
+    <text x="277" y="124" text-anchor="middle">3V3 regulator (≥ 600 mA)</text>
+    <text x="277" y="145" text-anchor="middle">I²C pull-ups on SDA / SCL</text>
+    <!-- CTRL -->
+    <rect x="60" y="300" width="435" height="150" rx="6" fill="#fff8e1" stroke="#b8860b" stroke-width="2"/>
+    <text x="277" y="325" text-anchor="middle" font-weight="bold">CTRL_ESP32S3</text>
+    <text x="80" y="352">USB-C</text>
+    <text x="80" y="378" fill="#b22222">charger U1, gauge U2, LDO U4: DNP</text>
+    <text x="80" y="404">ESP32-S3 on 3V3</text>
+    <text x="80" y="430" fill="#555">top DF40 CN1 (B20): SDA, SCL, 3V3, GND</text>
+    <!-- links -->
+    <line x1="110" y1="300" x2="190" y2="180" stroke="#b22222" stroke-width="3" marker-end="url(#a)"/>
+    <text x="20" y="236" fill="#b22222">pad VBUS</text>
+    <text x="20" y="254" fill="#b22222">(5 V out)</text>
+    <line x1="300" y1="178" x2="300" y2="296" stroke="#1f5fa8" stroke-width="3" marker-end="url(#b)"/>
+    <text x="308" y="230" fill="#1f5fa8">pad 3V3 (in)</text>
+    <text x="308" y="250" fill="#1f5fa8">+ pad GND</text>
+    <line x1="400" y1="178" x2="440" y2="296" stroke="#333" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="450" y="236" fill="#333">DF40:</text>
+    <text x="450" y="254" fill="#333">SDA, SCL</text>
+    <text x="20" y="478" font-weight="bold">+</text>
+    <text x="38" y="478">one 3V3 source on the CTRL, no conflict once U4 is DNP</text>
+    <text x="20" y="500" font-weight="bold">−</text>
+    <text x="38" y="500">a "lite" CTRL BOM; 3V3 for ESP32 + 12 modules + LEDs crosses</text>
+    <text x="38" y="520">pads or wires (≈ 0.6 A peak)</text>
+  </g>
+
+  <!-- ===== Option B ===== -->
+  <g transform="translate(615,85)">
+    <rect x="0" y="0" width="555" height="530" rx="10" fill="#f3faf3" stroke="#2e7d32" stroke-width="2"/>
+    <text x="20" y="30" font-size="17" font-weight="bold">B · module feeds SYS, CTRL keeps its LDO</text>
+    <text x="20" y="50" fill="#2e7d32" font-weight="bold">recommended · 2–3 pads: VBUS, GND (+ SYS)</text>
+    <rect x="150" y="55" width="255" height="120" rx="6" fill="#e8f1fb" stroke="#1f5fa8" stroke-width="2"/>
+    <text x="277" y="80" text-anchor="middle" font-weight="bold">power module (stacked on top DF40)</text>
+    <text x="277" y="103" text-anchor="middle">charger + gauge + battery</text>
+    <text x="277" y="124" text-anchor="middle">outputs SYS (3.4–4.4 V)</text>
+    <text x="277" y="145" text-anchor="middle">I²C pull-ups on SDA / SCL</text>
+    <rect x="60" y="300" width="435" height="150" rx="6" fill="#fff8e1" stroke="#b8860b" stroke-width="2"/>
+    <text x="277" y="325" text-anchor="middle" font-weight="bold">CTRL_ESP32S3</text>
+    <text x="80" y="352">USB-C</text>
+    <text x="80" y="378" fill="#b22222">charger U1, gauge U2: DNP</text>
+    <text x="80" y="404">LDO U4 (SYS → 3V3) kept, as today</text>
+    <text x="80" y="430" fill="#555">top DF40 CN1 (B20): SDA, SCL, SYS (pin 17)</text>
+    <line x1="110" y1="300" x2="190" y2="180" stroke="#b22222" stroke-width="3" marker-end="url(#a)"/>
+    <text x="20" y="236" fill="#b22222">pad VBUS</text>
+    <text x="20" y="254" fill="#b22222">(5 V out)</text>
+    <line x1="300" y1="178" x2="300" y2="296" stroke="#1f5fa8" stroke-width="3" marker-end="url(#b)"/>
+    <text x="308" y="230" fill="#1f5fa8">DF40 pin 17</text>
+    <text x="308" y="250" fill="#1f5fa8">= SYS</text>
+    <line x1="400" y1="178" x2="440" y2="296" stroke="#333" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="450" y="236" fill="#333">DF40:</text>
+    <text x="450" y="254" fill="#333">SDA, SCL</text>
+    <text x="20" y="478" font-weight="bold">+</text>
+    <text x="38" y="478">no 3V3 handover, the CTRL layout stays as is; SYS peaks ≈ 0.5 A,</text>
+    <text x="38" y="498">above one DF40 contact (0.3 A): add a SYS pad beside VBUS</text>
+    <text x="20" y="520" font-weight="bold">−</text>
+    <text x="38" y="520">the CTRL's own charger / gauge pads stay on the board unused</text>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 id: EMG_DAQ_ADS1292
 name: Emg Daq Ads1292
 sku: CH-HMI-SUBM-EMG_DAQ_ADS1292
-rev: 0.0
+rev: 1.3
 
 # Classification
 classification:
@@ -40,6 +40,17 @@ capabilities:
   sampling_rate_hz_max: 
   resolution_bits: 
   reference_type: differential
+
+# Interfaces (see docs/bus/interfaces.md)
+interfaces:
+  stack:
+    role: hmi
+    face: H20
+    profile: H-spi
+    connectors: [DS, DP]
+    pins: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 16]
+    aux: {}
+    cs_select: CSB
 
 # Compatibility
 compatible_with:

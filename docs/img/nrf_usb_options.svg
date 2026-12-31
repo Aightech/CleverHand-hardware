@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="640" viewBox="0 0 1320 640" font-family="Helvetica, Arial, sans-serif">
+<rect width="1320" height="640" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="18" fill="#222" text-anchor="start" font-weight="bold">CTRL_NRF54L15: flashing and console over its USB-C (the nRF54L15 has no USB)</text>
+<text x="24.0" y="56.0" font-size="12" fill="#666" text-anchor="start">Today: USB-C charges only, firmware and logs go through the SWD pads with an external probe (J-Link, nRF DK, Pico debugprobe).</text>
+<text x="30.0" y="100.0" font-size="13.5" fill="#3f8f4f" text-anchor="start" font-weight="bold">A · USB-UART bridge CH343P (recommended)</text>
+<rect x="30.0" y="120.0" width="90.0" height="60.0" rx="6" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<text x="75.0" y="142.0" font-size="12.5" fill="#222" text-anchor="middle" font-weight="bold">USB-C</text>
+<text x="75.0" y="160.0" font-size="10.5" fill="#666" text-anchor="middle">D+/D-</text>
+<rect x="170.0" y="120.0" width="110.0" height="60.0" rx="6" fill="#ffffff" fill-opacity="1.0" stroke="#3f8f4f" stroke-width="1.6"/>
+<text x="225.0" y="142.0" font-size="12.5" fill="#3f8f4f" text-anchor="middle" font-weight="bold">bridge</text>
+<text x="225.0" y="160.0" font-size="10.5" fill="#666" text-anchor="middle">CH343P</text>
+<rect x="320.0" y="120.0" width="100.0" height="60.0" rx="6" fill="#ffffff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="370.0" y="142.0" font-size="12.5" fill="#2f74c0" text-anchor="middle" font-weight="bold">nRF54L15</text>
+<text x="370.0" y="160.0" font-size="10.5" fill="#666" text-anchor="middle">AN54LV-15</text>
+<line x1="120.0" y1="150.0" x2="170.0" y2="150.0" stroke="#222" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="170.0,150.0 164.0,153.6 164.0,146.4" fill="#222"/>
+<line x1="280.0" y1="140.0" x2="320.0" y2="140.0" stroke="#3f8f4f" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="320.0,140.0 314.0,143.6 314.0,136.4" fill="#3f8f4f"/>
+<text x="300.0" y="134.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle">TX/RX</text>
+<line x1="280.0" y1="165.0" x2="320.0" y2="165.0" stroke="#3f8f4f" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="320.0,165.0 314.0,168.6 314.0,161.4" fill="#3f8f4f"/>
+<text x="300.0" y="159.0" font-size="10.5" fill="#3f8f4f" text-anchor="middle">RST/BTN</text>
+<circle cx="35.0" cy="210.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="45.0" y="214.0" font-size="11" fill="#222" text-anchor="start">3 x 3 mm QFN-16, no crystal, ~0.5 $, LCSC C2846043 (symbol in lyeons lib)</text>
+<circle cx="35.0" cy="230.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="45.0" y="234.0" font-size="11" fill="#222" text-anchor="start">console over USB (CDC serial), any baud up to 1 Mbit/s</text>
+<circle cx="35.0" cy="250.0" r="4" fill="#3f8f4f" stroke="none" stroke-width="1.6"/>
+<text x="45.0" y="254.0" font-size="11" fill="#222" text-anchor="start">flashing over USB: MCUboot serial recovery / mcumgr (SMP)</text>
+<circle cx="35.0" cy="270.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="45.0" y="274.0" font-size="11" fill="#222" text-anchor="start">DTR/RTS -&gt; NRESET + BTN (2 transistors, as ESP boards):</text>
+<circle cx="35.0" cy="290.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="45.0" y="294.0" font-size="11" fill="#222" text-anchor="start">  the host enters the bootloader by itself, no button press</text>
+<circle cx="35.0" cy="310.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="45.0" y="314.0" font-size="11" fill="#222" text-anchor="start">MCUboot goes in once over SWD; SWD pads stay for debug</text>
+<circle cx="35.0" cy="330.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="45.0" y="334.0" font-size="11" fill="#222" text-anchor="start">powered from VBUS only: zero drain on battery</text>
+<circle cx="35.0" cy="350.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="45.0" y="354.0" font-size="11" fill="#222" text-anchor="start">~25 mm2 (QFN + 4 caps + 2 R + dual transistor)</text>
+<text x="460.0" y="100.0" font-size="13.5" fill="#d07a00" text-anchor="start" font-weight="bold">B · same with FT231XQ</text>
+<rect x="460.0" y="120.0" width="90.0" height="60.0" rx="6" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<text x="505.0" y="142.0" font-size="12.5" fill="#222" text-anchor="middle" font-weight="bold">USB-C</text>
+<text x="505.0" y="160.0" font-size="10.5" fill="#666" text-anchor="middle">D+/D-</text>
+<rect x="600.0" y="120.0" width="110.0" height="60.0" rx="6" fill="#ffffff" fill-opacity="1.0" stroke="#d07a00" stroke-width="1.6"/>
+<text x="655.0" y="142.0" font-size="12.5" fill="#d07a00" text-anchor="middle" font-weight="bold">bridge</text>
+<text x="655.0" y="160.0" font-size="10.5" fill="#666" text-anchor="middle">FT231XQ</text>
+<rect x="750.0" y="120.0" width="100.0" height="60.0" rx="6" fill="#ffffff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="800.0" y="142.0" font-size="12.5" fill="#2f74c0" text-anchor="middle" font-weight="bold">nRF54L15</text>
+<text x="800.0" y="160.0" font-size="10.5" fill="#666" text-anchor="middle">AN54LV-15</text>
+<line x1="550.0" y1="150.0" x2="600.0" y2="150.0" stroke="#222" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="600.0,150.0 594.0,153.6 594.0,146.4" fill="#222"/>
+<line x1="710.0" y1="140.0" x2="750.0" y2="140.0" stroke="#d07a00" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="750.0,140.0 744.0,143.6 744.0,136.4" fill="#d07a00"/>
+<text x="730.0" y="134.0" font-size="10.5" fill="#d07a00" text-anchor="middle">TX/RX</text>
+<line x1="710.0" y1="165.0" x2="750.0" y2="165.0" stroke="#d07a00" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="750.0,165.0 744.0,168.6 744.0,161.4" fill="#d07a00"/>
+<text x="730.0" y="159.0" font-size="10.5" fill="#d07a00" text-anchor="middle">RST/BTN</text>
+<circle cx="465.0" cy="210.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="475.0" y="214.0" font-size="11" fill="#222" text-anchor="start">4 x 4 mm QFN-20, ~2 $, in the LCSC library</text>
+<circle cx="465.0" cy="230.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="475.0" y="234.0" font-size="11" fill="#222" text-anchor="start">same function as A, FTDI drivers everywhere</text>
+<circle cx="465.0" cy="250.0" r="4" fill="#d07a00" stroke="none" stroke-width="1.6"/>
+<text x="475.0" y="254.0" font-size="11" fill="#222" text-anchor="start">larger and dearer; no gain for this board</text>
+<text x="890.0" y="100.0" font-size="13.5" fill="#c0392b" text-anchor="start" font-weight="bold">C · on-board debug probe</text>
+<rect x="890.0" y="120.0" width="90.0" height="60.0" rx="6" fill="#ffffff" fill-opacity="1.0" stroke="#222" stroke-width="1.6"/>
+<text x="935.0" y="142.0" font-size="12.5" fill="#222" text-anchor="middle" font-weight="bold">USB-C</text>
+<text x="935.0" y="160.0" font-size="10.5" fill="#666" text-anchor="middle">D+/D-</text>
+<rect x="1030.0" y="120.0" width="110.0" height="60.0" rx="6" fill="#ffffff" fill-opacity="1.0" stroke="#c0392b" stroke-width="1.6"/>
+<text x="1085.0" y="142.0" font-size="12.5" fill="#c0392b" text-anchor="middle" font-weight="bold">probe MCU</text>
+<text x="1085.0" y="160.0" font-size="10.5" fill="#666" text-anchor="middle">CMSIS-DAP</text>
+<rect x="1180.0" y="120.0" width="100.0" height="60.0" rx="6" fill="#ffffff" fill-opacity="1.0" stroke="#2f74c0" stroke-width="1.6"/>
+<text x="1230.0" y="142.0" font-size="12.5" fill="#2f74c0" text-anchor="middle" font-weight="bold">nRF54L15</text>
+<text x="1230.0" y="160.0" font-size="10.5" fill="#666" text-anchor="middle">AN54LV-15</text>
+<line x1="980.0" y1="150.0" x2="1030.0" y2="150.0" stroke="#222" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="1030.0,150.0 1024.0,153.6 1024.0,146.4" fill="#222"/>
+<line x1="1140.0" y1="140.0" x2="1180.0" y2="140.0" stroke="#c0392b" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="1180.0,140.0 1174.0,143.6 1174.0,136.4" fill="#c0392b"/>
+<text x="1160.0" y="134.0" font-size="10.5" fill="#c0392b" text-anchor="middle">SWD</text>
+<line x1="1140.0" y1="165.0" x2="1180.0" y2="165.0" stroke="#c0392b" stroke-width="2" stroke-linecap="butt"/>
+<polygon points="1180.0,165.0 1174.0,168.6 1174.0,161.4" fill="#c0392b"/>
+<text x="1160.0" y="159.0" font-size="10.5" fill="#c0392b" text-anchor="middle">UART</text>
+<circle cx="895.0" cy="210.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="905.0" y="214.0" font-size="11" fill="#222" text-anchor="start">a small MCU running CMSIS-DAP (RP2040, SAMD11, CH32V)</text>
+<circle cx="895.0" cy="230.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="905.0" y="234.0" font-size="11" fill="#222" text-anchor="start">full SWD flashing of a blank chip + CDC console</text>
+<circle cx="895.0" cy="250.0" r="4" fill="#c0392b" stroke="none" stroke-width="1.6"/>
+<text x="905.0" y="254.0" font-size="11" fill="#222" text-anchor="start">RP2040 + flash + crystal ~60 mm2: does not fit 20 x 20</text>
+<circle cx="895.0" cy="270.0" r="4" fill="#666" stroke="none" stroke-width="1.6"/>
+<text x="905.0" y="274.0" font-size="11" fill="#222" text-anchor="start">its own firmware to flash first</text>
+<text x="30.0" y="590.0" font-size="11" fill="#666" text-anchor="start">nRF side for A/B: UART on P1.10 (TX) / P1.11 (RX), the free pins next to the radio, through 1 k series resistors (slow edges, and no</text>
+<text x="30.0" y="608.0" font-size="11" fill="#666" text-anchor="start">back-feeding the unpowered bridge on battery). DTR/RTS drive NRESET and BTN (P0.02) through a dual NPN, as on ESP32 dev boards.</text>
+</svg>

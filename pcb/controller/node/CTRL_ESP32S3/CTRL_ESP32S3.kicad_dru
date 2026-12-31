@@ -1,0 +1,11 @@
+(version 1)
+
+# RF feed (antenna side of the pi-match) on JLC04081H-3313: 0.15 mm on F.Cu over 0.0994 mm 3313 prepreg (In1 GND)
+# with a 0.2 mm gap to the GND pour = about 50 ohm grounded coplanar (JLCPCB impedance calculator).
+(rule "RF feed width"
+	(condition "A.NetName == 'Net-(AE1-A)' && A.Type == 'track'")
+	(constraint track_width (min 0.15mm) (opt 0.15mm) (max 0.15mm)))
+
+(rule "RF feed gap to pour"
+	(condition "A.NetName == 'Net-(AE1-A)' && B.Type == 'zone'")
+	(constraint clearance (min 0.2mm)))

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="sans-serif"><rect width="1000" height="560" fill="#fff"/>
+<text x="24" y="34" font-size="20" fill="#222" text-anchor="start" font-weight="bold">S_XIAO v1.1: pin map and jumpers</text>
+<text x="24" y="56" font-size="13" fill="#666" text-anchor="start">Orange = new in v1.1. Jumpers drawn in their default position.</text>
+<rect x="60" y="80" width="150" height="400" rx="6" fill="#eef4fb" stroke="#2f74c0" stroke-width="1.5"/>
+<text x="135" y="104" font-size="14" fill="#2f74c0" text-anchor="middle" font-weight="bold">XIAO ESP32-S3</text>
+<rect x="760" y="80" width="200" height="400" rx="6" fill="#f4f4f4" stroke="#555" stroke-width="1.5"/>
+<text x="860" y="104" font-size="14" fill="#555" text-anchor="middle" font-weight="bold">FPC1, 18-way cable</text>
+<text x="198" y="137" font-size="13" fill="#222" text-anchor="end">D0</text>
+<polyline points="210,132 760,132" fill="none" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="772" y="137" font-size="13" fill="#222" text-anchor="start">A0  (pin 5)</text>
+<text x="198" y="157" font-size="13" fill="#222" text-anchor="end">D1</text>
+<polyline points="210,152 760,152" fill="none" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="772" y="157" font-size="13" fill="#222" text-anchor="start">A1  (pin 6)</text>
+<text x="198" y="177" font-size="13" fill="#222" text-anchor="end">D2</text>
+<polyline points="210,172 760,172" fill="none" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="772" y="177" font-size="13" fill="#222" text-anchor="start">A2  (pin 7)</text>
+<text x="198" y="197" font-size="13" fill="#222" text-anchor="end">D4</text>
+<polyline points="210,192 760,192" fill="none" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="772" y="197" font-size="13" fill="#222" text-anchor="start">SDA  (pin 15)</text>
+<text x="198" y="217" font-size="13" fill="#222" text-anchor="end">D5</text>
+<polyline points="210,212 760,212" fill="none" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="772" y="217" font-size="13" fill="#222" text-anchor="start">SCL  (pin 16)</text>
+<text x="198" y="237" font-size="13" fill="#222" text-anchor="end">D7</text>
+<polyline points="210,232 760,232" fill="none" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="772" y="237" font-size="13" fill="#222" text-anchor="start">STOP  (pin 13)</text>
+<text x="198" y="257" font-size="13" fill="#222" text-anchor="end">D8</text>
+<polyline points="210,252 760,252" fill="none" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="772" y="257" font-size="13" fill="#222" text-anchor="start">SCLK  (pin 12)</text>
+<text x="198" y="277" font-size="13" fill="#222" text-anchor="end">D9</text>
+<polyline points="210,272 760,272" fill="none" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="772" y="277" font-size="13" fill="#222" text-anchor="start">POCI  (pin 10)</text>
+<text x="198" y="297" font-size="13" fill="#222" text-anchor="end">D10</text>
+<polyline points="210,292 760,292" fill="none" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="772" y="297" font-size="13" fill="#222" text-anchor="start">PICO  (pin 11)</text>
+<text x="198" y="345" font-size="13" fill="#222" text-anchor="end" font-weight="bold">D3</text>
+<polyline points="210,340 330,340" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<circle cx="345" cy="340" r="8" fill="#d9730d"/>
+<text x="345" y="364" font-size="12" fill="#d9730d" text-anchor="middle">2</text>
+<circle cx="405" cy="326" r="8" fill="#d9730d"/><circle cx="405" cy="360" r="8" fill="#fff" stroke="#d9730d" stroke-width="2"/>
+<text x="405" y="313" font-size="12" fill="#d9730d" text-anchor="middle">1</text>
+<text x="386" y="365" font-size="12" fill="#d9730d" text-anchor="middle">3</text>
+<polyline points="345,340 405,326" fill="none" stroke="#d9730d" stroke-width="6"/>
+<polyline points="330,340 345,340" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<text x="345" y="322" font-size="13" fill="#d9730d" text-anchor="middle" font-weight="bold">JP2</text>
+<polyline points="413,326 760,326" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<text x="772" y="331" font-size="13" fill="#222" text-anchor="start" font-weight="bold">A3  (pin 8)</text>
+<circle cx="560" cy="326" r="4" fill="#d9730d"/>
+<polyline points="560,326 560,336" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<rect x="530" y="336" width="60" height="18" rx="6" fill="#fff" stroke="#d9730d" stroke-width="1.5"/>
+<text x="560" y="350" font-size="12" fill="#d9730d" text-anchor="middle">10k</text>
+<polyline points="560,354 560,362" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<text x="566" y="372" font-size="11" fill="#d9730d" text-anchor="start">GND</text>
+<polyline points="413,360 470,360" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="418" y="378" font-size="12" fill="#666" text-anchor="start">Sync (J3)</text>
+<text x="198" y="425" font-size="13" fill="#222" text-anchor="end" font-weight="bold">D6</text>
+<polyline points="210,420 330,420" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<circle cx="345" cy="420" r="8" fill="#d9730d"/>
+<text x="345" y="444" font-size="12" fill="#d9730d" text-anchor="middle">2</text>
+<circle cx="405" cy="406" r="8" fill="#d9730d"/><circle cx="405" cy="440" r="8" fill="#fff" stroke="#d9730d" stroke-width="2"/>
+<text x="405" y="393" font-size="12" fill="#d9730d" text-anchor="middle">1</text>
+<text x="386" y="445" font-size="12" fill="#d9730d" text-anchor="middle">3</text>
+<polyline points="345,420 405,406" fill="none" stroke="#d9730d" stroke-width="6"/>
+<polyline points="330,420 345,420" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<text x="345" y="402" font-size="13" fill="#d9730d" text-anchor="middle" font-weight="bold">JP1</text>
+<polyline points="413,406 760,406" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<text x="772" y="411" font-size="13" fill="#222" text-anchor="start" font-weight="bold">A4  (pin 9)</text>
+<circle cx="560" cy="406" r="4" fill="#d9730d"/>
+<polyline points="560,406 560,416" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<rect x="530" y="416" width="60" height="18" rx="6" fill="#fff" stroke="#d9730d" stroke-width="1.5"/>
+<text x="560" y="430" font-size="12" fill="#d9730d" text-anchor="middle">10k</text>
+<polyline points="560,434 560,442" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<text x="566" y="452" font-size="11" fill="#d9730d" text-anchor="start">GND</text>
+<polyline points="413,440 500,440 500,458 760,458" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="772" y="463" font-size="13" fill="#222" text-anchor="start">IO2  (pin 14)</text>
+<rect x="60" y="500" width="72" height="34" rx="6" fill="#fff" stroke="#d9730d" stroke-width="1.5"/>
+<text x="96" y="522" font-size="13" fill="#d9730d" text-anchor="middle">LiPo J4</text>
+<polyline points="132,517 170,517" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<rect x="170" y="500" width="60" height="34" rx="6" fill="#fff" stroke="#d9730d" stroke-width="1.5"/>
+<text x="200" y="522" font-size="13" fill="#d9730d" text-anchor="middle">Q1</text>
+<polyline points="230,517 275,517" fill="none" stroke="#d9730d" stroke-width="2.5"/>
+<text x="282" y="522" font-size="13" fill="#d9730d" text-anchor="start">XIAO BAT pads (SW1 drives the gate of Q1)</text>
+<text x="640" y="522" font-size="13" fill="#d9730d" text-anchor="start">3V3 (pin 2): 10uF + 100nF added</text>
+</svg>

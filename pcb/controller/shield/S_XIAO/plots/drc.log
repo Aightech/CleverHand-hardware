@@ -1,10 +1,25 @@
 ** Drc report for S_XIAO.kicad_pcb **
-** Created on 2026-01-04T18:15:05+0000 **
+** Created on 2026-12-25T21:24:18 **
+** Report includes: Errors, Warnings **
 
 ** Found 0 DRC violations **
 
 ** Found 0 unconnected pads **
 
 ** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Thermal relief connection to zone incomplete
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clearance
+    - Silkscreen clipped by solder mask
+    - Silkscreen clipped by board edge
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint not found in libraries
+    - Footprint doesn't match copy in library
 
 ** End of Report **
